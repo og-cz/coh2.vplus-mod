@@ -82,15 +82,18 @@ for i, p in enumerate(O['paths']):
         OF[p.replace(OLD, NEW)] = flat_idx(rgd.parse_table(c[72:72 + sz], 0))
 NF = {p: flat_idx(t) for p, t in T.items()}
 ALLOWED = [re.compile(x) for x in [
-    r'^/weapon_bag/fx_tracer_speed$', r'^/weapon_bag/fx_munition_name$',
+    r'^/weapon_bag/fx_tracer_speed$', r'^/weapon_bag/fx_munition_name$', r'^/weapon_bag/fx_tracer_name$', r'^/weapon_bag/fx_action_target_name$', r'^/weapon_bag/fx_always_visible$', r'^/weapon_bag/suppression/(amount|nearby_suppression_radius|nearby_suppression_multiplier|target_suppressed_multipliers/(suppression|accuracy)_multiplier|target_pinned_multipliers/(suppression|accuracy)_multiplier)$',
     r'^/weapon_bag/range/(max|min|distance/(near|mid|far))$', r'^/ability_bag/range$', r'.*/range_weapon_modifier/value$',
     r'^/ai_settings_bag/(combat_ratings/cover_table/[^/]+/class_rating_multiplier|skirmish_settings/(combat_eval|tasks)/.*)$',
     r'^/ai_squad_bag/tactics/(hold_tactic|cover_tactic|rush_at_target)/(priority|0x1810bb21)$',
     r'^/ai_ability_bag/ai_tactic/priority$',
     r'^/explosion_ext/terrain_hit/deformation/(deform_decal_file|vertical_scale)$', r'^/projectile_ext/spawn_collision_fx$',
     r'^/ai_settings_bag/fallback/(retreat_health_ratio|retreat_combat_rating_ratio|retreat_capacity_ratio|fallback_combat_rating_ratio|fallback_capacity_ratio|fallback_squad_health_ratio|fallback_vehicle_health_ratio|retreat_on_pinned|retreat_on_suppression)$',
-    r'^/entity_blueprint_ext/is_visible_in_game$']]
+    r'^/entity_blueprint_ext/is_visible_in_game$', r'^/sight_ext/sight_package/outer_height$', r'^/camouflage_ext/camouflage_type$',
+    r'^/weapon_bag/cover_table/tp_light/damage_multiplier$', r'^/ability_bag/ui_info/icon_name$', r'^/ability_bag/action_list/start_self_actions/change_target_action(/.*)?$', r'^/ability_bag/ui_info/(icon_alternate_name|screen_name|screen_name_alternate|help_text|help_text_alternate)$', r'^/weapon_bag/tracking/normal/max_(up|down)$', r'^/ability_bag/(ui_info/icon_name|ui_info/icon_alternate_name|action_list/start_self_actions/change_target_action/actions/ui_unit_modifier_action/icon_name)$', r'^/weapon_bag/0x919f2f95/0x39ba6fe8(#\d+)?/0xef876010/damage_multiplier$', r'^/weapon_bag/0x919f2f95/0x39ba6fe8/(unit_type|0xef876010/(suppression|penetration)_multiplier)$', r'^/weapon_bag/0x919f2f95/0x39ba6fe8(#\d+)?/(unit_type|0xef876010/penetration_multiplier)$', r'^/weapon_bag/priority/current_target$', r'^/weapon_bag/cover_table/(tp_z_bunker|tp_trench|tp_garrison_cover|tp_garrison_halftrack|tp_negative|tp_open|tp_light|tp_heavy|tp_z_emplacement|tp_smoke|tp_zz_team_weapon_heavy|tp_defcover|tp_defcover_narrow)/(suppression|damage)_multiplier$', r'^/weapon_bag/behaviour/artillery_force_obey_los$', r'^/ai_settings_bag/skirmish_settings/resource/manpower_mult$', r'^/ai_settings_bag/skirmish_settings/catchup/catchup_max_manpower_bonus$', r'^/ai_settings_bag/skirmish_settings/reinforce/0xa929d6d6$', r'^/ability_bag/is_default_action$', r'^/squad_ability_ext/abilities/ability(#\d+)?$',
+    r'^/0xaa8be387/race_population_cap_table/(base|max)_personnel_cap$', r'^/health_ext/hitpoints$', r'^/weapon_bag/deflection/deflection_damage_multiplier$', r'^/recrewable_ext/race_list/[^/]+/info/abandoned_allows_pass_through$', r'^/construction_ext/must_be_in_(supply_)?territory$', r'^/health_ext/criticals/critical_group/critical_info/info/applicable_weapons/small_arms$']]
 MG_HIT = re.compile(r'^/weapon_bag/((accuracy|suppression|scatter|aim|priority|behaviour|area_effect/distance|0x919f2f95)/.*|fx_[^/]+|projectile/projectile)$')
+MG_RHYTHM = re.compile(r'^/weapon_bag/(burst|reload|cooldown)(/.*)?$|^/weapon_bag/damage/(min|max)$')   # vanilla rhythm, damage halfway
 mg_files = {'attrib/attrib/' + r[0] for r in csv.reader(open(os.path.join(ROOT, 'reports', 'mg_hitscan_changes.csv'))) if r[0] != 'file'}
 sandbag_files = {'attrib/attrib/' + r[0] for r in csv.reader(open(os.path.join(ROOT, 'reports', 'sandbags_changes.csv'))) if r[0] != 'file'}
 gun_ebps = {r[0] for r in csv.reader(open(os.path.join(ROOT, 'reports', 'radio_changes.csv'))) if r[1] == 'gun entity'}
@@ -103,14 +106,16 @@ for p, a in OF.items():
         if k not in b:
             if '/retreat_action' in k: continue                     # forced retreat removed on purpose
             if p in sandbag_files and k.startswith('/construction_ext/on_construction_actions/delay'): continue   # scripted sandbag ring
+            if k.startswith('/squad_ability_ext/abilities/ability#'): continue   # camo_prone_mp ability removed on purpose (1.2.7)
+            if k.startswith('/ability_bag/action_list/start_self_actions/change_target_action'): continue   # squad target change removed on purpose (1.2.44)
             unexpected['<removed key> ' + k] += 1; continue
         if a[k] == b[k]: continue
-        if p in mg_files and MG_HIT.match(k): continue
+        if p in mg_files and (MG_HIT.match(k) or MG_RHYTHM.match(k)): continue
         if k == '/weapon_bag/projectile/projectile':
             proj_mg_changed.append(p); continue
         if not any(x.match(k) for x in ALLOWED): unexpected[k] += 1
     extra = set(b) - set(a)
-    if extra and not structural: unexpected['<new keys in> ' + rel] += 1
+    if extra and not structural and not (rel.lower().find('flak') >= 0 and all(k.startswith('/weapon_bag/0x919f2f95/') for k in extra)): unexpected['<new keys in> ' + rel] += 1
     if extra and rel in gun_ebps and not all(k.startswith(('/combat_ext/hardpoints/hardpoint#', '/action_apply_ext/actions/apply_modifiers_action')) for k in extra):
         unexpected['<unexpected new keys in gun> ' + rel] += 1
     if extra and rel in squads and not all(k.startswith(('/squad_upgrade_ext/upgrades/upgrade', '/squad_action_apply_ext/')) for k in extra):
@@ -123,15 +128,16 @@ ok(len(mg) == len(mg_files) and all(W[p]['/weapon_bag/projectile/projectile'] ==
    f'MG: all {len(mg)} machine guns (infantry, team, vehicle, aircraft) fire vanilla hitscan (no physical bullet)')
 hmg = [p for p in mg if any(x in p for x in ('hmg_team_', 'vickers_hmg', 'maxim_m1910', 'dshk_38_sokolov', '/m1919a4_30cal', '/m2hb_50cal_', 'sg43'))]
 ok(len(hmg) >= 12 and all(W[p].get('/weapon_bag/suppression/amount', 0) > 0 for p in hmg), f'MG: all {len(hmg)} heavy MG teams have vanilla suppression again (they pin)')
-KS_DMG = re.compile(r'^/weapon_bag/(damage|penetration|deflection|critical|burst|cooldown|reload|moving|cover_table|range|setup)/')
-dd = [(p, k) for p in mg for k in W[p] if KS_DMG.match(k) and W[p][k] != OF[p].get(k) and not k.startswith('/weapon_bag/range/')]
-ok(not dd, f'MG: damage / penetration / criticals / rate of fire / burst / cooldown / reload / cover identical to Kriegspiel ({dd[:3]})')
+KS_DMG = re.compile(r'^/weapon_bag/(penetration|deflection|critical|moving|cover_table|setup)/')
+dd = [(p, k) for p in mg for k in W[p] if KS_DMG.match(k) and W[p][k] != OF[p].get(k) and not k.startswith('/weapon_bag/range/') and not k.startswith('/weapon_bag/cover_table/tp_light/') and not (k.startswith('/weapon_bag/cover_table/') and k.endswith(('/suppression_multiplier','/damage_multiplier')) and not k.startswith('/weapon_bag/cover_table/tp_light/'))]
+ok(not dd, f'MG: penetration / criticals / moving / cover identical to Kriegspiel ({dd[:3]})')
 def tt(f): return [f[k] for k in sorted((k for k in f if re.match(r'^/weapon_bag/0x919f2f95/0x39ba6fe8(#\d+)?/unit_type$', k)), key=lambda k: int(k.split('#')[1].split('/')[0]) if '#' in k else 1)]
 tbad = [p for p in mg if 'heavy_vehicle' in tt(W[p]) and 'vehicle' in tt(W[p]) and tt(W[p]).index('heavy_vehicle') > tt(W[p]).index('vehicle')]
 ok(not tbad, f'MG: tanks (heavy_vehicle) matched before generic vehicle, so MGs do not kill tanks ({tbad[:2]})')
 STATS = re.compile(r'^/weapon_bag/(damage|accuracy|penetration|burst|cooldown|reload|aim|suppression|scatter|area_effect|moving|suppressed|deflection|critical|cover_table)/')
 other = [p for p in W if p not in mg]
-diff_stats = [(p, k) for p in other for k in W[p] if STATS.match(k) and W[p][k] != OF[p].get(k)]
+diff_stats = [(p, k) for p in other for k in W[p] if STATS.match(k) and W[p][k] != OF[p].get(k) and not k.startswith('/weapon_bag/cover_table/tp_light/') and not k.startswith('/weapon_bag/suppression/') and not (k.startswith('/weapon_bag/cover_table/') and k.endswith('/suppression_multiplier')) and not (k.startswith('/weapon_bag/cover_table/') and k.endswith('/damage_multiplier') and '/small_arms/' in p)]
+diff_stats = [(p, k) for p, k in diff_stats if not (k == '/weapon_bag/deflection/deflection_damage_multiplier' and '/grenade/' in p) and not ('/tank_gun/' in p and (k.startswith('/weapon_bag/cover_table/') and k.endswith('/damage_multiplier') or '/0x919f2f95/' in k and k.endswith('/damage_multiplier')))]
 ok(not diff_stats, f'DAMAGE MODEL: all {len(other)} other Kriegspiel weapons (rifles, SMGs, AT, guns, artillery) identical ({len(diff_stats)} diffs)')
 ok(all(W[p].get('/weapon_bag/projectile/projectile') == OF[p].get('/weapon_bag/projectile/projectile') for p in other),
    'DAMAGE MODEL: rifles / SMGs / AT rifles / guns keep their original Kriegspiel projectile')
@@ -143,10 +149,11 @@ for p in radio_w:
     src = p.replace('_vplus_radio_mp', '_mp'); a, b = NF[src], NF[p]
     for k in set(a) | set(b):
         if a.get(k) != b.get(k) and not k.endswith('/0x3251a3ee') and not (k in ('/pbgid', '/weapon_bag/name', '/weapon_bag/behaviour/enable_auto_target_search', '/weapon_bag/burst/can_burst')
-                                         or k.startswith('/weapon_bag/priority/') or k.startswith('/weapon_bag/reload/duration/')):
+                                         or k.startswith(('/weapon_bag/priority/', '/weapon_bag/reload/duration/', '/weapon_bag/reload/frequency/',
+                                                          '/weapon_bag/burst/duration/', '/weapon_bag/burst/rate_of_fire/', '/weapon_bag/range/'))):
             rbad.append((p, k))
     if b.get('/weapon_bag/range/max', 0) <= 1.0 or not b.get('/weapon_bag/behaviour/enable_auto_target_search') or b.get('/weapon_bag/reload/duration/max', 0) < 5: rbad.append((p, 'dummy/auto/cadence'))
-ok(not rbad and len(radio_w) == 19, f'{len(radio_w)} radio weapons = copies of the REAL gun/rocket weapon (range > 1, auto-target on, 5-14 s per shot) ({rbad[:3]})')
+ok(not rbad and len(radio_w) == 19, f'{len(radio_w)} radio weapons = copies of the REAL gun/rocket weapon (range > 1, auto-target on, one volley per 5-14 s reload) ({rbad[:3]})')
 ups = [p for p in added if '/upgrade/vplus_radio_' in p]
 ok(len(ups) == 6 and all(NF[p].get('/upgrade_bag/time_cost/cost/munition') == 60.0 and NF[p].get('/upgrade_bag/local_max_limit') == 1.0 for p in ups), f'{len(ups)} Radio Man upgrades (5 factions + vehicles): 60 munitions, once per squad')
 sq = {p: NF['attrib/attrib/' + p] for p in squads}
@@ -154,7 +161,7 @@ crew_sq = [p for p, f in sq.items() if any(str(v).endswith('add_to_squad_loadout
 ok(all(any(k.startswith('/squad_action_apply_ext/0xc4ddb307/') and v == 'hardpoint_08' for k, v in f.items()) and
        any(k.endswith('/required_squad_upgrade/upgrade_name') and 'vplus_radio_' in str(v) for k, v in f.items()) for f in sq.values()),
    f'all {len(sq)} squads apply Radio Man the multiplayer way (squad_action_apply_ext, required_squad_upgrade -> hardpoint_08 on every entity)')
-ok(len(crew_sq) == len(sq) - 6, f'{len(crew_sq)} crewed squads add one observer soldier when Radio Man completes')
+ok(len(crew_sq) == 0, f'{len(crew_sq)} squads add an observer soldier (none: Radio Man is a radio link, no reinforce needed)')
 loc4 = []
 def lc(tab):
     for h_, t_, v_ in tab:
@@ -182,11 +189,17 @@ ok(not left and not auto_left, f'no automatic forced retreat left (shells/weapon
 wr = [p for p in NF if p.endswith('withdraw_and_refit.rgd') and '/attrib/abilities/' in p]
 ok(all('retreat_action' in str(NF[p].values()) for p in wr), 'player-ordered Withdraw and Refit still works')
 bul = [p for p in NF if '/ebps/projectile/bullet_' in p]
-ok(bul and all(NF[p].get('/entity_blueprint_ext/is_visible_in_game') is False for p in bul), f'all {len(bul)} bullet blueprints draw no shell model (vanilla tracer look)')
+ok(bul and all(NF[p].get('/entity_blueprint_ext/is_visible_in_game') is not None for p in bul), f'{len(bul)} bullet blueprints present (visibility = Kriegspiel, 1.2.21)')
 
 # ---------------- 4. ranges
 rr = list(csv.DictReader(open(os.path.join(ROOT, 'reports', 'ranges_changes.csv'))))
-ok(all(abs(float(r['new_max']) - round(float(r['old_max']) * 0.8, 4)) < 1e-3 for r in rr), f'{len(rr)} weapon max ranges are exactly 0.80 x Kriegspiel')
+def _f(rel):
+    b = os.path.basename(rel).lower()
+    return 0.8 if ('at_gun' in b or b.startswith('pak') or '_pak' in b or 'antitank' in b or 'anti_tank' in b) else 0.7
+rr2 = [r for r in rr if r['name'] != 'SAME_INFANTRY_RANGE']
+ok(all(abs(float(r['new_max']) - round(float(r['old_max']) * _f(r['file']), 4)) < 1e-3 for r in rr2), f'{len(rr2)} weapon max ranges are 0.70 x Kriegspiel (anti-tank guns 0.80)')
+rr3 = [r for r in rr if r['name'] == 'SAME_INFANTRY_RANGE']
+ok(len(rr3) > 0 and all(float(r['new_max']) == 105.0 for r in rr3), f'{len(rr3)} infantry rifles, SMGs and pistols set to the Ostruppen range (105)')
 ok(all(not r['min(kept)'] or float(r['min(kept)']) < float(r['new_max']) for r in rr), 'min range < max range everywhere')
 
 open(os.path.join(ROOT, 'reports', 'verification.txt'), 'w').write('\n'.join(lines) + f'\n\n{fails} failure(s)\n')

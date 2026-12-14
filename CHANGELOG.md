@@ -1,4 +1,246 @@
+## 1.3.0 (2026-12-15)
+- Abandoned vehicles and guns allow pass-through (`abandoned_allows_pass_through`), so a wreck cannot block a choke point. They stay as cover and can be repaired or recrewed.
+- Frag grenades: deflection damage 0.01 -> 0.03, so a grenade chips a tank. Smoke, blinding and AT grenades unchanged.
+- Buildings, defenses and emplacements +40% hitpoints; team weapons +20%.
+- Flak and light autocannons: cover damage multipliers (green 0.6, yellow 0.5) like small arms, and 30% less damage to light vehicles.
+- MG accuracy shaped by range: near x1.0, mid x0.85, far x0.6.
+- Population cap 150 (was 125).
+- Explosion decal textures removed (terrain deformation kept).
+- Radio Man no longer adds an observer soldier (it needed a reinforce to appear). It is a radio link: the gun is enabled for auto fire and +20% sight.
+
+## 1.2.48 (2026-11-27)
+- MG: removed the call that set the suppression ability as the default action (is_default_action True). With it on, a right-click on the ground was taken by the ability and the MG set up in place instead of moving. Default is off, as in Kriegspiel.
+
+## 1.2.47 (2026-11-27)
+- Flak guns: added an infantry target entry (copied from the vehicle entry, with the MG's infantry values). Before, flak only had a vehicle target, so it did no damage to infantry or MG teams.
+- Flak emplacement and flak crew: camouflage removed, so the MG can see and target them.
+
+## 1.2.47 (2026-11-27) — test build
+- Suppressing Fire is the default MG action (is_default_action set to True). Untested in game: the MG may not walk to a ground point, since the default action takes the ground click.
+
+## 1.2.46 (2026-11-27)
+- MG squads: Kriegspiel's ability list is restored. The camo removal and suppression add had shifted the entries, so MG move, withdraw and hold-fire slots pointed at the wrong abilities. The camouflage abilities stay removed from MG squads, so the MG is not invisible again.
+
+## 1.2.45 (2026-11-27)
+- Reverted the 1.2.44 MG change: suppressing fire is off by default again and the squad-wide target change is back to Kriegspiel's, so MGs keep their normal orders.
+- Button text back to Kriegspiel's strings: "Suppressing Fire" by default, "Cease Suppressing Fire" while on. Icons unchanged from 1.2.42 (yellow default, orange while on).
+
+## 1.2.44 (2026-11-27)
+- Suppressing fire is the default on MGs again, and the squad can still be ordered to move: the squad-wide change_target_action is removed from the ability. Its accuracy, cooldown, burst and scatter modifiers stay.
+- Not confirmed in game: the removed change_target_action may have been part of how suppression chooses targets.
+
+## 1.2.43 (2026-11-27)
+- Suppressing fire is no longer the default on MGs (is_default_action back to False). With it on, MGs could not be ordered to travel. The button swap from 1.2.40 and 1.2.42 is kept.
+
+## 1.2.42 (2026-11-27)
+- Fix: an old icon step (suppression_icon_vanilla) ran after the 1.2.40 swap and set both button icons to yellow. Removed, so the default is the yellow Suppressing Fire icon and the active state is the orange cease icon.
+
+## 1.2.41 (2026-11-27)
+- Suppressing fire is the default on machine guns: the MG starts suppressing, and the button ceases it. Button text and icon as in 1.2.40 (Suppressing Fire shown by default, Cease when on).
+
+## 1.2.40 (2026-11-27)
+- Suppressing fire button: the default state shows "Suppressing Fire" (yellow icon, longer bursts). While it is on, the button shows "Cease Suppressing Fire" (orange icon, shorter bursts). Icon, name and help text are swapped to match the Kriegspiel states.
+
+## 1.2.39 (2026-11-27)
+- Cease / suppressing fire button: the Kriegspiel phosphorus-rounds icon is back (1.2.36 had the vanilla icon). Nothing else changed.
+
+## 1.2.38 (2026-11-27)
+- Infantry rifles, SMGs and AT rifles: the bullet has no shell model (is_visible_in_game False), as in the repo's 1.2.1 build. The vanilla tracer name and speed are kept. Replaces the 1.2.35 tracer clearing. Machine guns unchanged.
+
+## 1.2.37 (2026-11-27)
+- MG pin is shorter: the pinned suppression multiplier is halved. No direct pin-duration setting exists in the weapon files, so this is an approximation. Damage unchanged.
+
+## 1.2.36 (2026-11-27)
+- Cease / suppressing fire button: vanilla suppressing-fire icon (Kriegspiel used the phosphorus-rounds icon). Behaviour unchanged.
+
+## 1.2.36 (2026-11-27)
+- Suppression is Kriegspiel again: MG base suppression, suppressed and pinned multipliers, cover suppression multipliers, and infantry target suppression (1.0). The 1.2.19, 1.2.20, 1.2.30 and 1.2.32 suppression changes are removed.
+- Cover damage, MG targeting order, priority, tracers and elevation are unchanged.
+
+## 1.2.36 (2026-11-27)
+- Suppression is Kriegspiel again: MG base suppression, suppressed and pinned multipliers, cover suppression, and the infantry target suppression (100) are no longer changed. The 20% reduction (1.2.32) is removed.
+- Kept: infantry first in the MG target list, MG priority, cover damage, and everything else.
+
+## 1.2.35 (2026-11-27)
+- Infantry rifles, SMGs and AT rifles: no tracer (fx_tracer_name cleared). The trace was the tracer effect. Machine guns and guns keep theirs. Damage and impact unchanged.
+
+## 1.2.34 (2026-11-27)
+- Anti-tank guns and small arms (MGs, rifles, AT rifles, vehicle MGs): elevation is free up and down, -60 to +60 (Kriegspiel was -5 down, +22 up). Traverse unchanged. Tanks not touched.
+
+## 1.2.33 (2026-11-27)
+- Light vehicles (halftracks, SdKfz 222, Luchs, Stuart, SWS, Panzerwerfer): hitpoints 10% below vanilla, so they take about 11% faster damage. Tanks unchanged.
+
+## 1.2.32 (2026-11-27)
+- MG pin is 20% weaker: base suppression amount, suppressed and pinned suppression multipliers, and infantry target suppression (100 to 80). Pinning still happens. Damage and everything else unchanged.
+
+## 1.2.32 (2026-11-27)
+- Suppression button icon: the vanilla suppressing-fire icon (was Kriegspiel's phosphorus-rounds icon). Hotkey and behaviour unchanged.
+
+## 1.2.31 (2026-11-27)
+- Infantry bullet trace: the vanilla tracer override (vanilla_tracers, which sets tracer speed and always-visible) is removed from the build. It was still running after the 1.2.21 and 1.2.22 notes said it was removed. Infantry tracers are Kriegspiel's again.
+
+## 1.2.30 (2026-11-27)
+- MG target table: infantry is the first entry (vanilla values, suppression 100). Kriegspiel's first entry was a truck, so MGs picked vehicles first.
+- Tank immunity entries are unchanged.
+
+## 1.2.29 (2026-11-27)
+- Light vehicles, all factions: hitpoints are vanilla (Kriegspiel had 44 to 156, vanilla 240 to 400).
+- MG and flak halftracks (USF and Wehrmacht, incl. SdKfz 251, Infantry 250, SWS, Panzerwerfer, M3, M16) also lose small-arms criticals, so MG fire does not kill them outright.
+- Cannon light vehicles (SdKfz 222, Luchs, Stuart) keep their cannon damage and criticals. Tanks and infantry are unchanged.
+
+## 1.2.28 (2026-11-27)
+- M16 (M15A1 AA halftrack): hitpoints 320 (vanilla, was 90), and no small-arms criticals, the same as the M5 halftrack. Light vehicles are no longer killed quickly by MG fire.
+
+## 1.2.27 (2026-11-27)
+- Green cover (light, house, bunker) is 0.6 damage taken from all small arms. Yellow (medium) is 0.5. Other cover is vanilla.
+
+## 1.2.26 (2026-11-27)
+- Cover vs all small arms (rifles, SMGs, MGs, snipers), not only MGs: damage multipliers are vanilla for bunker, trench, garrison, halftrack and other cover. Yellow (tp_defcover) is 0.5. Green stays 0.6.
+- Grenades, mortars, artillery and anti-tank weapons are unchanged.
+
+## 1.2.25 (2026-11-27)
+- MG yellow (medium) cover: damage multiplier 0.5 (tp_defcover and tp_defcover_narrow), so MG fire does less damage to squads in yellow cover.
+- Green, house and bunker cover on MG fire as in 1.2.24. Infantry and other weapons unchanged.
+
+## 1.2.25 (2026-11-27)
+- Infantry health: 79 soldier units go from Kriegspiel 30 hitpoints to vanilla 80 (82 for 3 units). Kriegspiel's 30 made squads die in a few hits.
+- Damage per shot, cover and all weapons are unchanged.
+
+## 1.2.24 (2026-11-27)
+- Cover vs machine guns: damage multipliers are vanilla for bunker, trench, garrison, halftrack, heavy, team weapon, negative and open cover on MG weapons. Green (tp_light) keeps 0.6. Kriegspiel had 1.0 everywhere, so MG fire ignored cover.
+- Infantry damage and all other weapons are unchanged.
+
+## 1.2.23 (2026-11-27)
+- MG attack cursor: suppressing fire is no longer the default action on machine guns (is_default_action back to Kriegspiel False). With it as default, the MG could not be given a ground or unit attack order.
+- Cease-fire-as-default is removed as a result. Everything else is unchanged.
+
+## 1.2.22 (2026-11-27)
+- Bullet trace removed: the infantry tracer speed, munition FX and always-visible overrides are reverted to Kriegspiel. Bullet visibility is Kriegspiel's again.
+- Impact, smoke, damage and MG changes from 1.2.20 are unchanged.
+
+## 1.2.22 (2026-11-27)
+- Restored the vanilla tracer look on infantry small arms and anti-tank guns (tracer speed and always-visible from the vanilla weapon with the same tracer name). This is what was asked; 1.2.21 had wrongly removed it.
+- Impact, smoke, damage and bullet physics unchanged.
+
+## 1.2.21 (2026-11-27)
+- Bullet trace reverted to the 1.2.16 look: the vanilla tracer speed and always-visible override (1.2.17) is removed. Physical bullets stay visible.
+- Impact, smoke, damage and the 1.2.20 MG pin/command changes are unchanged.
+
+## 1.2.20 (2026-11-27)
+- Machine guns pin: cover suppression multipliers (bunker, trench, garrison, halftrack, negative, open, light, heavy, emplacement, smoke, team weapon heavy, defcover) are vanilla on MG weapons. Damage not changed.
+- Machine guns command: priority current_target is vanilla (8.0) on MG weapons. Range and accuracy not changed.
+
+## 1.2.19 (2026-11-26)
+- Machine guns pin squads: suppression values are the vanilla ones (the source had suppression amount 0, so nothing was pinned). Damage, accuracy and range are unchanged.
+- Cover suppression multipliers are not changed.
+
+## 1.2.18 (2026-11-26)
+- Every infantry rifle, SMG and pistol (all factions, incl. officers and engineers) has the same range as the Ostruppen Kar98k: max 105, near 35, mid 70, far 105. Machine guns, snipers and AT guns keep their own ranges.
+
+## 1.2.17 (2026-11-26)
+- Infantry small arms and anti-tank guns keep physical bullets, but their tracer look is vanilla: tracer speed and always-visible flag are taken from the vanilla weapon with the same tracer name.
+- Damage, impact, smoke and bullet physics are unchanged.
+
+## 1.2.16 (2026-11-26)
+- Bullet traces are back: the bullet models are visible again. The tracer is drawn on the physical bullet in this mod, so hiding it removed the trace (1.2.11 to 1.2.15).
+- Tracer look: the bullet's visual look is the mod's default.
+
+## 1.2.15 (2026-11-26)
+- Machine-gun suppressing-fire toggle (shared by MG squads, MG teams, vehicle MGs and BAR squads) is on by default (is_default_action True).
+
+## 1.2.14 (2026-11-26)
+- Expert AI (hardest settings): catch-up manpower bonus 1.0 -> 2.5, and the reinforcement interval 15 s -> 5 s. Manpower stays at x1.5 (7.5).
+- Assumption: the game's Expert level uses the hardest files. Easy, Standard and Hard are unchanged.
+
+## 1.2.13 (2026-11-26)
+- Infantry bullet models hidden again (the default bullet look). The trace is the vanilla tracer from the weapon, so infantry traces look vanilla.
+- Anti-tank guns and infantry small arms use the vanilla tracer (fx_tracer_name, fx_tracer_speed). Impact and smoke effects are unchanged from the previous build.
+
+## 1.2.12 (2026-11-26)
+- Bullet traces are back: the bullet models are visible again (vanilla trace look). 1.2.11 hid them.
+- Anti-tank guns and infantry small arms use the vanilla tracer and impact visuals (fx_tracer_name, fx_tracer_speed, fx_munition_name, fx_action_target_name). Damage is unchanged.
+- Not fixed: AI manpower stall and manpower draining.
+
+## 1.2.11 (2026-11-26)
+- Infantry bullets: the rifle/SMG bullet models are hidden again (vanilla look). Damage and hit logic are unchanged.
+- Anti-tank guns: sight volume extends 6 m below the gun on all AT guns (Soviet, British and German), and line of sight is not required to fire.
+- Not fixed: AI manpower stall (vanilla manpower multiplier is 1.0; the cause of the stall is not identified).
+
+## 1.2.10 (2026-11-26)
+- Defences (bunkers, MG nests, AT guns, sandbags, trenches) no longer need own territory to build: must_be_in_territory and must_be_in_supply_territory restored to vanilla (False).
+- M5 halftrack hitpoints restored to vanilla 320 (was 98 in the source).
+
+## 1.2.9 (2026-11-26)
+- Non-sniper squads no longer hide in cover: removed the sniper_in_cover_auto_camouflage ability (the MG42 heavy MG squad had it), alongside the prone camouflage removed earlier.
+- MG34/MG42 team weapons and their crews no longer use camouflage when stopped.
+
+## 1.2.8 (2026-11-26)
+- Population cap is 125 for every faction. The army files had 50 (Kriegspiel); vanilla default is 100.
+- M5 halftrack: hitpoints 98 -> 196, and small-arms criticals no longer apply to it, so MG fire does not kill it outright. Not yet tested in game.
+
+## 1.2.7 (2026-11-26)
+- Removed the soldier camouflage that hides prone/stopped infantry (camo_prone_mp) on non-sniper squads.
+- Added the Cease/Suppressing Fire toggle to BAR rifle squads, alongside the MG squads.
+- Light cover (tp_light) damage multiplier set to 0.6 on all weapons (green cover is assumed to be tp_light; not yet confirmed in game).
+- AT guns no longer require line of sight to fire (artillery_force_obey_los False) so they can shoot up and down slopes. Untested in game.
+- AI manpower multiplier: Standard 6.25 (x1.25), Hard/Hardest 7.5 (x1.5); Easy and Passive stay at 5.0.
+- Not done: population cap 125 (total cap not found in the extracted data), M5 halftrack vs MG (decision pending).
+
 # Changelog
+
+## 1.2.6 (2026-11-26)
+
+### Changed
+- **Soldiers no longer hide when they stop.** The camouflage setting is off for all soldiers and MG teams in every faction
+  (136 units: riflemen, MG crews, officers, engineers, heroes and others). Snipers keep theirs.
+
+### Not changed yet
+- Cease Suppressing Fire as the default MG mode (setting not found).
+- Goliath: already has the same camouflage as snipers, so unchanged.
+
+## 1.2.5 (2026-11-26)
+
+### Fixed
+- **Anti-tank guns could not fire downhill.** The gun's sight volume reached only 1.8 m below its own height, so a tank on lower
+  ground was outside it. Anti-tank guns (13 blueprints: Pak 36/40/41/43, 6-pounder, M1 57 mm, M5 76 mm, ZiS-3, and others) now
+  see down to 6 m below. Upward sight is unchanged. Untested in a match.
+
+## 1.2.4 (2026-11-26)
+
+### Changed
+- **Weapon ranges: x0.70** on every weapon (was x0.80). Anti-tank guns keep x0.80, and Radio Man weapons keep their extra x0.80 on top.
+- The artillery barrage ability range follows the same x0.70.
+
+### Not changed yet
+- Cease Suppressing Fire as the default MG mode.
+- Removing the invisibility effect from machine gun, officer and common infantry units. Sniper stays as it is.
+- Camouflage on the Goliath.
+- Scope upgrade for all units.
+
+## 1.2.3 (2026-11-26)
+
+### Changed
+- **Machine guns: 20% weaker.** Damage per hit is cut by 20% (on top of the halfway blend), and hit chance is 0.28 x vanilla (was 0.35).
+- **AI uses cover more.** Cover bonuses in the AI's cover table are raised by 25%, so it values houses, trenches and bunkers more.
+- **Infantry bullets are visible again** (vanilla-style tracer from each weapon).
+
+### Not changed yet
+- Suppressing fire as the default MG mode (the setting was not found in the files).
+- Artillery barrage click, Radio Man auto-barrage, the 30-minute AI stall. These need the game's warning log.
+
+## 1.2.2 (2026-11-17)
+
+### Fixed
+- **Rocket spam with Radio Man.** The Kriegspiel rocket weapon reloads a whole 15-rocket clip at once (0.25 s apart). The radio copy
+  kept that, so every reload fired 15 rockets. Radio weapons now reload one volley at a time.
+- **Radio text was too long.** Shortened to a few plain sentences.
+
+### Changed
+- **Machine guns fire like vanilla.** Burst, reload and cooldown are taken from vanilla, so an MG fires a short burst and reloads
+  instead of firing 20 rounds and stopping. Damage per hit is halfway between Kriegspiel and vanilla (`MG_DAMAGE_MIX = 0.5`).
+  Hit chance is still 0.35 x vanilla, so MGs pin first. Tanks are still immune to MG fire; light vehicles are not.
+- **Radio Man fires a short volley on a target, then reloads** (about 3 shells / 2 rockets) instead of single shots. Manual barrages are unchanged.
+- **Radio Man weapons have 20% less range** (x0.80 on top of the normal range change). The infantry gun keeps its range.
 
 ## 1.2.1 (2026-11-17)
 

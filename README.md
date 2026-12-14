@@ -6,7 +6,7 @@
 
 An ambitious, large-scale overhaul for Company of Heroes 2: real bullets, deadly machine guns and an enemy that attacks.
 
-Version 1.2.1 · Skirmish and Custom Games · All 5 factions · Singleplayer and Multiplayer (tuning pack)
+Version 1.3.0 · Skirmish and Custom Games · All 5 factions · Singleplayer and Multiplayer (tuning pack)
 
 <picture>![COH2 V+ Mod](workshop/preview_banner.jpg)</picture>
 <sub>In-game screenshots coming soon.</sub>
@@ -66,7 +66,7 @@ Put images in docs/screenshots/ and add them here, for example:
 | | |
 |---|---|
 | **Real rifle bullets** | Every rifle, carbine and SMG round physically flies downrange. A missed shot keeps going and can hit the soldier behind your target, so firing into a crowd is deadly. |
-| **Machine guns that pin** | Every machine gun (HMG and LMG teams, tank, halftrack, car and aircraft MGs) fires classic CoH2 hit-scan bursts with the classic look, hit chance and suppression, so MG nests pin infantry first and then cut them down. Damage, penetration, rate of fire and criticals are Kriegspiel. Tanks shrug off MG fire; light cars and halftracks don't. |
+| **Machine guns that pin** | Every machine gun (HMG and LMG teams, tank, halftrack, car and aircraft MGs) fires classic CoH2 hit-scan bursts with the classic look, hit chance and suppression, so MG nests pin infantry first and then cut them down. Fire rhythm (bursts and reloads) and hit chance are vanilla, damage per hit is halfway between Kriegspiel and vanilla, and penetration and criticals are Kriegspiel. Tanks shrug off MG fire; light cars and halftracks don't. |
 | **Subtle infantry fire** | Rifles, carbines, SMGs, pistols and snipers fire quick, low-key rounds, without big glowing tracers on every shot. |
 | **Vanilla impacts** | Classic CoH2 bullet impacts and tracer speeds. No phosphorus or other custom hit effects. |
 | **Deadly shrapnel** | Shells burst into fragments that kill. Cover and spacing matter. |
@@ -102,35 +102,46 @@ The AI is built to **attack**, not to wait.
 - **Same aggression on every difficulty.** Easy to Expert all fight the same way.
 - **Fair.** It gets no extra units or production bonuses. The AI just fights better with what it has.
 
+### What changed in 1.3.0
+
+- **Abandoned vehicles and guns can be walked and driven through**, so one cannot block a choke point. They still give cover and can be repaired or recrewed.
+- **Frag grenades scratch tanks** (about 3% of their damage gets through armor). Smoke, blinding and anti-tank grenades are unchanged.
+- **Buildings and defenses have 40% more hitpoints, team weapons 20% more.**
+- **Flak and light autocannons follow cover rules** and do 30% less damage to light vehicles.
+- **MG accuracy falls with range**: full at close range, 85% at mid range and 60% at long range (on top of the normal MG tuning).
+- **Population cap 150** for every faction.
+- **No explosion decals** on the terrain.
+- **Radio Man adds no soldier**: it is a radio link, bought once, with nothing to reinforce.
+
 ### Radio Man support upgrade
 
 An optional **per-unit upgrade (60 munitions, 20 s)** for mortars, infantry guns, howitzers and rocket artillery in all factions.
 
-**What it means:** a forward observer with a field radio joins the crew. He spots for the gun and calls in fire missions on his own.
+**What it means:** a field radio links the crew to the front line. The gun fires on its own at enemies in sight. No extra soldier, so there is nothing to reinforce.
 On rocket trucks and self-propelled guns the crew gets the radio set instead (no extra soldier).
 
-**How it plays:** the weapon starts firing **single aimed rounds by itself** at enemies your army can see. It picks the most
-important target in range first: MG teams, AT guns, mortars, vehicles and garrisons. Infantry in the open come last. It fires steadily
-like a normal weapon, never a spam barrage. Your manual barrages, smoke and counter-barrage work exactly as before.
+**How it plays:** the gun fires a short volley (about 3 shells, or 2 rockets) at an enemy your army can see, then reloads.
+It prefers MG teams, AT guns, mortars, vehicles and garrisons. Infantry in the open come last. Your manual barrages still work as before.
 
-| Weapon | Radio Man gives | One round every |
+| Weapon | Radio Man gives | One volley every |
 |---|---|---|
-| Light mortars (50 / 60 mm) | +1 observer, auto fire missions, +20% sight | 5 s |
-| Medium mortars (81 / 82 mm, 3-inch) | +1 observer, auto fire missions, +20% sight | 6 s |
-| Heavy mortars (107 / 120 mm, 4.2-inch) | +1 observer, auto fire missions, +20% sight | 8 s |
-| Pack howitzer, le.IG 18 | +1 observer, auto fire missions, +20% sight | 6 s |
-| le.FH 18 / ML-20 / B-4 howitzers | +1 observer, auto fire missions, +20% sight | 8 / 10 / 14 s |
-| Land Mattress | +1 observer, single-rocket fire missions, +20% sight | 6 s |
-| Katyusha, Panzerwerfer, Calliope, Wurfrahmen | radio set, single-rocket fire missions, +20% sight | 6 s |
-| Priest, Sexton | radio set, auto fire missions, +20% sight | 8 s |
+| Light mortars (50 / 60 mm) | radio link, +20% sight | 5 s |
+| Medium mortars (81 / 82 mm, 3-inch) | radio link, +20% sight | 6 s |
+| Heavy mortars (107 / 120 mm, 4.2-inch) | radio link, +20% sight | 8 s |
+| Pack howitzer, le.IG 18 | radio link, +20% sight | 6 s |
+| le.FH 18 / ML-20 / B-4 howitzers | radio link, +20% sight | 8 / 10 / 14 s |
+| Land Mattress | radio link, +20% sight | 6 s |
+| Katyusha, Panzerwerfer, Calliope, Wurfrahmen | radio set, +20% sight | 6 s |
+| Priest, Sexton | radio set, +20% sight | 8 s |
 
-The observer is a real soldier (the faction's officer model). If he dies, the fire missions keep running.
+Radio Man weapons have 20% less range than the gun's normal weapon (the infantry gun keeps its range).
+
 
 ### Performance
 
 Built for huge battles on regular PCs:
 
-- Bullets and shrapnel fragments no longer stamp a crater decal on the terrain at every hit.
+- Bullets, shrapnel and explosions no longer stamp scorch or crater decals on the terrain.
 - Infantry rounds don't render a glowing shell model.
 - Shrapnel fragments don't spawn an extra collision effect each.
 
@@ -206,7 +217,7 @@ Then run `install.bat` to copy the result into the game.
 
 | Setting | Default | Meaning |
 |---|---|---|
-| `RANGE_FACTOR` | `0.80` | Global weapon range multiplier |
+| `RANGE_FACTOR` | `0.70` | Global weapon range multiplier |
 | `RADIO['munition_cost']` | `60` | Radio Man price |
 | `SUPPORT_GUNS` | see file | Which units get Radio Man and the seconds per radio shot |
 | `RADIO['sight_multiplier']` | `1.2` | Radio Man sight bonus |
@@ -264,6 +275,7 @@ No. It's a player option.
   biggest threat in range.
 - Radio fire missions only hit what your army can see. Keep a spotter or recon unit forward.
 - Rocket trucks have no turret, so they may need to turn toward a target before a radio rocket goes off.
+- Machine-gun damage and hit chance are tuning values (`MG_DAMAGE_MIX`, `MG_ACCURACY` in `tools/build_vplus.py`).
 - The AI's top-level strategy script is part of the base game. The mod tunes all the data the AI uses, not the script itself.
 
 See `TESTING_REPORT.md` for the full test plan.
@@ -272,7 +284,7 @@ See `TESTING_REPORT.md` for the full test plan.
 
 ## Changelog
 
-See [`CHANGELOG.md`](CHANGELOG.md). Current version: **1.2.1**.
+See [`CHANGELOG.md`](CHANGELOG.md). Current version: **1.3.0**.
 
 ---
 

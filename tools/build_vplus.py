@@ -23,10 +23,16 @@ H = rgd.h
 SRC = os.path.join(ROOT, 'extracted_assets'); MOD = os.path.join(ROOT, 'modified'); REP = os.path.join(ROOT, 'reports')
 ATTR = os.path.join(SRC, 'attrib', 'attrib')
 G = '3f698c4a5048428d9fdb675aa488f596:'        # mod-local reference prefix (swapped for the Vanilla+ GUID at pack time)
-RANGE_FACTOR = 0.80
+RANGE_FACTOR = 0.70          # all weapons (was 0.80)
+AT_GUN_RANGE_FACTOR = 0.80   # anti-tank guns keep 0.80 (you asked for this)
+def is_at_gun(rel):
+    b = os.path.basename(rel).lower()
+    return 'at_gun' in b or b.startswith('pak') or '_pak' in b or 'antitank' in b or 'anti_tank' in b
+def factor_for(rel): return AT_GUN_RANGE_FACTOR if is_at_gun(rel) else RANGE_FACTOR
 
 # ------------------------------------------------------------- tunables
 RADIO = {
+    'add_observer': False,               # True = add a real officer soldier (needs a reinforce to appear); False = the upgrade is only a radio link
     'munition_cost': 60.0,
     'build_time': 20.0,
     'sight_multiplier': 1.2,             # observer / radio spotting bonus for the unit
@@ -40,20 +46,18 @@ RADIO = {
     'upgrades': {
         'crew': {'name': 'vplus_radio_man_%s_mp', 'loc': (1972, 1973, 1974),
                  'screen_name': 'Radio Man',
-                 'help_text': 'A forward observer with a field radio joins the crew (+1 soldier). He spots and calls fire on his own: '
-                              'the gun now fires single aimed rounds at enemies your army can see - machine guns, AT guns, mortars, '
-                              'vehicles and garrisons first, infantry in the open last. Steady fire support like a normal weapon '
-                              '(one round every 5-14 s depending on the gun), not a spam barrage. Your manual barrages, smoke and counter-barrage work '
-                              'exactly as before. +20% sight. The fire missions keep running even if the observer is killed.',
-                 'extra_text': '+1 observer soldier. Gun auto-fires at priority targets. +20% sight.'},
+                 'help_text': 'A field radio links the crew to the front line. The gun fires on its own at enemies in sight, '
+                              'a short volley every few seconds, and prefers support weapons and MGs. Manual barrages still work. +20% sight.',
+                 'extra_text': 'Gun fires on its own at enemies in sight. +20% sight.'},
         'vehicle': {'name': 'vplus_radio_set_mp', 'loc': (1975, 1976, 1977),
                     'screen_name': 'Radio Man',
-                    'help_text': 'The crew gets a radio link to the front line. The launcher now fires single rockets / shells on its own '
-                                 'at enemies your army can see - machine guns, AT guns, mortars, vehicles and garrisons first. Steady fire '
-                                 '(one shot every 6-8 s), not a full salvo. Full barrages stay manual. +20% sight.',
-                    'extra_text': 'Launcher auto-fires single shots at priority targets. +20% sight.'},
+                    'help_text': 'The launcher fires on its own at enemies in sight, a short volley every few seconds. '
+                                 'Manual barrages still work. +20% sight.',
+                    'extra_text': 'Launcher fires on its own at enemies in sight. +20% sight.'},
     },
 }
+# volley on a target: (seconds of fire per volley, rounds per second) -> about 3 shells / 2 rockets, then reload
+RADIO_VOLLEY = {'crew': (3.0, 1.0), 'vehicle': (2.0, 1.0)}
 # ebps name -> (kind, hardpoint of the REAL weapon to copy (Kriegspiel hardpoint_01 is often a range-1 dummy), seconds per radio shot)
 SUPPORT_GUNS = {   # seconds per radio shot ~ vanilla auto-fire cadence: steady fire support, not a spam barrage
     'm2_60mm_mortar_mp': ('crew', 2, 5.0), 'granatewerfer_36_50mm_mortar_mp': ('crew', 2, 5.0), 'rm38_50mm_mortar_mp': ('crew', 2, 5.0),
@@ -147,10 +151,14 @@ MG_VANILLA_MAP = {   # Kriegspiel-only MG weapons -> closest vanilla weapon for 
     'maxim_m1910_hmg_api_mp': 'maxim_m1910_hmg_mp', 'sg43_goryunov_hmg_mp': 'maxim_m1910_hmg_mp',
     'il2_7mm_shkas_machine_gun_mp': 'stuka_mg_17_strafe_mp',
 }
-# hit model taken from vanilla (how a hitscan MG hits and pins). Everything else - damage, penetration, deflection,
-# criticals, rate of fire, burst, cooldown, reload, range, cover table, target table, moving - stays Kriegspiel.
-MG_ACCURACY = 0.35        # x vanilla hit chance (Kriegspiel damage is ~2x vanilla, Kriegspiel infantry have 30 HP)
-MG_HIT_SECTIONS = ('accuracy', 'suppression', 'scatter', 'aim', 'priority', 'behaviour')
+# hit model and rhythm (burst, reload, cooldown) taken from vanilla: it fires in vanilla bursts and pins.
+# Damage per hit is halfway between Kriegspiel and vanilla (MG_DAMAGE_MIX). Penetration, criticals, range,
+# cover table, target table and moving stay Kriegspiel.
+MG_ACCURACY = 0.28        # x vanilla hit chance (was 0.35: -20%) (Kriegspiel damage is ~2x vanilla, Kriegspiel infantry have 30 HP)
+MG_HIT_SECTIONS = ('accuracy', 'suppression', 'scatter', 'aim', 'priority', 'behaviour', 'burst', 'reload', 'cooldown')
+MG_DAMAGE_MIX = 0.5       # damage per hit: 0 = Kriegspiel (6-12), 1 = vanilla (16). 0.5 = halfway
+MG_DAMAGE_SCALE = 0.8     # then -20% on top
+MG_RANGE_SHAPE = {'near': 1.0, 'mid': 0.85, 'far': 0.6}   # extra hit-chance factor by range: the farther, the harder to hit
 def _graft(ks_tab, v_tab, rel, prefix, strings=False):
     """copy every vanilla leaf value onto the same key path in Kriegspiel (layout untouched; refs never copied)"""
     seen = collections.Counter()
@@ -187,7 +195,12 @@ def mg_hitscan(rel, t, wb):
     # Scale the hit chance so a burst pins first and kills over a few seconds, like a Kriegspiel MG nest.
     for k in ('near', 'mid', 'far'):
         e = node(wb[2], 'accuracy', k)
-        if e and e[1] == 0: e[2] = r4(e[2] * MG_ACCURACY)
+        if e and e[1] == 0: e[2] = r4(e[2] * MG_ACCURACY * MG_RANGE_SHAPE[k])
+    for k in ('min', 'max'):
+        e, v = node(wb[2], 'damage', k), node(vwb, 'damage', k)
+        if e and v and e[1] == 0 and v[1] == 0:
+            old_ = e[2]; e[2] = r4((e[2] + (v[2] - e[2]) * MG_DAMAGE_MIX) * MG_DAMAGE_SCALE)
+            log['mg_hitscan'].append([rel, '/weapon_bag/damage/' + k, old_, e[2], 'halfway to vanilla'])
     log['mg_hitscan'].append([rel, '/weapon_bag/accuracy', 'vanilla', 'vanilla x %g' % MG_ACCURACY])
     # target table: the game uses the FIRST matching unit type. Tanks are both 'vehicle' (damage 0.3) and 'heavy_vehicle'
     # (Kriegspiel: damage 0, penetration 0). With hit-scan every round reached the tank, so 'vehicle' killed them.
@@ -225,15 +238,16 @@ def gunfire(ref):
         row = [rel, cls, tr[2] if tr else '', pr[2].split(':')[-1], new_proj.split(':')[-1],
                sp[2] if sp else '', v['fx_tracer_speed'], mu[2] if mu else '', v['fx_munition_name']]
         pr[2] = new_proj
-        if sp: sp[2] = float(v['fx_tracer_speed'])          # vanilla tracer speed (visual)
-        if mu: mu[2] = v['fx_munition_name']                # vanilla impact/munition FX (mg_phosphorus etc. removed)
+        # tracer speed kept from Kriegspiel (1.2.21 revert)
+        # munition FX kept from Kriegspiel (1.2.21 revert)
         log['gunfire'].append(row)
     # all original bullet blueprints: stay visible (machine-gun look), but no terrain crater per bullet
     for f in sorted(glob.glob(os.path.join(ATTR, 'ebps', 'projectile', 'bullet_*.rgd'))):
         rel = os.path.relpath(f, ATTR).replace('\\', '/'); t = load(rel)
         disable_deformation(t, rel, 'bullet impact (machine-gun projectile)')
         vis = node(t, 'entity_blueprint_ext', 'is_visible_in_game')
-        if vis and vis[2]: log['gunfire_new_blueprints'].append([rel, 'original bullet', 'is_visible_in_game=False (vanilla tracer look)']); vis[2] = False
+        # bullets stay visible: in this mod the tracer is drawn on the physical bullet, so hiding it removes the trace
+        # visibility kept from Kriegspiel (1.2.21 revert)
     # infantry variants: identical flight/collision (same damage model) but no glowing shell model
     for bullet, var in []:
         src = 'ebps/projectile/%s.rgd' % bullet
@@ -252,6 +266,29 @@ def in_scope(rel):
     if p[0] != 'weapon' or len(p) < 3: return False
     if not any('/'.join(p[2:]).startswith(d) for d in RANGE_DIRS): return False
     return not any(tok in rel.lower() for tok in EXCLUDE_TOKENS)
+INFANTRY_RANGE = {'max': 105.0, 'near': 35.0, 'mid': 70.0, 'far': 105.0}   # Ostruppen Kar98k range, the standard for all infantry
+def infantry_same_range():
+    """Every infantry rifle, SMG and pistol (all factions and squads) gets the same range: the Ostruppen Kar98k values.
+    Machine guns, snipers, AT guns and grenades keep their own ranges."""
+    for f in sorted(glob.glob(os.path.join(ATTR, 'weapon', '**', 'small_arms', '**', '*.rgd'), recursive=True)):
+        rel = os.path.relpath(f, ATTR).replace('\\', '/'); low = rel.lower()
+        if ('machine_gun' in low and 'sub_machine_gun' not in low) or 'sniper' in low or 'scoped' in low: continue
+        t = load(rel); wb = child(t, 'weapon_bag'); rg = child(wb[2], 'range')
+        if not rg: continue
+        mx = node(t, 'weapon_bag', 'range', 'max')
+        if not mx: continue
+        old = {'max': mx[2]}; cur = {'max': mx[2]}
+        ents = {k: node(t, 'weapon_bag', 'range', 'distance', k) for k in ('near', 'mid', 'far')}
+        for k, e in ents.items():
+            if e: old[k] = e[2]
+        mn = node(t, 'weapon_bag', 'range', 'min')
+        log['ranges'].append([rel, 'SAME_INFANTRY_RANGE', mn[2] if mn else '', old['max'], INFANTRY_RANGE['max'],
+                              old.get('near', ''), INFANTRY_RANGE['near'], old.get('mid', ''), INFANTRY_RANGE['mid'], old.get('far', ''), INFANTRY_RANGE['far']])
+        mx[2] = INFANTRY_RANGE['max']
+        for k, e in ents.items():
+            if e: e[2] = INFANTRY_RANGE[k]
+
+
 def ranges():
     for f in sorted(glob.glob(os.path.join(ATTR, 'weapon', '**', '*.rgd'), recursive=True)):
         rel = os.path.relpath(f, ATTR).replace('\\', '/')
@@ -262,12 +299,12 @@ def ranges():
         if not mx or mx[2] <= 1.0: continue
         if mn and mn[2] >= mx[2]: continue
         dist = child(rg[2], 'distance'); old = {'max': mx[2]}
-        mx[2] = r4(mx[2] * RANGE_FACTOR)
+        f_ = factor_for(rel); mx[2] = r4(mx[2] * f_)
         for k in ('near', 'mid', 'far'):
             e = child(dist[2], k) if dist else None
             if e: old[k] = e[2]
-            if e and e[2] > 0: e[2] = r4(e[2] * RANGE_FACTOR)
-        if mn and mn[2] >= mx[2]: mn[2] = r4(mn[2] * RANGE_FACTOR)
+            if e and e[2] > 0: e[2] = r4(e[2] * f_)
+        if mn and mn[2] >= mx[2]: mn[2] = r4(mn[2] * f_)
         g = lambda k: child(dist[2], k)[2] if dist and child(dist[2], k) else ''
         nm = node(wb[2], 'name')
         log['ranges'].append([rel, nm[2] if nm else '', mn[2] if mn else '', old['max'], mx[2],
@@ -320,8 +357,8 @@ def no_forced_retreat():
         if n[0]: log['retreat'].append([rel, n[0], 'retreat_action removed'])
 
 # ======================================================= 3. AI (kept from personal build)
-COVER_RATING = {'tp_heavy': 6.0, 'tp_light': 3.0, 'tp_garrison_cover': 8.0, 'tp_trench': 12.0, 'tp_z_bunker': 10.0,
-                'tp_z_emplacement': 3.0, 'tp_zz_team_weapon_heavy': 5.0, 'tp_garrison_halftrack': 5.0}
+COVER_RATING = {'tp_heavy': 7.5, 'tp_light': 3.75, 'tp_garrison_cover': 10.0, 'tp_trench': 15.0, 'tp_z_bunker': 12.5,
+                'tp_z_emplacement': 3.75, 'tp_zz_team_weapon_heavy': 6.25, 'tp_garrison_halftrack': 6.25}
 AI_SETTINGS = {('skirmish_settings', 'combat_eval', 'combat_eval_required_win_ratio_at_min_class_rating'): 0.70,
                ('skirmish_settings', 'combat_eval', 'combat_eval_required_win_ratio_at_max_class_rating'): 0.35,
                ('skirmish_settings', 'tasks', 'max_num_attack_objectives'): 4,
@@ -368,6 +405,518 @@ def ai():
 
 # ======================================================= 4. PERFORMANCE
 SHRAPNEL = ('explosion_shrapnel_projectile_mp', 'explosion_wp_fragment_projectile_mp', 'explosion_ricochet_projectile_mp')
+def at_gun_sight():
+    """anti-tank guns see only 1.8 m below their own height (sight_package outer_height -1.8): a tank on a lower
+    beach from a hill is outside the sight volume. Let anti-tank guns see and fire further down (outer_height -6)."""
+    for f in sorted(glob.glob(os.path.join(ATTR, 'ebps', '**', '*.rgd'), recursive=True)):
+        rel = os.path.relpath(f, ATTR).replace('\\', '/'); b = os.path.basename(rel).lower()
+        if not ('at_gun' in rel.lower() or b.startswith('pak')): continue
+        t = load(rel); sp = node(t, 'sight_ext', 'sight_package')
+        if sp is None: continue
+        e = child(sp[2], 'outer_height') if isinstance(sp[2], list) else None
+        if e and e[2] > -6.0:
+            log['ai'].append([rel, 'sight_ext/sight_package/outer_height (anti-tank gun: see further down)', e[2], -6.0]); e[2] = -6.0
+def no_soldier_camouflage():
+    """soldiers hide (camouflage_type tp_global) when they stop. Off for every soldier and MG team except snipers.
+    An empty camouflage_type means no camouflage (Kriegspiel uses it on mines and spawners)."""
+    for f in sorted(glob.glob(os.path.join(ATTR, 'ebps', 'races', '**', '*.rgd'), recursive=True)):
+        rel = os.path.relpath(f, ATTR).replace('\\', '/'); low = rel.lower()
+        if 'sniper' in low: continue
+        is_soldier = '/soldiers/' in low
+        is_mg_team = '/team_weapons/' in low and any(k in low for k in ('mg', 'machine_gun', 'maxim', 'vickers', 'dshk', 'hmg', 'lmg'))
+        if not (is_soldier or is_mg_team): continue
+        t = load(rel); ce = node(t, 'camouflage_ext', 'camouflage_type')
+        if ce and ce[2] == 'tp_global':
+            log['ai'].append([rel, 'camouflage_ext/camouflage_type (no hiding when stopped)', ce[2], '']); ce[2] = ''
+
+CAMO_ABILITIES = ('camo_prone_mp', 'sniper_in_cover_auto_camouflage_mp')   # prone camo, and auto-camo in cover (MG42 squad etc.)
+
+def remove_camo_prone():
+    """Squads hide when prone or in cover (camo abilities). Only snipers keep them: remove the references from all other squads."""
+    for f in sorted(glob.glob(os.path.join(ATTR, 'sbps', 'races', '**', '*.rgd'), recursive=True)):
+        rel = os.path.relpath(f, ATTR).replace('\\', '/')
+        if 'sniper' in rel.lower(): continue
+        t = load(rel)
+        def strip(tab):
+            for e in list(tab):
+                if e[1] in (100, 101):
+                    strip(e[2])
+                elif e[1] == 3 and isinstance(e[2], str) and e[2].endswith(CAMO_ABILITIES):
+                    tab.remove(e); log['ai'].append([rel, 'ability ' + e[2], e[2], '(removed)'])
+        strip(t)
+
+def add_bar_suppression():
+    """BAR squads get the suppressing-fire toggle the MG squads have (bar_suppression_ability)."""
+    src = None
+    for f in glob.glob(os.path.join(ATTR, 'sbps', 'races', 'german', 'soldiers', 'mg42_heavy_machine_gun_squad', '*.rgd')):
+        d_, t_ = rgd.load(f); src = t_
+    if src is None: return
+    entry = None
+    def find(tab):
+        nonlocal entry
+        for e in tab:
+            if e[1] in (100, 101): find(e[2])
+            if e[1] == 3 and isinstance(e[2], str) and e[2].endswith('bar_suppression_ability') and entry is None: entry = copy.deepcopy(e)
+    find(src)
+    if entry is None: return
+    for f in sorted(glob.glob(os.path.join(ATTR, 'sbps', 'races', 'aef', 'soldiers', '**', '*bar*.rgd'), recursive=True)):
+        rel = os.path.relpath(f, ATTR).replace('\\', '/')
+        if '/bar' not in rel.lower(): continue
+        t = load(rel)
+        ab = node(t, 'abilities')
+        if ab is None or ab[1] != 100: continue
+        ab[2].append(copy.deepcopy(entry)); log['ai'].append([rel, 'abilities', '', 'bar_suppression_ability added'])
+
+def cover_and_manpower_and_at_los():
+    """green cover (tp_light) takes 40% less damage; AI manpower x1.25 standard, x1.5 hard/hardest; anti-tank guns
+    do not require line of sight (fire up and down)."""
+    for f in sorted(glob.glob(os.path.join(ATTR, 'weapon', '**', '*.rgd'), recursive=True)):
+        rel = os.path.relpath(f, ATTR).replace('\\', '/'); t = load(rel)
+        e = node(t, 'weapon_bag', 'cover_table', 'tp_light', 'damage_multiplier')
+        if e and e[2] != 0.6: log['ai'].append([rel, 'cover_table/tp_light/damage_multiplier', e[2], 0.6]); e[2] = 0.6
+        if is_at_gun(rel):
+            e2 = node(t, 'weapon_bag', 'behaviour', 'artillery_force_obey_los')
+            if e2 and e2[2]: log['ai'].append([rel, 'behaviour/artillery_force_obey_los', True, False]); e2[2] = False
+    MANPOWER = {'standard': 6.25, 'hard': 7.5, 'hardest': 7.5}
+    for f in sorted(glob.glob(os.path.join(ATTR, 'ai_settings', '*.rgd'))):
+        rel = os.path.relpath(f, ATTR).replace('\\', '/'); t = load(rel)
+        m = node(t, 'ai_settings_bag', 'skirmish_settings', 'resource', 'manpower_mult')
+        if not m: continue
+        for k, v in MANPOWER.items():
+            if rel.endswith('_%s.rgd' % k) and m[2] != v: log['ai'].append([rel, 'manpower_mult', m[2], v]); m[2] = v
+
+def defences_vanilla_territory():
+    """Defences (bunkers, MG nests, AT guns, trenches) may be built anywhere the player can build. Vanilla does not
+    require own territory; the source data does. Restore the vanilla values of must_be_in_territory and must_be_in_supply_territory."""
+    VAN = VANILLA_ATTR
+    keys = ('must_be_in_territory', 'must_be_in_supply_territory')
+    for f in sorted(glob.glob(os.path.join(ATTR, 'ebps', '**', '*.rgd'), recursive=True)):
+        rel = os.path.relpath(f, ATTR).replace('\\', '/'); low = rel.lower()
+        if not any(x in low for x in ('defensive', 'emplacement', 'at_gun', 'bunker', 'trench', 'mg_nest', 'guardpost')): continue
+        vf = os.path.join(VAN, rel)
+        if not os.path.exists(vf): continue
+        t = load(rel); _, vt = rgd.load(vf)
+        for k in keys:
+            e = node(t, 'construction_ext', k); v = node(vt, 'construction_ext', k)
+            if e and v and e[2] != v[2]:
+                log['ai'].append([rel, 'construction_ext/' + k, e[2], v[2]]); e[2] = v[2]
+
+
+def vanilla_tracers():
+    """The tracer LOOK of infantry small arms and anti-tank guns is the vanilla one: vanilla tracer speed and
+    always-visible flag, looked up by the tracer name (the names already match vanilla). The bullet, its physics,
+    damage, impact and smoke are untouched."""
+    van = {}
+    for x in glob.glob(os.path.join(VANILLA_ATTR, 'weapon', '**', '*.rgd'), recursive=True):
+        _, vt = rgd.load(x)
+        tn = node(vt, 'weapon_bag', 'fx_tracer_name')
+        if tn and tn[2] and tn[2] not in van:
+            sp = node(vt, 'weapon_bag', 'fx_tracer_speed'); av = node(vt, 'weapon_bag', 'fx_always_visible')
+            van[tn[2]] = (sp[2] if sp else None, av[2] if av else None)
+    for f in sorted(glob.glob(os.path.join(ATTR, 'weapon', '**', '*.rgd'), recursive=True)):
+        rel = os.path.relpath(f, ATTR).replace('\\', '/'); low = rel.lower()
+        if not (is_at_gun(rel) or 'small_arms' in low or 'anti_tank' in low): continue
+        t = load(rel)
+        tn = node(t, 'weapon_bag', 'fx_tracer_name')
+        if not (tn and tn[2] in van): continue
+        sp_v, av_v = van[tn[2]]
+        sp = node(t, 'weapon_bag', 'fx_tracer_speed')
+        if sp and sp_v is not None and sp[2] != sp_v:
+            log['ai'].append([rel, 'weapon_bag/fx_tracer_speed (vanilla tracer look)', sp[2], sp_v]); sp[2] = sp_v
+        av = node(t, 'weapon_bag', 'fx_always_visible')
+        if av and av_v is not None and av[2] != av_v:
+            log['ai'].append([rel, 'weapon_bag/fx_always_visible (vanilla tracer look)', av[2], av_v]); av[2] = av_v
+
+
+def expert_ai():
+    """'Expert' AI (hardest files): faster reinforcements and a stronger catch-up manpower bonus, so the AI keeps units alive
+    and rebuilds when it is losing. Manpower stays at the x1.5 value set in cover_and_manpower_and_at_los()."""
+    for f in sorted(glob.glob(os.path.join(ATTR, 'ai_settings', '*_hardest.rgd'))):
+        rel = os.path.relpath(f, ATTR).replace('\\', '/'); t = load(rel)
+        cb = node(t, 'ai_settings_bag', 'skirmish_settings', 'catchup', 'catchup_max_manpower_bonus')
+        if cb and cb[2] != 2.5: log['ai'].append([rel, 'catchup/catchup_max_manpower_bonus', cb[2], 2.5]); cb[2] = 2.5
+        rf = node(t, 'ai_settings_bag', 'skirmish_settings', 'reinforce', 0xa929d6d6)
+        if rf and rf[2] != 5.0: log['ai'].append([rel, 'reinforce/0xa929d6d6 (reinforcement interval)', rf[2], 5.0]); rf[2] = 5.0
+
+
+def mg_cease_default():
+    """Suppressing-fire toggle on the machine guns starts in the 'cease' state (is_default_action True) so it shows as the default."""
+    rel = 'abilities/aef/timed_ability/bar_suppression_ability.rgd'; t = load(rel)
+    e = node(t, 'ability_bag', 'is_default_action')
+    if e and not e[2]: log['ai'].append([rel, 'ability_bag/is_default_action', False, True]); e[2] = True
+
+
+MG_SUPPRESSION_KEYS = (('suppression', 'amount'), ('suppression', 'nearby_suppression_radius'), ('suppression', 'nearby_suppression_multiplier'),
+    ('suppression', 'target_suppressed_multipliers', 'suppression_multiplier'), ('suppression', 'target_suppressed_multipliers', 'accuracy_multiplier'),
+    ('suppression', 'target_pinned_multipliers', 'suppression_multiplier'), ('suppression', 'target_pinned_multipliers', 'accuracy_multiplier'))
+def mg_suppression():
+    """Machine guns pin squads: the suppression values are vanilla (the source had amount 0, so nothing was pinned).
+    Only suppression is copied. Damage, accuracy and range are not touched."""
+    for f in sorted(glob.glob(os.path.join(ATTR, 'weapon', '**', 'machine_gun', '**', '*.rgd'), recursive=True)):
+        rel = os.path.relpath(f, ATTR).replace('\\', '/')
+        if 'sub_machine_gun' in rel.lower(): continue
+        vf = os.path.join(VANILLA_ATTR, rel)
+        if not os.path.exists(vf): continue
+        t = load(rel); _, vt = rgd.load(vf)
+        for path in MG_SUPPRESSION_KEYS:
+            e = node(t, 'weapon_bag', *path); v = node(vt, 'weapon_bag', *path)
+            if e and v and e[2] != v[2]:
+                log['ai'].append([rel, 'weapon_bag/' + '/'.join(path) + ' (MG pin)', e[2], v[2]]); e[2] = v[2]
+
+
+COVER_SUPPRESSION_TYPES = ('tp_z_bunker', 'tp_trench', 'tp_garrison_cover', 'tp_garrison_halftrack', 'tp_negative', 'tp_open', 'tp_light', 'tp_heavy', 'tp_z_emplacement', 'tp_smoke', 'tp_zz_team_weapon_heavy', 'tp_defcover', 'tp_defcover_narrow')
+def mg_cover_and_priority():
+    """MG pin and command: cover suppression multipliers and priority/current_target are vanilla on machine guns.
+    Source bunker/trench/garrison cover suppressed nothing or differed from vanilla; current_target priority was 2.0 vs vanilla 8.0.
+    Damage, range and accuracy are not touched."""
+    for f in sorted(glob.glob(os.path.join(ATTR, 'weapon', '**', 'machine_gun', '**', '*.rgd'), recursive=True)):
+        rel = os.path.relpath(f, ATTR).replace('\\', '/')
+        if 'sub_machine_gun' in rel.lower(): continue
+        vf = os.path.join(VANILLA_ATTR, rel)
+        if not os.path.exists(vf): continue
+        t = load(rel); _, vt = rgd.load(vf)
+        paths = [('priority', 'current_target')]   # suppression stays Kriegspiel (1.2.36)
+        # cover damage on MG fire: vanilla bunker/trench/garrison/halftrack reduce it; Kriegspiel has 1.0 everywhere.
+        # tp_light (green) keeps the 0.6 set by cover_and_manpower_and_at_los.
+        paths += [('cover_table', ct, 'damage_multiplier') for ct in COVER_SUPPRESSION_TYPES if ct not in ('tp_light', 'tp_defcover')]
+        # yellow (medium) cover on MG fire: 0.5 damage (vanilla is 1.0 here, Kriegspiel 1.0)
+        for path, val in ((('cover_table', 'tp_defcover', 'damage_multiplier'), 0.5), (('cover_table', 'tp_defcover_narrow', 'damage_multiplier'), 0.5)):
+            e = node(t, 'weapon_bag', *path)
+            if e and e[2] != val: log['ai'].append([rel, 'weapon_bag/' + '/'.join(path) + ' (MG yellow cover)', e[2], val]); e[2] = val
+        for path in paths:
+            e = node(t, 'weapon_bag', *path); v = node(vt, 'weapon_bag', *path)
+            if e and v and e[2] != v[2]:
+                log['ai'].append([rel, 'weapon_bag/' + '/'.join(path) + ' (MG pin/command)', e[2], v[2]]); e[2] = v[2]
+
+
+def soldier_hitpoints_vanilla():
+    """Infantry health: Kriegspiel soldiers have 30 hitpoints, vanilla 80 (82 for 3 units). Set each soldier to its vanilla value."""
+    for f in sorted(glob.glob(os.path.join(ATTR, 'ebps', 'races', '**', 'soldiers', '**', '*.rgd'), recursive=True)):
+        rel = os.path.relpath(f, ATTR).replace('\\', '/')
+        vf = os.path.join(VANILLA_ATTR, rel)
+        if not os.path.exists(vf): continue
+        t = load(rel); _, vt = rgd.load(vf)
+        e = node(t, 'health_ext', 'hitpoints'); v = node(vt, 'health_ext', 'hitpoints')
+        if e and v and e[2] != v[2]:
+            log['ai'].append([rel, 'health_ext/hitpoints (infantry HP)', e[2], v[2]]); e[2] = v[2]
+
+
+def small_arms_cover():
+    """Cover vs all small arms (rifles, SMGs, MGs, snipers): green (light, house, bunker) 0.6, yellow 0.5, others vanilla.
+    Kriegspiel had 1.0 everywhere, so enemy rifle and SMG fire ignored cover too."""
+    for f in sorted(glob.glob(os.path.join(ATTR, 'weapon', '**', 'small_arms', '**', '*.rgd'), recursive=True)):
+        rel = os.path.relpath(f, ATTR).replace('\\', '/')
+        vf = os.path.join(VANILLA_ATTR, rel)
+        if not os.path.exists(vf): continue
+        t = load(rel); _, vt = rgd.load(vf)
+        for ct in COVER_SUPPRESSION_TYPES:
+            if ct == 'tp_light': continue
+            path = ('cover_table', ct, 'damage_multiplier')
+            e = node(t, 'weapon_bag', *path); v = node(vt, 'weapon_bag', *path)
+            if ct in ('tp_defcover', 'tp_defcover_narrow'): want = 0.5          # yellow (medium)
+            elif ct in ('tp_garrison_cover', 'tp_z_bunker'): want = 0.6        # house and bunker are green cover
+            else: want = v[2] if v else None                                   # vanilla for the rest
+            if e and want is not None and e[2] != want:
+                log['ai'].append([rel, 'weapon_bag/' + '/'.join(path) + ' (small arms cover)', e[2], want]); e[2] = want
+
+
+def mg_target_infantry_first():
+    """MG target table: the first entry becomes infantry with vanilla values (suppression 100, penetration 1.0).
+    Kriegspiel's first entry was a truck (aef_wc51), so the MG fired at vehicles before infantry. Tank immunity entries stay in place."""
+    for f in sorted(glob.glob(os.path.join(ATTR, 'weapon', '**', 'machine_gun', '**', '*.rgd'), recursive=True)):
+        rel = os.path.relpath(f, ATTR).replace('\\', '/')
+        if 'sub_machine_gun' in rel.lower(): continue
+        t = load(rel)
+        ut = node(t, 'weapon_bag', 0x919f2f95, 0x39ba6fe8, 'unit_type')
+        if not ut or ut[2] == 'infantry': continue
+        log['ai'].append([rel, 'weapon_bag/target_table first unit_type (MG infantry first)', ut[2], 'infantry']); ut[2] = 'infantry'
+
+
+def suppression_icon_vanilla():
+    """Suppression button icon: the suppressing-fire icon (vanilla), not Kriegspiel's phosphorus-rounds icon. Hotkey unchanged."""
+    rel = 'abilities/aef/timed_ability/bar_suppression_ability.rgd'; t = load(rel)
+    icon = 'Icons_abilities_ability_aef_suppressing_fire'
+    for path in (('ability_bag', 'ui_info', 'icon_name'), ('ability_bag', 'ui_info', 'icon_alternate_name'),
+                 ('ability_bag', 'action_list', 'start_self_actions', 'change_target_action', 'actions', 'ui_unit_modifier_action', 'icon_name')):
+        e = node(t, *path)
+        if e and e[2] != icon:
+            log['ai'].append([rel, '/'.join(path), e[2], icon]); e[2] = icon
+
+
+def mg_suppression_minus_20():
+    """Pin strength is 20% lower than the vanilla values set in 1.2.19 and 1.2.30. Only suppression values change:
+    the base amount, the suppressed and pinned suppression multipliers, and the infantry target suppression (100 -> 80)."""
+    for f in sorted(glob.glob(os.path.join(ATTR, 'weapon', '**', 'machine_gun', '**', '*.rgd'), recursive=True)):
+        rel = os.path.relpath(f, ATTR).replace('\\', '/')
+        if 'sub_machine_gun' in rel.lower(): continue
+        t = load(rel)
+        paths = [('suppression', 'amount'), ('suppression', 'target_suppressed_multipliers', 'suppression_multiplier'),
+                 ('suppression', 'target_pinned_multipliers', 'suppression_multiplier')]
+        for path in paths:
+            e = node(t, 'weapon_bag', *path)
+            if e and e[1] == 0 and e[2] > 0:
+                nv = e[2] * 0.8; log['ai'].append([rel, 'weapon_bag/' + '/'.join(path) + ' (pin -20%)', e[2], nv]); e[2] = nv
+        e = node(t, 'weapon_bag', 0x919f2f95, 0x39ba6fe8, 0xef876010, 'suppression_multiplier')
+        if e and e[1] == 1 and e[2] == 100.0:
+            log['ai'].append([rel, 'target_table infantry/suppression_multiplier (pin -20%)', 100.0, 80.0]); e[2] = 80.0
+
+
+LIGHT_VEHICLE_TYPES = ('vehicle', 'm5_halftrack', 'panzer_ii_luchs')
+def light_vehicle_damage_plus_10():
+    """Light vehicles take 10% more damage from every weapon. Done in each weapon's unit-type table for the light vehicle entries.
+    Tanks (heavy_vehicle and the tank types) are not changed."""
+    for f in sorted(glob.glob(os.path.join(ATTR, 'weapon', '**', '*.rgd'), recursive=True)):
+        rel = os.path.relpath(f, ATTR).replace('\\', '/')
+        t = load(rel)
+        wb = child(t, 'weapon_bag')
+        if not wb: continue
+        tt = child(wb[2], 0x919f2f95)
+        if not tt or tt[1] != 100: continue
+        for item in tt[2]:
+            if item[1] != 100: continue
+            ut = child(item[2], 'unit_type')
+            if not ut or ut[2] not in LIGHT_VEHICLE_TYPES: continue
+            sub = child(item[2], 0xef876010)
+            dm = child(sub[2], 'damage_multiplier') if sub and sub[1] == 100 else None
+            if dm and dm[2]:
+                nv = round(dm[2] * 1.1, 4)
+                log['ai'].append([rel, 'target_table ' + ut[2] + '/damage_multiplier (light vehicle +10%)', dm[2], nv]); dm[2] = nv
+
+
+def gun_elevation_free():
+    """Anti-tank guns and small arms (MGs, rifles, infantry AT rifles) aim up and down freely within their cone.
+    Kriegspiel limited elevation to -5 (down) and +22 (up). Now -60 and +60. Traverse (left and right) is unchanged. Tanks are not touched."""
+    for f in sorted(glob.glob(os.path.join(ATTR, 'weapon', '**', '*.rgd'), recursive=True)):
+        rel = os.path.relpath(f, ATTR).replace('\\', '/'); low = rel.lower()
+        if not (is_at_gun(rel) or 'small_arms' in low or 'anti_tank' in low): continue
+        t = load(rel)
+        for k, val in (('max_down', -60.0), ('max_up', 60.0)):
+            e = node(t, 'weapon_bag', 'tracking', 'normal', k)
+            if e and e[2] != val:
+                log['ai'].append([rel, 'weapon_bag/tracking/normal/' + k + ' (elevation free)', e[2], val]); e[2] = val
+
+
+def infantry_no_tracer():
+    """Infantry rifles, SMGs and AT rifles: no tracer effect (the trace is the tracer effect, fx_tracer_name). Machine guns and guns keep theirs."""
+    for f in sorted(glob.glob(os.path.join(ATTR, 'weapon', '**', 'small_arms', '**', '*.rgd'), recursive=True)):
+        rel = os.path.relpath(f, ATTR).replace('\\', '/'); low = rel.lower()
+        if 'machine_gun' in low or 'sub_machine_gun' in low and False: continue
+        if 'machine_gun' in low: continue
+        t = load(rel)
+        tn = node(t, 'weapon_bag', 'fx_tracer_name')
+        if tn and tn[2]:
+            log['ai'].append([rel, 'weapon_bag/fx_tracer_name (infantry: no trace)', tn[2], '']); tn[2] = ''
+
+
+def bar_suppression_icon_vanilla():
+    """Cease / suppressing fire button: the vanilla suppressing-fire icon (Kriegspiel used the phosphorus-rounds icon)."""
+    rel = 'abilities/aef/timed_ability/bar_suppression_ability.rgd'; t = load(rel)
+    e = node(t, 'ability_bag', 'ui_info', 'icon_name')
+    if e and e[2] != 'Icons_abilities_ability_aef_suppressing_fire':
+        log['ai'].append([rel, 'ability_bag/ui_info/icon_name', e[2], 'Icons_abilities_ability_aef_suppressing_fire']); e[2] = 'Icons_abilities_ability_aef_suppressing_fire'
+
+
+def mg_pin_shorter():
+    """Pin lasts shorter: the pinned suppression multiplier is halved (no direct duration key was found in the weapon files)."""
+    for f in sorted(glob.glob(os.path.join(ATTR, 'weapon', '**', 'machine_gun', '**', '*.rgd'), recursive=True)):
+        rel = os.path.relpath(f, ATTR).replace('\\', '/')
+        if 'sub_machine_gun' in rel.lower(): continue
+        t = load(rel)
+        e = node(t, 'weapon_bag', 'suppression', 'target_pinned_multipliers', 'suppression_multiplier')
+        if e and e[1] == 0 and e[2] > 0:
+            nv = round(e[2] * 0.5, 4); log['ai'].append([rel, 'weapon_bag/suppression/target_pinned_multipliers/suppression_multiplier (pin shorter)', e[2], nv]); e[2] = nv
+
+
+def infantry_bullet_hidden():
+    """Infantry rifles, SMGs and AT rifles: the bullet has no shell model (is_visible_in_game False), as in the repo's 1.2.1 build.
+    The tracer name and speed stay vanilla. Machine guns keep theirs."""
+    seen = set()
+    for f in sorted(glob.glob(os.path.join(ATTR, 'weapon', '**', 'small_arms', '**', '*.rgd'), recursive=True)):
+        rel = os.path.relpath(f, ATTR).replace('\\', '/')
+        if 'machine_gun' in rel.lower(): continue
+        t = load(rel); wb = child(t, 'weapon_bag'); pr = node(wb[2], 'projectile', 'projectile') if wb else None
+        if not pr or ':bullet_' not in pr[2]: continue
+        name = pr[2].split(':', 1)[1]
+        if name in seen: continue
+        seen.add(name)
+        brel = 'ebps/projectile/%s.rgd' % name
+        if not os.path.exists(os.path.join(ATTR, brel)): continue
+        bt = load(brel); vis = node(bt, 'entity_blueprint_ext', 'is_visible_in_game')
+        if vis and vis[2]:
+            log['gunfire_new_blueprints'].append([brel, 'infantry bullet', 'is_visible_in_game=False (subtle infantry fire, 1.2.1)']); vis[2] = False
+
+
+def bar_suppression_swap_ui():
+    """Button states: default shows 'Suppressing Fire' (yellow icon, longer burst); while it is on the button shows
+    'Cease Suppressing Fire' (orange icon, shorter bursts). Kriegspiel had the two states the other way round, so the
+    icon, name and help text of the default and alternate states are swapped."""
+    rel = 'abilities/aef/timed_ability/bar_suppression_ability.rgd'; t = load(rel)
+    pairs = [('icon_name', 'icon_alternate_name'), ('screen_name', 'screen_name_alternate'), ('help_text', 'help_text_alternate')]
+    for a, b in pairs:
+        ea = node(t, 'ability_bag', 'ui_info', a); eb = node(t, 'ability_bag', 'ui_info', b)
+        if ea and eb and ea[1] == eb[1]:
+            log['ai'].append([rel, 'ability_bag/ui_info/%s <-> %s (button states swapped)' % (a, b), ea[2], eb[2]])
+            ea[2], eb[2] = eb[2], ea[2]
+
+
+def mg_suppression_default_on():
+    """Suppressing fire is the default on machine guns (is_default_action True), so the MG starts suppressing.
+    Clicking the button ceases it. Note: a default action can hide the attack cursor (1.2.23 turned it off for that reason)."""
+    rel = 'abilities/aef/timed_ability/bar_suppression_ability.rgd'; t = load(rel)
+    e = node(t, 'ability_bag', 'is_default_action')
+    if e and not e[2]: log['ai'].append([rel, 'ability_bag/is_default_action (suppressing fire default on)', False, True]); e[2] = True
+
+
+def bar_suppression_movable_default_on():
+    """Suppressing fire on by default on MGs, and the squad can still be ordered to move.
+    The change_target_action (squad-wide target change) is removed from the ability; its accuracy, cooldown, burst and scatter modifiers stay."""
+    rel = 'abilities/aef/timed_ability/bar_suppression_ability.rgd'; t = load(rel)
+    e = node(t, 'is_default_action')
+    e = node(t, 'ability_bag', 'is_default_action')
+    if e and not e[2]: log['ai'].append([rel, 'ability_bag/is_default_action (suppressing fire default on)', False, True]); e[2] = True
+    parent = node(t, 'ability_bag', 'action_list', 'start_self_actions')
+    if parent and parent[1] in (100, 101):
+        before = len(parent[2])
+        parent[2][:] = [x for x in parent[2] if x[0] != H('change_target_action')]
+        if len(parent[2]) != before: log['ai'].append([rel, 'ability_bag/action_list/start_self_actions/change_target_action (removed so MGs can move)', 'present', 'removed'])
+
+
+def bar_suppression_text_kriegspiel():
+    """Button text as Kriegspiel's own file: screen_name / help_text (default) are the original values, the alternate too.
+    Default is off (is_default_action False), the MG keeps its normal orders. The target-change block stays as Kriegspiel's."""
+    rel = 'abilities/aef/timed_ability/bar_suppression_ability.rgd'; t = load(rel)
+    _, src = rgd.load(os.path.join(ATTR, rel))
+    for name in ('screen_name', 'screen_name_alternate', 'help_text', 'help_text_alternate'):
+        e = node(t, 'ability_bag', 'ui_info', name); se = node(src, 'ability_bag', 'ui_info', name)
+        if e and se and e[2] != se[2]:
+            log['ai'].append([rel, 'ability_bag/ui_info/' + name + ' (Kriegspiel text)', e[2], se[2]]); e[2] = se[2]
+    e = node(t, 'ability_bag', 'is_default_action')
+    if e and e[2]: log['ai'].append([rel, 'ability_bag/is_default_action', True, False]); e[2] = False
+    parent = node(t, 'ability_bag', 'action_list', 'start_self_actions')
+    spar = node(src, 'ability_bag', 'action_list', 'start_self_actions')
+    if parent and spar and parent[1] in (100, 101) and len(parent[2]) != len(spar[2]):
+        parent[2][:] = [copy.deepcopy(x) for x in spar[2]]
+        log['ai'].append([rel, 'ability_bag/action_list/start_self_actions (Kriegspiel restored)', 'changed', 'original'])
+
+
+def suppression_default_on():
+    """Suppressing Fire is the default right-click action for the MG (is_default_action True). Test build 1.2.47."""
+    rel = 'abilities/aef/timed_ability/bar_suppression_ability.rgd'
+    t = load(rel)
+    node(t, 'ability_bag', 'is_default_action')[2] = True
+    log['ai'].append([rel, 'ability_bag/is_default_action', 'False', 'True (suppression default on)'])
+
+
+def mg_squad_abilities_kriegspiel():
+    """Team-weapon (MG) squads: restore Kriegspiel's squad_ability_ext list. The camo removal and suppression add had shifted
+    the entries, so withdraw / hold fire / move slots pointed at the wrong abilities."""
+    for f in sorted(glob.glob(os.path.join(ATTR, 'sbps', '**', 'team_weapons', '**', '*.rgd'), recursive=True)):
+        rel = os.path.relpath(f, ATTR).replace('\\', '/')
+        if 'machine_gun' not in rel.lower() and 'mg' not in os.path.basename(rel).lower(): continue
+        if 'sub_machine_gun' in rel.lower(): continue
+        if not os.path.exists(os.path.join(ATTR, rel)): continue
+        t = load(rel); _, src = rgd.load(os.path.join(ATTR, rel))
+        e = child(t, 'squad_ability_ext'); se = child(src, 'squad_ability_ext')
+        if e and se and e[1] in (100, 101) and e[2] != se[2]:
+            log['ai'].append([rel, 'squad_ability_ext (MG abilities restored to Kriegspiel order, camo removed)', 'shifted', 'original'])
+            e[2] = copy.deepcopy(se[2])
+            def strip_camo(tab):
+                for x in list(tab):
+                    if x[1] in (100, 101): strip_camo(x[2])
+                    elif x[1] == 3 and isinstance(x[2], str) and x[2].endswith(CAMO_ABILITIES): tab.remove(x)
+            strip_camo(e[2])
+
+
+def flak_infantry_and_camo():
+    """Flak guns (emplacement and halftrack/vehicle flak weapons) only had a vehicle target entry, so they never hit infantry.
+    Add an infantry target entry (a copy of the vehicle entry, with the MG's infantry values) placed first in the target table.
+    The flak emplacement building and crew are also made not hidden (camouflage_type empty), so the MG can see and target them."""
+    for f in sorted(glob.glob(os.path.join(ATTR, 'weapon', '**', '*flak*.rgd'), recursive=True)):
+        rel = os.path.relpath(f, ATTR).replace('\\', '/')
+        t = load(rel)
+        tbl = node(t, 'weapon_bag', 0x919f2f95)
+        if not tbl or tbl[1] not in (100, 101) or not tbl[2]: continue
+        first = tbl[2][0]
+        if first[1] not in (100, 101): continue
+        if child(first[2], 'unit_type') is None: continue
+        if any(child(e[2], 'unit_type') and child(e[2], 'unit_type')[2] == 'infantry' for e in tbl[2] if e[1] in (100, 101)):
+            continue
+        new = (H('flak_infantry_target'), first[1], copy.deepcopy(first[2]))
+        ut = child(new[2], 'unit_type'); ut[2] = 'infantry'
+        sup = node(new[2], 0xef876010, 'suppression_multiplier')
+        if sup: sup[2] = 100.0
+        pen = node(new[2], 0xef876010, 'penetration_multiplier')
+        if pen: pen[2] = 1.0
+        tbl[2].insert(0, new)
+        log['ai'].append([rel, 'weapon_bag/target_table infantry entry added first', 'none', 'infantry'])
+
+    for f in sorted(glob.glob(os.path.join(ATTR, 'ebps', 'races', '**', '*flak*.rgd'), recursive=True)):
+        rel = os.path.relpath(f, ATTR).replace('\\', '/'); low = rel.lower()
+        if 'emplacement' not in low and '/weapon_crew/' not in low and 'crew' not in low: continue
+        t = load(rel); ce = node(t, 'camouflage_ext', 'camouflage_type')
+        if ce and ce[2] == 'tp_global':
+            log['ai'].append([rel, 'camouflage_ext/camouflage_type (flak not hidden)', ce[2], '']); ce[2] = ''
+
+
+POP_CAP = 150.0
+def pop_cap_125():
+    """Population cap: the army files set base and max personnel cap to 50 (Kriegspiel). Vanilla is 100; set POP_CAP (150)."""
+    for f in sorted(glob.glob(os.path.join(ATTR, 'army', '*.rgd'))):
+        rel = os.path.relpath(f, ATTR).replace('\\', '/'); t = load(rel)
+        for k in ('base_personnel_cap', 'max_personnel_cap'):
+            e = node(t, 0xaa8be387, 'race_population_cap_table', k)
+            if e and e[2] != POP_CAP:
+                log['ai'].append([rel, 'race_population_cap_table/' + k, e[2], POP_CAP]); e[2] = POP_CAP
+
+def m5_halftrack_tougher():
+    """M5 halftrack (light vehicle) dies fast to MG fire: vanilla hitpoints (320) and no small-arms criticals."""
+    rel = 'ebps/races/aef/vehicles/m5_halftrack/m5_halftrack_usf_mp.rgd'; t = load(rel)
+    hp = node(t, 'health_ext', 'hitpoints')
+    if hp and hp[2] < 320: log['ai'].append([rel, 'health_ext/hitpoints', hp[2], 320.0]); hp[2] = 320.0   # vanilla 320
+    sa = node(t, 'health_ext', 'criticals', 'critical_group', 'critical_info', 'info', 'applicable_weapons', 'small_arms')
+    if sa and sa[2]: log['ai'].append([rel, 'criticals/applicable_weapons/small_arms', True, False]); sa[2] = False
+
+
+def aa_halftrack_tougher():
+    """M16 (M15A1 AA halftrack) dies to MG fire: same fix as the M5. Vanilla hitpoints (320), and no small-arms criticals in any group."""
+    rel = 'ebps/races/aef/vehicles/m3_halftrack/m15a1_aa_halftrack_mp.rgd'
+    if not os.path.exists(os.path.join(ATTR, rel)): return
+    t = load(rel)
+    hp = node(t, 'health_ext', 'hitpoints')
+    if hp and hp[2] < 320: log['ai'].append([rel, 'health_ext/hitpoints', hp[2], 320.0]); hp[2] = 320.0
+    def fix(p, e):
+        if e[1] == 2 and e[2] and p and p[-1] == 'small_arms' and 'applicable_weapons' in p:
+            log['ai'].append([rel, 'criticals/applicable_weapons/small_arms', True, False]); e[2] = False
+    walk(t, fix)
+
+
+LIGHT_MG_FOLDERS = ('m3_halftrack', 'm5_halftrack', 'halftrack_sdkfz_251', 'infantry_250_halftrack', 'mortar_light_halftrack_250_7', 'panzerwerfer_sdkfz_4_1', 'sws_halftrack')
+LIGHT_CANNON_FOLDERS = ('armored_car_sdkfz_222', 'panzer_ii_luchs_sdkfz_123', 'm5a1_stuart')
+def light_vehicles_vanilla():
+    """Light vehicles (all factions): vanilla hitpoints (Kriegspiel had 44-156). MG/flak halftracks also lose small-arms criticals,
+    so MG fire does not kill them outright. Cannon light vehicles keep their cannon damage and their criticals."""
+    for f in sorted(glob.glob(os.path.join(ATTR, 'ebps', 'races', '*', 'vehicles', '**', '*.rgd'), recursive=True)):
+        rel = os.path.relpath(f, ATTR).replace('\\', '/')
+        parts = rel.split('/')
+        if len(parts) < 5: continue
+        folder = parts[4]
+        if folder in LIGHT_MG_FOLDERS: mg = True
+        elif folder in LIGHT_CANNON_FOLDERS: mg = False
+        else: continue
+        vf = os.path.join(VANILLA_ATTR, rel)
+        if not os.path.exists(vf): continue
+        t = load(rel); _, vt = rgd.load(vf)
+        hp = node(t, 'health_ext', 'hitpoints'); vhp = node(vt, 'health_ext', 'hitpoints')
+        if hp and vhp and hp[2] != round(vhp[2] * 0.9, 1):
+            # 10% less hitpoints than vanilla = about 11% faster damage taken (light vehicles only, not tanks)
+            log['ai'].append([rel, 'health_ext/hitpoints (light vehicle -10%)', hp[2], round(vhp[2] * 0.9, 1)]); hp[2] = round(vhp[2] * 0.9, 1)
+        if mg:
+            def fix(p, e):
+                if e[1] == 2 and e[2] and p and p[-1] == 'small_arms' and 'applicable_weapons' in p:
+                    log['ai'].append([rel, 'criticals/applicable_weapons/small_arms', True, False]); e[2] = False
+            walk(t, fix)
+
+
 def perf():
     for f in sorted(glob.glob(os.path.join(ATTR, 'ebps', 'projectile', '*.rgd'))):
         b = os.path.basename(f)[:-4]
@@ -434,7 +983,7 @@ def radio_man():
             e = child(sae[2], tpl[0])
             if e is None: e = [tpl[0], tpl[1], []]; sae[2].append(e)
             return e
-        if kind == 'crew':
+        if kind == 'crew' and RADIO['add_observer']:
             lo = copy.deepcopy(tpl_loadout); child(lo[2], 0x3251a3ee)[2] = new_action_id()
             child(lo[2], 'unit_type')[2] = G + RADIO['observer'][faction]; child(lo[2], 'count')[2] = 1
             slot(tpl_sae_actions)[2].append(req(tpl_req_sq, [lo]))
@@ -468,7 +1017,7 @@ def radio_man():
             if e: e[2] = ''
         added[rel] = (tpl_d, up)
         log['radio'].append([rel, 'new upgrade', '%s: %g munitions, %g s, once per squad%s' % (kind, RADIO['munition_cost'], RADIO['build_time'],
-                             ', adds 1x ' + RADIO['observer'][faction] if kind == 'crew' else '')])
+                             ', adds 1x ' + RADIO['observer'][faction] if kind == 'crew' and RADIO['add_observer'] else '')])
         return name
 
     # ---- per gun / launcher: radio weapon (copy of the REAL weapon) on hardpoint_08, disabled until the upgrade
@@ -490,6 +1039,9 @@ def radio_man():
             wd, _ = rgd.load(os.path.join(ATTR, wrel)); wt = copy.deepcopy(load(wrel))   # after range scaling
             child(wt, 'pbgid')[2] = new_id()
             wb = child(wt, 'weapon_bag')[2]
+            if name != 'le_ig_18_inf_support_gun_mp':            # support weapon range x0.80 again (infantry gun keeps its range)
+                for e in [node(wb, 'range', 'max')] + [node(wb, 'range', 'distance', k) for k in ('near', 'mid', 'far')]:
+                    if e and e[2] > 0: e[2] = r4(e[2] * RANGE_FACTOR)
             pri = child(wb, 'priority')[2]
             for k in ('threat', 'current_target', 'penetration'):
                 e = child(pri, k)
@@ -499,13 +1051,20 @@ def radio_man():
                 if e: e[2] = v
             node(wb, 'behaviour', 'enable_auto_target_search')[2] = True
             for k in ('min', 'max'): node(wb, 'reload', 'duration', k)[2] = shot_s
+            # the source weapon reloads a whole clip (15 rockets, 0.25 s apart) at once: that was the spam.
+            # One volley per reload instead, a few rounds on a target, then reload.
+            for k in ('min', 'max'): node(wb, 'reload', 'frequency', k)[2] = 1.0
             cb = node(wb, 'burst', 'can_burst')
-            if cb: cb[2] = False
+            if cb: cb[2] = True
+            vol_s, vol_rate = RADIO_VOLLEY[kind]
+            for k in ('min', 'max'):
+                node(wb, 'burst', 'duration', k)[2] = vol_s
+                node(wb, 'burst', 'rate_of_fire', k)[2] = vol_rate
             nm = child(wb, 'name')
             if nm and nm[1] == 3: nm[2] = (nm[2] + ' (Radio Man)')[:120]
             added[wrel_new] = (wd, wt)
-            log['radio'].append([wrel_new, 'new weapon', 'copy of %s; auto-target on; one shot / %gs; no burst; priority threat=%g current_target=%g' % (
-                wrel, shot_s, RADIO['priority']['threat'], RADIO['priority']['current_target'])])
+            log['radio'].append([wrel_new, 'new weapon', 'copy of %s; auto-target on; one volley per %gs reload (%gs of fire); priority threat=%g current_target=%g' % (
+                wrel, shot_s, RADIO_VOLLEY[kind][0], RADIO['priority']['threat'], RADIO['priority']['current_target'])])
         pad_src = hps[1] if len(hps) > 1 else hps[0]
         while len(hps) < hp - 1:
             e = copy.deepcopy(pad_src); wt_ = node(e[2], 'weapon_table')[2]; del wt_[1:]
@@ -569,6 +1128,76 @@ def locale():
     open(out, 'wb').write(('\r\n'.join(lines) + '\r\n').encode('utf-16'))   # utf-16 with BOM, CRLF like the original
 
 # ======================================================= main
+
+# ======================================================= 1.3.0 additions
+def abandoned_pass_through():
+    """Abandoned vehicles and guns no longer block movement: units and vehicles can drive and walk through them
+    (a wreck in a choke point cannot lock a lane). They stay as cover and can still be repaired / recrewed."""
+    for f in sorted(glob.glob(os.path.join(ATTR, 'ebps', '**', '*.rgd'), recursive=True)):
+        if b'recrewable_ext' not in open(f, 'rb').read(): continue
+        rel = os.path.relpath(f, ATTR).replace('\\', '/'); t = load(rel)
+        rc = child(t, 'recrewable_ext')
+        if not rc: continue
+        def fn(p, e):
+            if e[0] == H('abandoned_allows_pass_through') and e[1] == 2 and not e[2]:
+                log['ai'].append([rel, 'recrewable_ext/abandoned_allows_pass_through', False, True]); e[2] = True
+        walk(rc[2], fn)
+
+GRENADE_DEFLECTION = 0.03    # Kriegspiel 0.01: a frag grenade did nothing to a tank
+def grenades_scratch_tanks():
+    """Hand and rifle frag grenades chip a little hitpoints off tanks (deflection damage 0.01 -> 0.03). Smoke, blinding and
+    anti-tank grenades are unchanged."""
+    for f in sorted(glob.glob(os.path.join(ATTR, 'weapon', '**', 'grenade', '**', '*.rgd'), recursive=True)):
+        rel = os.path.relpath(f, ATTR).replace('\\', '/'); low = rel.lower()
+        if 'frag' not in low or any(x in low for x in ('smoke', 'blind', 'anti_tank', 'heat', 'at_')): continue
+        t = load(rel); e = node(t, 'weapon_bag', 'deflection', 'deflection_damage_multiplier')
+        if e and e[1] == 0 and e[2] < GRENADE_DEFLECTION:
+            log['ai'].append([rel, 'weapon_bag/deflection/deflection_damage_multiplier (frag grenade vs tank)', e[2], GRENADE_DEFLECTION]); e[2] = GRENADE_DEFLECTION
+
+BUILDING_HP = 1.4; TEAM_WEAPON_HP = 1.2
+def structures_tougher():
+    """Buildings, defences and emplacements +40% hitpoints; team weapons (guns, mortars, MG teams, also when abandoned) +20%."""
+    for sub, mult in (('buildings', BUILDING_HP), ('emplacements', BUILDING_HP), ('team_weapons', TEAM_WEAPON_HP)):
+        for f in sorted(glob.glob(os.path.join(ATTR, 'ebps', 'races', '*', sub, '**', '*.rgd'), recursive=True)):
+            rel = os.path.relpath(f, ATTR).replace('\\', '/'); t = load(rel)
+            e = node(t, 'health_ext', 'hitpoints')
+            if e and e[1] == 0 and e[2] > 1.0:
+                old = e[2]; e[2] = r4(old * mult); log['ai'].append([rel, 'health_ext/hitpoints (x%g)' % mult, old, e[2]])
+
+FLAK_TOKENS = ('flak', '20mm', '25mm', 'ns37', 'kwk38', 'tnsh', 'm15a1', 'stuka_37', 'quad_50')
+FLAK_COVER = {'tp_light': 0.6, 'tp_garrison_cover': 0.6, 'tp_z_bunker': 0.6, 'tp_defcover': 0.5, 'tp_defcover_narrow': 0.5}
+FLAK_LIGHT_VEHICLE = 0.7
+def flak_cover_and_light_vehicles():
+    """Light flak / autocannons ignored cover (damage x1.0 everywhere), so a halftrack or flak gun melted squads in green cover.
+    They now follow the same cover rules as small arms. Against light vehicles they deal 30% less damage (a fast car is hard to hit,
+    and not killed in two bursts)."""
+    for f in sorted(glob.glob(os.path.join(ATTR, 'weapon', '**', 'tank_gun', '*.rgd'), recursive=True)):
+        rel = os.path.relpath(f, ATTR).replace('\\', '/'); low = os.path.basename(rel).lower()
+        if not any(x in low for x in FLAK_TOKENS) or any(x in low for x in ('mortar', 'stuart', 'greyhound', 'canister', 'at_gun', 'pak')): continue
+        t = load(rel)
+        for ct, want in FLAK_COVER.items():
+            e = node(t, 'weapon_bag', 'cover_table', ct, 'damage_multiplier')
+            if e and e[2] > want: log['ai'].append([rel, 'cover_table/%s/damage_multiplier (flak)' % ct, e[2], want]); e[2] = want
+        tt = node(t, 'weapon_bag', 0x919f2f95)
+        if tt and tt[1] in (100, 101):
+            for item in tt[2]:
+                if item[1] not in (100, 101): continue
+                sub = child(item[2], 0xef876010)
+                pm = child(sub[2], 'penetration_multiplier') if sub and sub[1] == 100 else None
+                dm = child(sub[2], 'damage_multiplier') if sub and sub[1] == 100 else None
+                if pm and dm and 0.4 <= pm[2] <= 1.0 and dm[2] > 0:
+                    old = dm[2]; dm[2] = r4(old * FLAK_LIGHT_VEHICLE)
+                    log['ai'].append([rel, 'target_table %s/damage_multiplier (flak vs light vehicle)' % child(item[2], 'unit_type')[2], old, dm[2]])
+
+def explosion_decals_off():
+    """No scorch / crater decal textures from explosions (the terrain deformation itself is untouched)."""
+    for f in sorted(glob.glob(os.path.join(ATTR, 'ebps', '**', '*.rgd'), recursive=True)):
+        if b'explosion_ext' not in open(f, 'rb').read(): continue
+        rel = os.path.relpath(f, ATTR).replace('\\', '/'); t = load(rel)
+        ex = child(t, 'explosion_ext'); dfm = node(ex[2], 'terrain_hit', 'deformation') if ex else None
+        df = child(dfm[2], 'deform_decal_file') if dfm else None
+        if df and df[2]: log['ai'].append([rel, 'explosion_ext/terrain_hit/deformation/deform_decal_file (decals off)', df[2], '']); df[2] = ''
+
 NO_RADIO = os.environ.get('VPLUS_NO_RADIO') == '1'
 def main():
     import shutil
@@ -576,7 +1205,8 @@ def main():
         try: _collect(rgd.load(f)[1])
         except Exception: pass
     ref = json.load(open(os.path.join(REP, 'vanilla_gunfire_reference.json')))
-    gunfire(ref); ranges(); barrage_abilities(); additive_range_modifiers(); no_forced_retreat(); ai(); perf(); no_artillery_sandbags()
+    gunfire(ref); ranges(); infantry_same_range(); barrage_abilities(); additive_range_modifiers(); no_forced_retreat(); ai(); perf(); no_artillery_sandbags(); at_gun_sight(); no_soldier_camouflage(); remove_camo_prone(); add_bar_suppression(); cover_and_manpower_and_at_los(); pop_cap_125(); m5_halftrack_tougher(); aa_halftrack_tougher(); light_vehicles_vanilla(); defences_vanilla_territory(); expert_ai(); mg_cover_and_priority(); small_arms_cover(); mg_target_infantry_first(); gun_elevation_free(); infantry_bullet_hidden(); mg_pin_shorter(); bar_suppression_swap_ui(); bar_suppression_text_kriegspiel(); mg_squad_abilities_kriegspiel(); flak_infantry_and_camo(); light_vehicle_damage_plus_10(); soldier_hitpoints_vanilla()
+    abandoned_pass_through(); grenades_scratch_tanks(); structures_tougher(); flak_cover_and_light_vehicles(); explosion_decals_off()
     if not NO_RADIO: radio_man()
     if os.path.isdir(MOD): shutil.rmtree(MOD)
     n_mod = n_add = 0
