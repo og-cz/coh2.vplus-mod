@@ -1,3 +1,9 @@
+## 1.3.2
+- Radio Man fires on its own again, with the gun's real weapon and animation (no extra weapon, so no sideways shots). Rocket vehicles fire one rocket at a time.
+- Trucks and transports (Opel Blitz, Dodge, ZiS-6, halftracks and others) can use Hull Down.
+- Human manpower income x2.5, the same boost the AI has.
+- Machine guns pick the closest infantry first.
+
 ## 1.3.1 (2026-12-15)
 - Radio Man rebuilt. The separate auto-fire weapon on a new hardpoint fired without turning the gun or playing its animation (shots went sideways) and never stopped. It is removed, and so are the 19 extra weapons and hardpoints. The upgrade now tunes the gun's own animated weapons: accuracy x1.6, range x1.15, sight x1.2, on normal fire and barrages.
 - AI manpower: x2 on Standard, Hard and Expert (was x1.25 / x1.5), x1.5 on Easy (was x1), so the AI can reinforce through long MG fights.

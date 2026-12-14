@@ -32,6 +32,7 @@ def factor_for(rel): return AT_GUN_RANGE_FACTOR if is_at_gun(rel) else RANGE_FAC
 
 # ------------------------------------------------------------- tunables
 RADIO = {
+    'rocket_cooldown': 3.0,
     'accuracy': 1.6, 'range': 1.15,       # Radio Man: the gun's own weapons hit 60% better and reach 15% farther
     'add_observer': False,               # True = add a real officer soldier (needs a reinforce to appear); False = the upgrade is only a radio link
     'munition_cost': 60.0,
@@ -47,14 +48,14 @@ RADIO = {
     'upgrades': {
         'crew': {'name': 'vplus_radio_man_%s_mp', 'loc': (1972, 1973, 1974),
                  'screen_name': 'Radio Man',
-                 'help_text': 'A field radio corrects the crew\'s fire. Shells land more accurately, the gun reaches 15% farther, '
-                              'and the crew sees 20% farther. Works on normal fire and barrages.',
-                 'extra_text': '+60% accuracy. +15% range. +20% sight.'},
+                 'help_text': 'A field radio links the crew to the front. The gun fires on its own at enemies your army can see, '
+                              'with +60% accuracy, +15% range and +20% sight. Manual barrages still work.',
+                 'extra_text': 'Fires on its own. +60% accuracy. +15% range. +20% sight.'},
         'vehicle': {'name': 'vplus_radio_set_mp', 'loc': (1975, 1976, 1977),
                     'screen_name': 'Radio Man',
-                    'help_text': 'A field radio corrects the crew\'s fire. Rockets and shells land more accurately, the launcher reaches '
-                                 '15% farther, and the crew sees 20% farther.',
-                    'extra_text': '+60% accuracy. +15% range. +20% sight.'},
+                    'help_text': 'A field radio links the crew to the front. The launcher fires on its own at enemies your army can see, '
+                                 'one rocket at a time, with +60% accuracy, +15% range and +20% sight. Manual barrages still work.',
+                    'extra_text': 'Fires on its own. +60% accuracy. +15% range. +20% sight.'},
     },
 }
 # volley on a target: (seconds of fire per volley, rounds per second) -> about 3 shells / 2 rockets, then reload
@@ -159,6 +160,7 @@ MG_ACCURACY = 0.28        # x vanilla hit chance (was 0.35: -20%) (Kriegspiel da
 MG_HIT_SECTIONS = ('accuracy', 'suppression', 'scatter', 'aim', 'priority', 'behaviour', 'burst', 'reload', 'cooldown')
 MG_DAMAGE_MIX = 0.5       # damage per hit: 0 = Kriegspiel (6-12), 1 = vanilla (16). 0.5 = halfway
 MG_DAMAGE_SCALE = 0.8     # then -20% on top
+MG_PRIORITY = {'distance/near': 120.0, 'distance/mid': 60.0, 'distance/far': 5.0}   # vanilla 60 / 25 / -10: nearest target wins
 MG_RANGE_SHAPE = {'near': 1.0, 'mid': 0.85, 'far': 0.6}   # extra hit-chance factor by range: the farther, the harder to hit
 def _graft(ks_tab, v_tab, rel, prefix, strings=False):
     """copy every vanilla leaf value onto the same key path in Kriegspiel (layout untouched; refs never copied)"""
@@ -584,6 +586,9 @@ def mg_cover_and_priority():
         for path, val in ((('cover_table', 'tp_defcover', 'damage_multiplier'), 0.5), (('cover_table', 'tp_defcover_narrow', 'damage_multiplier'), 0.5)):
             e = node(t, 'weapon_bag', *path)
             if e and e[2] != val: log['ai'].append([rel, 'weapon_bag/' + '/'.join(path) + ' (MG yellow cover)', e[2], val]); e[2] = val
+        for k_, v_ in MG_PRIORITY.items():     # closest target first
+            e_ = node(t, 'weapon_bag', 'priority', *k_.split('/'))
+            if e_ and e_[2] != v_: log['ai'].append([rel, 'weapon_bag/priority/%s (MG closest first)' % k_, e_[2], v_]); e_[2] = v_
         for path in paths:
             e = node(t, 'weapon_bag', *path); v = node(vt, 'weapon_bag', *path)
             if e and v and e[2] != v[2]:
@@ -997,6 +1002,10 @@ def radio_man():
         mods = []
         for n_ in hps:
             hn = 'hardpoint_%02d' % n_
+            # the gun's real indirect weapon starts firing by itself: same weapon and same animation as a manual attack
+            mods.append(modifier(tpl_mod, 'modifiers\\auto_target_enable_weapon_modifier.lua', 1.0, 'enable', hn, 'apply_to_weapon'))
+            if kind == 'vehicle':   # rocket racks: 0.25-0.5 s between rockets, slowed so a clip is not dumped non-stop
+                mods.append(modifier(tpl_mod, 'modifiers\\cooldown_weapon_modifier.lua', RADIO['rocket_cooldown'], 'multiplication', hn, 'apply_to_weapon'))
             mods.append(modifier(tpl_mod, 'modifiers\\accuracy_weapon_modifier.lua', RADIO['accuracy'], 'multiplication', hn, 'apply_to_weapon'))
             mods.append(modifier(tpl_mod, 'modifiers\\range_weapon_modifier.lua', RADIO['range'], 'multiplication', hn, 'apply_to_weapon'))
         mods.append(modifier(tpl_mod, 'modifiers\\sight_radius_modifier.lua', RADIO['sight_multiplier'], 'multiplication', '', 'apply_to_entity'))
@@ -1035,8 +1044,8 @@ def radio_man():
     for name, (kind, src_hp, shot_s) in SUPPORT_GUNS.items():
         rel = rel_of(name, 'ebps')
         if not rel: log['radio_skipped'].append([name, 'ebps not in mod']); continue
-        eligible[name] = kind; gun_hps[name] = sorted({1, src_hp})
-        log['radio'].append([rel, 'gun entity', '%s: Radio Man tunes hardpoint %s (no added weapon)' % (kind, gun_hps[name])])
+        eligible[name] = kind; gun_hps[name] = [src_hp] if src_hp > 1 else [1]
+        log['radio'].append([rel, 'gun entity', '%s: Radio Man enables auto fire on hardpoint %s (the gun\'s own weapon)' % (kind, gun_hps[name])])
     # ---- squads that own those guns get the upgrade button
     for f in sorted(glob.glob(os.path.join(ATTR, 'sbps', '**', '*.rgd'), recursive=True)):
         rel = os.path.relpath(f, ATTR).replace('\\', '/'); d0, t0 = rgd.load(f)
@@ -1156,7 +1165,39 @@ def explosion_decals_off():
         df = child(dfm[2], 'deform_decal_file') if dfm else None
         if df and df[2]: log['ai'].append([rel, 'explosion_ext/terrain_hit/deformation/deform_decal_file (decals off)', df[2], '']); df[2] = ''
 
+HUMAN_MANPOWER = 2.5
+def human_manpower():
+    """Kriegspiel's base manpower income is 0.10 per second (vanilla 0.625): players ran dry in long fights. x2.5 for every faction."""
+    for f in sorted(glob.glob(os.path.join(ATTR, 'army', '*.rgd'))):
+        rel = os.path.relpath(f, ATTR).replace('\\', '/'); t = load(rel)
+        def fn(p, e):
+            if p and p[-1] == 'income_manpower_player_modifier' and e[1] == 100:
+                v = child(e[2], 'value')
+                if v and v[1] == 0:
+                    old = v[2]; v[2] = r4(old * HUMAN_MANPOWER)
+                    log['ai'].append([rel, 'start_actions/income_manpower_player_modifier/value (human manpower x%g)' % HUMAN_MANPOWER, old, v[2]])
+        walk(t, fn)
+
+HULLDOWN_TRANSPORTS = ['german/vehicles/opel_blitz_truck/opel_blitz_supply_truck_mp', 'german/vehicles/halftrack_sdkfz_251/halftrack_sdkfz_251_mp',
+    'german/vehicles/light_halftrack_250/infantry_250_halftrack_mp', 'west_german/vehicles/sws_halftrack/sws_halftrack_mp',
+    'west_german/vehicles/halftrack_sdkfz_251/halftrack_sdkfz_251_wurfrahmen_40_mp', 'west_german/vehicles/kubelwagen_type_82/kubelwagen_type_82_mp',
+    'aef/vehicles/dodge_wc51/dodge_wc51_mp', 'aef/vehicles/dodge_wc51/dodge_wc51_50cal_mp', 'aef/vehicles/m3_halftrack/m3_halftrack_mp',
+    'soviet/vehicles/zis_6_transport/zis_6_transport_mp', 'british/vehicles/universal_carrier/universal_carrier_mp']
+def transports_hull_down():
+    """Trucks and transports get the 'hull_down' unit type, the tag the Hull Down ability targets (tanks have it already)."""
+    for r in HULLDOWN_TRANSPORTS:
+        rel = 'ebps/races/%s.rgd' % r
+        if not os.path.exists(os.path.join(ATTR, rel)): log['radio_skipped'].append([rel, 'hull down: file missing']); continue
+        t = load(rel); ul = node(t, 'type_ext', 'unit_type_list')
+        if not ul: continue
+        vals = [e[2] for e in ul[2] if e[1] == 3]
+        if 'hull_down' in vals: continue
+        slot = next((e for e in ul[2] if e[1] == 3 and e[2] == '' and rgd.name(e[0]).startswith('unit_type')), None)
+        if slot is None: log['radio_skipped'].append([rel, 'hull down: no free unit_type slot']); continue
+        slot[2] = 'hull_down'; log['ai'].append([rel, 'type_ext/unit_type_list/%s (hull down transport)' % rgd.name(slot[0]), '', 'hull_down'])
+
 NO_RADIO = os.environ.get('VPLUS_NO_RADIO') == '1'
+
 def main():
     import shutil
     for f in glob.glob(os.path.join(ATTR, '**', '*.rgd'), recursive=True):
@@ -1164,7 +1205,7 @@ def main():
         except Exception: pass
     ref = json.load(open(os.path.join(REP, 'vanilla_gunfire_reference.json')))
     gunfire(ref); ranges(); infantry_same_range(); barrage_abilities(); additive_range_modifiers(); no_forced_retreat(); ai(); perf(); no_artillery_sandbags(); at_gun_sight(); no_soldier_camouflage(); remove_camo_prone(); add_bar_suppression(); cover_and_manpower_and_at_los(); pop_cap_125(); m5_halftrack_tougher(); aa_halftrack_tougher(); light_vehicles_vanilla(); defences_vanilla_territory(); expert_ai(); mg_cover_and_priority(); small_arms_cover(); mg_target_infantry_first(); gun_elevation_free(); infantry_bullet_hidden(); mg_pin_shorter(); bar_suppression_swap_ui(); bar_suppression_text_kriegspiel(); mg_squad_abilities_kriegspiel(); flak_infantry_and_camo(); light_vehicle_damage_plus_10(); soldier_hitpoints_vanilla()
-    abandoned_pass_through(); grenades_scratch_tanks(); structures_tougher(); flak_cover_and_light_vehicles(); explosion_decals_off()
+    abandoned_pass_through(); grenades_scratch_tanks(); structures_tougher(); flak_cover_and_light_vehicles(); explosion_decals_off(); human_manpower(); transports_hull_down()
     if not NO_RADIO: radio_man()
     if os.path.isdir(MOD): shutil.rmtree(MOD)
     n_mod = n_add = 0
