@@ -32,6 +32,7 @@ def factor_for(rel): return AT_GUN_RANGE_FACTOR if is_at_gun(rel) else RANGE_FAC
 
 # ------------------------------------------------------------- tunables
 RADIO = {
+    'accuracy': 1.6, 'range': 1.15,       # Radio Man: the gun's own weapons hit 60% better and reach 15% farther
     'add_observer': False,               # True = add a real officer soldier (needs a reinforce to appear); False = the upgrade is only a radio link
     'munition_cost': 60.0,
     'build_time': 20.0,
@@ -46,14 +47,14 @@ RADIO = {
     'upgrades': {
         'crew': {'name': 'vplus_radio_man_%s_mp', 'loc': (1972, 1973, 1974),
                  'screen_name': 'Radio Man',
-                 'help_text': 'A field radio links the crew to the front line. The gun fires on its own at enemies in sight, '
-                              'a short volley every few seconds, and prefers support weapons and MGs. Manual barrages still work. +20% sight.',
-                 'extra_text': 'Gun fires on its own at enemies in sight. +20% sight.'},
+                 'help_text': 'A field radio corrects the crew\'s fire. Shells land more accurately, the gun reaches 15% farther, '
+                              'and the crew sees 20% farther. Works on normal fire and barrages.',
+                 'extra_text': '+60% accuracy. +15% range. +20% sight.'},
         'vehicle': {'name': 'vplus_radio_set_mp', 'loc': (1975, 1976, 1977),
                     'screen_name': 'Radio Man',
-                    'help_text': 'The launcher fires on its own at enemies in sight, a short volley every few seconds. '
-                                 'Manual barrages still work. +20% sight.',
-                    'extra_text': 'Launcher fires on its own at enemies in sight. +20% sight.'},
+                    'help_text': 'A field radio corrects the crew\'s fire. Rockets and shells land more accurately, the launcher reaches '
+                                 '15% farther, and the crew sees 20% farther.',
+                    'extra_text': '+60% accuracy. +15% range. +20% sight.'},
     },
 }
 # volley on a target: (seconds of fire per volley, rounds per second) -> about 3 shells / 2 rockets, then reload
@@ -477,7 +478,7 @@ def cover_and_manpower_and_at_los():
         if is_at_gun(rel):
             e2 = node(t, 'weapon_bag', 'behaviour', 'artillery_force_obey_los')
             if e2 and e2[2]: log['ai'].append([rel, 'behaviour/artillery_force_obey_los', True, False]); e2[2] = False
-    MANPOWER = {'standard': 6.25, 'hard': 7.5, 'hardest': 7.5}
+    MANPOWER = {'easy': 7.5, 'standard': 10.0, 'hard': 10.0, 'hardest': 10.0}   # base 5.0: x1.5 easy, x2 standard / hard / expert (MG fights drained the AI)
     for f in sorted(glob.glob(os.path.join(ATTR, 'ai_settings', '*.rgd'))):
         rel = os.path.relpath(f, ATTR).replace('\\', '/'); t = load(rel)
         m = node(t, 'ai_settings_bag', 'skirmish_settings', 'resource', 'manpower_mult')
@@ -957,9 +958,13 @@ def radio_man():
         """squad upgrade -> every entity of the squad (the gun / the vehicle): enable hardpoint_08, +20% sight"""
         ct = copy.deepcopy(tpl_ct); child(ct[2], 0x3251a3ee)[2] = new_action_id()
         am = child(child(ct[2], 'actions')[2], 'apply_modifiers_action'); child(am[2], 0x3251a3ee)[2] = new_action_id()
-        child(am[2], 'modifiers')[2] = [
-            modifier(tpl_mod, 'modifiers\\enable_weapon_modifier.lua', 1.0, 'enable', hpname, 'apply_to_weapon'),
-            modifier(tpl_mod, 'modifiers\\sight_radius_modifier.lua', RADIO['sight_multiplier'], 'multiplication', '', 'apply_to_entity')]
+        mods = []
+        for n_ in hps:
+            hn = 'hardpoint_%02d' % n_
+            mods.append(modifier(tpl_mod, 'modifiers\\accuracy_weapon_modifier.lua', RADIO['accuracy'], 'multiplication', hn, 'apply_to_weapon'))
+            mods.append(modifier(tpl_mod, 'modifiers\\range_weapon_modifier.lua', RADIO['range'], 'multiplication', hn, 'apply_to_weapon'))
+        mods.append(modifier(tpl_mod, 'modifiers\\sight_radius_modifier.lua', RADIO['sight_multiplier'], 'multiplication', '', 'apply_to_entity'))
+        child(am[2], 'modifiers')[2] = mods
         return ct
 
     # vanilla multiplayer pattern (grenadier_squad_mp, veteran squad leader): sbps squad_action_apply_ext
@@ -972,7 +977,7 @@ def radio_man():
     tpl_sae_actions = [e for e in g_sae if rgd.name(e[0]) == 'actions'][0]
     tpl_sae_ent = [e for e in g_sae if e[0] == 0xc4ddb307][0]
 
-    def squad_effects(t, rel, kind, faction, uname):
+    def squad_effects(t, rel, kind, faction, uname, hps):
         sae = child(t, 'squad_action_apply_ext')
         if sae is None: raise SystemExit('no squad_action_apply_ext in ' + rel)
         def req(tpl, actions):
@@ -989,9 +994,13 @@ def radio_man():
             slot(tpl_sae_actions)[2].append(req(tpl_req_sq, [lo]))
         am = copy.deepcopy(tpl_apply); child(am[2], 0x3251a3ee)[2] = new_action_id()
         child(am[2], 'permanent')[2] = False; child(am[2], 'duration')[2] = 0.0
-        child(am[2], 'modifiers')[2] = [
-            modifier(tpl_mod, 'modifiers\\enable_weapon_modifier.lua', 1.0, 'enable', hpname, 'apply_to_weapon'),
-            modifier(tpl_mod, 'modifiers\\sight_radius_modifier.lua', RADIO['sight_multiplier'], 'multiplication', '', 'apply_to_entity')]
+        mods = []
+        for n_ in hps:
+            hn = 'hardpoint_%02d' % n_
+            mods.append(modifier(tpl_mod, 'modifiers\\accuracy_weapon_modifier.lua', RADIO['accuracy'], 'multiplication', hn, 'apply_to_weapon'))
+            mods.append(modifier(tpl_mod, 'modifiers\\range_weapon_modifier.lua', RADIO['range'], 'multiplication', hn, 'apply_to_weapon'))
+        mods.append(modifier(tpl_mod, 'modifiers\\sight_radius_modifier.lua', RADIO['sight_multiplier'], 'multiplication', '', 'apply_to_entity'))
+        child(am[2], 'modifiers')[2] = mods
         slot(tpl_sae_ent)[2].append(req(tpl_req_en, [am]))
 
     def make_upgrade(kind, faction=None):
@@ -1020,65 +1029,14 @@ def radio_man():
                              ', adds 1x ' + RADIO['observer'][faction] if kind == 'crew' and RADIO['add_observer'] else '')])
         return name
 
-    # ---- per gun / launcher: radio weapon (copy of the REAL weapon) on hardpoint_08, disabled until the upgrade
-    eligible = {}
+    # ---- per gun / launcher: no extra weapon and no extra hardpoint. Radio Man tunes the gun's OWN weapons (hardpoint 1 =
+    # the animated auto-fire weapon, and the barrage weapon), so the gun turns, aims and animates exactly as it does today.
+    eligible = {}; gun_hps = {}
     for name, (kind, src_hp, shot_s) in SUPPORT_GUNS.items():
         rel = rel_of(name, 'ebps')
         if not rel: log['radio_skipped'].append([name, 'ebps not in mod']); continue
-        t = load(rel)
-        hps = node(t, 'combat_ext', 'hardpoints')[2]
-        if len(hps) >= hp: log['radio_skipped'].append([name, 'already %d hardpoints' % len(hps)]); continue
-        wname = child(node(hps[src_hp - 1][2], 'weapon_table')[2][0][2], 'weapon')[2].split(':')[-1]
-        wrel = rel_of(wname, 'weapon')
-        if not wrel: log['radio_skipped'].append([name, 'weapon %s not in mod' % wname]); continue
-        wb0 = child(load(wrel), 'weapon_bag')[2]
-        if node(wb0, 'range', 'max')[2] <= 1.0: raise SystemExit('radio source weapon is a dummy: %s %s' % (name, wname))
-        radio_w = wname[:-3] + '_vplus_radio_mp' if wname.endswith('_mp') else wname + '_vplus_radio_mp'
-        wrel_new = wrel.rsplit('/', 1)[0] + '/' + radio_w + '.rgd'
-        if wrel_new not in added:
-            wd, _ = rgd.load(os.path.join(ATTR, wrel)); wt = copy.deepcopy(load(wrel))   # after range scaling
-            child(wt, 'pbgid')[2] = new_id()
-            wb = child(wt, 'weapon_bag')[2]
-            if name != 'le_ig_18_inf_support_gun_mp':            # support weapon range x0.80 again (infantry gun keeps its range)
-                for e in [node(wb, 'range', 'max')] + [node(wb, 'range', 'distance', k) for k in ('near', 'mid', 'far')]:
-                    if e and e[2] > 0: e[2] = r4(e[2] * RANGE_FACTOR)
-            pri = child(wb, 'priority')[2]
-            for k in ('threat', 'current_target', 'penetration'):
-                e = child(pri, k)
-                if e: e[2] = RADIO['priority'][k]
-            for k, v in RADIO['priority']['distance'].items():
-                e = node(pri, 'distance', k)
-                if e: e[2] = v
-            node(wb, 'behaviour', 'enable_auto_target_search')[2] = True
-            for k in ('min', 'max'): node(wb, 'reload', 'duration', k)[2] = shot_s
-            # the source weapon reloads a whole clip (15 rockets, 0.25 s apart) at once: that was the spam.
-            # One volley per reload instead, a few rounds on a target, then reload.
-            for k in ('min', 'max'): node(wb, 'reload', 'frequency', k)[2] = 1.0
-            cb = node(wb, 'burst', 'can_burst')
-            if cb: cb[2] = True
-            vol_s, vol_rate = RADIO_VOLLEY[kind]
-            for k in ('min', 'max'):
-                node(wb, 'burst', 'duration', k)[2] = vol_s
-                node(wb, 'burst', 'rate_of_fire', k)[2] = vol_rate
-            nm = child(wb, 'name')
-            if nm and nm[1] == 3: nm[2] = (nm[2] + ' (Radio Man)')[:120]
-            added[wrel_new] = (wd, wt)
-            log['radio'].append([wrel_new, 'new weapon', 'copy of %s; auto-target on; one volley per %gs reload (%gs of fire); priority threat=%g current_target=%g' % (
-                wrel, shot_s, RADIO_VOLLEY[kind][0], RADIO['priority']['threat'], RADIO['priority']['current_target'])])
-        pad_src = hps[1] if len(hps) > 1 else hps[0]
-        while len(hps) < hp - 1:
-            e = copy.deepcopy(pad_src); wt_ = node(e[2], 'weapon_table')[2]; del wt_[1:]
-            child(wt_[0][2], 'weapon')[2] = ''; child(e[2], 'receives_attack_commands')[2] = False; hps.append(e)
-        e = copy.deepcopy(hps[src_hp - 1]); wt_ = node(e[2], 'weapon_table')[2]; del wt_[1:]
-        child(wt_[0][2], 'weapon')[2] = G + radio_w
-        child(e[2], 'receives_attack_commands')[2] = False; hps.append(e)
-        aae = node(t, 'action_apply_ext', 'actions')
-        a = copy.deepcopy(tpl_apply); child(a[2], 0x3251a3ee)[2] = new_action_id()
-        child(a[2], 'permanent')[2] = True; child(a[2], 'duration')[2] = 0.0
-        child(a[2], 'modifiers')[2] = [modifier(tpl_mod, 'modifiers\\enable_weapon_modifier.lua', -1.0, 'enable', hpname, 'apply_to_weapon')]
-        aae[2].append(a)
-        eligible[name] = kind
-        log['radio'].append([rel, 'gun entity', '%s: %s = %s (off until Radio Man), copied from hardpoint_%02d %s' % (kind, hpname, radio_w, src_hp, wname)])
+        eligible[name] = kind; gun_hps[name] = sorted({1, src_hp})
+        log['radio'].append([rel, 'gun entity', '%s: Radio Man tunes hardpoint %s (no added weapon)' % (kind, gun_hps[name])])
     # ---- squads that own those guns get the upgrade button
     for f in sorted(glob.glob(os.path.join(ATTR, 'sbps', '**', '*.rgd'), recursive=True)):
         rel = os.path.relpath(f, ATTR).replace('\\', '/'); d0, t0 = rgd.load(f)
@@ -1093,7 +1051,7 @@ def radio_man():
         uname = make_upgrade(kind, faction)
         entry = [H('upgrade'), 3, G + uname]
         if not any(e[2] == entry[2] for e in ups[2]): ups[2].append(entry)
-        squad_effects(t, rel, kind, faction, uname)
+        squad_effects(t, rel, kind, faction, uname, gun_hps[guns[0]])
         log['radio'].append([rel, 'squad', 'Radio Man button (%s, %s)' % (uname, guns[0])])
 
 def no_artillery_sandbags():

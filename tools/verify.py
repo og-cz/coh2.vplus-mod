@@ -144,23 +144,14 @@ ok(all(W[p].get('/weapon_bag/projectile/projectile') == OF[p].get('/weapon_bag/p
 
 # ---------------- 3. Radio Man
 radio_w = [p for p in added if '_vplus_radio_mp' in p]
-rbad = []
-for p in radio_w:
-    src = p.replace('_vplus_radio_mp', '_mp'); a, b = NF[src], NF[p]
-    for k in set(a) | set(b):
-        if a.get(k) != b.get(k) and not k.endswith('/0x3251a3ee') and not (k in ('/pbgid', '/weapon_bag/name', '/weapon_bag/behaviour/enable_auto_target_search', '/weapon_bag/burst/can_burst')
-                                         or k.startswith(('/weapon_bag/priority/', '/weapon_bag/reload/duration/', '/weapon_bag/reload/frequency/',
-                                                          '/weapon_bag/burst/duration/', '/weapon_bag/burst/rate_of_fire/', '/weapon_bag/range/'))):
-            rbad.append((p, k))
-    if b.get('/weapon_bag/range/max', 0) <= 1.0 or not b.get('/weapon_bag/behaviour/enable_auto_target_search') or b.get('/weapon_bag/reload/duration/max', 0) < 5: rbad.append((p, 'dummy/auto/cadence'))
-ok(not rbad and len(radio_w) == 19, f'{len(radio_w)} radio weapons = copies of the REAL gun/rocket weapon (range > 1, auto-target on, one volley per 5-14 s reload) ({rbad[:3]})')
+ok(len(radio_w) == 0, f'{len(radio_w)} extra radio weapons (none: Radio Man tunes the gun\'s own animated weapons)')
 ups = [p for p in added if '/upgrade/vplus_radio_' in p]
 ok(len(ups) == 6 and all(NF[p].get('/upgrade_bag/time_cost/cost/munition') == 60.0 and NF[p].get('/upgrade_bag/local_max_limit') == 1.0 for p in ups), f'{len(ups)} Radio Man upgrades (5 factions + vehicles): 60 munitions, once per squad')
 sq = {p: NF['attrib/attrib/' + p] for p in squads}
 crew_sq = [p for p, f in sq.items() if any(str(v).endswith('add_to_squad_loadout_action.lua') for v in f.values())]
-ok(all(any(k.startswith('/squad_action_apply_ext/0xc4ddb307/') and v == 'hardpoint_08' for k, v in f.items()) and
+ok(all(any(k.startswith('/squad_action_apply_ext/0xc4ddb307/') and v in ('hardpoint_01', 'hardpoint_02', 'hardpoint_03') for k, v in f.items()) and
        any(k.endswith('/required_squad_upgrade/upgrade_name') and 'vplus_radio_' in str(v) for k, v in f.items()) for f in sq.values()),
-   f'all {len(sq)} squads apply Radio Man the multiplayer way (squad_action_apply_ext, required_squad_upgrade -> hardpoint_08 on every entity)')
+   f'all {len(sq)} squads apply Radio Man the multiplayer way (squad_action_apply_ext, required_squad_upgrade -> accuracy/range on the gun\'s own hardpoints)')
 ok(len(crew_sq) == 0, f'{len(crew_sq)} squads add an observer soldier (none: Radio Man is a radio link, no reinforce needed)')
 loc4 = []
 def lc(tab):
@@ -169,9 +160,7 @@ def lc(tab):
         elif isinstance(v_, str) and ':197' in v_ and v_.startswith('$'): loc4.append(t_)
 for p in ups: lc(T[p])
 ok(len(loc4) == 18 and set(loc4) == {4}, f'Radio Man tooltips are localized strings (type 4, like Kriegspiel) ({len(loc4)})')
-ok(not any(v == 'hardpoint_01' for p in ups for v in NF[p].values()), 'Radio Man never touches the gun\'s own weapons (hardpoint_01 untouched)')
-hp_ok = all(sum(1 for k in NF['attrib/attrib/' + g] if re.match(r'^/combat_ext/hardpoints/hardpoint(#\d+)?/parent_hardpoint$', k)) == 8 for g in gun_ebps)
-ok(hp_ok and len(gun_ebps) == 21, f'{len(gun_ebps)} support guns / rocket launchers have the radio weapon on hardpoint_08, disabled at spawn')
+ok(len(gun_ebps) == 21 and all(len([k for k in NF['attrib/attrib/' + g] if re.match(r'^/combat_ext/hardpoints/hardpoint(#\d+)?/parent_hardpoint$', k)]) == len([k for k in OF['attrib/attrib/' + g] if re.match(r'^/combat_ext/hardpoints/hardpoint(#\d+)?/parent_hardpoint$', k)]) for g in gun_ebps), 'support guns keep their original hardpoints (nothing added, nothing disabled)')
 ok(len(squads) >= 25, f'{len(squads)} squads (all 5 factions) offer the Radio Man upgrade')
 barr = [p for p in OF if '/abilities/' in p and ('barrage' in p) and OF[p] != NF[p] and any(k for k in OF[p] if OF[p][k] != NF[p][k] and k != '/ability_bag/range')]
 ok(not barr, 'barrage / counter-barrage abilities untouched except their range scaling')

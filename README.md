@@ -6,7 +6,7 @@
 
 An ambitious, large-scale overhaul for Company of Heroes 2: real bullets, deadly machine guns and an enemy that attacks.
 
-Version 1.3.0 · Skirmish and Custom Games · All 5 factions · Singleplayer and Multiplayer (tuning pack)
+Version 1.3.1 · Skirmish and Custom Games · All 5 factions · Singleplayer and Multiplayer (tuning pack)
 
 <picture>![COH2 V+ Mod](workshop/preview_banner.jpg)</picture>
 <sub>In-game screenshots coming soon.</sub>
@@ -111,31 +111,17 @@ The AI is built to **attack**, not to wait.
 - **MG accuracy falls with range**: full at close range, 85% at mid range and 60% at long range (on top of the normal MG tuning).
 - **Population cap 150** for every faction.
 - **No explosion decals** on the terrain.
-- **Radio Man adds no soldier**: it is a radio link, bought once, with nothing to reinforce.
+- **Radio Man adds no soldier and no extra weapon**: it improves the gun's own fire (+60% accuracy, +15% range, +20% sight).
+- **AI manpower x2** on Standard, Hard and Expert (x1.5 on Easy), so it can keep reinforcing through long fights.
 
 ### Radio Man support upgrade
 
 An optional **per-unit upgrade (60 munitions, 20 s)** for mortars, infantry guns, howitzers and rocket artillery in all factions.
 
-**What it means:** a field radio links the crew to the front line. The gun fires on its own at enemies in sight. No extra soldier, so there is nothing to reinforce.
-On rocket trucks and self-propelled guns the crew gets the radio set instead (no extra soldier).
+**What it means:** a field radio corrects the crew's fire. It adds no soldier, so there is nothing to reinforce.
 
-**How it plays:** the gun fires a short volley (about 3 shells, or 2 rockets) at an enemy your army can see, then reloads.
-It prefers MG teams, AT guns, mortars, vehicles and garrisons. Infantry in the open come last. Your manual barrages still work as before.
-
-| Weapon | Radio Man gives | One volley every |
-|---|---|---|
-| Light mortars (50 / 60 mm) | radio link, +20% sight | 5 s |
-| Medium mortars (81 / 82 mm, 3-inch) | radio link, +20% sight | 6 s |
-| Heavy mortars (107 / 120 mm, 4.2-inch) | radio link, +20% sight | 8 s |
-| Pack howitzer, le.IG 18 | radio link, +20% sight | 6 s |
-| le.FH 18 / ML-20 / B-4 howitzers | radio link, +20% sight | 8 / 10 / 14 s |
-| Land Mattress | radio link, +20% sight | 6 s |
-| Katyusha, Panzerwerfer, Calliope, Wurfrahmen | radio set, +20% sight | 6 s |
-| Priest, Sexton | radio set, +20% sight | 8 s |
-
-Radio Man weapons have 20% less range than the gun's normal weapon (the infantry gun keeps its range).
-
+**How it plays:** the gun keeps its normal animations and fire. With the radio it hits **60% more accurately**, reaches **15% farther**
+and the crew sees **20% farther**. It works on normal fire and on manual barrages, counter-barrages and smoke.
 
 ### Performance
 
@@ -189,7 +175,7 @@ Subscribe on the Workshop page (link coming soon). Steam downloads it automatica
 
 **Tips**
 - Keep MGs in cover with flanks covered. The AI *will* try to go around them.
-- Buy **Radio Man** on mortars, howitzers and rocket artillery to let them pick off enemy MG nests and AT guns on their own.
+- Buy **Radio Man** on mortars, howitzers and rocket artillery for more accurate, longer-reaching fire.
 - Spread your infantry out. Bullets that miss keep flying, and shrapnel kills.
 
 ---
@@ -219,9 +205,9 @@ Then run `install.bat` to copy the result into the game.
 |---|---|---|
 | `RANGE_FACTOR` | `0.70` | Global weapon range multiplier |
 | `RADIO['munition_cost']` | `60` | Radio Man price |
-| `SUPPORT_GUNS` | see file | Which units get Radio Man and the seconds per radio shot |
+| `SUPPORT_GUNS` | see file | Which units get Radio Man |
 | `RADIO['sight_multiplier']` | `1.2` | Radio Man sight bonus |
-| `RADIO['priority']` | threat 40 | How strongly Radio Man prefers big targets |
+| `RADIO['accuracy']`, `RADIO['range']` | `1.6`, `1.15` | Radio Man accuracy and range bonus |
 | `COVER_RATING`, `AI_SETTINGS` | see file | AI aggression |
 
 ---
@@ -267,14 +253,14 @@ That's intentional. Infantry fire is subtle, while machine guns use the classic 
 **Will the AI buy Radio Man?**
 No. It's a player option.
 
+**Why no thin infantry bullet trace?**
+The game only has one visible bullet model (the glowing flak-shell one), so infantry bullets are hidden instead.
+
 ---
 
 ## Known limitations
 
-- Radio Man targeting is a strong *preference*, not a hard filter. A lone squad can still be shelled if it's the
-  biggest threat in range.
-- Radio fire missions only hit what your army can see. Keep a spotter or recon unit forward.
-- Rocket trucks have no turret, so they may need to turn toward a target before a radio rocket goes off.
+- Radio Man does not fire by itself. A separate auto-fire weapon cannot be animated in a tuning pack (the gun fires sideways without turning), so the radio improves the gun's own weapons instead.
 - Machine-gun damage and hit chance are tuning values (`MG_DAMAGE_MIX`, `MG_ACCURACY` in `tools/build_vplus.py`).
 - The AI's top-level strategy script is part of the base game. The mod tunes all the data the AI uses, not the script itself.
 
@@ -284,7 +270,7 @@ See `TESTING_REPORT.md` for the full test plan.
 
 ## Changelog
 
-See [`CHANGELOG.md`](CHANGELOG.md). Current version: **1.3.0**.
+See [`CHANGELOG.md`](CHANGELOG.md). Current version: **1.3.1**.
 
 ---
 

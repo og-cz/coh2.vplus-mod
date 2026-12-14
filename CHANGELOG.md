@@ -1,3 +1,8 @@
+## 1.3.1 (2026-12-15)
+- Radio Man rebuilt. The separate auto-fire weapon on a new hardpoint fired without turning the gun or playing its animation (shots went sideways) and never stopped. It is removed, and so are the 19 extra weapons and hardpoints. The upgrade now tunes the gun's own animated weapons: accuracy x1.6, range x1.15, sight x1.2, on normal fire and barrages.
+- AI manpower: x2 on Standard, Hard and Expert (was x1.25 / x1.5), x1.5 on Easy (was x1), so the AI can reinforce through long MG fights.
+- Infantry bullet trace: unchanged. Infantry bullets stay hidden, because the game only has one visible bullet model (the flak-shell one).
+
 ## 1.3.0 (2026-12-15)
 - Abandoned vehicles and guns allow pass-through (`abandoned_allows_pass_through`), so a wreck cannot block a choke point. They stay as cover and can be repaired or recrewed.
 - Frag grenades: deflection damage 0.01 -> 0.03, so a grenade chips a tank. Smoke, blinding and AT grenades unchanged.
