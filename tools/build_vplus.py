@@ -480,7 +480,7 @@ def cover_and_manpower_and_at_los():
         if is_at_gun(rel):
             e2 = node(t, 'weapon_bag', 'behaviour', 'artillery_force_obey_los')
             if e2 and e2[2]: log['ai'].append([rel, 'behaviour/artillery_force_obey_los', True, False]); e2[2] = False
-    MANPOWER = {'easy': 7.5, 'standard': 10.0, 'hard': 10.0, 'hardest': 10.0}   # base 5.0: x1.5 easy, x2 standard / hard / expert (MG fights drained the AI)
+    MANPOWER = {'easy': 10.0, 'standard': 12.5, 'hard': 12.5, 'hardest': 12.5}   # base 5.0: x2 easy, x2.5 standard / hard / expert (MG fights drained the AI)
     for f in sorted(glob.glob(os.path.join(ATTR, 'ai_settings', '*.rgd'))):
         rel = os.path.relpath(f, ATTR).replace('\\', '/'); t = load(rel)
         m = node(t, 'ai_settings_bag', 'skirmish_settings', 'resource', 'manpower_mult')
@@ -731,6 +731,31 @@ def mg_pin_shorter():
         e = node(t, 'weapon_bag', 'suppression', 'target_pinned_multipliers', 'suppression_multiplier')
         if e and e[1] == 0 and e[2] > 0:
             nv = round(e[2] * 0.5, 4); log['ai'].append([rel, 'weapon_bag/suppression/target_pinned_multipliers/suppression_multiplier (pin shorter)', e[2], nv]); e[2] = nv
+
+
+def infantry_vanilla_trace():
+    """Infantry rifles, SMGs, pistols and AT rifles draw their trace the vanilla way: no projectile entity (hitscan, the vanilla
+    way) so the weapon's fx tracer (name, speed, visibility) is what the player sees. Damage, accuracy, range, cover,
+    suppression and every other number are untouched. Machine guns and guns keep their own."""
+    van = {}
+    for x in glob.glob(os.path.join(VANILLA_ATTR, 'weapon', '**', '*.rgd'), recursive=True):
+        _, vt = rgd.load(x)
+        tn = node(vt, 'weapon_bag', 'fx_tracer_name')
+        if tn and tn[2] and tn[2] not in van:
+            g = lambda k: (node(vt, 'weapon_bag', k) or [0, 0, None])[2]
+            van[tn[2]] = (g('fx_tracer_speed'), g('fx_always_visible'), g('fx_munition_name'))
+    for f in sorted(glob.glob(os.path.join(ATTR, 'weapon', '**', 'small_arms', '**', '*.rgd'), recursive=True)):
+        rel = os.path.relpath(f, ATTR).replace('\\', '/')
+        if 'machine_gun' in rel.lower(): continue
+        t = load(rel); wb = child(t, 'weapon_bag')
+        pr = node(wb[2], 'projectile', 'projectile') if wb else None
+        if not pr or ':bullet_' not in pr[2]: continue
+        log['ai'].append([rel, 'weapon_bag/projectile/projectile (infantry vanilla trace)', pr[2], '']); pr[2] = ''
+        tn = node(t, 'weapon_bag', 'fx_tracer_name')
+        if tn and tn[2] in van:
+            for k, v in zip(('fx_tracer_speed', 'fx_always_visible', 'fx_munition_name'), van[tn[2]]):
+                e = node(t, 'weapon_bag', k)
+                if e and v is not None and e[2] != v: log['ai'].append([rel, 'weapon_bag/%s (vanilla trace)' % k, e[2], v]); e[2] = v
 
 
 def infantry_bullet_hidden():
@@ -1204,7 +1229,7 @@ def main():
         try: _collect(rgd.load(f)[1])
         except Exception: pass
     ref = json.load(open(os.path.join(REP, 'vanilla_gunfire_reference.json')))
-    gunfire(ref); ranges(); infantry_same_range(); barrage_abilities(); additive_range_modifiers(); no_forced_retreat(); ai(); perf(); no_artillery_sandbags(); at_gun_sight(); no_soldier_camouflage(); remove_camo_prone(); add_bar_suppression(); cover_and_manpower_and_at_los(); pop_cap_125(); m5_halftrack_tougher(); aa_halftrack_tougher(); light_vehicles_vanilla(); defences_vanilla_territory(); expert_ai(); mg_cover_and_priority(); small_arms_cover(); mg_target_infantry_first(); gun_elevation_free(); infantry_bullet_hidden(); mg_pin_shorter(); bar_suppression_swap_ui(); bar_suppression_text_kriegspiel(); mg_squad_abilities_kriegspiel(); flak_infantry_and_camo(); light_vehicle_damage_plus_10(); soldier_hitpoints_vanilla()
+    gunfire(ref); ranges(); infantry_same_range(); barrage_abilities(); additive_range_modifiers(); no_forced_retreat(); ai(); perf(); no_artillery_sandbags(); at_gun_sight(); no_soldier_camouflage(); remove_camo_prone(); add_bar_suppression(); cover_and_manpower_and_at_los(); pop_cap_125(); m5_halftrack_tougher(); aa_halftrack_tougher(); light_vehicles_vanilla(); defences_vanilla_territory(); expert_ai(); mg_cover_and_priority(); small_arms_cover(); mg_target_infantry_first(); gun_elevation_free(); infantry_vanilla_trace(); mg_pin_shorter(); bar_suppression_swap_ui(); bar_suppression_text_kriegspiel(); mg_squad_abilities_kriegspiel(); flak_infantry_and_camo(); light_vehicle_damage_plus_10(); soldier_hitpoints_vanilla()
     abandoned_pass_through(); grenades_scratch_tanks(); structures_tougher(); flak_cover_and_light_vehicles(); explosion_decals_off(); human_manpower(); transports_hull_down()
     if not NO_RADIO: radio_man()
     if os.path.isdir(MOD): shutil.rmtree(MOD)

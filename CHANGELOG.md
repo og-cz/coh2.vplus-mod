@@ -1,3 +1,7 @@
+## 1.3.3
+- Infantry trace is the vanilla one again: rifles, SMGs, pistols and AT rifles drop the Kriegspiel bullet entity, so the game draws the vanilla tracer. Damage, accuracy, range, cover and suppression are unchanged.
+- AI manpower x2 on Easy and x2.5 on Standard, Hard and Expert. Your income stays x2.5.
+
 ## 1.3.2
 - Radio Man fires on its own again, with the gun's real weapon and animation (no extra weapon, so no sideways shots). Rocket vehicles fire one rocket at a time.
 - Trucks and transports (Opel Blitz, Dodge, ZiS-6, halftracks and others) can use Hull Down.
