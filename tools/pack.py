@@ -14,10 +14,11 @@ import sga7b, sga7w
 
 OLD_GUID = '3f698c4a5048428d9fdb675aa488f596'
 ID = json.load(open(os.path.join(HERE, 'vplus_identity.json')))
-NEW_GUID = ID['guid']; assert len(NEW_GUID) == len(OLD_GUID)
+VARIANT = os.environ.get('VPLUS_VARIANT', '')
+NEW_GUID = ID['infantry_guid'] if VARIANT == 'infantry' else ID['guid']; assert len(NEW_GUID) == len(OLD_GUID)
 TPL = os.path.join(ROOT, 'original_backup', 'Kriegspiel_V5_2162940169.sga')
 MOD = os.path.join(ROOT, 'modified')
-OUT = os.path.join(ROOT, 'output', 'VanillaPlus.sga')
+OUT = os.path.join(ROOT, 'output', 'VanillaPlus_Infantry.sga' if VARIANT == 'infantry' else 'VanillaPlus.sga')
 
 DESCRIPTION = (
     "COH2 V+ Mod v%s - an ambitious overhaul for bigger, more aggressive warfare.\\n\\n"
@@ -30,7 +31,26 @@ DESCRIPTION = (
     "Coming: more units, more detailed soldiers and real historical tank variants.\\n\\n"
     "Credits: RebelSoldier (original realism overhaul). Company of Heroes 2 (c) Relic Entertainment / SEGA."
 ) % ID['version']
+if VARIANT == 'infantry':
+    DESCRIPTION = (
+        "COH2 V+ Infantry Mod v%s - the V+ infantry, support-weapon and transport changes only.\\n\\n"
+        "Infantry, machine guns, mortars, infantry guns, howitzers, the Radio Man and every transport (trucks, halftracks, jeeps, carriers) "
+        "come from V+. Tanks, armoured cars, tank destroyers, self-propelled guns and aircraft stay exactly as in vanilla.\\n\\n"
+        "Credits: RebelSoldier (original realism overhaul). Company of Heroes 2 (c) Relic Entertainment / SEGA."
+    ) % ID['version']
 
+import re
+# Infantry variant: infantry, support weapons and transports only. Every combat vehicle (tanks, armoured cars, tank
+# destroyers, SPGs, AA, aircraft) and its gun is left out of the archive, so the game uses the vanilla version.
+KEEP_VEHICLES = ('opel_blitz_truck', 'opel_blitz_supply_squad', 'opel_blitz_squad', 'halftrack_sdkfz_251', 'halftrack_squad', 'halftrack_squads',
+    'light_halftrack_250', 'sws_halftrack', 'sws_halftrack_squad', 'kubelwagen_type_82', 'kubelwagen_squad', 'dodge_wc51', 'dodge_wc51_squad',
+    'm3_halftrack', 'm3_halftrack_squad', 'zis_6_transport', 'zis_6_transport_truck', 'universal_carrier', 'universal_carrier_squad_mp')
+VEH = re.compile(r'^attrib/attrib/(?:ebps|sbps)/races/[^/]+/vehicles/([^/]+)/')
+def drop_path(path):
+    if VARIANT != 'infantry': return False
+    m = VEH.match(path)
+    if m: return m.group(1) not in KEEP_VEHICLES
+    return '/tank_gun/' in path and path.startswith('attrib/attrib/weapon/')
 def guid_swap(b):
     return (b.replace(OLD_GUID.encode(), NEW_GUID.encode())
              .replace(OLD_GUID.encode('utf-16-le'), NEW_GUID.encode('utf-16-le')))
@@ -41,12 +61,16 @@ def fix_rgd_crc(b):
     return b
 def info_file(b):
     t = b.decode('latin1')
-    s = t.index('name = "') + 8; e = t.index('"', s); t = t[:s] + ID['name'] + t[e:]
+    s = t.index('name = "') + 8; e = t.index('"', s); t = t[:s] + (ID['infantry_name'] if VARIANT == 'infantry' else ID['name']) + t[e:]
     s = t.index('description = "') + 15; e = t.index('"\r\ndependencies'); t = t[:s] + DESCRIPTION + t[e:]
     return t.encode('latin1')
 
 A = sga7w.read(TPL); tpl_paths = set(A['paths'])
+VAN = '/home/claude/vanilla/out/attribdata/attrib/'
 def replace(path, i):
+    if drop_path(path):   # vanilla copy, not removal: the pack's own buildings still point at these blueprints by name
+        vf = VAN + path[len('attrib/attrib/'):]
+        return open(vf, 'rb').read() if os.path.exists(vf) else None
     local = os.path.join(MOD, *path.split('/'))
     data = open(local, 'rb').read() if os.path.exists(local) else sga7w.content(A, i)
     new = guid_swap(data)
@@ -57,6 +81,7 @@ additions = {}
 for r, ds, fs in os.walk(MOD):
     for f in fs:
         p = os.path.relpath(os.path.join(r, f), MOD).replace('\\', '/')
+        if drop_path(p): continue
         if p not in tpl_paths: additions[p] = fix_rgd_crc(guid_swap(open(os.path.join(r, f), 'rb').read()))
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 sga7b.build(TPL, OUT, replace=replace, additions=additions, name_map=guid_swap, archive_name=NEW_GUID)

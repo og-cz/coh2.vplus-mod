@@ -1,3 +1,7 @@
+## 1.3.12
+- Two builds from the same source: **COH2 V+ Mod** (everything) and **COH2 V+ Infantry Mod** (`VanillaPlus_Infantry.sga`). The infantry build keeps all V+ infantry, machine gun, support weapon, Radio Man and transport changes. Every combat vehicle (tanks, armoured cars, tank destroyers, self-propelled guns, AA, aircraft) and its gun is vanilla. Transports (trucks, halftracks, jeeps, carriers) keep V+ and the Hull Down button.
+- Build the infantry one with `VPLUS_VARIANT=infantry python tools/pack.py`.
+
 ## 1.3.11
 - Infantry support gun and field guns shoot with the vanilla animation: the direct-fire shells (IG 18 HE and HEAT) now take aim, tracking, setup and pacing from the vanilla IG 18 weapon, and every shot leaves the barrel at the vanilla muzzle position (V+ had it 0.25 to the side and lower, so shells came out of the wrong spot). Range, shell physics, damage and impact stay V+.
 - Mortar, howitzer and infantry-gun shells are no longer drawn in flight (no shell trace). Explosions, impacts, smoke and damage are unchanged. Rockets keep theirs.
