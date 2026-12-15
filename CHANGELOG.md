@@ -1,3 +1,6 @@
+## 1.3.13
+- Transports get the supply-truck **Lockdown** button instead of Hull Down. It is the vanilla supply truck toggle: the vehicle stops and sandbags in, the sector turns yellow, and the player gains fuel or munitions income from the resource point beside it. It no longer needs a commander. Added to every transport (Opel Blitz, halftracks, Kubelwagen, Dodge, M3, Universal Carrier, ZIS-6); each one also gets the supply extension the ability switches on. The Hull Down button on transports is gone.
+
 ## 1.3.12
 - Two builds from the same source: **COH2 V+ Mod** (everything) and **COH2 V+ Infantry Mod** (`VanillaPlus_Infantry.sga`). The infantry build keeps all V+ infantry, machine gun, support weapon, Radio Man and transport changes. Every combat vehicle (tanks, armoured cars, tank destroyers, self-propelled guns, AA, aircraft) and its gun is vanilla. Transports (trucks, halftracks, jeeps, carriers) keep V+ and the Hull Down button.
 - Build the infantry one with `VPLUS_VARIANT=infantry python tools/pack.py`.

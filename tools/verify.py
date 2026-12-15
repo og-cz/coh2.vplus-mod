@@ -121,7 +121,7 @@ for p, a in OF.items():
             proj_mg_changed.append(p); continue
         if not any(x.match(k) for x in ALLOWED): unexpected[k] += 1
     extra = set(b) - set(a)
-    if extra and all(k.startswith('/ability_ext/abilities/ability') for k in extra) and len(extra) == 1 and '/vehicles/' in rel: extra = set()   # Hull Down button on a transport (1.3.10)
+    if extra and all(k.startswith('/ability_ext/abilities/ability') or k == '/supply_ext/$REF' or k.startswith('/supply_ext/') for k in extra) and '/vehicles/' in rel: extra = set()   # Lockdown button + supply_ext on a transport (1.3.13)
     if extra and not structural and not (rel.lower().find('flak') >= 0 and all(k.startswith('/weapon_bag/0x919f2f95/') for k in extra)): unexpected['<new keys in> ' + rel] += 1
     if extra and rel in gun_ebps and not all(k.startswith(('/combat_ext/hardpoints/hardpoint#', '/action_apply_ext/actions/apply_modifiers_action')) for k in extra):
         unexpected['<unexpected new keys in gun> ' + rel] += 1
