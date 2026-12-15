@@ -81,6 +81,9 @@ for i, p in enumerate(O['paths']):
         c = norm(sga7w.content(O, i)); sz = struct.unpack_from('<I', c, 68)[0]
         OF[p.replace(OLD, NEW)] = flat_idx(rgd.parse_table(c[72:72 + sz], 0))
 NF = {p: flat_idx(t) for p, t in T.items()}
+import csv as _csv
+FEEL_FILES = {'attrib/attrib/' + r[0] for r in _csv.reader(open(os.path.join(ROOT, 'reports', 'radio_changes.csv'))) if r[1] == 'vanilla feel'}
+FEEL_KEY = re.compile(r'^/weapon_bag/(aim|tracking|behaviour|priority|moving|setup|fire|cooldown|reload)/|^/weapon_bag/flinch_radius$')
 ALLOWED = [re.compile(x) for x in [
     r'^/weapon_bag/fx_tracer_speed$', r'^/weapon_bag/fx_munition_name$', r'^/weapon_bag/fx_tracer_name$', r'^/weapon_bag/fx_action_target_name$', r'^/weapon_bag/fx_always_visible$', r'^/weapon_bag/suppression/(amount|nearby_suppression_radius|nearby_suppression_multiplier|target_suppressed_multipliers/(suppression|accuracy)_multiplier|target_pinned_multipliers/(suppression|accuracy)_multiplier)$',
     r'^/type_ext/unit_type_list/unit_type\d+$', r'^/0xaa8be387/start_actions/apply_modifiers_action/modifiers/income_manpower_player_modifier/value$', r'^/weapon_bag/priority/distance/(near|mid|far)$', r'^/ability_bag/action_list/start_self_actions/apply_modifiers_action/modifiers/(accuracy_weapon_modifier|weapon_burst_length_modifier|cooldown_weapon_modifier|weapon_scatter)/value$', r'^/ability_bag/ui_info/(icon_name|icon_alternate_name|screen_name|screen_name_alternate|help_text|help_text_alternate)$', r'^/weapon_bag/scatter/angle_scatter$', r'^/weapon_bag/projectile/projectile$',
@@ -112,6 +115,7 @@ for p, a in OF.items():
             unexpected['<removed key> ' + k] += 1; continue
         if a[k] == b[k]: continue
         if p in mg_files and (MG_HIT.match(k) or MG_RHYTHM.match(k)): continue
+        if p in FEEL_FILES and FEEL_KEY.match(k): continue   # support weapons: vanilla aim / tracking / pacing (1.3.8)
         if k == '/weapon_bag/projectile/projectile':
             proj_mg_changed.append(p); continue
         if not any(x.match(k) for x in ALLOWED): unexpected[k] += 1
@@ -137,7 +141,7 @@ tbad = [p for p in mg if 'heavy_vehicle' in tt(W[p]) and 'vehicle' in tt(W[p]) a
 ok(not tbad, f'MG: tanks (heavy_vehicle) matched before generic vehicle, so MGs do not kill tanks ({tbad[:2]})')
 STATS = re.compile(r'^/weapon_bag/(damage|accuracy|penetration|burst|cooldown|reload|aim|suppression|scatter|area_effect|moving|suppressed|deflection|critical|cover_table)/')
 other = [p for p in W if p not in mg]
-diff_stats = [(p, k) for p in other for k in W[p] if STATS.match(k) and W[p][k] != OF[p].get(k) and not k.startswith('/weapon_bag/cover_table/tp_light/') and not k.startswith('/weapon_bag/suppression/') and not (k.startswith('/weapon_bag/cover_table/') and k.endswith('/suppression_multiplier')) and not (k.startswith('/weapon_bag/cover_table/') and k.endswith('/damage_multiplier') and '/small_arms/' in p)]
+diff_stats = [(p, k) for p in other for k in W[p] if not (p in FEEL_FILES and FEEL_KEY.match(k)) and STATS.match(k) and W[p][k] != OF[p].get(k) and not k.startswith('/weapon_bag/cover_table/tp_light/') and not k.startswith('/weapon_bag/suppression/') and not (k.startswith('/weapon_bag/cover_table/') and k.endswith('/suppression_multiplier')) and not (k.startswith('/weapon_bag/cover_table/') and k.endswith('/damage_multiplier') and '/small_arms/' in p)]
 diff_stats = [(p, k) for p, k in diff_stats if not (k == '/weapon_bag/deflection/deflection_damage_multiplier' and '/grenade/' in p) and not ('/tank_gun/' in p and (k.startswith('/weapon_bag/cover_table/') and k.endswith('/damage_multiplier') or '/0x919f2f95/' in k and k.endswith('/damage_multiplier')))]
 ok(not diff_stats, f'DAMAGE MODEL: all {len(other)} other Kriegspiel weapons (rifles, SMGs, AT, guns, artillery) identical ({len(diff_stats)} diffs)')
 ok(all(W[p].get('/weapon_bag/projectile/projectile') == OF[p].get('/weapon_bag/projectile/projectile') for p in other),

@@ -32,7 +32,7 @@ def factor_for(rel): return AT_GUN_RANGE_FACTOR if is_at_gun(rel) else RANGE_FAC
 
 # ------------------------------------------------------------- tunables
 RADIO = {
-    'rocket_cooldown': 3.0,
+    'rocket_cooldown': 3.0, 'salvo_pause': 14.0,
     'accuracy': 1.6, 'range': 1.15,       # Radio Man: the gun's own weapons hit 60% better and reach 15% farther
     'add_observer': False,               # True = add a real officer soldier (needs a reinforce to appear); False = the upgrade is only a radio link
     'munition_cost': 60.0,
@@ -1047,6 +1047,33 @@ def modifier(tpl_mod_entry, ref, value, usage, target, application):
 
 def _tpl(name): return rgd.load(os.path.join(HERE, 'templates', name))
 
+# ---- vanilla "feel" for support weapons: how the gun aims, turns, elevates, waits and picks its target comes from the vanilla
+# weapon of the same name; range, scatter, projectile (bullet trace), damage, penetration and area effect stay Kriegspiel's.
+FEEL_GROUPS = ('aim', 'tracking', 'behaviour', 'priority', 'moving', 'setup', 'fire')
+FEEL_TIMING = ('cooldown', 'reload')           # not for rocket racks: their salvo spacing is Kriegspiel's
+def _copy_leaves(vt, kt):
+    kmap = {}
+    for e in kt: kmap.setdefault(e[0], e)
+    n = 0
+    for e in vt:
+        k = kmap.get(e[0])
+        if k is None or k[1] != e[1]: continue
+        if e[1] in (100, 101): n += _copy_leaves(e[2], k[2])
+        elif e[1] in (0, 1, 2, 3) and k[2] != e[2]: k[2] = e[2]; n += 1
+    return n
+def vanilla_feel(wt, wname, rocket):
+    hits = glob.glob(os.path.join(VANILLA_ATTR, 'weapon', '**', wname + '.rgd'), recursive=True)
+    if not hits: return 0
+    vb = node(rgd.load(hits[0])[1], 'weapon_bag'); kb = node(wt, 'weapon_bag')
+    if not vb or not kb: return 0
+    n = 0
+    for g in FEEL_GROUPS + (() if rocket else FEEL_TIMING):
+        a = child(vb[2], g); b = child(kb[2], g)
+        if a and b and a[1] == 100 and b[1] == 100: n += _copy_leaves(a[2], b[2])
+    a = child(vb[2], 'flinch_radius'); b = child(kb[2], 'flinch_radius')
+    if a and b and a[2] != b[2]: b[2] = a[2]; n += 1
+    return n
+
 def radio_man():
     hp = RADIO['radio_hardpoint']; hpname = 'hardpoint_%02d' % hp
     tpl_d, tpl_t = _tpl('aef_tank_commander_mp.rgd')                     # vanilla upgrade (structure)
@@ -1158,7 +1185,10 @@ def radio_man():
                 if not refs: continue
                 wrel = rel_of(refs[0].split(':')[-1], 'weapon')
                 if not wrel: continue
-                wt_ = load(wrel); mx = node(wt_, 'weapon_bag', 'range', 'max'); mn = node(wt_, 'weapon_bag', 'range', 'min'); au = node(wt_, 'weapon_bag', 'behaviour', 'enable_auto_target_search')
+                wt_ = load(wrel)
+                nfeel = 0 if ('/small_arms/' in wrel or '/tank_gun/' in wrel) else vanilla_feel(wt_, refs[0].split(':')[-1], kind != 'crew')
+                if nfeel: log['radio'].append([wrel, 'vanilla feel', '%d aim / tracking / pacing values from vanilla %s (range, scatter, projectile, damage stay Kriegspiel)' % (nfeel, refs[0].split(':')[-1])])
+                mx = node(wt_, 'weapon_bag', 'range', 'max'); mn = node(wt_, 'weapon_bag', 'range', 'min'); au = node(wt_, 'weapon_bag', 'behaviour', 'enable_auto_target_search')
                 rec = (mx[2] if mx else 0.0, bool(au[2]) if au else False, mn[2] if mn else 0.0, refs[0].split(':')[-1], wrel, we)
                 if best is None or rec[0] > best[0]: best = rec
             infos.append(best or (0.0, False, 0.0, '', None, None))
@@ -1166,7 +1196,7 @@ def radio_man():
         for n_, (mx_, au_, mn_, wn_, wrel_, we_) in enumerate(infos, 1):
             if mx_ <= 1.0 or picked: continue                       # dummy weapon
             # the barrage weapon: not auto, has a minimum range, not a smoke / flare / special shell
-            if au_ or mn_ <= 1.0 or any(w in wn_ for w in ('flare', 'smoke', 'phosph', 'victor', 'precis', 'airburst', 'disabled', 'nofire', 'commander', 'heat', 'delay')): continue
+            if au_ or mn_ <= 1.0 or any(w in wn_ for w in ('flare', 'smoke', 'phosph', 'victor', 'precis', 'airburst', 'disabled', 'nofire', 'commander', 'heat', 'delay', 'dummy')): continue
             picked = True
             if n_ == 1 and kind == 'crew':
                 log['radio_skipped'].append([rel, 'barrage weapon on hardpoint 1 (crew soldiers share it): auto fire not added']); continue
@@ -1183,15 +1213,12 @@ def radio_man():
                 for k_ in ('near', 'mid', 'far'):
                     e_ = node(nt, 'weapon_bag', 'range', 'distance', k_)
                     if e_ and e_[1] == 0 and e_[2] > 0: e_[2] = r4(e_[2] * RADIO['range'])
-                for k_ in ('min', 'max'):
-                    if kind == 'crew':      # steady fire support, not a barrage dump: at least shot_s seconds between rounds
+                if kind != 'crew':      # rocket racks: a salvo, then a pause (instead of firing again straight away)
+                    for k_ in ('min', 'max'):
                         e_ = node(nt, 'weapon_bag', 'reload', 'duration', k_)
-                        if e_ and e_[2] < shot_s: e_[2] = float(shot_s)
-                    else:                   # rocket racks: slower gap between rockets
-                        e_ = node(nt, 'weapon_bag', 'cooldown', 'duration', k_)
-                        if e_: e_[2] = r4(max(e_[2], 0.25) * RADIO['rocket_cooldown'])
+                        if e_ and e_[2] < RADIO['salvo_pause']: e_[2] = float(RADIO['salvo_pause'])
                 added[newrel] = (d0, nt)
-                log['radio'].append([newrel, 'new weapon', 'auto copy of %s: enable_auto_target_search, accuracy x%g, range x%g, steady cadence' % (wn_, RADIO['accuracy'], RADIO['range'])])
+                log['radio'].append([newrel, 'new weapon', 'auto copy of %s: enable_auto_target_search, accuracy x%g, range x%g, vanilla pacing' % (wn_, RADIO['accuracy'], RADIO['range'])])
             plan = {'hp': n_, 'ref': G + newname, 'entry': we_}
         if plan is None: log['radio_skipped'].append([rel, 'no barrage weapon found']); eligible.pop(name, None); continue
         gun_hps[name] = plan
