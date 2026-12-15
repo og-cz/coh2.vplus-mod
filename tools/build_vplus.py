@@ -1164,7 +1164,7 @@ def radio_man():
             # the barrage weapon (longest reach, not auto, has a minimum range): it starts firing by itself with the radio
             is_bar = (not au_ and not picked and mx_ > 1.0 and mn_ > 1.0 and not any(w in wn_ for w in ('flare', 'smoke', 'phosph', 'victor', 'precis', 'airburst', 'disabled', 'nofire', 'commander', 'heat', 'delay'))); picked = picked or is_bar
             # a crew's own auto weapon (hardpoint 1) reaches as far as the barrage weapon: it only shot at close range before
-            rf = (far / mx_) if (kind == 'crew' and au_ and n_ == 1 and mx_ < far) else 1.0
+            rf = 1.0   # the crew's own auto weapon is a flat direct-fire gun: stretching it to barrage range made it shoot flat instead of lobbing
             if is_bar or rf > 1.001: lst.append((n_, is_bar, rf))
         if not lst: lst = [(src_hp, True, 1.0)]
         gun_hps[name] = lst
@@ -1211,7 +1211,6 @@ def locale():
     lines = txt.rstrip('\r\n').split('\r\n')
     have = {l.split('\t', 1)[0] for l in lines}
     # suppression toggle: the second button state ("Cease Suppressing Fire") is renamed Targeted Fire
-    lines = [('1329\tTargeted Fire' if l.split('\t', 1)[0] == '1329' else l) for l in lines]
     for U in RADIO['upgrades'].values():
         for k, i in zip(('screen_name', 'help_text', 'extra_text'), U['loc']):
             if str(i) in have: raise SystemExit('locale id %d already used' % i)
@@ -1329,7 +1328,7 @@ def main():
         try: _collect(rgd.load(f)[1])
         except Exception: pass
     ref = json.load(open(os.path.join(REP, 'vanilla_gunfire_reference.json')))
-    gunfire(ref); ranges(); infantry_same_range(); barrage_abilities(); additive_range_modifiers(); no_forced_retreat(); ai(); perf(); no_artillery_sandbags(); at_gun_sight(); no_soldier_camouflage(); remove_camo_prone(); add_bar_suppression(); cover_and_manpower_and_at_los(); pop_cap_125(); m5_halftrack_tougher(); aa_halftrack_tougher(); light_vehicles_vanilla(); defences_vanilla_territory(); expert_ai(); mg_cover_and_priority(); small_arms_cover(); mg_target_infantry_first(); gun_elevation_free(); infantry_no_trace(); mg_pin_shorter(); bar_suppression_swap_ui(); bar_suppression_text_kriegspiel(); mg_suppression_is_default(); mg_squad_abilities_kriegspiel(); flak_infantry_and_camo(); light_vehicle_damage_plus_10(); soldier_hitpoints_vanilla()
+    gunfire(ref); ranges(); infantry_same_range(); barrage_abilities(); additive_range_modifiers(); no_forced_retreat(); ai(); perf(); no_artillery_sandbags(); at_gun_sight(); no_soldier_camouflage(); remove_camo_prone(); add_bar_suppression(); cover_and_manpower_and_at_los(); pop_cap_125(); m5_halftrack_tougher(); aa_halftrack_tougher(); light_vehicles_vanilla(); defences_vanilla_territory(); expert_ai(); mg_cover_and_priority(); small_arms_cover(); mg_target_infantry_first(); gun_elevation_free(); infantry_no_trace(); mg_pin_shorter(); bar_suppression_swap_ui(); bar_suppression_text_kriegspiel(); mg_squad_abilities_kriegspiel(); flak_infantry_and_camo(); light_vehicle_damage_plus_10(); soldier_hitpoints_vanilla()
     grenades_scratch_tanks(); structures_tougher(); flak_cover_and_light_vehicles(); explosion_decals_off(); human_manpower(); transports_hull_down()
     if not NO_RADIO: radio_man()
     if os.path.isdir(MOD): shutil.rmtree(MOD)

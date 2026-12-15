@@ -1,3 +1,7 @@
+## 1.3.6
+- MG suppression toggle back to Kriegspiel's own: default button "Suppressing Fire", active button "Cease Suppressing Fire", normal fire by default (1.3.4 / 1.3.5 changes undone).
+- Radio Man: the crew's own direct-fire auto weapon keeps its normal range (stretching it made it fire flat shells at long range instead of lobbing). The barrage weapon still auto-fires.
+
 ## 1.3.5
 - Machine guns start in Suppressing Fire. The toggle now switches to Targeted Fire (accurate, shorter bursts). The heavy MG weapons carry the suppressing values themselves and the ability applies the reverse; button names, help text and icons follow.
 - Radio Man: weapon references written without a guid prefix are now read too (MG34 and a few guns were skipped).
