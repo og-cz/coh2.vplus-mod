@@ -714,6 +714,24 @@ def infantry_no_tracer():
             log['ai'].append([rel, 'weapon_bag/fx_tracer_name (infantry: no trace)', tn[2], '']); tn[2] = ''
 
 
+def artillery_shell_no_trace():
+    """Mortar, howitzer and infantry-gun shells (shell_* projectile entities): the flying shell and its trace are not drawn.
+    Explosion, impact, smoke, damage and flight time are untouched. Rockets keep theirs."""
+    seen = set()
+    for f in sorted(glob.glob(os.path.join(ATTR, 'weapon', '**', 'explosive_weapons', '**', '*.rgd'), recursive=True)):
+        wrel = os.path.relpath(f, ATTR).replace('\\', '/')
+        _, wt = rgd.load(f); pr = node(wt, 'weapon_bag', 'projectile', 'projectile')
+        if not pr or ':shell_' not in pr[2]: continue
+        name = pr[2].split(':', 1)[1]
+        if name in seen: continue
+        seen.add(name)
+        prel = 'ebps/projectile/%s.rgd' % name
+        if not os.path.exists(os.path.join(ATTR, prel)): continue
+        pt = load(prel); vis = node(pt, 'entity_blueprint_ext', 'is_visible_in_game')
+        if vis and vis[2]:
+            log['ai'].append([prel, 'entity_blueprint_ext/is_visible_in_game (artillery shell: no trace)', True, False]); vis[2] = False
+
+
 def bar_suppression_icon_vanilla():
     """Cease / suppressing fire button: the vanilla suppressing-fire icon (Kriegspiel used the phosphorus-rounds icon)."""
     rel = 'abilities/aef/timed_ability/bar_suppression_ability.rgd'; t = load(rel)
@@ -1062,7 +1080,10 @@ def _copy_leaves(vt, kt):
         elif e[1] in (0, 1, 2, 3) and k[2] != e[2]: k[2] = e[2]; n += 1
     return n
 def vanilla_feel(wt, wname, rocket):
-    hits = glob.glob(os.path.join(VANILLA_ATTR, 'weapon', '**', wname + '.rgd'), recursive=True)
+    hits = []
+    for cand in (wname, wname.replace('_he_direct', ''), wname.replace('_heat_direct', ''), wname.replace('creeping_barrage', 'barrage')):
+        hits = glob.glob(os.path.join(VANILLA_ATTR, 'weapon', '**', cand + '.rgd'), recursive=True)
+        if hits: break
     if not hits: return 0
     vb = node(rgd.load(hits[0])[1], 'weapon_bag'); kb = node(wt, 'weapon_bag')
     if not vb or not kb: return 0
@@ -1178,6 +1199,22 @@ def radio_man():
         eligible[name] = kind
         # walk the gun's hardpoints in order: [(weapon max range, weapon is auto, weapon min range)]
         gt = load(rel); hl = node(gt, 'combat_ext', 'hardpoints'); infos = []
+        vp_ = os.path.join(VANILLA_ATTR, rel)
+        if kind == 'crew' and hl and os.path.exists(vp_):      # muzzle position of every shot: vanilla (V+ had it 0.25 to the side and lower)
+            vh_ = node(rgd.load(vp_)[1], 'combat_ext', 'hardpoints')
+            for i_, hpe in enumerate(hl[2]):
+                if not vh_ or not vh_[2]: break
+                vhp = vh_[2][min(i_, len(vh_[2]) - 1)]; vwt_ = child(vhp[2], 'weapon_table'); wt0 = child(hpe[2], 'weapon_table')
+                vfirst = next((e for e in (vwt_[2] if vwt_ else []) if e[1] in (100, 101) and child(e[2], 'origin')), None)
+                if not vfirst or not wt0: continue
+                for we_ in wt0[2]:
+                    o_ = child(we_[2], 'origin') if we_[1] in (100, 101) else None
+                    vo_ = child(vfirst[2], 'origin')
+                    if not o_: continue
+                    for ax in ('x', 'y', 'z'):
+                        a_, b_ = child(o_[2], ax), child(vo_[2], ax)
+                        if a_ and b_ and a_[2] != b_[2]:
+                            log['radio'].append([rel, 'hardpoint %d weapon origin/%s' % (i_ + 1, ax), a_[2], b_[2]]); a_[2] = b_[2]
         for hpe in (hl[2] if hl else []):
             wt = child(hpe[2], 'weapon_table'); best = None
             for we in (wt[2] if wt else []):
@@ -1428,7 +1465,7 @@ def main():
         try: _collect(rgd.load(f)[1])
         except Exception: pass
     ref = json.load(open(os.path.join(REP, 'vanilla_gunfire_reference.json')))
-    gunfire(ref); ranges(); infantry_same_range(); barrage_abilities(); additive_range_modifiers(); no_forced_retreat(); ai(); perf(); no_artillery_sandbags(); at_gun_sight(); no_soldier_camouflage(); remove_camo_prone(); add_bar_suppression(); cover_and_manpower_and_at_los(); pop_cap_125(); m5_halftrack_tougher(); aa_halftrack_tougher(); light_vehicles_vanilla(); defences_vanilla_territory(); expert_ai(); mg_cover_and_priority(); small_arms_cover(); mg_target_infantry_first(); gun_elevation_free(); infantry_no_trace(); mg_pin_shorter(); bar_suppression_swap_ui(); bar_suppression_text_kriegspiel(); mg_squad_abilities_kriegspiel(); flak_infantry_and_camo(); light_vehicle_damage_plus_10()
+    gunfire(ref); ranges(); infantry_same_range(); barrage_abilities(); additive_range_modifiers(); no_forced_retreat(); ai(); perf(); no_artillery_sandbags(); at_gun_sight(); no_soldier_camouflage(); remove_camo_prone(); add_bar_suppression(); cover_and_manpower_and_at_los(); pop_cap_125(); m5_halftrack_tougher(); aa_halftrack_tougher(); light_vehicles_vanilla(); defences_vanilla_territory(); expert_ai(); mg_cover_and_priority(); small_arms_cover(); mg_target_infantry_first(); gun_elevation_free(); infantry_no_trace(); artillery_shell_no_trace(); mg_pin_shorter(); bar_suppression_swap_ui(); bar_suppression_text_kriegspiel(); mg_squad_abilities_kriegspiel(); flak_infantry_and_camo(); light_vehicle_damage_plus_10()
     grenades_scratch_tanks(); structures_tougher(); flak_cover_and_light_vehicles(); explosion_decals_off(); human_manpower(); transports_hull_down(); transports_hull_down_button()
     if not NO_RADIO: radio_man()
     if os.path.isdir(MOD): shutil.rmtree(MOD)

@@ -1,3 +1,7 @@
+## 1.3.11
+- Infantry support gun and field guns shoot with the vanilla animation: the direct-fire shells (IG 18 HE and HEAT) now take aim, tracking, setup and pacing from the vanilla IG 18 weapon, and every shot leaves the barrel at the vanilla muzzle position (V+ had it 0.25 to the side and lower, so shells came out of the wrong spot). Range, shell physics, damage and impact stay V+.
+- Mortar, howitzer and infantry-gun shells are no longer drawn in flight (no shell trace). Explosions, impacts, smoke and damage are unchanged. Rockets keep theirs.
+
 ## 1.3.10
 - Radio Man auto fire is slow and steady: guns and mortars fire one round every 12 s (the vanilla range multipliers that made them fire every 2-3 s up close are neutralised), rocket vehicles fire a salvo of 4 rockets 2.5 s apart, then pause 40 s. Manual barrages are untouched until the radio upgrade is bought; after it the barrage weapon itself uses this pace.
 - Hull Down button on every transport (Opel Blitz, Sd.Kfz 251, 250, SWS, Kubelwagen, Dodge, M3, ZiS-6, Universal Carrier, Wurfrahmen halftrack), all factions, no commander and no command points: new toggle `vplus_hulldown_transport_mp`, a copy of the German tank toggle (stops the vehicle, -25% damage received, +25% range after 10 s). Tanks keep the original.

@@ -3753,6 +3753,46 @@ weapon/west_german/small_arms/machine_gun/light_machine_gun/sdkfz_234_mg42_mp.rg
 weapon/west_german/small_arms/machine_gun/light_machine_gun/sdkfz_250_mg34_mp.rgd,weapon_bag/fx_tracer_name (infantry: no trace),pintle_mg42_tracer,
 weapon/west_german/small_arms/machine_gun/light_machine_gun/sdkfz_251_mg42_mp.rgd,weapon_bag/fx_tracer_name (infantry: no trace),pintle_mg42_tracer,
 weapon/west_german/small_arms/machine_gun/light_machine_gun/sdkfz_251_mg42_rear_mp.rgd,weapon_bag/fx_tracer_name (infantry: no trace),pintle_rear_mg42_tracer,
+ebps/projectile/shell_howitzer_105mm_airburst_mp.rgd,entity_blueprint_ext/is_visible_in_game (artillery shell: no trace),True,False
+ebps/projectile/shell_howitzer_105mm_mp.rgd,entity_blueprint_ext/is_visible_in_game (artillery shell: no trace),True,False
+ebps/projectile/shell_offmap_105mm_he_mp.rgd,entity_blueprint_ext/is_visible_in_game (artillery shell: no trace),True,False
+ebps/projectile/shell_offmap_155mm_he_mp.rgd,entity_blueprint_ext/is_visible_in_game (artillery shell: no trace),True,False
+ebps/projectile/shell_offmap_240mm_he_mp.rgd,entity_blueprint_ext/is_visible_in_game (artillery shell: no trace),True,False
+ebps/projectile/shell_howitzer_75mm_mp.rgd,entity_blueprint_ext/is_visible_in_game (artillery shell: no trace),True,False
+ebps/projectile/shell_howitzer_75mm_direct_mp.rgd,entity_blueprint_ext/is_visible_in_game (artillery shell: no trace),True,False
+ebps/projectile/shell_howitzer_75mm_heat_direct_mp.rgd,entity_blueprint_ext/is_visible_in_game (artillery shell: no trace),True,False
+ebps/projectile/shell_howitzer_75mm_heat_mp.rgd,entity_blueprint_ext/is_visible_in_game (artillery shell: no trace),True,False
+ebps/projectile/shell_howitzer_75mm_wp_mp.rgd,entity_blueprint_ext/is_visible_in_game (artillery shell: no trace),True,False
+ebps/projectile/shell_mortar_81mm_mp.rgd,entity_blueprint_ext/is_visible_in_game (artillery shell: no trace),True,False
+ebps/projectile/shell_mortar_81mm_smoke_mp.rgd,entity_blueprint_ext/is_visible_in_game (artillery shell: no trace),True,False
+ebps/projectile/shell_mortar_81mm_wp_mp.rgd,entity_blueprint_ext/is_visible_in_game (artillery shell: no trace),True,False
+ebps/projectile/shell_mortar_107mm_mp.rgd,entity_blueprint_ext/is_visible_in_game (artillery shell: no trace),True,False
+ebps/projectile/shell_mortar_107mm_smoke_mp.rgd,entity_blueprint_ext/is_visible_in_game (artillery shell: no trace),True,False
+ebps/projectile/shell_mortar_60mm_mp.rgd,entity_blueprint_ext/is_visible_in_game (artillery shell: no trace),True,False
+ebps/projectile/shell_mortar_60mm_smoke_mp.rgd,entity_blueprint_ext/is_visible_in_game (artillery shell: no trace),True,False
+ebps/projectile/shell_howitzer_105cm_airburst_mp.rgd,entity_blueprint_ext/is_visible_in_game (artillery shell: no trace),True,False
+ebps/projectile/shell_howitzer_105cm_mp.rgd,entity_blueprint_ext/is_visible_in_game (artillery shell: no trace),True,False
+ebps/projectile/shell_offmap_150mm_he_mp.rgd,entity_blueprint_ext/is_visible_in_game (artillery shell: no trace),True,False
+ebps/projectile/shell_offmap_210mm_he_mp.rgd,entity_blueprint_ext/is_visible_in_game (artillery shell: no trace),True,False
+ebps/projectile/shell_offmap_25lbr_he_mp.rgd,entity_blueprint_ext/is_visible_in_game (artillery shell: no trace),True,False
+ebps/projectile/shell_offmap_5.5in_he_mp.rgd,entity_blueprint_ext/is_visible_in_game (artillery shell: no trace),True,False
+ebps/projectile/shell_offmap_7.2in_he_mp.rgd,entity_blueprint_ext/is_visible_in_game (artillery shell: no trace),True,False
+ebps/projectile/shell_howitzer_88mm_airburst_mp.rgd,entity_blueprint_ext/is_visible_in_game (artillery shell: no trace),True,False
+ebps/projectile/shell_howitzer_88mm_mp.rgd,entity_blueprint_ext/is_visible_in_game (artillery shell: no trace),True,False
+ebps/projectile/shell_howitzer_152mm_mp.rgd,entity_blueprint_ext/is_visible_in_game (artillery shell: no trace),True,False
+ebps/projectile/shell_howitzer_203mm_mp.rgd,entity_blueprint_ext/is_visible_in_game (artillery shell: no trace),True,False
+ebps/projectile/shell_offmap_122mm_he_mp.rgd,entity_blueprint_ext/is_visible_in_game (artillery shell: no trace),True,False
+ebps/projectile/shell_offmap_152mm_he_mp.rgd,entity_blueprint_ext/is_visible_in_game (artillery shell: no trace),True,False
+ebps/projectile/shell_offmap_203mm_he_mp.rgd,entity_blueprint_ext/is_visible_in_game (artillery shell: no trace),True,False
+ebps/projectile/shell_mortar_120mm_mp.rgd,entity_blueprint_ext/is_visible_in_game (artillery shell: no trace),True,False
+ebps/projectile/shell_mortar_120mm_smoke_mp.rgd,entity_blueprint_ext/is_visible_in_game (artillery shell: no trace),True,False
+ebps/projectile/shell_mortar_50mm_mp.rgd,entity_blueprint_ext/is_visible_in_game (artillery shell: no trace),True,False
+ebps/projectile/shell_mortar_50mm_smoke_mp.rgd,entity_blueprint_ext/is_visible_in_game (artillery shell: no trace),True,False
+ebps/projectile/shell_howitzer_75cm_mp.rgd,entity_blueprint_ext/is_visible_in_game (artillery shell: no trace),True,False
+ebps/projectile/shell_howitzer_75cm_direct_mp.rgd,entity_blueprint_ext/is_visible_in_game (artillery shell: no trace),True,False
+ebps/projectile/shell_howitzer_75cm_heat_direct_mp.rgd,entity_blueprint_ext/is_visible_in_game (artillery shell: no trace),True,False
+ebps/projectile/shell_howitzer_75cm_heat_mp.rgd,entity_blueprint_ext/is_visible_in_game (artillery shell: no trace),True,False
+ebps/projectile/shell_howitzer_75cm_wp_mp.rgd,entity_blueprint_ext/is_visible_in_game (artillery shell: no trace),True,False
 weapon/aef/small_arms/machine_gun/heavy_machine_gun/aef_base_m2hb_50_cal_api_mp.rgd,weapon_bag/suppression/target_pinned_multipliers/suppression_multiplier (pin shorter),0.10000000149011612,0.05
 weapon/aef/small_arms/machine_gun/heavy_machine_gun/aef_base_m2hb_50cal_mp.rgd,weapon_bag/suppression/target_pinned_multipliers/suppression_multiplier (pin shorter),0.10000000149011612,0.05
 weapon/aef/small_arms/machine_gun/heavy_machine_gun/dodge_wc51_m1917_30cal_mp.rgd,weapon_bag/suppression/target_pinned_multipliers/suppression_multiplier (pin shorter),0.10000000149011612,0.05
