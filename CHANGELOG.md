@@ -1,3 +1,9 @@
+## 1.3.4
+- Radio Man: the gun's own auto weapon now reaches as far as its barrage weapon (the infantry gun only fired at close range). The real barrage hardpoint of every gun and rocket vehicle gets auto fire turned on by the radio.
+- Infantry trace removed completely: rifles, pistols, shotguns, SMGs, carried LMGs and AT rifles (the AT rifles and the carried LMGs were missed before). Original Kriegspiel bullet physics are back, so there is no mechanics change.
+- Abandoned vehicles behave exactly like Kriegspiel again (pass-through removed).
+- Second state of the MG suppression toggle is now "Targeted Fire" (the default stays "Suppressing Fire").
+
 ## 1.3.3
 - Infantry trace is the vanilla one again: rifles, SMGs, pistols and AT rifles drop the Kriegspiel bullet entity, so the game draws the vanilla tracer. Damage, accuracy, range, cover and suppression are unchanged.
 - AI manpower x2 on Easy and x2.5 on Standard, Hard and Expert. Your income stays x2.5.

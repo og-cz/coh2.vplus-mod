@@ -758,6 +758,34 @@ def infantry_vanilla_trace():
                 if e and v is not None and e[2] != v: log['ai'].append([rel, 'weapon_bag/%s (vanilla trace)' % k, e[2], v]); e[2] = v
 
 
+INFANTRY_WEAPON_DIRS = ('single_fire', 'sub_machine_gun', 'light_machine_gun', 'infantry_anti_tank_weapon')   # rifles, pistols, shotguns, SMGs, carried LMGs, AT rifles
+def infantry_weapon_files():
+    for f in sorted(glob.glob(os.path.join(ATTR, 'weapon', '**', '*.rgd'), recursive=True)):
+        rel = os.path.relpath(f, ATTR).replace('\\', '/')
+        if any('/' + d + '/' in rel for d in INFANTRY_WEAPON_DIRS): yield f, rel
+
+
+def infantry_no_trace():
+    """Infantry (rifles, pistols, shotguns, SMGs, carried LMGs, AT rifles): no trace at all. The bullet entity keeps its
+    physics, damage and impacts, but it is not drawn, and the weapon plays no tracer effect. Team MGs, vehicle MGs and guns keep theirs."""
+    seen = set()
+    for f, rel in infantry_weapon_files():
+        t = load(rel)
+        tn = node(t, 'weapon_bag', 'fx_tracer_name')
+        if tn and tn[2]:
+            log['ai'].append([rel, 'weapon_bag/fx_tracer_name (infantry: no trace)', tn[2], '']); tn[2] = ''
+        wb = child(t, 'weapon_bag'); pr = node(wb[2], 'projectile', 'projectile') if wb else None
+        if not pr or ':bullet_' not in pr[2]: continue
+        name = pr[2].split(':', 1)[1]
+        if name in seen: continue
+        seen.add(name)
+        brel = 'ebps/projectile/%s.rgd' % name
+        if not os.path.exists(os.path.join(ATTR, brel)): continue
+        bt = load(brel); vis = node(bt, 'entity_blueprint_ext', 'is_visible_in_game')
+        if vis and vis[2]:
+            log['gunfire_new_blueprints'].append([brel, 'infantry bullet', 'is_visible_in_game=False']); vis[2] = False
+
+
 def infantry_bullet_hidden():
     """Infantry rifles, SMGs and AT rifles: the bullet has no shell model (is_visible_in_game False), as in the repo's 1.2.1 build.
     The tracer name and speed stay vanilla. Machine guns keep theirs."""
@@ -1025,11 +1053,13 @@ def radio_man():
         am = copy.deepcopy(tpl_apply); child(am[2], 0x3251a3ee)[2] = new_action_id()
         child(am[2], 'permanent')[2] = False; child(am[2], 'duration')[2] = 0.0
         mods = []
-        for n_ in hps:
+        for n_, enable_, rf_ in hps:
             hn = 'hardpoint_%02d' % n_
             # the gun's real indirect weapon starts firing by itself: same weapon and same animation as a manual attack
-            mods.append(modifier(tpl_mod, 'modifiers\\auto_target_enable_weapon_modifier.lua', 1.0, 'enable', hn, 'apply_to_weapon'))
-            if kind == 'vehicle':   # rocket racks: 0.25-0.5 s between rockets, slowed so a clip is not dumped non-stop
+            if enable_: mods.append(modifier(tpl_mod, 'modifiers\\auto_target_enable_weapon_modifier.lua', 1.0, 'enable', hn, 'apply_to_weapon'))
+            if rf_ > 1.001:   # the gun's own auto weapon reaches as far as its barrage weapon (it only shot at close range before)
+                mods.append(modifier(tpl_mod, 'modifiers\\range_weapon_modifier.lua', r4(rf_), 'multiplication', hn, 'apply_to_weapon'))
+            if kind == 'vehicle' and enable_:   # rocket racks: 0.25-0.5 s between rockets, slowed so a clip is not dumped non-stop
                 mods.append(modifier(tpl_mod, 'modifiers\\cooldown_weapon_modifier.lua', RADIO['rocket_cooldown'], 'multiplication', hn, 'apply_to_weapon'))
             mods.append(modifier(tpl_mod, 'modifiers\\accuracy_weapon_modifier.lua', RADIO['accuracy'], 'multiplication', hn, 'apply_to_weapon'))
             mods.append(modifier(tpl_mod, 'modifiers\\range_weapon_modifier.lua', RADIO['range'], 'multiplication', hn, 'apply_to_weapon'))
@@ -1069,8 +1099,31 @@ def radio_man():
     for name, (kind, src_hp, shot_s) in SUPPORT_GUNS.items():
         rel = rel_of(name, 'ebps')
         if not rel: log['radio_skipped'].append([name, 'ebps not in mod']); continue
-        eligible[name] = kind; gun_hps[name] = [src_hp] if src_hp > 1 else [1]
-        log['radio'].append([rel, 'gun entity', '%s: Radio Man enables auto fire on hardpoint %s (the gun\'s own weapon)' % (kind, gun_hps[name])])
+        eligible[name] = kind
+        # walk the gun's hardpoints in order: [(weapon max range, weapon is auto, weapon min range)]
+        gt = load(rel); hl = node(gt, 'combat_ext', 'hardpoints'); infos = []
+        for hpe in (hl[2] if hl else []):
+            wt = child(hpe[2], 'weapon_table'); best = None
+            for we in (wt[2] if wt else []):
+                refs = [x[2] for x in we[2] if x[1] == 3 and ':' in x[2]] if we[1] in (100, 101) else []
+                if not refs: continue
+                wrel = rel_of(refs[0].split(':')[-1], 'weapon')
+                if not wrel: continue
+                wt_ = load(wrel); mx = node(wt_, 'weapon_bag', 'range', 'max'); mn = node(wt_, 'weapon_bag', 'range', 'min'); au = node(wt_, 'weapon_bag', 'behaviour', 'enable_auto_target_search')
+                rec = (mx[2] if mx else 0.0, bool(au[2]) if au else False, mn[2] if mn else 0.0, refs[0].split(':')[-1])
+                if best is None or rec[0] > best[0]: best = rec
+            infos.append(best or (0.0, False, 0.0, ''))
+        far = max([i[0] for i in infos if i[0] > 1.0] or [0.0]); lst = []; picked = False
+        for n_, (mx_, au_, mn_, wn_) in enumerate(infos, 1):
+            if mx_ <= 1.0: continue                                   # dummy weapon
+            # the barrage weapon (longest reach, not auto, has a minimum range): it starts firing by itself with the radio
+            is_bar = (not au_ and not picked and mx_ > 1.0 and mn_ > 1.0 and not any(w in wn_ for w in ('flare', 'smoke', 'phosph', 'victor', 'precis', 'airburst', 'disabled', 'nofire', 'commander', 'heat', 'delay'))); picked = picked or is_bar
+            # a crew's own auto weapon (hardpoint 1) reaches as far as the barrage weapon: it only shot at close range before
+            rf = (far / mx_) if (kind == 'crew' and au_ and n_ == 1 and mx_ < far) else 1.0
+            if is_bar or rf > 1.001: lst.append((n_, is_bar, rf))
+        if not lst: lst = [(src_hp, True, 1.0)]
+        gun_hps[name] = lst
+        log['radio'].append([rel, 'gun entity', '%s: Radio Man (hardpoint, enable auto, range x) %s' % (kind, gun_hps[name])])
     # ---- squads that own those guns get the upgrade button
     for f in sorted(glob.glob(os.path.join(ATTR, 'sbps', '**', '*.rgd'), recursive=True)):
         rel = os.path.relpath(f, ATTR).replace('\\', '/'); d0, t0 = rgd.load(f)
@@ -1112,6 +1165,8 @@ def locale():
     txt = open(p, 'rb').read().decode('utf-16')
     lines = txt.rstrip('\r\n').split('\r\n')
     have = {l.split('\t', 1)[0] for l in lines}
+    # suppression toggle: the second button state ("Cease Suppressing Fire") is renamed Targeted Fire
+    lines = [('1329\tTargeted Fire' if l.split('\t', 1)[0] == '1329' else l) for l in lines]
     for U in RADIO['upgrades'].values():
         for k, i in zip(('screen_name', 'help_text', 'extra_text'), U['loc']):
             if str(i) in have: raise SystemExit('locale id %d already used' % i)
@@ -1229,8 +1284,8 @@ def main():
         try: _collect(rgd.load(f)[1])
         except Exception: pass
     ref = json.load(open(os.path.join(REP, 'vanilla_gunfire_reference.json')))
-    gunfire(ref); ranges(); infantry_same_range(); barrage_abilities(); additive_range_modifiers(); no_forced_retreat(); ai(); perf(); no_artillery_sandbags(); at_gun_sight(); no_soldier_camouflage(); remove_camo_prone(); add_bar_suppression(); cover_and_manpower_and_at_los(); pop_cap_125(); m5_halftrack_tougher(); aa_halftrack_tougher(); light_vehicles_vanilla(); defences_vanilla_territory(); expert_ai(); mg_cover_and_priority(); small_arms_cover(); mg_target_infantry_first(); gun_elevation_free(); infantry_vanilla_trace(); mg_pin_shorter(); bar_suppression_swap_ui(); bar_suppression_text_kriegspiel(); mg_squad_abilities_kriegspiel(); flak_infantry_and_camo(); light_vehicle_damage_plus_10(); soldier_hitpoints_vanilla()
-    abandoned_pass_through(); grenades_scratch_tanks(); structures_tougher(); flak_cover_and_light_vehicles(); explosion_decals_off(); human_manpower(); transports_hull_down()
+    gunfire(ref); ranges(); infantry_same_range(); barrage_abilities(); additive_range_modifiers(); no_forced_retreat(); ai(); perf(); no_artillery_sandbags(); at_gun_sight(); no_soldier_camouflage(); remove_camo_prone(); add_bar_suppression(); cover_and_manpower_and_at_los(); pop_cap_125(); m5_halftrack_tougher(); aa_halftrack_tougher(); light_vehicles_vanilla(); defences_vanilla_territory(); expert_ai(); mg_cover_and_priority(); small_arms_cover(); mg_target_infantry_first(); gun_elevation_free(); infantry_no_trace(); mg_pin_shorter(); bar_suppression_swap_ui(); bar_suppression_text_kriegspiel(); mg_squad_abilities_kriegspiel(); flak_infantry_and_camo(); light_vehicle_damage_plus_10(); soldier_hitpoints_vanilla()
+    grenades_scratch_tanks(); structures_tougher(); flak_cover_and_light_vehicles(); explosion_decals_off(); human_manpower(); transports_hull_down()
     if not NO_RADIO: radio_man()
     if os.path.isdir(MOD): shutil.rmtree(MOD)
     n_mod = n_add = 0
