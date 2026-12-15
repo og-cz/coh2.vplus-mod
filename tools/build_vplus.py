@@ -156,10 +156,10 @@ MG_VANILLA_MAP = {   # Kriegspiel-only MG weapons -> closest vanilla weapon for 
 # hit model and rhythm (burst, reload, cooldown) taken from vanilla: it fires in vanilla bursts and pins.
 # Damage per hit is halfway between Kriegspiel and vanilla (MG_DAMAGE_MIX). Penetration, criticals, range,
 # cover table, target table and moving stay Kriegspiel.
-MG_ACCURACY = 0.28        # x vanilla hit chance (was 0.35: -20%) (Kriegspiel damage is ~2x vanilla, Kriegspiel infantry have 30 HP)
-MG_HIT_SECTIONS = ('accuracy', 'suppression', 'scatter', 'aim', 'priority', 'behaviour', 'burst', 'reload', 'cooldown')
-MG_DAMAGE_MIX = 0.5       # damage per hit: 0 = Kriegspiel (6-12), 1 = vanilla (16). 0.5 = halfway
-MG_DAMAGE_SCALE = 0.8     # then -20% on top
+MG_ACCURACY = 0.35        # x vanilla hit chance (was 0.35: -20%) (Kriegspiel damage is ~2x vanilla, Kriegspiel infantry have 30 HP)
+MG_HIT_SECTIONS = ('accuracy', 'suppression', 'scatter', 'aim', 'priority', 'behaviour')   # burst, reload, cooldown stay Kriegspiel (as in 1.2.1)
+MG_DAMAGE_MIX = 0.0       # damage per hit: 0 = Kriegspiel (6-12), 1 = vanilla (16). 0.5 = halfway
+MG_DAMAGE_SCALE = 1.0     # then -20% on top
 MG_PRIORITY = {'distance/near': 120.0, 'distance/mid': 60.0, 'distance/far': 5.0}   # vanilla 60 / 25 / -10: nearest target wins
 MG_RANGE_SHAPE = {'near': 1.0, 'mid': 0.85, 'far': 0.6}   # extra hit-chance factor by range: the farther, the harder to hit
 def _graft(ks_tab, v_tab, rel, prefix, strings=False):
@@ -199,7 +199,7 @@ def mg_hitscan(rel, t, wb):
     for k in ('near', 'mid', 'far'):
         e = node(wb[2], 'accuracy', k)
         if e and e[1] == 0: e[2] = r4(e[2] * MG_ACCURACY * MG_RANGE_SHAPE[k])
-    for k in ('min', 'max'):
+    for k in (('min', 'max') if (MG_DAMAGE_MIX or MG_DAMAGE_SCALE != 1.0) else ()):   # damage per hit = Kriegspiel's
         e, v = node(wb[2], 'damage', k), node(vwb, 'damage', k)
         if e and v and e[1] == 0 and v[1] == 0:
             old_ = e[2]; e[2] = r4((e[2] + (v[2] - e[2]) * MG_DAMAGE_MIX) * MG_DAMAGE_SCALE)
@@ -1382,7 +1382,7 @@ def main():
         try: _collect(rgd.load(f)[1])
         except Exception: pass
     ref = json.load(open(os.path.join(REP, 'vanilla_gunfire_reference.json')))
-    gunfire(ref); ranges(); infantry_same_range(); barrage_abilities(); additive_range_modifiers(); no_forced_retreat(); ai(); perf(); no_artillery_sandbags(); at_gun_sight(); no_soldier_camouflage(); remove_camo_prone(); add_bar_suppression(); cover_and_manpower_and_at_los(); pop_cap_125(); m5_halftrack_tougher(); aa_halftrack_tougher(); light_vehicles_vanilla(); defences_vanilla_territory(); expert_ai(); mg_cover_and_priority(); small_arms_cover(); mg_target_infantry_first(); gun_elevation_free(); infantry_no_trace(); mg_pin_shorter(); bar_suppression_swap_ui(); bar_suppression_text_kriegspiel(); mg_squad_abilities_kriegspiel(); flak_infantry_and_camo(); light_vehicle_damage_plus_10(); soldier_hitpoints_vanilla()
+    gunfire(ref); ranges(); infantry_same_range(); barrage_abilities(); additive_range_modifiers(); no_forced_retreat(); ai(); perf(); no_artillery_sandbags(); at_gun_sight(); no_soldier_camouflage(); remove_camo_prone(); add_bar_suppression(); cover_and_manpower_and_at_los(); pop_cap_125(); m5_halftrack_tougher(); aa_halftrack_tougher(); light_vehicles_vanilla(); defences_vanilla_territory(); expert_ai(); mg_cover_and_priority(); small_arms_cover(); mg_target_infantry_first(); gun_elevation_free(); infantry_no_trace(); mg_pin_shorter(); bar_suppression_swap_ui(); bar_suppression_text_kriegspiel(); mg_squad_abilities_kriegspiel(); flak_infantry_and_camo(); light_vehicle_damage_plus_10()
     grenades_scratch_tanks(); structures_tougher(); flak_cover_and_light_vehicles(); explosion_decals_off(); human_manpower(); transports_hull_down()
     if not NO_RADIO: radio_man()
     if os.path.isdir(MOD): shutil.rmtree(MOD)

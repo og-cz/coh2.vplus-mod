@@ -1,3 +1,7 @@
+## 1.3.9
+- Machine guns back to how they acted in 1.2.1: damage per hit, burst, reload and cooldown are Kriegspiel's again (1.3.x had them halfway to vanilla, 20% weaker and on vanilla bursts); hit chance is 0.35 x vanilla near range (was 0.28), with the range falloff from 1.3.0 kept (x0.85 mid, x0.6 far).
+- Infantry hitpoints are Kriegspiel's 30 again (they were vanilla 80). Green cover stays at 0.6 damage; yellow 0.5.
+
 ## 1.3.8
 - Support weapons (infantry gun, all mortars, field howitzers, rocket vehicles) now aim, turn, elevate, wait and pick targets the vanilla way: aim time, tracking speed and fire cone, setup, wind-up/wind-down, target priority, flinch, and (for guns and mortars) reload and cooldown come from the vanilla weapon of the same name. Range, scatter, projectile (bullet trace), damage, penetration and area effect stay Kriegspiel's. Rocket racks keep Kriegspiel's rocket-to-rocket spacing. Weapons with no vanilla twin (Katyusha, Calliope, Land Mattress, the IG 18 direct shell) are untouched.
 - Radio Man auto fire: no extra fire-rate tuning any more, it uses the same vanilla pacing as a manual shot. Rocket vehicles fire one salvo, then pause 14 s before the next, instead of firing continuously.
