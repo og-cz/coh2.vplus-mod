@@ -32,7 +32,7 @@ def factor_for(rel): return AT_GUN_RANGE_FACTOR if is_at_gun(rel) else RANGE_FAC
 
 # ------------------------------------------------------------- tunables
 RADIO = {
-    'rocket_cooldown': 3.0, 'salvo_pause': 14.0,
+    'rocket_cooldown': 3.0, 'salvo_pause': 40.0, 'salvo_size': 4, 'rocket_gap': 2.5, 'gun_gap': 12.0,
     'accuracy': 1.6, 'range': 1.15,       # Radio Man: the gun's own weapons hit 60% better and reach 15% farther
     'add_observer': False,               # True = add a real officer soldier (needs a reinforce to appear); False = the upgrade is only a radio link
     'munition_cost': 60.0,
@@ -1213,10 +1213,23 @@ def radio_man():
                 for k_ in ('near', 'mid', 'far'):
                     e_ = node(nt, 'weapon_bag', 'range', 'distance', k_)
                     if e_ and e_[1] == 0 and e_[2] > 0: e_[2] = r4(e_[2] * RADIO['range'])
-                if kind != 'crew':      # rocket racks: a salvo, then a pause (instead of firing again straight away)
+                # Auto fire is a slow, realistic cadence, never a stream: the vanilla range multipliers (x0.3 at close range) would
+                # otherwise make the gun fire every couple of seconds.
+                def _set(path, fn):
+                    e_ = node(nt, 'weapon_bag', *path)
+                    if e_ and e_[1] in (0, 1): r_ = fn(e_[2]); e_[2] = float(r_) if e_[1] == 0 else int(r_)
+                for k_ in ('near', 'mid', 'far'):
+                    _set(('cooldown', 'duration_multiplier', k_), lambda v: 1.0)
+                    _set(('reload', 'duration_multiplier', k_), lambda v: 1.0)
+                if kind == 'crew':      # one round every AUTO_GUN_GAP seconds
                     for k_ in ('min', 'max'):
-                        e_ = node(nt, 'weapon_bag', 'reload', 'duration', k_)
-                        if e_ and e_[2] < RADIO['salvo_pause']: e_[2] = float(RADIO['salvo_pause'])
+                        _set(('cooldown', 'duration', k_), lambda v: max(v, RADIO['gun_gap']))
+                        _set(('reload', 'duration', k_), lambda v: max(v, RADIO['gun_gap']))
+                else:                   # rocket racks: a short salvo with a gap between rockets, then a long pause
+                    for k_ in ('min', 'max'):
+                        _set(('cooldown', 'duration', k_), lambda v: max(v, RADIO['rocket_gap']))
+                        _set(('reload', 'duration', k_), lambda v: float(RADIO['salvo_pause']))
+                        _set(('reload', 'frequency', k_), lambda v: RADIO['salvo_size'])
                 added[newrel] = (d0, nt)
                 log['radio'].append([newrel, 'new weapon', 'auto copy of %s: enable_auto_target_search, accuracy x%g, range x%g, vanilla pacing' % (wn_, RADIO['accuracy'], RADIO['range'])])
             plan = {'hp': n_, 'ref': G + newname, 'entry': we_}
@@ -1374,6 +1387,39 @@ def transports_hull_down():
         if slot is None: log['radio_skipped'].append([rel, 'hull down: no free unit_type slot']); continue
         slot[2] = 'hull_down'; log['ai'].append([rel, 'type_ext/unit_type_list/%s (hull down transport)' % rgd.name(slot[0]), '', 'hull_down'])
 
+HULLDOWN_ABILITY = 'vplus_hulldown_transport_mp'
+def transports_hull_down_button():
+    """A Hull Down toggle on every transport, for every faction. It is the vanilla German tank toggle (german_hulldown_tanks_mp:
+    the vehicle stops, takes -25% damage and gets +25% range after 10 s) minus the commander requirement and the 5 command
+    points, with its own action ids. Tanks keep the original."""
+    src = os.path.join(VANILLA_ATTR, 'abilities/german/modal_ability/commander_ability/german_hulldown_tanks_mp.rgd')
+    d0, t = rgd.load(src); t = copy.deepcopy(t)
+    child(t, 'pbgid')[2] = new_id()
+    ab = child(t, 'ability_bag')[2]
+    rq = child(ab, 'requirements')[2]
+    rq[:] = [e for e in rq if rgd.name(e[0]) != 'required_player_upgrade']
+    cmd = node(rq, 'required_resource', 'resource', 'command')
+    if cmd: cmd[2] = 0.0
+    def renum(tab):
+        for e in tab:
+            if e[0] == 0x3251a3ee and e[1] == 1: e[2] = new_action_id()
+            elif e[1] in (100, 101): renum(e[2])
+    renum(ab)
+    rel = 'abilities/german/modal_ability/commander_ability/%s.rgd' % HULLDOWN_ABILITY
+    added[rel] = (d0, t)
+    log['radio'].append([rel, 'new ability', 'Hull Down toggle for transports (no commander, no command points)'])
+    for r in HULLDOWN_TRANSPORTS:
+        erel = 'ebps/races/%s.rgd' % r
+        if not os.path.exists(os.path.join(ATTR, erel)): continue
+        et = load(erel); lst = node(et, 'ability_ext', 'abilities')
+        if not lst: log['radio_skipped'].append([erel, 'hull down button: no ability list']); continue
+        if any(e[1] == 3 and e[2].split(':')[-1] == HULLDOWN_ABILITY for e in lst[2]): continue
+        proto = next(e for e in lst[2] if e[1] == 3)
+        n = len([e for e in lst[2] if rgd.name(e[0]).startswith('ability')])
+        ne = [proto[0], 3, G + HULLDOWN_ABILITY]
+        lst[2].append(ne)
+        log['ai'].append([erel, 'ability_ext/abilities (hull down button)', '', HULLDOWN_ABILITY])
+
 NO_RADIO = os.environ.get('VPLUS_NO_RADIO') == '1'
 
 def main():
@@ -1383,7 +1429,7 @@ def main():
         except Exception: pass
     ref = json.load(open(os.path.join(REP, 'vanilla_gunfire_reference.json')))
     gunfire(ref); ranges(); infantry_same_range(); barrage_abilities(); additive_range_modifiers(); no_forced_retreat(); ai(); perf(); no_artillery_sandbags(); at_gun_sight(); no_soldier_camouflage(); remove_camo_prone(); add_bar_suppression(); cover_and_manpower_and_at_los(); pop_cap_125(); m5_halftrack_tougher(); aa_halftrack_tougher(); light_vehicles_vanilla(); defences_vanilla_territory(); expert_ai(); mg_cover_and_priority(); small_arms_cover(); mg_target_infantry_first(); gun_elevation_free(); infantry_no_trace(); mg_pin_shorter(); bar_suppression_swap_ui(); bar_suppression_text_kriegspiel(); mg_squad_abilities_kriegspiel(); flak_infantry_and_camo(); light_vehicle_damage_plus_10()
-    grenades_scratch_tanks(); structures_tougher(); flak_cover_and_light_vehicles(); explosion_decals_off(); human_manpower(); transports_hull_down()
+    grenades_scratch_tanks(); structures_tougher(); flak_cover_and_light_vehicles(); explosion_decals_off(); human_manpower(); transports_hull_down(); transports_hull_down_button()
     if not NO_RADIO: radio_man()
     if os.path.isdir(MOD): shutil.rmtree(MOD)
     n_mod = n_add = 0

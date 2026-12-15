@@ -1,3 +1,7 @@
+## 1.3.10
+- Radio Man auto fire is slow and steady: guns and mortars fire one round every 12 s (the vanilla range multipliers that made them fire every 2-3 s up close are neutralised), rocket vehicles fire a salvo of 4 rockets 2.5 s apart, then pause 40 s. Manual barrages are untouched until the radio upgrade is bought; after it the barrage weapon itself uses this pace.
+- Hull Down button on every transport (Opel Blitz, Sd.Kfz 251, 250, SWS, Kubelwagen, Dodge, M3, ZiS-6, Universal Carrier, Wurfrahmen halftrack), all factions, no commander and no command points: new toggle `vplus_hulldown_transport_mp`, a copy of the German tank toggle (stops the vehicle, -25% damage received, +25% range after 10 s). Tanks keep the original.
+
 ## 1.3.9
 - Machine guns back to how they acted in 1.2.1: damage per hit, burst, reload and cooldown are Kriegspiel's again (1.3.x had them halfway to vanilla, 20% weaker and on vanilla bursts); hit chance is 0.35 x vanilla near range (was 0.28), with the range falloff from 1.3.0 kept (x0.85 mid, x0.6 far).
 - Infantry hitpoints are Kriegspiel's 30 again (they were vanilla 80). Green cover stays at 0.6 damage; yellow 0.5.

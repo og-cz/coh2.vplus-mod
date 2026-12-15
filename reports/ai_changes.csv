@@ -4442,3 +4442,14 @@ ebps/races/aef/vehicles/dodge_wc51/dodge_wc51_50cal_mp.rgd,type_ext/unit_type_li
 ebps/races/aef/vehicles/m3_halftrack/m3_halftrack_mp.rgd,type_ext/unit_type_list/unit_type08 (hull down transport),,hull_down
 ebps/races/soviet/vehicles/zis_6_transport/zis_6_transport_mp.rgd,type_ext/unit_type_list/unit_type07 (hull down transport),,hull_down
 ebps/races/british/vehicles/universal_carrier/universal_carrier_mp.rgd,type_ext/unit_type_list/unit_type09 (hull down transport),,hull_down
+ebps/races/german/vehicles/opel_blitz_truck/opel_blitz_supply_truck_mp.rgd,ability_ext/abilities (hull down button),,vplus_hulldown_transport_mp
+ebps/races/german/vehicles/halftrack_sdkfz_251/halftrack_sdkfz_251_mp.rgd,ability_ext/abilities (hull down button),,vplus_hulldown_transport_mp
+ebps/races/german/vehicles/light_halftrack_250/infantry_250_halftrack_mp.rgd,ability_ext/abilities (hull down button),,vplus_hulldown_transport_mp
+ebps/races/west_german/vehicles/sws_halftrack/sws_halftrack_mp.rgd,ability_ext/abilities (hull down button),,vplus_hulldown_transport_mp
+ebps/races/west_german/vehicles/halftrack_sdkfz_251/halftrack_sdkfz_251_wurfrahmen_40_mp.rgd,ability_ext/abilities (hull down button),,vplus_hulldown_transport_mp
+ebps/races/west_german/vehicles/kubelwagen_type_82/kubelwagen_type_82_mp.rgd,ability_ext/abilities (hull down button),,vplus_hulldown_transport_mp
+ebps/races/aef/vehicles/dodge_wc51/dodge_wc51_mp.rgd,ability_ext/abilities (hull down button),,vplus_hulldown_transport_mp
+ebps/races/aef/vehicles/dodge_wc51/dodge_wc51_50cal_mp.rgd,ability_ext/abilities (hull down button),,vplus_hulldown_transport_mp
+ebps/races/aef/vehicles/m3_halftrack/m3_halftrack_mp.rgd,ability_ext/abilities (hull down button),,vplus_hulldown_transport_mp
+ebps/races/soviet/vehicles/zis_6_transport/zis_6_transport_mp.rgd,ability_ext/abilities (hull down button),,vplus_hulldown_transport_mp
+ebps/races/british/vehicles/universal_carrier/universal_carrier_mp.rgd,ability_ext/abilities (hull down button),,vplus_hulldown_transport_mp

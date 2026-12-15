@@ -1,14 +1,14 @@
 PASS SGA v7 header
 PASS archive identity = Vanilla+ GUID 000a73d70e7a4afb86e5c04167fcd04e
-PASS CRC32 / SHA-1 / size of all 4385 stored files (0 bad)
-PASS file tree = original 4360 + 25 new files, nothing lost
+PASS CRC32 / SHA-1 / size of all 4386 stored files (0 bad)
+PASS file tree = original 4360 + 26 new files, nothing lost
 PASS Kriegspiel GUID fully replaced (no collision with the Workshop Kriegspiel)
-PASS all 4308 RGD files parse with valid chunk CRC (0 bad)
-PASS all 1555 mod references resolve to a file in the pack (unresolved: [])
+PASS all 4309 RGD files parse with valid chunk CRC (0 bad)
+PASS all 1556 mod references resolve to a file in the pack (unresolved: [])
 PASS Radio Man locale strings 1972-1977 present
-PASS all 64433 action ids unique (0 duplicated)
-PASS 25 new instance ids are unique, collide with nothing, and continue the mod block (offsets 692-716)
-PASS action ids stay in the mod block (max offset 175428)
+PASS all 64459 action ids unique (0 duplicated)
+PASS 26 new instance ids are unique, collide with nothing, and continue the mod block (offsets 692-717)
+PASS action ids stay in the mod block (max offset 175480)
 PASS no field outside the allowed list differs from Kriegspiel 
 PASS MG: all 114 machine guns (infantry, team, vehicle, aircraft) fire vanilla hitscan (no physical bullet)
 PASS MG: all 17 heavy MG teams have vanilla suppression again (they pin)

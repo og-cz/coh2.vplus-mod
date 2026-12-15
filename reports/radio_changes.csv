@@ -1,4 +1,5 @@
 file,what,detail
+abilities/german/modal_ability/commander_ability/vplus_hulldown_transport_mp.rgd,new ability,"Hull Down toggle for transports (no commander, no command points)"
 weapon/aef/explosive_weapons/mortar/m2_60mm_mortar_mp.rgd,vanilla feel,"24 aim / tracking / pacing values from vanilla m2_60mm_mortar_mp (range, scatter, projectile, damage stay Kriegspiel)"
 weapon/aef/explosive_weapons/mortar/m2_60mm_mortar_barrage_mp.rgd,vanilla feel,"18 aim / tracking / pacing values from vanilla m2_60mm_mortar_barrage_mp (range, scatter, projectile, damage stay Kriegspiel)"
 weapon/aef/explosive_weapons/mortar/m2_60mm_mortar_counter_barrage_mp.rgd,vanilla feel,"22 aim / tracking / pacing values from vanilla m2_60mm_mortar_counter_barrage_mp (range, scatter, projectile, damage stay Kriegspiel)"
