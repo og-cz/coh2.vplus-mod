@@ -1052,6 +1052,9 @@ def radio_man():
     tpl_d, tpl_t = _tpl('aef_tank_commander_mp.rgd')                     # vanilla upgrade (structure)
     tpl_apply = copy.deepcopy(node(tpl_t, 'upgrade_bag', 'actions')[2][1])          # apply_modifiers_action
     tpl_mod = copy.deepcopy(child(tpl_apply[2], 'modifiers')[2][1])                 # a modifier entry
+    _, bak = _tpl('overwatch_bak_change_weapon.rgd')                      # working add_weapon / change_weapon actions (Eichenlaub)
+    _ss = node(bak, 'ability_bag', 'action_list', 'start_self_actions')[2]
+    tpl_add_weapon = copy.deepcopy(child(_ss, 'add_weapon')); tpl_change_weapon = copy.deepcopy(child(_ss, 'change_weapon'))
     _, med = _tpl('troop_support_medics_upg.rgd')                         # vanilla: add_to_squad_loadout_action
     tpl_loadout = copy.deepcopy(node(med, 'upgrade_bag', 'actions')[2][0])
     _, slot = _tpl('m2hb_turret_mounted_sherman_mp.rgd')                  # vanilla: change_target_action(entities)->apply_modifiers
@@ -1097,20 +1100,21 @@ def radio_man():
             slot(tpl_sae_actions)[2].append(req(tpl_req_sq, [lo]))
         am = copy.deepcopy(tpl_apply); child(am[2], 0x3251a3ee)[2] = new_action_id()
         child(am[2], 'permanent')[2] = False; child(am[2], 'duration')[2] = 0.0
-        mods = []
-        for n_, enable_, rf_ in hps:
-            hn = 'hardpoint_%02d' % n_
-            # the gun's real indirect weapon starts firing by itself: same weapon and same animation as a manual attack
-            if enable_: mods.append(modifier(tpl_mod, 'modifiers\\auto_target_enable_weapon_modifier.lua', 1.0, 'enable', hn, 'apply_to_weapon'))
-            if rf_ > 1.001:   # the gun's own auto weapon reaches as far as its barrage weapon (it only shot at close range before)
-                mods.append(modifier(tpl_mod, 'modifiers\\range_weapon_modifier.lua', r4(rf_), 'multiplication', hn, 'apply_to_weapon'))
-            if kind == 'vehicle' and enable_:   # rocket racks: 0.25-0.5 s between rockets, slowed so a clip is not dumped non-stop
-                mods.append(modifier(tpl_mod, 'modifiers\\cooldown_weapon_modifier.lua', RADIO['rocket_cooldown'], 'multiplication', hn, 'apply_to_weapon'))
-            mods.append(modifier(tpl_mod, 'modifiers\\accuracy_weapon_modifier.lua', RADIO['accuracy'], 'multiplication', hn, 'apply_to_weapon'))
-            mods.append(modifier(tpl_mod, 'modifiers\\range_weapon_modifier.lua', RADIO['range'], 'multiplication', hn, 'apply_to_weapon'))
+        mods = []; acts = []
+        # Same pattern as Eichenlaub's mortar bunker overwatch (workshop 3262414588): add the auto copy of the gun's barrage weapon
+        # to the SAME hardpoint, then switch to it. Same hardpoint = same gun animation, so it turns and lobs like a manual barrage.
+        plan = hps
+        if plan:
+            aw = copy.deepcopy(tpl_add_weapon); child(aw[2], 0x3251a3ee)[2] = new_action_id(); child(aw[2], 'hardpoint')[2] = float(plan['hp'])
+            wi = [k for k, e in enumerate(aw[2]) if rgd.name(e[0]) == 'weapon'][0]
+            ent = copy.deepcopy(plan['entry']); ent[0] = aw[2][wi][0]; aw[2][wi] = ent
+            child(ent[2], 'weapon')[2] = plan['ref']
+            cw = copy.deepcopy(tpl_change_weapon); child(cw[2], 0x3251a3ee)[2] = new_action_id(); child(cw[2], 'hardpoint')[2] = float(plan['hp'])
+            child(cw[2], 'weapon')[2] = plan['ref']
+            acts = [aw, cw]
         mods.append(modifier(tpl_mod, 'modifiers\\sight_radius_modifier.lua', RADIO['sight_multiplier'], 'multiplication', '', 'apply_to_entity'))
         child(am[2], 'modifiers')[2] = mods
-        slot(tpl_sae_ent)[2].append(req(tpl_req_en, [am]))
+        slot(tpl_sae_ent)[2].append(req(tpl_req_en, acts + [am]))
 
     def make_upgrade(kind, faction=None):
         U = RADIO['upgrades'][kind]; name = U['name'] % faction if '%s' in U['name'] else U['name']
@@ -1155,20 +1159,43 @@ def radio_man():
                 wrel = rel_of(refs[0].split(':')[-1], 'weapon')
                 if not wrel: continue
                 wt_ = load(wrel); mx = node(wt_, 'weapon_bag', 'range', 'max'); mn = node(wt_, 'weapon_bag', 'range', 'min'); au = node(wt_, 'weapon_bag', 'behaviour', 'enable_auto_target_search')
-                rec = (mx[2] if mx else 0.0, bool(au[2]) if au else False, mn[2] if mn else 0.0, refs[0].split(':')[-1])
+                rec = (mx[2] if mx else 0.0, bool(au[2]) if au else False, mn[2] if mn else 0.0, refs[0].split(':')[-1], wrel, we)
                 if best is None or rec[0] > best[0]: best = rec
-            infos.append(best or (0.0, False, 0.0, ''))
-        far = max([i[0] for i in infos if i[0] > 1.0] or [0.0]); lst = []; picked = False
-        for n_, (mx_, au_, mn_, wn_) in enumerate(infos, 1):
-            if mx_ <= 1.0: continue                                   # dummy weapon
-            # the barrage weapon (longest reach, not auto, has a minimum range): it starts firing by itself with the radio
-            is_bar = (not au_ and not picked and mx_ > 1.0 and mn_ > 1.0 and not any(w in wn_ for w in ('flare', 'smoke', 'phosph', 'victor', 'precis', 'airburst', 'disabled', 'nofire', 'commander', 'heat', 'delay'))); picked = picked or is_bar
-            # a crew's own auto weapon (hardpoint 1) reaches as far as the barrage weapon: it only shot at close range before
-            rf = 1.0   # the crew's own auto weapon is a flat direct-fire gun: stretching it to barrage range made it shoot flat instead of lobbing
-            if is_bar or rf > 1.001: lst.append((n_, is_bar, rf))
-        if not lst: lst = [(src_hp, True, 1.0)]
-        gun_hps[name] = lst
-        log['radio'].append([rel, 'gun entity', '%s: Radio Man (hardpoint, enable auto, range x) %s' % (kind, gun_hps[name])])
+            infos.append(best or (0.0, False, 0.0, '', None, None))
+        picked = False; plan = None
+        for n_, (mx_, au_, mn_, wn_, wrel_, we_) in enumerate(infos, 1):
+            if mx_ <= 1.0 or picked: continue                       # dummy weapon
+            # the barrage weapon: not auto, has a minimum range, not a smoke / flare / special shell
+            if au_ or mn_ <= 1.0 or any(w in wn_ for w in ('flare', 'smoke', 'phosph', 'victor', 'precis', 'airburst', 'disabled', 'nofire', 'commander', 'heat', 'delay')): continue
+            picked = True
+            if n_ == 1 and kind == 'crew':
+                log['radio_skipped'].append([rel, 'barrage weapon on hardpoint 1 (crew soldiers share it): auto fire not added']); continue
+            newname = wn_ + '_vplus_auto'; newrel = os.path.dirname(wrel_) + '/' + newname + '.rgd'
+            if newrel not in added:
+                d0, _t0 = rgd.load(os.path.join(ATTR, wrel_)); nt = copy.deepcopy(load(wrel_))
+                child(nt, 'pbgid')[2] = new_id()
+                node(nt, 'weapon_bag', 'behaviour', 'enable_auto_target_search')[2] = True
+                for path in (('accuracy', 'near'), ('accuracy', 'mid'), ('accuracy', 'far')):
+                    e_ = node(nt, 'weapon_bag', *path)
+                    if e_ and e_[1] == 0: e_[2] = r4(e_[2] * RADIO['accuracy'])
+                e_ = node(nt, 'weapon_bag', 'range', 'max')
+                if e_: e_[2] = r4(e_[2] * RADIO['range'])
+                for k_ in ('near', 'mid', 'far'):
+                    e_ = node(nt, 'weapon_bag', 'range', 'distance', k_)
+                    if e_ and e_[1] == 0 and e_[2] > 0: e_[2] = r4(e_[2] * RADIO['range'])
+                for k_ in ('min', 'max'):
+                    if kind == 'crew':      # steady fire support, not a barrage dump: at least shot_s seconds between rounds
+                        e_ = node(nt, 'weapon_bag', 'reload', 'duration', k_)
+                        if e_ and e_[2] < shot_s: e_[2] = float(shot_s)
+                    else:                   # rocket racks: slower gap between rockets
+                        e_ = node(nt, 'weapon_bag', 'cooldown', 'duration', k_)
+                        if e_: e_[2] = r4(max(e_[2], 0.25) * RADIO['rocket_cooldown'])
+                added[newrel] = (d0, nt)
+                log['radio'].append([newrel, 'new weapon', 'auto copy of %s: enable_auto_target_search, accuracy x%g, range x%g, steady cadence' % (wn_, RADIO['accuracy'], RADIO['range'])])
+            plan = {'hp': n_, 'ref': G + newname, 'entry': we_}
+        if plan is None: log['radio_skipped'].append([rel, 'no barrage weapon found']); eligible.pop(name, None); continue
+        gun_hps[name] = plan
+        log['radio'].append([rel, 'gun entity', '%s: Radio Man swaps hardpoint %d to the auto copy of its barrage weapon' % (kind, plan['hp'])])
     # ---- squads that own those guns get the upgrade button
     for f in sorted(glob.glob(os.path.join(ATTR, 'sbps', '**', '*.rgd'), recursive=True)):
         rel = os.path.relpath(f, ATTR).replace('\\', '/'); d0, t0 = rgd.load(f)

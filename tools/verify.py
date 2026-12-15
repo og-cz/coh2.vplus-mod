@@ -150,9 +150,9 @@ ups = [p for p in added if '/upgrade/vplus_radio_' in p]
 ok(len(ups) == 6 and all(NF[p].get('/upgrade_bag/time_cost/cost/munition') == 60.0 and NF[p].get('/upgrade_bag/local_max_limit') == 1.0 for p in ups), f'{len(ups)} Radio Man upgrades (5 factions + vehicles): 60 munitions, once per squad')
 sq = {p: NF['attrib/attrib/' + p] for p in squads}
 crew_sq = [p for p, f in sq.items() if any(str(v).endswith('add_to_squad_loadout_action.lua') for v in f.values())]
-ok(all(any(k.startswith('/squad_action_apply_ext/0xc4ddb307/') and v in ('hardpoint_01', 'hardpoint_02', 'hardpoint_03', 'hardpoint_04', 'hardpoint_05') for k, v in f.items()) and
+ok(all(any(k.startswith('/squad_action_apply_ext/0xc4ddb307/') and str(v).endswith('change_weapon.lua') for k, v in f.items()) and
        any(k.endswith('/required_squad_upgrade/upgrade_name') and 'vplus_radio_' in str(v) for k, v in f.items()) for f in sq.values()),
-   f'all {len(sq)} squads apply Radio Man the multiplayer way (squad_action_apply_ext, required_squad_upgrade -> accuracy/range on the gun\'s own hardpoints)')
+   f'all {len(sq)} squads apply Radio Man the multiplayer way (squad_action_apply_ext, required_squad_upgrade -> swaps the barrage hardpoint to its auto copy)')
 ok(len(crew_sq) == 0, f'{len(crew_sq)} squads add an observer soldier (none: Radio Man is a radio link, no reinforce needed)')
 loc4 = []
 def lc(tab):

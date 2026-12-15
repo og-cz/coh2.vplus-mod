@@ -1,3 +1,8 @@
+## 1.3.7
+- Radio Man rebuilt on the pattern a working workshop mod uses (a mortar bunker's overwatch): on every support gun and rocket vehicle, the radio upgrade adds an auto-fire copy of the gun's own barrage weapon on the SAME hardpoint and switches to it. Same hardpoint means the same turning, aiming and lobbing animation as a manual barrage. The copy has auto target search on, +60% accuracy, +15% range and a steady cadence (crews: not faster than the gun's normal reload; rocket vehicles: slower gap between rockets). Manual barrages still work.
+- Crew soldiers of support-weapon squads are no longer touched by the radio: no range, accuracy or enable change reaches hardpoint 1, so their range circle is the normal infantry one.
+- The old auto-target enable modifier is gone (it never made a gun fire).
+
 ## 1.3.6
 - MG suppression toggle back to Kriegspiel's own: default button "Suppressing Fire", active button "Cease Suppressing Fire", normal fire by default (1.3.4 / 1.3.5 changes undone).
 - Radio Man: the crew's own direct-fire auto weapon keeps its normal range (stretching it made it fire flat shells at long range instead of lobbing). The barrage weapon still auto-fires.

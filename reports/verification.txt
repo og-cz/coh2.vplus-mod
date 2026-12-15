@@ -1,14 +1,14 @@
 PASS SGA v7 header
 PASS archive identity = Vanilla+ GUID 000a73d70e7a4afb86e5c04167fcd04e
-PASS CRC32 / SHA-1 / size of all 4366 stored files (0 bad)
-PASS file tree = original 4360 + 6 new files, nothing lost
+PASS CRC32 / SHA-1 / size of all 4385 stored files (0 bad)
+PASS file tree = original 4360 + 25 new files, nothing lost
 PASS Kriegspiel GUID fully replaced (no collision with the Workshop Kriegspiel)
-PASS all 4289 RGD files parse with valid chunk CRC (0 bad)
-PASS all 1536 mod references resolve to a file in the pack (unresolved: [])
+PASS all 4308 RGD files parse with valid chunk CRC (0 bad)
+PASS all 1555 mod references resolve to a file in the pack (unresolved: [])
 PASS Radio Man locale strings 1972-1977 present
-PASS all 62099 action ids unique (0 duplicated)
-PASS 6 new instance ids are unique, collide with nothing, and continue the mod block (offsets 692-697)
-PASS action ids stay in the mod block (max offset 173094)
+PASS all 64321 action ids unique (0 duplicated)
+PASS 25 new instance ids are unique, collide with nothing, and continue the mod block (offsets 692-716)
+PASS action ids stay in the mod block (max offset 175316)
 PASS no field outside the allowed list differs from Kriegspiel 
 PASS MG: all 114 machine guns (infantry, team, vehicle, aircraft) fire vanilla hitscan (no physical bullet)
 PASS MG: all 17 heavy MG teams have vanilla suppression again (they pin)
@@ -18,7 +18,7 @@ PASS DAMAGE MODEL: all 499 other Kriegspiel weapons (rifles, SMGs, AT, guns, art
 PASS DAMAGE MODEL: rifles / SMGs / AT rifles / guns keep their original Kriegspiel projectile
 PASS 0 extra radio weapons (none: Radio Man tunes the gun's own animated weapons)
 PASS 6 Radio Man upgrades (5 factions + vehicles): 60 munitions, once per squad
-PASS all 25 squads apply Radio Man the multiplayer way (squad_action_apply_ext, required_squad_upgrade -> accuracy/range on the gun's own hardpoints)
+PASS all 25 squads apply Radio Man the multiplayer way (squad_action_apply_ext, required_squad_upgrade -> swaps the barrage hardpoint to its auto copy)
 PASS 0 squads add an observer soldier (none: Radio Man is a radio link, no reinforce needed)
 PASS Radio Man tooltips are localized strings (type 4, like Kriegspiel) (18)
 PASS support guns keep their original hardpoints (nothing added, nothing disabled)
