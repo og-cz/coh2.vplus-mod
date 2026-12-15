@@ -83,7 +83,7 @@ for i, p in enumerate(O['paths']):
 NF = {p: flat_idx(t) for p, t in T.items()}
 ALLOWED = [re.compile(x) for x in [
     r'^/weapon_bag/fx_tracer_speed$', r'^/weapon_bag/fx_munition_name$', r'^/weapon_bag/fx_tracer_name$', r'^/weapon_bag/fx_action_target_name$', r'^/weapon_bag/fx_always_visible$', r'^/weapon_bag/suppression/(amount|nearby_suppression_radius|nearby_suppression_multiplier|target_suppressed_multipliers/(suppression|accuracy)_multiplier|target_pinned_multipliers/(suppression|accuracy)_multiplier)$',
-    r'^/type_ext/unit_type_list/unit_type\d+$', r'^/0xaa8be387/start_actions/apply_modifiers_action/modifiers/income_manpower_player_modifier/value$', r'^/weapon_bag/priority/distance/(near|mid|far)$', r'^/weapon_bag/projectile/projectile$',
+    r'^/type_ext/unit_type_list/unit_type\d+$', r'^/0xaa8be387/start_actions/apply_modifiers_action/modifiers/income_manpower_player_modifier/value$', r'^/weapon_bag/priority/distance/(near|mid|far)$', r'^/ability_bag/action_list/start_self_actions/apply_modifiers_action/modifiers/(accuracy_weapon_modifier|weapon_burst_length_modifier|cooldown_weapon_modifier|weapon_scatter)/value$', r'^/ability_bag/ui_info/(icon_name|icon_alternate_name|screen_name|screen_name_alternate|help_text|help_text_alternate)$', r'^/weapon_bag/scatter/angle_scatter$', r'^/weapon_bag/projectile/projectile$',
     r'^/weapon_bag/range/(max|min|distance/(near|mid|far))$', r'^/ability_bag/range$', r'.*/range_weapon_modifier/value$',
     r'^/ai_settings_bag/(combat_ratings/cover_table/[^/]+/class_rating_multiplier|skirmish_settings/(combat_eval|tasks)/.*)$',
     r'^/ai_squad_bag/tactics/(hold_tactic|cover_tactic|rush_at_target)/(priority|0x1810bb21)$',

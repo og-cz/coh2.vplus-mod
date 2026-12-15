@@ -786,6 +786,51 @@ def infantry_no_trace():
             log['gunfire_new_blueprints'].append([brel, 'infantry bullet', 'is_visible_in_game=False']); vis[2] = False
 
 
+MG_SUPPRESS = {'accuracy': 0.5, 'burst': 1.5, 'cooldown': 0.5, 'scatter': 1.5}   # what the toggle used to apply when switched ON
+def mg_suppression_is_default():
+    """Suppressing fire is the MG's normal mode and the toggle switches to Targeted Fire.
+    The ability used to apply (on): accuracy x0.5, burst x1.5, cooldown x0.5, scatter x1.5 on hardpoint 1. Now the MG weapons carry
+    those values themselves and the ability applies the reciprocals, so ON = targeted (accurate, shorter bursts).
+    Button text follows: default button 'Targeted Fire', active button 'Suppressing Fire' (names, help and icons swapped)."""
+    rel = 'abilities/aef/timed_ability/bar_suppression_ability.rgd'; t = load(rel)
+    am = node(t, 'ability_bag', 'action_list', 'start_self_actions', 'apply_modifiers_action', 'modifiers')
+    inv = {'accuracy_weapon_modifier': MG_SUPPRESS['accuracy'], 'weapon_burst_length_modifier': MG_SUPPRESS['burst'],
+           'cooldown_weapon_modifier': MG_SUPPRESS['cooldown'], 'weapon_scatter': MG_SUPPRESS['scatter']}
+    for m in am[2]:
+        v = child(m[2], 'value'); nm_ = rgd.name(m[0])
+        if nm_ in inv and v and v[2] == inv[nm_]:
+            log['ai'].append([rel, 'modifiers/%s/value (suppressing is the default, toggle = targeted)' % nm_, v[2], r4(1.0 / v[2])]); v[2] = r4(1.0 / v[2])
+    done = set()
+    for f in sorted(glob.glob(os.path.join(ATTR, 'sbps', '**', '*.rgd'), recursive=True)):
+        if b'bar_suppression_ability' not in open(f, 'rb').read(): continue
+        types = []
+        walk(rgd.load(f)[1], lambda p, e: types.append(e[2].split(':')[-1]) if p[-1] == 'type' and e[1] == 3 and isinstance(e[2], str) else None)
+        for ty in types:
+            erel = rel_of(ty, 'ebps')
+            if not erel: continue
+            hl = node(load(erel), 'combat_ext', 'hardpoints')
+            if not hl or not hl[2]: continue
+            wt = child(hl[2][0][2], 'weapon_table')           # hardpoint 1: the one the ability targets
+            for we in (wt[2] if wt else []):
+                refs = [x[2] for x in we[2] if x[1] == 3 and x[2] and rgd.name(x[0]) == 'weapon'] if we[1] in (100, 101) else []
+                for r in refs:
+                    wrel = rel_of(r.split(':')[-1], 'weapon')
+                    if not wrel or 'heavy_machine_gun' not in wrel or wrel in done: continue
+                    done.add(wrel); wt_ = load(wrel)
+                    for path, k in ((('accuracy', 'near'), 'accuracy'), (('accuracy', 'mid'), 'accuracy'), (('accuracy', 'far'), 'accuracy'),
+                                    (('burst', 'duration', 'min'), 'burst'), (('burst', 'duration', 'max'), 'burst'),
+                                    (('cooldown', 'duration', 'min'), 'cooldown'), (('cooldown', 'duration', 'max'), 'cooldown'),
+                                    (('scatter', 'angle_scatter'), 'scatter')):
+                        e = node(wt_, 'weapon_bag', *path)
+                        if e and e[1] == 0:
+                            old = e[2]; e[2] = r4(old * MG_SUPPRESS[k]); log['mg_hitscan'].append([wrel, '/weapon_bag/' + '/'.join(path) + ' (suppressing fire default)', old, e[2]])
+    pairs = [('icon_name', 'icon_alternate_name'), ('screen_name', 'screen_name_alternate'), ('help_text', 'help_text_alternate')]
+    for a, b in pairs:
+        ea = node(t, 'ability_bag', 'ui_info', a); eb = node(t, 'ability_bag', 'ui_info', b)
+        if ea and eb and ea[1] == eb[1]:
+            log['ai'].append([rel, 'ability_bag/ui_info/%s <-> %s (default = Targeted Fire button)' % (a, b), ea[2], eb[2]]); ea[2], eb[2] = eb[2], ea[2]
+
+
 def infantry_bullet_hidden():
     """Infantry rifles, SMGs and AT rifles: the bullet has no shell model (is_visible_in_game False), as in the repo's 1.2.1 build.
     The tracer name and speed stay vanilla. Machine guns keep theirs."""
@@ -1105,7 +1150,7 @@ def radio_man():
         for hpe in (hl[2] if hl else []):
             wt = child(hpe[2], 'weapon_table'); best = None
             for we in (wt[2] if wt else []):
-                refs = [x[2] for x in we[2] if x[1] == 3 and ':' in x[2]] if we[1] in (100, 101) else []
+                refs = [x[2] for x in we[2] if x[1] == 3 and x[2] and rgd.name(x[0]) == 'weapon'] if we[1] in (100, 101) else []
                 if not refs: continue
                 wrel = rel_of(refs[0].split(':')[-1], 'weapon')
                 if not wrel: continue
@@ -1284,7 +1329,7 @@ def main():
         try: _collect(rgd.load(f)[1])
         except Exception: pass
     ref = json.load(open(os.path.join(REP, 'vanilla_gunfire_reference.json')))
-    gunfire(ref); ranges(); infantry_same_range(); barrage_abilities(); additive_range_modifiers(); no_forced_retreat(); ai(); perf(); no_artillery_sandbags(); at_gun_sight(); no_soldier_camouflage(); remove_camo_prone(); add_bar_suppression(); cover_and_manpower_and_at_los(); pop_cap_125(); m5_halftrack_tougher(); aa_halftrack_tougher(); light_vehicles_vanilla(); defences_vanilla_territory(); expert_ai(); mg_cover_and_priority(); small_arms_cover(); mg_target_infantry_first(); gun_elevation_free(); infantry_no_trace(); mg_pin_shorter(); bar_suppression_swap_ui(); bar_suppression_text_kriegspiel(); mg_squad_abilities_kriegspiel(); flak_infantry_and_camo(); light_vehicle_damage_plus_10(); soldier_hitpoints_vanilla()
+    gunfire(ref); ranges(); infantry_same_range(); barrage_abilities(); additive_range_modifiers(); no_forced_retreat(); ai(); perf(); no_artillery_sandbags(); at_gun_sight(); no_soldier_camouflage(); remove_camo_prone(); add_bar_suppression(); cover_and_manpower_and_at_los(); pop_cap_125(); m5_halftrack_tougher(); aa_halftrack_tougher(); light_vehicles_vanilla(); defences_vanilla_territory(); expert_ai(); mg_cover_and_priority(); small_arms_cover(); mg_target_infantry_first(); gun_elevation_free(); infantry_no_trace(); mg_pin_shorter(); bar_suppression_swap_ui(); bar_suppression_text_kriegspiel(); mg_suppression_is_default(); mg_squad_abilities_kriegspiel(); flak_infantry_and_camo(); light_vehicle_damage_plus_10(); soldier_hitpoints_vanilla()
     grenades_scratch_tanks(); structures_tougher(); flak_cover_and_light_vehicles(); explosion_decals_off(); human_manpower(); transports_hull_down()
     if not NO_RADIO: radio_man()
     if os.path.isdir(MOD): shutil.rmtree(MOD)

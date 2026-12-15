@@ -1,3 +1,7 @@
+## 1.3.5
+- Machine guns start in Suppressing Fire. The toggle now switches to Targeted Fire (accurate, shorter bursts). The heavy MG weapons carry the suppressing values themselves and the ability applies the reverse; button names, help text and icons follow.
+- Radio Man: weapon references written without a guid prefix are now read too (MG34 and a few guns were skipped).
+
 ## 1.3.4
 - Radio Man: the gun's own auto weapon now reaches as far as its barrage weapon (the infantry gun only fired at close range). The real barrage hardpoint of every gun and rocket vehicle gets auto fire turned on by the radio.
 - Infantry trace removed completely: rifles, pistols, shotguns, SMGs, carried LMGs and AT rifles (the AT rifles and the carried LMGs were missed before). Original Kriegspiel bullet physics are back, so there is no mechanics change.
