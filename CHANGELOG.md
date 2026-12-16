@@ -1,3 +1,6 @@
+## 1.3.22
+- Infantry bullets were still drawn: rifles, SMGs and LMGs fire bullets (.303, .30 cal, 7.62x54, 7.92x57, 9x19) that stayed visible because the same bullet blueprints were kept visible for MGs and vehicles. Infantry weapons now fire their own invisible copy of those bullets (same flight, damage and impacts), and bullets only they use are hidden directly.
+
 ## 1.3.21
 - Only snipers can hide now (both builds). Camouflage is removed from every other unit: soldiers, weapon crews, MG and AT gun teams, mortars, emplacements and vehicles, including the base-game ones the original pack never contained (Obersoldaten, Pak 40, ZiS-3, 6-pounder and others). The auto-camouflage-in-cover ability (Raketen / AT gun squads) and the blizzard snow camo are removed too. Mines keep their own hiding.
 

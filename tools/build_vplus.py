@@ -835,15 +835,26 @@ def lmg_moving_variants_same_range():
 
 
 def infantry_no_trace():
-    """Infantry (rifles, pistols, shotguns, SMGs, carried LMGs, AT rifles): no trace at all. The bullet entity keeps its
-    physics, damage and impacts, but it is not drawn, and the weapon plays no tracer effect. Team MGs, vehicle MGs and guns keep theirs."""
-    seen = set()
-    veh = vehicle_weapon_names(); veh_bullets = set()      # a bullet entity that a vehicle weapon also fires stays visible
-    for vf, _r in weapon_files('*.rgd'):
-        if os.path.basename(vf)[:-4] in veh or '/heavy_machine_gun/' in vf.replace('\\','/'):
-            pe = node(rgd.load(vf)[1], 'weapon_bag', 'projectile', 'projectile')
-            if pe and pe[2]: veh_bullets.add(pe[2].split(':')[-1])
-    seen |= veh_bullets
+    """Infantry (rifles, pistols, shotguns, SMGs, carried LMGs, AT rifles): no trace at all. The weapon plays no tracer effect and
+    its bullet is not drawn. A bullet entity that a vehicle weapon or team MG still fires (as it is after the MG changes) is not
+    hidden: the infantry weapon gets its own invisible copy of it (same flight, damage and impacts) and points at that.
+    Team MGs, vehicle MGs and guns keep their trace."""
+    inf_rels = {rel for f, rel in infantry_weapon_files()}
+    def peek_proj(f, rel):
+        t = changed[rel][1] if rel in changed else rgd.load(f)[1]
+        pe = node(t, 'weapon_bag', 'projectile', 'projectile')
+        return pe[2].split(':')[-1] if pe and pe[2] else ''
+    others = set()                                  # bullets still fired by something that is not infantry
+    for f, rel in weapon_files('*.rgd'):
+        if rel in inf_rels: continue
+        b_ = peek_proj(f, rel)
+        if b_.startswith('bullet_'): others.add(b_)
+    variants = {}
+    def bullet_file(name):
+        for root in (ATTR, VANILLA_ATTR):
+            q = os.path.join(root, 'ebps', 'projectile', name + '.rgd')
+            if os.path.exists(q): return q
+    hidden = set()
     for f, rel in infantry_weapon_files():
         t = load(rel)
         tn = node(t, 'weapon_bag', 'fx_tracer_name')
@@ -851,14 +862,23 @@ def infantry_no_trace():
             log['ai'].append([rel, 'weapon_bag/fx_tracer_name (infantry: no trace)', tn[2], '']); tn[2] = ''
         wb = child(t, 'weapon_bag'); pr = node(wb[2], 'projectile', 'projectile') if wb else None
         if not pr or ':bullet_' not in pr[2]: continue
-        name = pr[2].split(':', 1)[1]
-        if name in seen: continue
-        seen.add(name)
-        brel = 'ebps/projectile/%s.rgd' % name
-        if not (os.path.exists(os.path.join(ATTR, brel)) or os.path.exists(os.path.join(VANILLA_ATTR, brel))): continue
-        bt = load(brel); vis = node(bt, 'entity_blueprint_ext', 'is_visible_in_game')
-        if vis and vis[2]:
-            log['gunfire_new_blueprints'].append([brel, 'infantry bullet', 'is_visible_in_game=False']); vis[2] = False
+        pre, name = pr[2].split(':', 1)
+        bf = bullet_file(name)
+        if not bf: continue
+        if name in others:
+            if name not in variants:
+                var = name + '_inf'; d_, t_ = rgd.load(bf); t_ = copy.deepcopy(t_)
+                child(t_, 'pbgid')[2] = new_id()
+                vis = node(t_, 'entity_blueprint_ext', 'is_visible_in_game'); vis[2] = False
+                added['ebps/projectile/%s.rgd' % var] = (d_, t_)
+                log['gunfire_new_blueprints'].append(['ebps/projectile/%s.rgd' % var, 'copy of %s for infantry' % name, 'is_visible_in_game=False'])
+                variants[name] = var
+            pr[2] = pre + ':' + variants[name]
+        elif name not in hidden:
+            hidden.add(name)
+            rel_b = 'ebps/projectile/%s.rgd' % name; bt = load(rel_b); vis = node(bt, 'entity_blueprint_ext', 'is_visible_in_game')
+            if vis and vis[2]:
+                log['gunfire_new_blueprints'].append([rel_b, 'infantry bullet', 'is_visible_in_game=False']); vis[2] = False
 
 
 MG_SUPPRESS = {'accuracy': 0.5, 'burst': 1.5, 'cooldown': 0.5, 'scatter': 1.5}   # what the toggle used to apply when switched ON
@@ -1477,7 +1497,7 @@ def main():
         out = os.path.join(MOD, 'attrib', 'attrib', rel); os.makedirs(os.path.dirname(out), exist_ok=True)
         open(out, 'wb').write(rgd.save(tpl, tab)); n_add += 1
     if not NO_RADIO: locale()
-    json.dump(sorted(set(added) | {r for r in changed if not os.path.exists(os.path.join(ATTR, r))}), open(os.path.join(REP, 'added_files.json'), 'w'), indent=1)   # new files + vanilla weapons the pack never had
+    json.dump(sorted(set(added) | {r for r in changed if not os.path.exists(os.path.join(ATTR, r)) and os.path.exists(os.path.join(MOD, 'attrib', 'attrib', r))}), open(os.path.join(REP, 'added_files.json'), 'w'), indent=1)   # new files + vanilla weapons the pack never had
     hdr = {'gunfire': ['file', 'class', 'fx_tracer_name', 'old_projectile', 'new_projectile', 'old_tracer_speed', 'new_tracer_speed', 'old_munition', 'new_munition'],
            'gunfire_new_blueprints': ['file', 'source', 'change'],
            'ranges': ['file', 'name', 'min(kept)', 'old_max', 'new_max', 'old_near', 'new_near', 'old_mid', 'new_mid', 'old_far', 'new_far'],

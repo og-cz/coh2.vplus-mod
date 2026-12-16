@@ -68,8 +68,8 @@ def ids(tab):
         elif t in (100, 101): ids(v)
 for t in T.values(): ids(t)
 ok(all(n == 1 for k, n in act.items()), f'all {len(act)} action ids unique ({sum(1 for n in act.values() if n > 1)} duplicated)')
-newpb = [flat_idx(T[p]).get('/pbgid') for p in added]
-oldpb = {flat_idx(T[p]).get('/pbgid') for p in T if p not in added}
+newpb = [v for v in (flat_idx(T[p]).get('/pbgid') for p in added if p in T) if v is not None and v >= 0x40000000]   # vanilla weapons the pack never had keep their base-game ids
+oldpb = {flat_idx(T[p]).get('/pbgid') for p in T if p not in added or flat_idx(T[p]).get('/pbgid', 0) < 0x40000000}
 ok(len(set(newpb)) == len(newpb) and not (set(newpb) & oldpb) and max(newpb) - 0x40000000 < 1000,
    f'{len(newpb)} new instance ids are unique, collide with nothing, and continue the mod block (offsets {min(newpb) - 0x40000000}-{max(newpb) - 0x40000000})')
 ok(max(act) - 0x40000000 < 200000, f'action ids stay in the mod block (max offset {max(act) - 0x40000000})')
@@ -87,6 +87,7 @@ FEEL_KEY = re.compile(r'^/weapon_bag/(aim|tracking|behaviour|priority|moving|set
 ALLOWED = [re.compile(x) for x in [
     r'^/weapon_bag/fx_tracer_speed$', r'^/weapon_bag/fx_munition_name$', r'^/weapon_bag/fx_tracer_name$', r'^/weapon_bag/fx_action_target_name$', r'^/weapon_bag/fx_always_visible$', r'^/weapon_bag/suppression/(amount|nearby_suppression_radius|nearby_suppression_multiplier|target_suppressed_multipliers/(suppression|accuracy)_multiplier|target_pinned_multipliers/(suppression|accuracy)_multiplier)$',
     r'^/type_ext/unit_type_list/unit_type\d+$', r'^/0xaa8be387/start_actions/apply_modifiers_action/modifiers/income_manpower_player_modifier/value$', r'^/weapon_bag/priority/distance/(near|mid|far)$', r'^/ability_bag/action_list/start_self_actions/apply_modifiers_action/modifiers/(accuracy_weapon_modifier|weapon_burst_length_modifier|cooldown_weapon_modifier|weapon_scatter)/value$', r'^/ability_bag/ui_info/(icon_name|icon_alternate_name|screen_name|screen_name_alternate|help_text|help_text_alternate)$', r'^/weapon_bag/scatter/angle_scatter$', r'^/weapon_bag/projectile/projectile$',
+    r'^/ability_ext/abilities/ability(#\d+)?$',   # camouflage abilities removed (1.3.21)
     r'^/weapon_bag/range/(max|min|distance/(near|mid|far))$', r'^/ability_bag/range$', r'.*/range_weapon_modifier/value$',
     r'^/ai_settings_bag/(combat_ratings/cover_table/[^/]+/class_rating_multiplier|skirmish_settings/(combat_eval|tasks)/.*)$',
     r'^/ai_squad_bag/tactics/(hold_tactic|cover_tactic|rush_at_target)/(priority|0x1810bb21)$',
@@ -110,6 +111,7 @@ for p, a in OF.items():
         if k not in b:
             if '/retreat_action' in k: continue                     # forced retreat removed on purpose
             if p in sandbag_files and k.startswith('/construction_ext/on_construction_actions/delay'): continue   # scripted sandbag ring
+            if k.startswith('/ability_ext/abilities/ability'): continue   # blizzard snow camo removed on purpose (1.3.21)
             if k.startswith('/squad_ability_ext/abilities/ability#'): continue   # camo_prone_mp ability removed on purpose (1.2.7)
             if k.startswith('/ability_bag/action_list/start_self_actions/change_target_action'): continue   # squad target change removed on purpose (1.2.44)
             unexpected['<removed key> ' + k] += 1; continue
@@ -144,8 +146,8 @@ other = [p for p in W if p not in mg]
 diff_stats = [(p, k) for p in other for k in W[p] if not (p in FEEL_FILES and FEEL_KEY.match(k)) and STATS.match(k) and W[p][k] != OF[p].get(k) and not k.startswith('/weapon_bag/cover_table/tp_light/') and not k.startswith('/weapon_bag/suppression/') and not (k.startswith('/weapon_bag/cover_table/') and k.endswith('/suppression_multiplier')) and not (k.startswith('/weapon_bag/cover_table/') and k.endswith('/damage_multiplier') and '/small_arms/' in p)]
 diff_stats = [(p, k) for p, k in diff_stats if not (k == '/weapon_bag/deflection/deflection_damage_multiplier' and '/grenade/' in p) and not ('/tank_gun/' in p and (k.startswith('/weapon_bag/cover_table/') and k.endswith('/damage_multiplier') or '/0x919f2f95/' in k and k.endswith('/damage_multiplier')))]
 ok(not diff_stats, f'DAMAGE MODEL: all {len(other)} other Kriegspiel weapons (rifles, SMGs, AT, guns, artillery) identical ({len(diff_stats)} diffs)')
-ok(all(W[p].get('/weapon_bag/projectile/projectile') == OF[p].get('/weapon_bag/projectile/projectile') for p in other),
-   'DAMAGE MODEL: rifles / SMGs / AT rifles / guns keep their original Kriegspiel projectile')
+ok(all((W[p].get('/weapon_bag/projectile/projectile') or '').replace('_inf', '') == (OF[p].get('/weapon_bag/projectile/projectile') or '') for p in other),
+   'DAMAGE MODEL: rifles / SMGs / AT rifles / guns keep their original Kriegspiel projectile (infantry may point at its invisible _inf copy)')
 
 # ---------------- 3. Radio Man
 radio_w = [p for p in added if '_vplus_radio_mp' in p]
