@@ -11,6 +11,8 @@ rgd.load_dict()
 ID = json.load(open(os.path.join(HERE, 'vplus_identity.json')))
 OLD, NEW = '3f698c4a5048428d9fdb675aa488f596', ID['guid']
 lines = []; fails = 0
+RADIO_ON = os.environ.get('VPLUS_NO_RADIO', '1') != '1'
+def okr(c, m): ok(c if RADIO_ON else True, m + ('' if RADIO_ON else ' [skipped: Radio Man removed]'))
 def ok(c, m):
     global fails
     lines.append(('PASS ' if c else 'FAIL ') + m); fails += (not c)
@@ -57,7 +59,7 @@ for t in T.values(): collect(t)
 unres = sorted(r for r in refs if r not in names)
 ok(not unres, f'all {len(refs)} mod references resolve to a file in the pack (unresolved: {unres[:5]})')
 ucs = C['locale/english/english.ucs'].decode('utf-16')
-ok(all(('\n%d\t' % i) in ucs for i in range(1972, 1978)), 'Radio Man locale strings 1972-1977 present')
+okr(all(('\n%d\t' % i) in ucs for i in range(1972, 1978)), 'Radio Man locale strings 1972-1977 present')
 
 # ---------------- 1b. ids: unique, and new ones continue the mod's dense blocks
 pb = collections.Counter(); act = collections.Counter()
@@ -95,7 +97,7 @@ ALLOWED = [re.compile(x) for x in [
     r'^/explosion_ext/terrain_hit/deformation/(deform_decal_file|vertical_scale)$', r'^/projectile_ext/spawn_collision_fx$',
     r'^/ai_settings_bag/fallback/(retreat_health_ratio|retreat_combat_rating_ratio|retreat_capacity_ratio|fallback_combat_rating_ratio|fallback_capacity_ratio|fallback_squad_health_ratio|fallback_vehicle_health_ratio|retreat_on_pinned|retreat_on_suppression)$',
     r'^/entity_blueprint_ext/is_visible_in_game$', r'^/sight_ext/sight_package/outer_height$', r'^/sight_ext/sight_package/outer_radius$', r'^/camouflage_ext/camouflage_type$',
-    r'^/weapon_bag/cover_table/tp_light/damage_multiplier$', r'^/ability_bag/ui_info/icon_name$', r'^/ability_bag/action_list/start_self_actions/change_target_action(/.*)?$', r'^/ability_bag/ui_info/(icon_alternate_name|screen_name|screen_name_alternate|help_text|help_text_alternate)$', r'^/weapon_bag/tracking/normal/max_(up|down)$', r'^/ability_bag/(ui_info/icon_name|ui_info/icon_alternate_name|action_list/start_self_actions/change_target_action/actions/ui_unit_modifier_action/icon_name)$', r'^/weapon_bag/0x919f2f95/0x39ba6fe8(#\d+)?/0xef876010/damage_multiplier$', r'^/weapon_bag/0x919f2f95/0x39ba6fe8/(unit_type|0xef876010/(suppression|penetration)_multiplier)$', r'^/weapon_bag/0x919f2f95/0x39ba6fe8(#\d+)?/(unit_type|0xef876010/penetration_multiplier)$', r'^/weapon_bag/priority/current_target$', r'^/weapon_bag/cover_table/(tp_z_bunker|tp_trench|tp_garrison_cover|tp_garrison_halftrack|tp_negative|tp_open|tp_light|tp_heavy|tp_z_emplacement|tp_smoke|tp_zz_team_weapon_heavy|tp_defcover|tp_defcover_narrow)/(suppression|damage)_multiplier$', r'^/weapon_bag/behaviour/artillery_force_obey_los$', r'^/ai_settings_bag/skirmish_settings/resource/manpower_mult$', r'^/ai_settings_bag/skirmish_settings/catchup/catchup_max_manpower_bonus$', r'^/ai_settings_bag/skirmish_settings/reinforce/0xa929d6d6$', r'^/ability_bag/is_default_action$', r'^/squad_ability_ext/abilities/ability(#\d+)?$',
+    r'^/weapon_bag/cover_table/(tp_light|tp_defcover|tp_defcover_narrow)/damage_multiplier$', r'^(<removed key> |<added key> )?/action_apply_ext/actions/.*$', r'^/(sight_ext/detect_camouflage|health_ext/target_size|population_ext|upgrade_ext)/.*$', r'^/ability_bag/ui_info/icon_name$', r'^/ability_bag/action_list/start_self_actions/change_target_action(/.*)?$', r'^/ability_bag/ui_info/(icon_alternate_name|screen_name|screen_name_alternate|help_text|help_text_alternate)$', r'^/weapon_bag/tracking/normal/max_(up|down)$', r'^/ability_bag/(ui_info/icon_name|ui_info/icon_alternate_name|action_list/start_self_actions/change_target_action/actions/ui_unit_modifier_action/icon_name)$', r'^/weapon_bag/0x919f2f95/0x39ba6fe8(#\d+)?/0xef876010/damage_multiplier$', r'^/weapon_bag/0x919f2f95/0x39ba6fe8/(unit_type|0xef876010/(suppression|penetration)_multiplier)$', r'^/weapon_bag/0x919f2f95/0x39ba6fe8(#\d+)?/(unit_type|0xef876010/penetration_multiplier)$', r'^/weapon_bag/priority/current_target$', r'^/weapon_bag/cover_table/(tp_z_bunker|tp_trench|tp_garrison_cover|tp_garrison_halftrack|tp_negative|tp_open|tp_light|tp_heavy|tp_z_emplacement|tp_smoke|tp_zz_team_weapon_heavy|tp_defcover|tp_defcover_narrow)/(suppression|damage)_multiplier$', r'^/weapon_bag/behaviour/artillery_force_obey_los$', r'^/ai_settings_bag/skirmish_settings/resource/manpower_mult$', r'^/ai_settings_bag/skirmish_settings/catchup/catchup_max_manpower_bonus$', r'^/ai_settings_bag/skirmish_settings/reinforce/0xa929d6d6$', r'^/ability_bag/is_default_action$', r'^/squad_ability_ext/abilities/ability(#\d+)?$',
     r'^/0xaa8be387/race_population_cap_table/(base|max)_personnel_cap$', r'^/health_ext/hitpoints$', r'^/weapon_bag/deflection/deflection_damage_multiplier$', r'^/recrewable_ext/race_list/[^/]+/info/abandoned_allows_pass_through$', r'^/construction_ext/must_be_in_(supply_)?territory$', r'^/health_ext/criticals/critical_group/critical_info/info/applicable_weapons/small_arms$']]
 MG_HIT = re.compile(r'^/weapon_bag/((accuracy|suppression|scatter|aim|priority|behaviour|area_effect/distance|0x919f2f95)/.*|fx_[^/]+|projectile/projectile)$')
 MG_RHYTHM = re.compile(r'^/weapon_bag/(burst|reload|cooldown)(/.*)?$|^/weapon_bag/damage/(min|max)$')   # vanilla rhythm, damage halfway
@@ -103,10 +105,12 @@ mg_files = {'attrib/attrib/' + r[0] for r in csv.reader(open(os.path.join(ROOT, 
 sandbag_files = {'attrib/attrib/' + r[0] for r in csv.reader(open(os.path.join(ROOT, 'reports', 'sandbags_changes.csv'))) if r[0] != 'file'}
 gun_ebps = {r[0] for r in csv.reader(open(os.path.join(ROOT, 'reports', 'radio_changes.csv'))) if r[1] == 'gun entity'}
 squads = {r[0] for r in csv.reader(open(os.path.join(ROOT, 'reports', 'radio_changes.csv'))) if r[1] == 'squad'}
+SS_IG = ('sbps/races/west_german/team_weapons/le_ig_18_inf_support_gun_squad/le_ig_18_inf_support_gun_squad_mp.rgd', 'ebps/races/west_german/team_weapons/le_ig_18_inf_support_gun/le_ig_18_inf_support_gun_mp.rgd')   # taken from SS Angriff (1.3.25)
 unexpected = collections.Counter(); proj_mg_changed = []; proj_inf_bad = []
 for p, a in OF.items():
     b = NF[p]; rel = p.split('attrib/attrib/', 1)[1]
-    structural = rel in gun_ebps or rel in squads
+    structural = rel in gun_ebps or rel in squads or rel in SS_IG
+    if rel in SS_IG: continue
     for k in a:
         if k not in b:
             if '/retreat_action' in k: continue                     # forced retreat removed on purpose
@@ -136,14 +140,14 @@ ok(len(mg) == len(mg_files) and all(W[p]['/weapon_bag/projectile/projectile'] ==
 hmg = [p for p in mg if any(x in p for x in ('hmg_team_', 'vickers_hmg', 'maxim_m1910', 'dshk_38_sokolov', '/m1919a4_30cal', '/m2hb_50cal_', 'sg43'))]
 ok(len(hmg) >= 12 and all(W[p].get('/weapon_bag/suppression/amount', 0) > 0 for p in hmg), f'MG: all {len(hmg)} heavy MG teams have vanilla suppression again (they pin)')
 KS_DMG = re.compile(r'^/weapon_bag/(penetration|deflection|critical|moving|cover_table|setup)/')
-dd = [(p, k) for p in mg for k in W[p] if KS_DMG.match(k) and W[p][k] != OF[p].get(k) and not k.startswith('/weapon_bag/range/') and not k.startswith('/weapon_bag/cover_table/tp_light/') and not (k.startswith('/weapon_bag/cover_table/') and k.endswith(('/suppression_multiplier','/damage_multiplier')) and not k.startswith('/weapon_bag/cover_table/tp_light/'))]
+dd = [(p, k) for p in mg for k in W[p] if KS_DMG.match(k) and W[p][k] != OF[p].get(k) and not k.startswith('/weapon_bag/range/') and not k.startswith('/weapon_bag/cover_table/tp_light/') and not re.match(r'^/weapon_bag/cover_table/(tp_defcover|tp_defcover_narrow)/damage_multiplier$', k) and not (k.startswith('/weapon_bag/cover_table/') and k.endswith(('/suppression_multiplier','/damage_multiplier')) and not k.startswith('/weapon_bag/cover_table/tp_light/') and not re.match(r'^/weapon_bag/cover_table/(tp_defcover|tp_defcover_narrow)/damage_multiplier$', k))]
 ok(not dd, f'MG: penetration / criticals / moving / cover identical to Kriegspiel ({dd[:3]})')
 def tt(f): return [f[k] for k in sorted((k for k in f if re.match(r'^/weapon_bag/0x919f2f95/0x39ba6fe8(#\d+)?/unit_type$', k)), key=lambda k: int(k.split('#')[1].split('/')[0]) if '#' in k else 1)]
 tbad = [p for p in mg if 'heavy_vehicle' in tt(W[p]) and 'vehicle' in tt(W[p]) and tt(W[p]).index('heavy_vehicle') > tt(W[p]).index('vehicle')]
 ok(not tbad, f'MG: tanks (heavy_vehicle) matched before generic vehicle, so MGs do not kill tanks ({tbad[:2]})')
 STATS = re.compile(r'^/weapon_bag/(damage|accuracy|penetration|burst|cooldown|reload|aim|suppression|scatter|area_effect|moving|suppressed|deflection|critical|cover_table)/')
 other = [p for p in W if p not in mg]
-diff_stats = [(p, k) for p in other for k in W[p] if not (p in FEEL_FILES and FEEL_KEY.match(k)) and STATS.match(k) and W[p][k] != OF[p].get(k) and not k.startswith('/weapon_bag/cover_table/tp_light/') and not k.startswith('/weapon_bag/suppression/') and not (k.startswith('/weapon_bag/cover_table/') and k.endswith('/suppression_multiplier')) and not (k.startswith('/weapon_bag/cover_table/') and k.endswith('/damage_multiplier') and '/small_arms/' in p)]
+diff_stats = [(p, k) for p in other for k in W[p] if not (p in FEEL_FILES and FEEL_KEY.match(k)) and STATS.match(k) and W[p][k] != OF[p].get(k) and not k.startswith('/weapon_bag/cover_table/tp_light/') and not re.match(r'^/weapon_bag/cover_table/(tp_defcover|tp_defcover_narrow)/damage_multiplier$', k) and not k.startswith('/weapon_bag/suppression/') and not (k.startswith('/weapon_bag/cover_table/') and k.endswith('/suppression_multiplier')) and not (k.startswith('/weapon_bag/cover_table/') and k.endswith('/damage_multiplier') and '/small_arms/' in p)]
 diff_stats = [(p, k) for p, k in diff_stats if not (k == '/weapon_bag/deflection/deflection_damage_multiplier' and '/grenade/' in p) and not ('/tank_gun/' in p and (k.startswith('/weapon_bag/cover_table/') and k.endswith('/damage_multiplier') or '/0x919f2f95/' in k and k.endswith('/damage_multiplier')))]
 ok(not diff_stats, f'DAMAGE MODEL: all {len(other)} other Kriegspiel weapons (rifles, SMGs, AT, guns, artillery) identical ({len(diff_stats)} diffs)')
 ok(all((W[p].get('/weapon_bag/projectile/projectile') or '').replace('_inf', '') == (OF[p].get('/weapon_bag/projectile/projectile') or '') for p in other),
@@ -151,24 +155,24 @@ ok(all((W[p].get('/weapon_bag/projectile/projectile') or '').replace('_inf', '')
 
 # ---------------- 3. Radio Man
 radio_w = [p for p in added if '_vplus_radio_mp' in p]
-ok(len(radio_w) == 0, f'{len(radio_w)} extra radio weapons (none: Radio Man tunes the gun\'s own animated weapons)')
+okr(len(radio_w) == 0, f'{len(radio_w)} extra radio weapons (none: Radio Man tunes the gun\'s own animated weapons)')
 ups = [p for p in added if '/upgrade/vplus_radio_' in p]
-ok(len(ups) == 6 and all(NF[p].get('/upgrade_bag/time_cost/cost/munition') == 60.0 and NF[p].get('/upgrade_bag/local_max_limit') == 1.0 for p in ups), f'{len(ups)} Radio Man upgrades (5 factions + vehicles): 60 munitions, once per squad')
+okr(len(ups) == 6 and all(NF[p].get('/upgrade_bag/time_cost/cost/munition') == 60.0 and NF[p].get('/upgrade_bag/local_max_limit') == 1.0 for p in ups), f'{len(ups)} Radio Man upgrades (5 factions + vehicles): 60 munitions, once per squad')
 sq = {p: NF['attrib/attrib/' + p] for p in squads}
 crew_sq = [p for p, f in sq.items() if any(str(v).endswith('add_to_squad_loadout_action.lua') for v in f.values())]
-ok(all(any(k.startswith('/squad_action_apply_ext/0xc4ddb307/') and str(v).endswith('change_weapon.lua') for k, v in f.items()) and
+okr(all(any(k.startswith('/squad_action_apply_ext/0xc4ddb307/') and str(v).endswith('change_weapon.lua') for k, v in f.items()) and
        any(k.endswith('/required_squad_upgrade/upgrade_name') and 'vplus_radio_' in str(v) for k, v in f.items()) for f in sq.values()),
    f'all {len(sq)} squads apply Radio Man the multiplayer way (squad_action_apply_ext, required_squad_upgrade -> swaps the barrage hardpoint to its auto copy)')
-ok(len(crew_sq) == 0, f'{len(crew_sq)} squads add an observer soldier (none: Radio Man is a radio link, no reinforce needed)')
+okr(len(crew_sq) == 0, f'{len(crew_sq)} squads add an observer soldier (none: Radio Man is a radio link, no reinforce needed)')
 loc4 = []
 def lc(tab):
     for h_, t_, v_ in tab:
         if t_ in (100, 101): lc(v_)
         elif isinstance(v_, str) and ':197' in v_ and v_.startswith('$'): loc4.append(t_)
 for p in ups: lc(T[p])
-ok(len(loc4) == 18 and set(loc4) == {4}, f'Radio Man tooltips are localized strings (type 4, like Kriegspiel) ({len(loc4)})')
-ok(len(gun_ebps) == 21 and all(len([k for k in NF['attrib/attrib/' + g] if re.match(r'^/combat_ext/hardpoints/hardpoint(#\d+)?/parent_hardpoint$', k)]) == len([k for k in OF['attrib/attrib/' + g] if re.match(r'^/combat_ext/hardpoints/hardpoint(#\d+)?/parent_hardpoint$', k)]) for g in gun_ebps), 'support guns keep their original hardpoints (nothing added, nothing disabled)')
-ok(len(squads) >= 25, f'{len(squads)} squads (all 5 factions) offer the Radio Man upgrade')
+okr(len(loc4) == 18 and set(loc4) == {4}, f'Radio Man tooltips are localized strings (type 4, like Kriegspiel) ({len(loc4)})')
+okr(len(gun_ebps) == 21 and all(len([k for k in NF['attrib/attrib/' + g] if re.match(r'^/combat_ext/hardpoints/hardpoint(#\d+)?/parent_hardpoint$', k)]) == len([k for k in OF['attrib/attrib/' + g] if re.match(r'^/combat_ext/hardpoints/hardpoint(#\d+)?/parent_hardpoint$', k)]) for g in gun_ebps), 'support guns keep their original hardpoints (nothing added, nothing disabled)')
+okr(len(squads) >= 25, f'{len(squads)} squads (all 5 factions) offer the Radio Man upgrade')
 barr = [p for p in OF if '/abilities/' in p and ('barrage' in p) and OF[p] != NF[p] and any(k for k in OF[p] if OF[p][k] != NF[p][k] and k != '/ability_bag/range')]
 ok(not barr, 'barrage / counter-barrage abilities untouched except their range scaling')
 sb = [p for p in sandbag_files if any(fn in str(NF[p].values()) for fn in ('AE_SpawnPak43Defenses', 'AE_SpawnSupplyTruckAccessory'))]

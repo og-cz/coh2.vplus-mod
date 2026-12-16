@@ -456,6 +456,79 @@ def tank_sight_covers_gun():
                 if r and isinstance(r[2], (int, float)) and r[2] <= 150.0: m = max(m, float(r[2]))
         if m > e[2]:
             log['ai'].append([rel, 'sight_ext/sight_package/outer_radius (tank sees as far as its gun reaches)', e[2], m]); e[2] = m
+COVER_PLUS = os.environ.get('VPLUS_COVER_PLUS', '1') == '1'   # 1.3.25: set VPLUS_COVER_PLUS=0 to build without the extra cover protection
+ARTILLERY_WORDS = ('mortar', 'howitzer', 'artillery', 'barrage', 'rocket', 'katyusha', 'wurfrahmen', 'nebelwerfer', 'calliope')
+def cover_defense_plus():
+    """Green (tp_light) and yellow (tp_defcover, tp_defcover_narrow) cover take less damage: x0.8333 (+20% protection) from
+    direct fire, x0.8 (+25%) from mortars, howitzers and rockets. Multiplies the damage_multiplier already in the weapon's
+    cover table. The game has no separate direct-hit value for cover, so a direct hit is reduced the same way."""
+    if not COVER_PLUS: return
+    for f in sorted(glob.glob(os.path.join(ATTR, 'weapon', '**', '*.rgd'), recursive=True)):
+        rel = os.path.relpath(f, ATTR).replace('\\', '/'); low = rel.lower()
+        if '/campaign/' in low: continue
+        t = load(rel)
+        k = 0.8 if any(w in low for w in ARTILLERY_WORDS) else 1.0 / 1.2
+        for ct in ('tp_light', 'tp_defcover', 'tp_defcover_narrow'):
+            e = node(t, 'weapon_bag', 'cover_table', ct, 'damage_multiplier')
+            if e and e[1] == 0 and 0 < e[2] < 5:
+                nv = r4(e[2] * k); log['ai'].append([rel, 'cover_table/%s/damage_multiplier (cover +%d%%)' % (ct, round((1 / k - 1) * 100)), e[2], nv]); e[2] = nv
+SS_IG_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ss_angriff_ig')
+SS_GUID = '77dcd565f5de4736bb20fc3413a56385'
+SS_IG_NEW = ('ebps/races/west_german/soldiers/fallschirmjager/fallschirmjager_crew_mp.rgd', 'ebps/races/west_german/soldiers/fallschirmjager/fallschirmjager_crew_mp_flam.rgd',
+             'ebps/races/west_german/soldiers/fallschirmjager/fallschirmjager_crew_mp_mg42.rgd', 'ebps/races/west_german/soldiers/fallschirmjager/fallschirmjager_crew_mp_pnzshrk.rgd',
+             'ebps/races/german/soldiers/grenadiers/fallschirm_leader_mp.rgd', 'upgrade/german/items/emplacement_optics.rgd')
+SS_IG_SQUAD = 'sbps/races/west_german/team_weapons/le_ig_18_inf_support_gun_squad/le_ig_18_inf_support_gun_squad_mp.rgd'
+SS_IG_GUN = 'ebps/races/west_german/team_weapons/le_ig_18_inf_support_gun/le_ig_18_inf_support_gun_mp.rgd'
+def ss_angriff_infantry_support_gun():
+    """The infantry support gun squad of the SS Angriff mod: the crew (Fallschirmjaeger crew, an MG42 man, a Panzerschreck man, a
+    leader), its abilities, trenches / sandbags, formation, and the gun entity's optics upgrade, smaller target size and detection.
+    The gun's weapons, hardpoints, abilities, animation and shell impacts stay the V+ ones."""
+    if not os.path.isdir(SS_IG_DIR): log['ai'].append([SS_IG_SQUAD, 'SS Angriff infantry support gun', '', 'skipped: tools/ss_angriff_ig missing']); return
+    names = {}
+    for root, tag in ((VANILLA_ATTR, 'base'), (ATTR, 'pack')):
+        for r, d, fs in os.walk(root):
+            for n in fs:
+                if n.endswith('.rgd'): names[n[:-4]] = tag
+    ss_new = {os.path.basename(r)[:-4] for r in SS_IG_NEW}
+    def fix(tab):
+        out = []
+        for h_, t, v in tab:
+            if t == 3 and isinstance(v, str) and v.startswith(SS_GUID + ':'):
+                n = v.split(':', 1)[1]
+                v = (G + n) if (names.get(n) == 'pack' or n in ss_new) else n
+            elif t == 1 and h_ == 0x3251a3ee: v = new_action_id()
+            elif t in (100, 101): v = fix(v)
+            out.append((h_, t, v) if isinstance(h_, int) and not isinstance(tab[0], list) else [h_, t, v])
+        return out
+    def ssload(rel): return rgd.load(os.path.join(SS_IG_DIR, rel))
+    def strip_camo(tab):
+        for e in list(tab):
+            if e[1] == 3 and isinstance(e[2], str) and 'camouflage' in e[2].lower() and e[0] != H('camouflage_type'): tab.remove(e)
+            elif e[1] in (100, 101): strip_camo(e[2])
+    # --- new files (crew soldiers, leader, optics upgrade)
+    crew_hp = 30.0     # V+ soldier hitpoints (the SS Angriff crew has 80)
+    for rel in SS_IG_NEW:
+        d_, t_ = ssload(rel); t_ = fix(t_)
+        child(t_, 'pbgid')[2] = new_id()
+        if rel.startswith('ebps/'):
+            hp = node(t_, 'health_ext', 'hitpoints')
+            if hp and crew_hp: hp[2] = crew_hp
+        added[rel] = (d_, t_)
+        log['ai'].append([rel, 'new file from SS Angriff infantry support gun', '', 'added'])
+    # --- squad: SS Angriff squad, V+ pbgid
+    d_, st = ssload(SS_IG_SQUAD); st = fix(st)
+    cur = load(SS_IG_SQUAD); pb = child(cur, 'pbgid')[2]; child(st, 'pbgid')[2] = pb
+    cur[:] = st; log['ai'].append([SS_IG_SQUAD, 'squad replaced by SS Angriff version', '', 'crew, abilities, engineer menu, formation'])
+    # --- gun entity: sections from SS Angriff, weapons / hardpoints / abilities stay V+
+    d_, gt = ssload(SS_IG_GUN); gt = fix(gt); cur = load(SS_IG_GUN)
+    def copy_sec(path, leaf=None):
+        a = node(gt, *path); b = node(cur, *path)
+        if a and b: b[:] = [b[0], b[1], copy.deepcopy(a[2])] if isinstance(b, list) else b
+    for path in (('sight_ext', 'detect_camouflage'), ('health_ext', 'target_size'), ('population_ext', 'personnel_pop'), ('upgrade_ext', 'standard_upgrades'), ('action_apply_ext', 'actions')):
+        a = node(gt, *path); b = node(cur, *path)
+        if a is not None and b is not None:
+            b[2] = copy.deepcopy(a[2]) if isinstance(b, list) else b[2]
+            log['ai'].append([SS_IG_GUN, '/'.join(path) + ' (SS Angriff)', '', 'copied'])
 def races_files(folder):
     """Files under <folder>/races/**: the pack's own plus vanilla ones the pack does not contain."""
     seen = {}
@@ -1498,7 +1571,7 @@ def transports_hull_down():
         if slot is None: log['radio_skipped'].append([rel, 'hull down: no free unit_type slot']); continue
         slot[2] = 'hull_down'; log['ai'].append([rel, 'type_ext/unit_type_list/%s (hull down transport)' % rgd.name(slot[0]), '', 'hull_down'])
 
-NO_RADIO = os.environ.get('VPLUS_NO_RADIO') == '1'
+NO_RADIO = os.environ.get('VPLUS_NO_RADIO', '1') == '1'   # Radio Man removed in 1.3.25 (set VPLUS_NO_RADIO=0 to rebuild it)
 
 def main():
     import shutil
@@ -1506,7 +1579,7 @@ def main():
         try: _collect(rgd.load(f)[1])
         except Exception: pass
     ref = json.load(open(os.path.join(REP, 'vanilla_gunfire_reference.json')))
-    gunfire(ref); ranges(); infantry_same_range(); barrage_abilities(); additive_range_modifiers(); no_forced_retreat(); ai(); perf(); no_artillery_sandbags(); at_gun_sight(); tank_sight_covers_gun(); no_soldier_camouflage(); remove_camo_prone(); add_bar_suppression(); cover_and_manpower_and_at_los(); pop_cap_125(); m5_halftrack_tougher(); aa_halftrack_tougher(); light_vehicles_vanilla(); defences_vanilla_territory(); expert_ai(); mg_cover_and_priority(); small_arms_cover(); mg_target_infantry_first(); gun_elevation_free(); infantry_no_trace(); lmg_moving_variants_same_range(); mg_pin_shorter(); bar_suppression_swap_ui(); bar_suppression_text_kriegspiel(); mg_squad_abilities_kriegspiel(); flak_infantry_and_camo(); light_vehicle_damage_plus_10()
+    gunfire(ref); ss_angriff_infantry_support_gun(); ranges(); infantry_same_range(); barrage_abilities(); additive_range_modifiers(); no_forced_retreat(); ai(); perf(); no_artillery_sandbags(); at_gun_sight(); tank_sight_covers_gun(); no_soldier_camouflage(); remove_camo_prone(); add_bar_suppression(); cover_and_manpower_and_at_los(); pop_cap_125(); m5_halftrack_tougher(); aa_halftrack_tougher(); light_vehicles_vanilla(); defences_vanilla_territory(); expert_ai(); mg_cover_and_priority(); small_arms_cover(); mg_target_infantry_first(); cover_defense_plus(); gun_elevation_free(); infantry_no_trace(); lmg_moving_variants_same_range(); mg_pin_shorter(); bar_suppression_swap_ui(); bar_suppression_text_kriegspiel(); mg_squad_abilities_kriegspiel(); flak_infantry_and_camo(); light_vehicle_damage_plus_10()
     grenades_scratch_tanks(); structures_tougher(); flak_cover_and_light_vehicles(); explosion_decals_off(); human_manpower(); transports_hull_down()
     if not NO_RADIO: radio_man()
     if os.path.isdir(MOD): shutil.rmtree(MOD)

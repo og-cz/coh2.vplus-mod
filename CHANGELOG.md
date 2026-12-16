@@ -1,3 +1,10 @@
+## 1.3.25
+- Radio Man removed completely (both builds): no upgrade, no tooltip, no auto-fire weapons. Rebuild it only with `VPLUS_NO_RADIO=0`.
+- Infantry support gun (leIG 18): squad and crew taken from the SS Angriff mod (Fallschirmjaeger crew, MG42 and Panzerschreck crew, leader, abilities, sandbags and trenches, formation), plus the gun's optics upgrade, smaller target size and detection. The gun's own weapons, animation and shell impact stay V+. Crew hitpoints follow V+ soldiers (30). Untested in game.
+- Green and yellow cover: every weapon now does 20 percent less damage into light (green) and defensive (yellow) cover; artillery, mortars and rockets 25 percent less (x0.8, others x1/1.2). The game has no separate direct-hit value, so direct hits are reduced the same way. Turn off with `VPLUS_COVER_PLUS=0`. Untested in game.
+- Rollback: git tag `v1.3.24` (the build before this one).
+- Checked and left as it was: machine guns already list infantry first in their target table; sdkfz 251 MG fire effects equal the base game (no data cause found for the missing muzzle flash).
+
 ## 1.3.24
 - Tanks no longer drive closer before firing at a target that is inside the gun's range ring. A tank's own sight radius was 75 while its main gun reaches 105, so a target between those two distances was in range but not seen. Each tank's sight radius is now raised up to its main gun range (guns up to 150 only). Damage, accuracy, penetration and reload are unchanged. Untested in game.
 
