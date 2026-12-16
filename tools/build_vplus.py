@@ -668,6 +668,9 @@ def halftrack_front_mg_tracking():
     t = load(d); base = rgd.load(os.path.join(VANILLA_ATTR, d))[1]
     a = node(t, 'weapon_bag', 'tracking'); b = node(base, 'weapon_bag', 'tracking')
     if a and b: a[2] = copy.deepcopy(b[2]); log['ai'].append([d, 'weapon_bag/tracking (base game: front MG muzzle flash)', 'V+', 'base game'])
+    for k in ('burst_multiplier', 'cooldown_multiplier'):   # 1.3.33: fires on the move like when standing (base game 1.0)
+        e = node(t, 'weapon_bag', 'moving', k)
+        if e and e[2] != 1.0: log['ai'].append([d, 'weapon_bag/moving/' + k + ' (front MG fires on the move like standing)', e[2], 1.0]); e[2] = 1.0
 def ig_vplus_autofire():
     """The V+ infantry support gun keeps everything V+ (squad, gun, weapons, shells, animation, impacts, abilities, ranges),
     and its direct-fire shell takes only the auto-fire settings of the base-game gun's auto-fire weapon

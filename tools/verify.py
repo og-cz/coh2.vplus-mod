@@ -124,7 +124,7 @@ for p, a in OF.items():
         if p in FEEL_FILES and FEEL_KEY.match(k): continue   # support weapons: vanilla aim / tracking / pacing (1.3.8)
         if k == '/weapon_bag/projectile/projectile':
             proj_mg_changed.append(p); continue
-        if 'halftrack_mg42_vehicle_mp' in rel and k.startswith('/weapon_bag/tracking/'): continue   # 251 front MG base-game tracking (1.3.30)
+        if 'halftrack_mg42_vehicle_mp' in rel and k.startswith(('/weapon_bag/tracking/', '/weapon_bag/moving/burst_multiplier', '/weapon_bag/moving/cooldown_multiplier')): continue   # 251 front MG base-game tracking (1.3.30)
         if 'pak43_88mm_atg' in rel and re.match(r'^/weapon_bag/(damage/(min|max)|tracking/normal/speed_horizontal|0x919f2f95/0x39ba6fe8(#\d+)?/0xef876010/damage_multiplier)$', k): continue   # Pak 43 x1.5 damage, half traverse (1.3.27)
         if not any(x.match(k) for x in ALLOWED): unexpected[k] += 1
     extra = set(b) - set(a)
@@ -143,6 +143,7 @@ hmg = [p for p in mg if any(x in p for x in ('hmg_team_', 'vickers_hmg', 'maxim_
 ok(len(hmg) >= 12 and all(W[p].get('/weapon_bag/suppression/amount', 0) > 0 for p in hmg), f'MG: all {len(hmg)} heavy MG teams have vanilla suppression again (they pin)')
 KS_DMG = re.compile(r'^/weapon_bag/(penetration|deflection|critical|moving|cover_table|setup)/')
 dd = [(p, k) for p in mg for k in W[p] if KS_DMG.match(k) and W[p][k] != OF[p].get(k) and not k.startswith('/weapon_bag/range/') and not k.startswith('/weapon_bag/cover_table/tp_light/') and not re.match(r'^/weapon_bag/cover_table/(tp_defcover|tp_defcover_narrow)/damage_multiplier$', k) and not (k.startswith('/weapon_bag/cover_table/') and k.endswith(('/suppression_multiplier','/damage_multiplier')) and not k.startswith('/weapon_bag/cover_table/tp_light/') and not re.match(r'^/weapon_bag/cover_table/(tp_defcover|tp_defcover_narrow)/damage_multiplier$', k))]
+dd = [x for x in dd if not ('halftrack_mg42_vehicle_mp.rgd' in x[0] and x[1] in ('/weapon_bag/moving/burst_multiplier', '/weapon_bag/moving/cooldown_multiplier'))]   # 1.3.33 front MG on the move
 ok(not dd, f'MG: penetration / criticals / moving / cover identical to Kriegspiel ({dd[:3]})')
 def tt(f): return [f[k] for k in sorted((k for k in f if re.match(r'^/weapon_bag/0x919f2f95/0x39ba6fe8(#\d+)?/unit_type$', k)), key=lambda k: int(k.split('#')[1].split('/')[0]) if '#' in k else 1)]
 tbad = [p for p in mg if 'heavy_vehicle' in tt(W[p]) and 'vehicle' in tt(W[p]) and tt(W[p]).index('heavy_vehicle') > tt(W[p]).index('vehicle')]

@@ -1,3 +1,7 @@
+## 1.3.33
+- sdkfz 251 front MG: fires on the move like when standing (moving burst and pause multipliers 1.0, as in the base game; were 0.5 and 3.0), so its bursts and muzzle flash show while driving. Rear MG unchanged. Untested in game.
+- Rollback: git tag `v1.3.32`.
+
 ## 1.3.32
 - Infantry support gun (both builds): the V+ gun again (squad, gun, weapons, shells, animation, impacts, abilities, movement and ranges). Its direct-fire shells take only the auto-fire settings of the base-game gun (fire behaviour, no line-of-sight rule, instant setup, target priority, aim time, turret turning), so it should fire by itself at enemies in range. `VPLUS_IG_BASE=1` brings back the base-game gun. Untested in game.
 - Rollback: git tag `v1.3.31`.
