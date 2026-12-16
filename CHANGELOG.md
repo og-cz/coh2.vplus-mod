@@ -1,3 +1,6 @@
+## 1.3.34
+- sdkfz 251 front MG: every change from 1.3.30 and 1.3.33 undone (turning speed and on-the-move fire). It is exactly the V+ front MG again: damage, fire rate, bursts, turning and trace unchanged. The muzzle flash and smoke come from the game's gunner model, not from tuning data, so they are not changed.
+
 ## 1.3.33
 - sdkfz 251 front MG: fires on the move like when standing (moving burst and pause multipliers 1.0, as in the base game; were 0.5 and 3.0), so its bursts and muzzle flash show while driving. Rear MG unchanged. Untested in game.
 - Rollback: git tag `v1.3.32`.
