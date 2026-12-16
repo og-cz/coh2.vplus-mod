@@ -1,3 +1,9 @@
+## 1.3.16
+- Fixed: vehicle machine guns had lost their bullet trace (armoured cars, halftracks, light tanks and every tank hull and coax MG). The step that removes the infantry trace also caught vehicle MGs that sit in the same weapon folder, and it hid the 9 mm bullet the Churchill hull guns share with pistols. Vehicle MGs have their tracer again; infantry rifles, SMGs and carried LMGs still have none. Damage values were not touched.
+- New: Defensive Mode (the SS Angriff lockdown: the vehicle stops, takes less damage, gains range and reload speed, sandbags appear, with its animation) on armed light vehicles: Kubelwagen, 50 cal Dodge, M20, 222, Luchs, Greyhound, Stuart, T-70, T-60, AEC. Nothing else is added to them.
+- New: territory Lockdown (yellow sector, extra fuel or munitions from the point beside it) on transports only: Opel truck, 251, 250, SWS, Dodge, M3, ZIS-6, Universal Carrier. The Hull Down button stays on them. The Kubelwagen and the 50 cal Dodge no longer get the transport Hull Down button, as they have Defensive Mode.
+- Infantry Mod: vanilla vehicle copies get their own action ids, so none are shared with other files.
+
 ## 1.3.15
 - Back to the Hull Down button on transports (1.3.12 behaviour). The lockdown and defensive mode experiments from 1.3.13 and 1.3.14 are removed: they added the supply extension to vehicles, which could turn light MG vehicles into transport-type units and stop them shooting. Vehicles are as in 1.3.12.
 - Kept from 1.3.14: the infantry support gun does not fire on its own without a Radio Man.
