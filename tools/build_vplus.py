@@ -1228,7 +1228,7 @@ def radio_man():
         # walk the gun's hardpoints in order: [(weapon max range, weapon is auto, weapon min range)]
         gt = load(rel); hl = node(gt, 'combat_ext', 'hardpoints'); infos = []
         vp_ = os.path.join(VANILLA_ATTR, rel)
-        if kind == 'crew' and hl and os.path.exists(vp_):      # muzzle position of every shot: vanilla (V+ had it 0.25 to the side and lower)
+        if kind == 'crew' and hl and os.path.exists(vp_) and not any(w in name for w in ('mattress', 'z_battery', 'rocket', 'werfer', 'stuka', 'katyusha')):   # rocket launchers keep the pack's launch point      # muzzle position of every shot: vanilla (V+ had it 0.25 to the side and lower)
             vh_ = node(rgd.load(vp_)[1], 'combat_ext', 'hardpoints')
             for i_, hpe in enumerate(hl[2]):
                 if not vh_ or not vh_[2]: break
@@ -1436,7 +1436,7 @@ def human_manpower():
 
 HULLDOWN_TRANSPORTS = ['german/vehicles/opel_blitz_truck/opel_blitz_supply_truck_mp', 'german/vehicles/halftrack_sdkfz_251/halftrack_sdkfz_251_mp',
     'german/vehicles/light_halftrack_250/infantry_250_halftrack_mp', 'west_german/vehicles/sws_halftrack/sws_halftrack_mp',
-    'west_german/vehicles/halftrack_sdkfz_251/halftrack_sdkfz_251_wurfrahmen_40_mp', 'aef/vehicles/dodge_wc51/dodge_wc51_mp', 'aef/vehicles/m3_halftrack/m3_halftrack_mp',
+'aef/vehicles/dodge_wc51/dodge_wc51_mp', 'aef/vehicles/m3_halftrack/m3_halftrack_mp',
     'soviet/vehicles/zis_6_transport/zis_6_transport_mp', 'british/vehicles/universal_carrier/universal_carrier_mp']
 def transports_hull_down():
     """Trucks and transports get the 'hull_down' unit type, the tag the Hull Down ability targets (tanks have it already)."""

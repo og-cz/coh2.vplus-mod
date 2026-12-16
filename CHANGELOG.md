@@ -1,3 +1,7 @@
+## 1.3.17
+- Rocket launchers (Walking Stuka, Land Mattress, Z-battery, Katyusha and the rest) are checked against the 1.3.10 build: their weapons, rockets and barrage abilities are the same, and the rockets are visible. The only Stuka change since then was the Hull Down button, so the Wurfrahmen halftrack no longer gets it and its blueprint is the pack's own again.
+- The launch point of the Land Mattress and Z-battery rockets is the pack's own again (the vanilla muzzle position is only used for guns that fire shells).
+
 ## 1.3.16
 - Fixed: vehicle machine guns had lost their bullet trace (armoured cars, halftracks, light tanks and every tank hull and coax MG). The step that removes the infantry trace also caught vehicle MGs that sit in the same weapon folder, and it hid the 9 mm bullet the Churchill hull guns share with pistols. Vehicle MGs have their tracer again; infantry rifles, SMGs and carried LMGs still have none. Damage values were not touched.
 - New: Defensive Mode (the SS Angriff lockdown: the vehicle stops, takes less damage, gains range and reload speed, sandbags appear, with its animation) on armed light vehicles: Kubelwagen, 50 cal Dodge, M20, 222, Luchs, Greyhound, Stuart, T-70, T-60, AEC. Nothing else is added to them.
