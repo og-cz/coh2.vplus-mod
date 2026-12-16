@@ -1,3 +1,6 @@
+## 1.3.23
+- Stuka halftrack (Wurfrahmen) with a Radio Man: the automatic salvo now comes once every 2.5 minutes (150 s reload) instead of every 14 s, so it no longer kills squads on its own. The manual barrage ability is unchanged.
+
 ## 1.3.22
 - Infantry bullets were still drawn: rifles, SMGs and LMGs fire bullets (.303, .30 cal, 7.62x54, 7.92x57, 9x19) that stayed visible because the same bullet blueprints were kept visible for MGs and vehicles. Infantry weapons now fire their own invisible copy of those bullets (same flight, damage and impacts), and bullets only they use are hidden directly.
 

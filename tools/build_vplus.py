@@ -59,6 +59,7 @@ RADIO = {
     },
 }
 # volley on a target: (seconds of fire per volley, rounds per second) -> about 3 shells / 2 rockets, then reload
+RADIO_RELOAD_OVERRIDE = {'walking_stuka_rockets_mp': 150.0}   # Stuka halftrack with a Radio Man: one salvo every 2.5 minutes
 RADIO_VOLLEY = {'crew': (3.0, 1.0), 'vehicle': (2.0, 1.0)}
 # ebps name -> (kind, hardpoint of the REAL weapon to copy (Kriegspiel hardpoint_01 is often a range-1 dummy), seconds per radio shot)
 SUPPORT_GUNS = {   # seconds per radio shot ~ vanilla auto-fire cadence: steady fire support, not a spam barrage
@@ -1312,6 +1313,10 @@ def radio_man():
                     for k_ in ('min', 'max'):
                         e_ = node(nt, 'weapon_bag', 'reload', 'duration', k_)
                         if e_ and e_[2] < RADIO['salvo_pause']: e_[2] = float(RADIO['salvo_pause'])
+                    if wn_ in RADIO_RELOAD_OVERRIDE:       # a weapon that is much too strong at the normal radio pace
+                        for k_ in ('min', 'max'):
+                            e_ = node(nt, 'weapon_bag', 'reload', 'duration', k_)
+                            if e_: e_[2] = float(RADIO_RELOAD_OVERRIDE[wn_])
                 added[newrel] = (d0, nt)
                 log['radio'].append([newrel, 'new weapon', 'auto copy of %s: enable_auto_target_search, accuracy x%g, range x%g, vanilla pacing' % (wn_, RADIO['accuracy'], RADIO['range'])])
             plan = {'hp': n_, 'ref': G + newname, 'entry': we_}
