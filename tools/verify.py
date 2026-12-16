@@ -124,6 +124,7 @@ for p, a in OF.items():
         if p in FEEL_FILES and FEEL_KEY.match(k): continue   # support weapons: vanilla aim / tracking / pacing (1.3.8)
         if k == '/weapon_bag/projectile/projectile':
             proj_mg_changed.append(p); continue
+        if 'pak43_88mm_atg' in rel and re.match(r'^/weapon_bag/(damage/(min|max)|tracking/normal/speed_horizontal)$', k): continue   # Pak 43 x1.5 damage, half traverse (1.3.27)
         if not any(x.match(k) for x in ALLOWED): unexpected[k] += 1
     extra = set(b) - set(a)
     if extra and not structural and not (rel.lower().find('flak') >= 0 and all(k.startswith('/weapon_bag/0x919f2f95/') for k in extra)): unexpected['<new keys in> ' + rel] += 1
@@ -148,7 +149,7 @@ ok(not tbad, f'MG: tanks (heavy_vehicle) matched before generic vehicle, so MGs 
 STATS = re.compile(r'^/weapon_bag/(damage|accuracy|penetration|burst|cooldown|reload|aim|suppression|scatter|area_effect|moving|suppressed|deflection|critical|cover_table)/')
 other = [p for p in W if p not in mg]
 diff_stats = [(p, k) for p in other for k in W[p] if not (p in FEEL_FILES and FEEL_KEY.match(k)) and STATS.match(k) and W[p][k] != OF[p].get(k) and not k.startswith('/weapon_bag/cover_table/tp_light/') and not re.match(r'^/weapon_bag/cover_table/(tp_defcover|tp_defcover_narrow)/damage_multiplier$', k) and not k.startswith('/weapon_bag/suppression/') and not (k.startswith('/weapon_bag/cover_table/') and k.endswith('/suppression_multiplier')) and not (k.startswith('/weapon_bag/cover_table/') and k.endswith('/damage_multiplier') and '/small_arms/' in p)]
-diff_stats = [(p, k) for p, k in diff_stats if not (k == '/weapon_bag/deflection/deflection_damage_multiplier' and '/grenade/' in p) and not ('/tank_gun/' in p and (k.startswith('/weapon_bag/cover_table/') and k.endswith('/damage_multiplier') or '/0x919f2f95/' in k and k.endswith('/damage_multiplier')))]
+diff_stats = [(p, k) for p, k in diff_stats if not ('pak43_88mm_atg' in p and k.startswith('/weapon_bag/damage/')) and not (k == '/weapon_bag/deflection/deflection_damage_multiplier' and '/grenade/' in p) and not ('/tank_gun/' in p and (k.startswith('/weapon_bag/cover_table/') and k.endswith('/damage_multiplier') or '/0x919f2f95/' in k and k.endswith('/damage_multiplier')))]
 ok(not diff_stats, f'DAMAGE MODEL: all {len(other)} other Kriegspiel weapons (rifles, SMGs, AT, guns, artillery) identical ({len(diff_stats)} diffs)')
 ok(all((W[p].get('/weapon_bag/projectile/projectile') or '').replace('_inf', '') == (OF[p].get('/weapon_bag/projectile/projectile') or '') for p in other),
    'DAMAGE MODEL: rifles / SMGs / AT rifles / guns keep their original Kriegspiel projectile (infantry may point at its invisible _inf copy)')

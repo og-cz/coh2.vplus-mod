@@ -568,6 +568,16 @@ def halftrack_front_mg_effects():
         a = node(fr, 'weapon_bag', k); b = node(rr, 'weapon_bag', k)
         if a and b and a[2] != b[2]:
             log['ai'].append([d + 'halftrack_mg42_vehicle_mp.rgd', 'weapon_bag/' + k + ' (front MG takes the rear effect)', a[2], b[2]]); a[2] = b[2]
+PAK43_HEAVY = os.environ.get('VPLUS_PAK43_HEAVY', '1') == '1'
+def pak43_heavy_slow():
+    """Pak 43: damage x1.5, traverse speed halved (slow to swing left / right)."""
+    if not PAK43_HEAVY: return
+    for n in ('pak43_88mm_atg_mp', 'pak43_88mm_atg_he_mp', 'pak43_88mm_atg_apcr_mp', 'pak43_88mm_atg_ap_mp'):
+        rel = PAK43_DIR + n + '.rgd'; t = load(rel)
+        for path, k in ((('weapon_bag', 'damage', 'min'), 1.5), (('weapon_bag', 'damage', 'max'), 1.5), (('weapon_bag', 'tracking', 'normal', 'speed_horizontal'), 0.5)):
+            e = node(t, *path)
+            if e and isinstance(e[2], float):
+                old = e[2]; e[2] = r4(old * k); log['ai'].append([rel, '/'.join(path) + ' (Pak 43 x%s)' % k, old, e[2]])
 def races_files(folder):
     """Files under <folder>/races/**: the pack's own plus vanilla ones the pack does not contain."""
     seen = {}
@@ -1618,7 +1628,7 @@ def main():
         try: _collect(rgd.load(f)[1])
         except Exception: pass
     ref = json.load(open(os.path.join(REP, 'vanilla_gunfire_reference.json')))
-    gunfire(ref); ss_angriff_infantry_support_gun(); ranges(); pak43_same_and_longer(); halftrack_front_mg_effects(); infantry_same_range(); barrage_abilities(); additive_range_modifiers(); no_forced_retreat(); ai(); perf(); no_artillery_sandbags(); at_gun_sight(); tank_sight_covers_gun(); no_soldier_camouflage(); remove_camo_prone(); add_bar_suppression(); cover_and_manpower_and_at_los(); pop_cap_125(); m5_halftrack_tougher(); aa_halftrack_tougher(); light_vehicles_vanilla(); defences_vanilla_territory(); expert_ai(); mg_cover_and_priority(); small_arms_cover(); mg_target_infantry_first(); cover_defense_plus(); gun_elevation_free(); infantry_no_trace(); lmg_moving_variants_same_range(); mg_pin_shorter(); bar_suppression_swap_ui(); bar_suppression_text_kriegspiel(); mg_squad_abilities_kriegspiel(); flak_infantry_and_camo(); light_vehicle_damage_plus_10()
+    gunfire(ref); ss_angriff_infantry_support_gun(); ranges(); pak43_same_and_longer(); pak43_heavy_slow(); halftrack_front_mg_effects(); infantry_same_range(); barrage_abilities(); additive_range_modifiers(); no_forced_retreat(); ai(); perf(); no_artillery_sandbags(); at_gun_sight(); tank_sight_covers_gun(); no_soldier_camouflage(); remove_camo_prone(); add_bar_suppression(); cover_and_manpower_and_at_los(); pop_cap_125(); m5_halftrack_tougher(); aa_halftrack_tougher(); light_vehicles_vanilla(); defences_vanilla_territory(); expert_ai(); mg_cover_and_priority(); small_arms_cover(); mg_target_infantry_first(); cover_defense_plus(); gun_elevation_free(); infantry_no_trace(); lmg_moving_variants_same_range(); mg_pin_shorter(); bar_suppression_swap_ui(); bar_suppression_text_kriegspiel(); mg_squad_abilities_kriegspiel(); flak_infantry_and_camo(); light_vehicle_damage_plus_10()
     grenades_scratch_tanks(); structures_tougher(); flak_cover_and_light_vehicles(); explosion_decals_off(); human_manpower(); transports_hull_down()
     if not NO_RADIO: radio_man()
     if os.path.isdir(MOD): shutil.rmtree(MOD)

@@ -1,3 +1,7 @@
+## 1.3.27
+- Pak 43 (all four gun weapons): damage x1.5 and traverse speed halved (5 to 2.5), so it hits harder but swings slowly. `VPLUS_PAK43_HEAVY=0` turns it off. Untested in game.
+- Rollback: git tag `v1.3.26`.
+
 ## 1.3.26
 - Pak 43 (both the Wehrmacht and the West German gun): the West German gun's AP shell now takes everything from the pack's APCR shell, so both guns shoot the same way. Range of all four Pak 43 gun weapons +30 percent (120 to 156; near 52, mid 104), and both guns now see as far as they shoot. Change with `VPLUS_PAK43_RANGE`. Untested in game.
 - sdkfz 251 front MG: takes the rear MG's tracer effect and speed to get a muzzle flash like the rear one. The cause is not confirmed in data; untested in game.
