@@ -1,3 +1,7 @@
+## 1.3.31
+- Infantry support gun (both builds): same range as the old V+ gun. The auto-fire gun now shoots from 0 to 105 (min was 40), and every barrage ability the gun has (including the veteran and hollow-charge ones that came from the base game at 60 to 100) now reaches 210, like the old V+ barrage. Untested in game.
+- Rollback: git tag `v1.3.30`.
+
 ## 1.3.30
 - Pak 43 (both guns) and other units that had permanent camouflage (AT and AA emplacements, MG nests, bunkers, camps): permanent camouflage is now off, so they are always visible. Mines still hide.
 - Infantry support gun (leIG 18, both builds): base-game unit with V+ movement (slower, heavier: speed 2, slow turn) and V+ ranges (auto-fire gun 105, barrages 350).

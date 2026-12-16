@@ -624,11 +624,17 @@ def ig_base_game():
     for rel, r in vp_range.items():
         cur = node(load(rel), 'weapon_bag', 'range')
         if not cur: continue
-        keep_min = os.path.basename(rel)[:-4] in RANGE_FROM and 'hollow' not in rel
+        keep_min = False   # old V+ gun: direct fire from 0 to 105
         mn_old = node(cur[2], 'min') if keep_min else None
         cur[2] = copy.deepcopy(r[2])
         if mn_old is not None: node(cur[2], 'min')[2] = mn_old[2]
         log['ai'].append([rel, 'weapon_bag/range (V+ range on base-game leIG 18 weapon)', '', node(cur[2], 'max')[2]])
+    # base-game barrage abilities the gun uses: same target range as the old V+ barrage ability (210)
+    vr = node(load(glob.glob(os.path.join(ATTR, 'abilities', '**', 'le_ig_18_barrage_wg_mp.rgd'), recursive=True)[0].split(ATTR + os.sep)[-1].replace('\\', '/')), 'ability_bag', 'range')
+    for f in glob.glob(os.path.join(VANILLA_ATTR, 'abilities', '**', 'le_ig_18_*.rgd'), recursive=True):
+        rel = os.path.relpath(f, VANILLA_ATTR).replace('\\', '/'); t = load(rel); r = node(t, 'ability_bag', 'range')
+        if vr and r and isinstance(r[2], float) and 0 < r[2] < vr[2]:
+            log['ai'].append([rel, 'ability_bag/range (old V+ leIG 18 barrage range)', r[2], vr[2]]); r[2] = vr[2]
 def okw_pak43_like_vplus():
     """The West German 8.8 cm Pak 43 team is made the same as the V+ Pak 43 team: the gun entity is a copy of the V+ gun
     (weapons, shells, abilities, health, sight) and the squad a copy of the V+ squad. Each keeps its own id, the West German
