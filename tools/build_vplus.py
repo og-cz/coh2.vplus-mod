@@ -596,7 +596,7 @@ def pak43_heavy_slow():
                             log['ai'].append([rel, 'target table %s damage_multiplier (Pak 43 one-shots half-tracks)' % u[0][2], x[2], 3.0]); x[2] = 3.0
                     tt(e_[2])
         tt(t)
-IG_BASE = os.environ.get('VPLUS_IG_BASE', '1') == '1'
+IG_BASE = os.environ.get('VPLUS_IG_BASE', '0') == '1'   # 1.3.32: V+ gun again (set 1 for the base-game gun)
 def ig_base_game():
     """Infantry support gun (leIG 18) exactly as in the base game: squad, gun entity and every leIG 18 weapon file are the
     unmodified base-game files (crew, abilities, auto-fire, ranges, damage, shells)."""
@@ -668,6 +668,23 @@ def halftrack_front_mg_tracking():
     t = load(d); base = rgd.load(os.path.join(VANILLA_ATTR, d))[1]
     a = node(t, 'weapon_bag', 'tracking'); b = node(base, 'weapon_bag', 'tracking')
     if a and b: a[2] = copy.deepcopy(b[2]); log['ai'].append([d, 'weapon_bag/tracking (base game: front MG muzzle flash)', 'V+', 'base game'])
+def ig_vplus_autofire():
+    """The V+ infantry support gun keeps everything V+ (squad, gun, weapons, shells, animation, impacts, abilities, ranges),
+    and its direct-fire shell takes only the auto-fire settings of the base-game gun's auto-fire weapon
+    (le_ig_18_howitzer_75mm_mp): fire behaviour, line-of-sight rule, instant setup, target priority, aim time and turret
+    turning, so it fires by itself at enemies in range like the base-game gun."""
+    if IG_BASE: return
+    LA = 'weapon/west_german/explosive_weapons/light_artillery/'
+    base = rgd.load(os.path.join(VANILLA_ATTR, LA + 'le_ig_18_howitzer_75mm_mp.rgd'))[1]
+    for n in ('le_ig_18_howitzer_75mm_he_direct_mp', 'le_ig_18_howitzer_75mm_heat_direct_mp'):
+        rel = LA + n + '.rgd'
+        if not os.path.exists(os.path.join(ATTR, rel)): continue
+        t = load(rel)
+        for path in (('weapon_bag', 'behaviour'), ('weapon_bag', 'setup'), ('weapon_bag', 'priority'), ('weapon_bag', 'tracking'),
+                     ('weapon_bag', 'aim', 'ready_aim_time'), ('weapon_bag', 'aim', 'aim_time_multiplier')):
+            a = node(t, *path); b = node(base, *path)
+            if a and b and a[2] != b[2]:
+                a[2] = copy.deepcopy(b[2]); log['ai'].append([rel, '/'.join(path) + ' (base-game auto-fire)', 'V+', 'base game'])
 def races_files(folder):
     """Files under <folder>/races/**: the pack's own plus vanilla ones the pack does not contain."""
     seen = {}
@@ -1724,7 +1741,7 @@ def main():
         except Exception: pass
     ref = json.load(open(os.path.join(REP, 'vanilla_gunfire_reference.json')))
     gunfire(ref); ranges(); pak43_same_and_longer(); pak43_heavy_slow(); infantry_same_range(); barrage_abilities(); additive_range_modifiers(); no_forced_retreat(); ai(); perf(); no_artillery_sandbags(); at_gun_sight(); tank_sight_covers_gun(); no_soldier_camouflage(); remove_camo_prone(); add_bar_suppression(); cover_and_manpower_and_at_los(); pop_cap_125(); m5_halftrack_tougher(); aa_halftrack_tougher(); light_vehicles_vanilla(); defences_vanilla_territory(); expert_ai(); mg_cover_and_priority(); small_arms_cover(); mg_target_infantry_first(); cover_defense_plus(); gun_elevation_free(); infantry_no_trace(); lmg_moving_variants_same_range(); mg_pin_shorter(); bar_suppression_swap_ui(); bar_suppression_text_kriegspiel(); mg_squad_abilities_kriegspiel(); flak_infantry_and_camo(); light_vehicle_damage_plus_10()
-    grenades_scratch_tanks(); structures_tougher(); flak_cover_and_light_vehicles(); explosion_decals_off(); human_manpower(); transports_hull_down(); ig_base_game(); okw_pak43_like_vplus(); halftrack_front_mg_tracking()
+    grenades_scratch_tanks(); structures_tougher(); flak_cover_and_light_vehicles(); explosion_decals_off(); human_manpower(); transports_hull_down(); ig_base_game(); ig_vplus_autofire(); okw_pak43_like_vplus(); halftrack_front_mg_tracking()
     if not NO_RADIO: radio_man()
     if os.path.isdir(MOD): shutil.rmtree(MOD)
     n_mod = n_add = 0

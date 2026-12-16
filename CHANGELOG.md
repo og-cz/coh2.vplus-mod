@@ -1,3 +1,7 @@
+## 1.3.32
+- Infantry support gun (both builds): the V+ gun again (squad, gun, weapons, shells, animation, impacts, abilities, movement and ranges). Its direct-fire shells take only the auto-fire settings of the base-game gun (fire behaviour, no line-of-sight rule, instant setup, target priority, aim time, turret turning), so it should fire by itself at enemies in range. `VPLUS_IG_BASE=1` brings back the base-game gun. Untested in game.
+- Rollback: git tag `v1.3.31`.
+
 ## 1.3.31
 - Infantry support gun (both builds): same range as the old V+ gun. The auto-fire gun now shoots from 0 to 105 (min was 40), and every barrage ability the gun has (including the veteran and hollow-charge ones that came from the base game at 60 to 100) now reaches 210, like the old V+ barrage. Untested in game.
 - Rollback: git tag `v1.3.30`.
