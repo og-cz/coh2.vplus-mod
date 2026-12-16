@@ -1410,12 +1410,12 @@ DEFENSIVE_ABILITY = 'vplus_defensive_mode_mp'
 # vehicle -> extra abilities that are plain (vanilla) names. Every vehicle also gets the defensive mode below unless it is in NO_DEFENSIVE.
 # Transports and light vehicles only: no weapon vehicles (wurfrahmen, flak, mortar halftracks, 50 cal Dodge), no tank destroyers, no medium or heavy tanks.
 DEFENSIVE_VEHICLES = {
-    # transports
+    # transports (the Kubelwagen is an MG jeep, it gets the same)
     'german/vehicles/opel_blitz_truck/opel_blitz_truck': [],
     'german/vehicles/halftrack_sdkfz_251/halftrack_sdkfz_251_mp': ['scout_car_223_lockdown', 'opel_supply_territory_check'],
     'german/vehicles/light_halftrack_250/infantry_250_halftrack_mp': ['halftrack_250_lockdown_mp'],
     'west_german/vehicles/sws_halftrack/sws_halftrack_mp': [],
-    'west_german/vehicles/kubelwagen_type_82/kubelwagen_type_82_mp': [],
+    'west_german/vehicles/kubelwagen_type_82/kubelwagen_type_82_mp': ['kubelwagen_detection_mp'],   # MG jeep: lockdown as in the source mod, plus the vanilla sight toggle V+ had dropped
     'aef/vehicles/dodge_wc51/dodge_wc51_mp': [],
     'aef/vehicles/m3_halftrack/m3_halftrack_mp': [],
     'soviet/vehicles/zis_6_transport/zis_6_transport_mp': [],

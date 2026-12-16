@@ -1,4 +1,5 @@
 ## 1.3.14
+- The Kubelwagen (an MG jeep) has the defensive mode and lockdown like the source mod, and gets its vanilla sight toggle (kubelwagen_detection_mp) back. Nothing else on the vehicle changes: its weapon, range and sight are as before until the ability is switched on.
 - Lockdown and defensive mode on transports and light vehicles now work like the SS Angriff mod. The vehicle stops; at once it takes 25% less damage, gains +25% range and reloads 21% faster; after 6 s it takes 50% less damage and gains +10 range, and sandbags appear. Light halftracks get the vanilla halftrack_250_lockdown back, the 251 and armoured cars the vanilla scout_car_223_lockdown. It is on trucks, halftracks, jeeps, carriers, armoured cars and light tanks only. Weapon vehicles (Wurfrahmen, flak and mortar halftracks, 50 cal Dodge), tank destroyers and heavier tanks do not have it. The supply truck lockdown from 1.3.13 is gone; the supply trucks keep the vanilla one.
 - Infantry support gun without a Radio Man no longer fires on its own: its direct-fire weapons stop searching for targets, barrages are placed by hand. The Radio Man's slow auto barrage stays, with V+ damage.
 
