@@ -1,3 +1,9 @@
+## 1.3.30
+- Pak 43 (both guns) and other units that had permanent camouflage (AT and AA emplacements, MG nests, bunkers, camps): permanent camouflage is now off, so they are always visible. Mines still hide.
+- Infantry support gun (leIG 18, both builds): base-game unit with V+ movement (slower, heavier: speed 2, slow turn) and V+ ranges (auto-fire gun 105, barrages 350).
+- sdkfz 251 front MG: gun turning and tilting speed back to the base game, where the front MG shows its muzzle flash. Damage, fire rate, range and trace stay V+. Untested: this is the only setting that differs from the base game on the gun's animation side.
+- Untested in game. Rollback: git tag `v1.3.29`.
+
 ## 1.3.29
 - Infantry support gun (leIG 18): back to the base game exactly. Squad, crew, gun and every leIG 18 weapon are the unmodified base-game files (no SS Angriff crew). Turn off with `VPLUS_IG_BASE=0`.
 - West German 8.8 cm Pak 43 team: now a copy of the V+ Pak 43 team (same gun weapons and shells, abilities, health, sight, squad), keeping its own id, cost and unlock requirement.

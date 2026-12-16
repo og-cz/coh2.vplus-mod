@@ -605,9 +605,30 @@ def ig_base_game():
             'ebps/races/west_german/team_weapons/le_ig_18_inf_support_gun/le_ig_18_inf_support_gun_mp.rgd']
     for f in glob.glob(os.path.join(VANILLA_ATTR, 'weapon', '**', 'le_ig_18_*_mp.rgd'), recursive=True):
         rels.append(os.path.relpath(f, VANILLA_ATTR).replace('\\', '/'))
+    # V+ values kept on top of the base-game files: how the gun moves (moving_ext) and the V+ weapon ranges
+    ent = rels[1]; vp_move = copy.deepcopy(node(load(ent), 'moving_ext'))
+    LA = 'weapon/west_german/explosive_weapons/light_artillery/'
+    RANGE_FROM = {'le_ig_18_howitzer_75mm_mp': LA + 'le_ig_18_howitzer_75mm_he_direct_mp.rgd',
+                  'le_ig_18_howitzer_75mm_hollow_charge_barrage_mp': LA + 'le_ig_18_howitzer_75mm_hollow_charge_shot_mp.rgd'}
+    vp_range = {}
+    for rel in rels[2:]:
+        b = os.path.basename(rel)[:-4]; src = RANGE_FROM.get(b, rel)
+        if os.path.exists(os.path.join(ATTR, src)):
+            r = node(load(src), 'weapon_bag', 'range')
+            if r: vp_range[rel] = copy.deepcopy(r)
     for rel in rels:
         t = load(rel); t[:] = rgd.load(os.path.join(VANILLA_ATTR, rel))[1]
         log['ai'].append([rel, 'infantry support gun: base game file', '', 'restored'])
+    m = node(load(ent), 'moving_ext')
+    if m and vp_move: m[2] = vp_move[2]; log['ai'].append([ent, 'moving_ext (V+ movement: speed 2, slow turn and acceleration)', '', 'V+'])
+    for rel, r in vp_range.items():
+        cur = node(load(rel), 'weapon_bag', 'range')
+        if not cur: continue
+        keep_min = os.path.basename(rel)[:-4] in RANGE_FROM and 'hollow' not in rel
+        mn_old = node(cur[2], 'min') if keep_min else None
+        cur[2] = copy.deepcopy(r[2])
+        if mn_old is not None: node(cur[2], 'min')[2] = mn_old[2]
+        log['ai'].append([rel, 'weapon_bag/range (V+ range on base-game leIG 18 weapon)', '', node(cur[2], 'max')[2]])
 def okw_pak43_like_vplus():
     """The West German 8.8 cm Pak 43 team is made the same as the V+ Pak 43 team: the gun entity is a copy of the V+ gun
     (weapons, shells, abilities, health, sight) and the squad a copy of the V+ squad. Each keeps its own id, the West German
@@ -634,6 +655,13 @@ def okw_pak43_like_vplus():
             if e[1] == 3 and e[2] == 'pak43_88mm_at_gun_mp': e[2] = 'pak43_88mm_at_gun_westgerman_mp'
             elif e[1] in (100, 101): fixtype(e[2])
     fixtype(lt)
+def halftrack_front_mg_tracking():
+    """sdkfz 251 front MG: tracking (how fast and how far the gun model turns and tilts) back to the base game, where the
+    front MG shows its muzzle flash. Damage, rate of fire, range and the bullet trace stay V+."""
+    d = 'weapon/axis/small_arms/machine_gun/light_machine_gun/halftrack_mg42_vehicle_mp.rgd'
+    t = load(d); base = rgd.load(os.path.join(VANILLA_ATTR, d))[1]
+    a = node(t, 'weapon_bag', 'tracking'); b = node(base, 'weapon_bag', 'tracking')
+    if a and b: a[2] = copy.deepcopy(b[2]); log['ai'].append([d, 'weapon_bag/tracking (base game: front MG muzzle flash)', 'V+', 'base game'])
 def races_files(folder):
     """Files under <folder>/races/**: the pack's own plus vanilla ones the pack does not contain."""
     seen = {}
@@ -655,6 +683,9 @@ def no_soldier_camouflage():
         t = load(rel); ce = node(t, 'camouflage_ext', 'camouflage_type')
         if ce and ce[2] == 'tp_global':
             log['ai'].append([rel, 'camouflage_ext/camouflage_type (no hiding when stopped)', ce[2], '']); ce[2] = ''
+            pa = node(t, 'camouflage_ext', 'permanently_activated')
+            if pa and pa[2] is True and 'mine' not in low:
+                log['ai'].append([rel, 'camouflage_ext/permanently_activated (never hidden, always visible)', True, False]); pa[2] = False
         def strip(tab):
             for e in list(tab):
                 if e[1] in (100, 101): strip(e[2])
@@ -1258,6 +1289,8 @@ def flak_infantry_and_camo():
         t = load(rel); ce = node(t, 'camouflage_ext', 'camouflage_type')
         if ce and ce[2] == 'tp_global':
             log['ai'].append([rel, 'camouflage_ext/camouflage_type (flak not hidden)', ce[2], '']); ce[2] = ''
+            pa = node(t, 'camouflage_ext', 'permanently_activated')
+            if pa and pa[2] is True: pa[2] = False
 
 
 POP_CAP = 150.0
@@ -1685,7 +1718,7 @@ def main():
         except Exception: pass
     ref = json.load(open(os.path.join(REP, 'vanilla_gunfire_reference.json')))
     gunfire(ref); ranges(); pak43_same_and_longer(); pak43_heavy_slow(); infantry_same_range(); barrage_abilities(); additive_range_modifiers(); no_forced_retreat(); ai(); perf(); no_artillery_sandbags(); at_gun_sight(); tank_sight_covers_gun(); no_soldier_camouflage(); remove_camo_prone(); add_bar_suppression(); cover_and_manpower_and_at_los(); pop_cap_125(); m5_halftrack_tougher(); aa_halftrack_tougher(); light_vehicles_vanilla(); defences_vanilla_territory(); expert_ai(); mg_cover_and_priority(); small_arms_cover(); mg_target_infantry_first(); cover_defense_plus(); gun_elevation_free(); infantry_no_trace(); lmg_moving_variants_same_range(); mg_pin_shorter(); bar_suppression_swap_ui(); bar_suppression_text_kriegspiel(); mg_squad_abilities_kriegspiel(); flak_infantry_and_camo(); light_vehicle_damage_plus_10()
-    grenades_scratch_tanks(); structures_tougher(); flak_cover_and_light_vehicles(); explosion_decals_off(); human_manpower(); transports_hull_down(); ig_base_game(); okw_pak43_like_vplus()
+    grenades_scratch_tanks(); structures_tougher(); flak_cover_and_light_vehicles(); explosion_decals_off(); human_manpower(); transports_hull_down(); ig_base_game(); okw_pak43_like_vplus(); halftrack_front_mg_tracking()
     if not NO_RADIO: radio_man()
     if os.path.isdir(MOD): shutil.rmtree(MOD)
     n_mod = n_add = 0
