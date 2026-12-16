@@ -1,3 +1,6 @@
+## 1.3.21
+- Only snipers can hide now (both builds). Camouflage is removed from every other unit: soldiers, weapon crews, MG and AT gun teams, mortars, emplacements and vehicles, including the base-game ones the original pack never contained (Obersoldaten, Pak 40, ZiS-3, 6-pounder and others). The auto-camouflage-in-cover ability (Raketen / AT gun squads) and the blizzard snow camo are removed too. Mines keep their own hiding.
+
 ## 1.3.20
 - Carried LMGs (the extra MG soldier in infantry squads: MG42, 1919A6, BAR, FG42, MG34, DP-28, Bren) have no bullet trace any more, same as the rest of the infantry. Team MGs (HMGs) and vehicle weapons keep the vanilla trace.
 

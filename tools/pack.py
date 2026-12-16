@@ -66,18 +66,34 @@ def info_file(b):
     return t.encode('latin1')
 
 A = sga7w.read(TPL); tpl_paths = set(A['paths'])
+rgd.load_dict()
 VAN = '/home/claude/vanilla/out/attribdata/attrib/'
 _vid = [0x50000000]
 def replace(path, i):
+    drop = False
     if drop_path(path):   # vanilla copy, not removal: the pack's own buildings still point at these blueprints by name
         vf = VAN + path[len('attrib/attrib/'):]
-        if not os.path.exists(vf): return None
+        if not os.path.exists(vf): drop = False
+        else: drop = True
+    else: drop = False
+    if drop:
         d0, t0 = rgd.load(vf)                      # vanilla action ids can equal ids used by the pack's own files: give this copy its own block
         def ren(tab):
             for e in tab:
                 if e[0] == 0x3251a3ee and e[1] == 1: e[2] = _vid[0]; _vid[0] += 1
                 elif e[1] in (100, 101): ren(e[2])
         ren(t0)
+        if 'sniper' not in path.lower() and ('/ebps/' in path or '/sbps/' in path):      # only snipers hide: the vanilla copies lose camouflage too
+            def nocamo(tab):
+                for e in list(tab):
+                    if e[1] in (100, 101):
+                        if rgd.name(e[0]) == 'camouflage_ext':
+                            for c in e[2]:
+                                if rgd.name(c[0]) == 'camouflage_type' and c[2] == 'tp_global': c[2] = ''
+                        nocamo(e[2])
+                    elif e[1] == 3 and isinstance(e[2], str) and (e[2].endswith(('camo_prone_mp', 'auto_camouflage_mp')) or e[2] == 'blizzard_effect_deep_snow_camo'):
+                        tab.remove(e)
+            nocamo(t0)
         return fix_rgd_crc(rgd.save(d0, t0))
     local = os.path.join(MOD, *path.split('/'))
     data = open(local, 'rb').read() if os.path.exists(local) else sga7w.content(A, i)

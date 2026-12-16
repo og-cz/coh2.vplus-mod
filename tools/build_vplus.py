@@ -431,26 +431,40 @@ def at_gun_sight():
         e = child(sp[2], 'outer_height') if isinstance(sp[2], list) else None
         if e and e[2] > -6.0:
             log['ai'].append([rel, 'sight_ext/sight_package/outer_height (anti-tank gun: see further down)', e[2], -6.0]); e[2] = -6.0
+def races_files(folder):
+    """Files under <folder>/races/**: the pack's own plus vanilla ones the pack does not contain."""
+    seen = {}
+    for root in (ATTR, VANILLA_ATTR):
+        for f in glob.glob(os.path.join(root, folder, 'races', '**', '*.rgd'), recursive=True):
+            rel = os.path.relpath(f, root).replace('\\', '/')
+            if rel not in seen: seen[rel] = f
+    for rel in sorted(seen): yield seen[rel], rel
+
+CAMO_EBPS_ABILITIES = ('blizzard_effect_deep_snow_camo',)   # snow camo that hides AT guns and crews in blizzards
 def no_soldier_camouflage():
-    """soldiers hide (camouflage_type tp_global) when they stop. Off for every soldier and MG team except snipers.
-    An empty camouflage_type means no camouflage (Kriegspiel uses it on mines and spawners)."""
-    for f in sorted(glob.glob(os.path.join(ATTR, 'ebps', 'races', '**', '*.rgd'), recursive=True)):
-        rel = os.path.relpath(f, ATTR).replace('\\', '/'); low = rel.lower()
-        if 'sniper' in low: continue
-        is_soldier = '/soldiers/' in low
-        is_mg_team = '/team_weapons/' in low and any(k in low for k in ('mg', 'machine_gun', 'maxim', 'vickers', 'dshk', 'hmg', 'lmg'))
-        if not (is_soldier or is_mg_team): continue
+    """Only snipers hide. Every other unit (soldiers, crews, MG and AT gun teams, mortars, emplacements, vehicles) has no camouflage:
+    an empty camouflage_type means no camouflage (the pack uses it on mines and spawners). Mines (tp_mine) are left alone."""
+    for f, rel in races_files('ebps'):
+        low = rel.lower()
+        if 'sniper' in low or '/camouflage/' in low or '/campaign/' in low: continue
+        raw = open(f, 'rb').read()
+        if b'tp_global' not in raw and not any(a.encode() in raw for a in CAMO_EBPS_ABILITIES): continue
         t = load(rel); ce = node(t, 'camouflage_ext', 'camouflage_type')
         if ce and ce[2] == 'tp_global':
             log['ai'].append([rel, 'camouflage_ext/camouflage_type (no hiding when stopped)', ce[2], '']); ce[2] = ''
+        def strip(tab):
+            for e in list(tab):
+                if e[1] in (100, 101): strip(e[2])
+                elif e[1] == 3 and isinstance(e[2], str) and e[2] in CAMO_EBPS_ABILITIES:
+                    tab.remove(e); log['ai'].append([rel, 'ability ' + e[2], e[2], '(removed)'])
+        strip(t)
 
-CAMO_ABILITIES = ('camo_prone_mp', 'sniper_in_cover_auto_camouflage_mp')   # prone camo, and auto-camo in cover (MG42 squad etc.)
+CAMO_ABILITIES = ('camo_prone_mp', 'auto_camouflage_mp')   # prone camo, and auto-camo in cover (MG42 squad, AT gun squads, Raketen ...)
 
 def remove_camo_prone():
     """Squads hide when prone or in cover (camo abilities). Only snipers keep them: remove the references from all other squads."""
-    for f in sorted(glob.glob(os.path.join(ATTR, 'sbps', 'races', '**', '*.rgd'), recursive=True)):
-        rel = os.path.relpath(f, ATTR).replace('\\', '/')
-        if 'sniper' in rel.lower(): continue
+    for f, rel in races_files('sbps'):
+        if 'sniper' in rel.lower() or b'camo' not in open(f, 'rb').read(): continue
         t = load(rel)
         def strip(tab):
             for e in list(tab):
