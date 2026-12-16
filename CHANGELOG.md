@@ -1,3 +1,7 @@
+## 1.3.14
+- Lockdown and defensive mode on transports and light vehicles now work like the SS Angriff mod. The vehicle stops; at once it takes 25% less damage, gains +25% range and reloads 21% faster; after 6 s it takes 50% less damage and gains +10 range, and sandbags appear. Light halftracks get the vanilla halftrack_250_lockdown back, the 251 and armoured cars the vanilla scout_car_223_lockdown. It is on trucks, halftracks, jeeps, carriers, armoured cars and light tanks only. Weapon vehicles (Wurfrahmen, flak and mortar halftracks, 50 cal Dodge), tank destroyers and heavier tanks do not have it. The supply truck lockdown from 1.3.13 is gone; the supply trucks keep the vanilla one.
+- Infantry support gun without a Radio Man no longer fires on its own: its direct-fire weapons stop searching for targets, barrages are placed by hand. The Radio Man's slow auto barrage stays, with V+ damage.
+
 ## 1.3.13
 - Transports get the supply-truck **Lockdown** button instead of Hull Down. It is the vanilla supply truck toggle: the vehicle stops and sandbags in, the sector turns yellow, and the player gains fuel or munitions income from the resource point beside it. It no longer needs a commander. Added to every transport (Opel Blitz, halftracks, Kubelwagen, Dodge, M3, Universal Carrier, ZIS-6); each one also gets the supply extension the ability switches on. The Hull Down button on transports is gone.
 

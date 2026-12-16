@@ -1406,18 +1406,36 @@ def human_manpower():
                     log['ai'].append([rel, 'start_actions/income_manpower_player_modifier/value (human manpower x%g)' % HUMAN_MANPOWER, old, v[2]])
         walk(t, fn)
 
-LOCKDOWN_TRANSPORTS = ['german/vehicles/opel_blitz_truck/opel_blitz_truck', 'german/vehicles/halftrack_sdkfz_251/halftrack_sdkfz_251_mp',
-    'german/vehicles/light_halftrack_250/infantry_250_halftrack_mp', 'west_german/vehicles/sws_halftrack/sws_halftrack_mp',
-    'west_german/vehicles/halftrack_sdkfz_251/halftrack_sdkfz_251_wurfrahmen_40_mp', 'west_german/vehicles/kubelwagen_type_82/kubelwagen_type_82_mp',
-    'aef/vehicles/dodge_wc51/dodge_wc51_mp', 'aef/vehicles/dodge_wc51/dodge_wc51_50cal_mp', 'aef/vehicles/m3_halftrack/m3_halftrack_mp',
-    'soviet/vehicles/zis_6_transport/zis_6_transport_mp', 'british/vehicles/universal_carrier/universal_carrier_mp']
-LOCKDOWN_ABILITY = 'vplus_lockdown_transport_mp'
-def transports_lockdown():
-    """Supply-truck Lockdown on every transport, for every faction. It is the vanilla German toggle (supply_truck_lockdown): the
-    vehicle stops and sandbags in, the sector turns yellow, and the player gains fuel or munitions income from the resource point
-    next to it. Vanilla only has it on the two commander-called supply trucks. The ability gets its own pbgid and action ids; each
-    transport also gets the supply_ext the ability switches on (copied from the vanilla Opel supply truck) and the territory check."""
-    src = os.path.join(VANILLA_ATTR, 'abilities/german/toggle_ability/commander_ability/supply_truck_lockdown.rgd')
+DEFENSIVE_ABILITY = 'vplus_defensive_mode_mp'
+# vehicle -> extra abilities that are plain (vanilla) names. Every vehicle also gets the defensive mode below unless it is in NO_DEFENSIVE.
+# Transports and light vehicles only: no weapon vehicles (wurfrahmen, flak, mortar halftracks, 50 cal Dodge), no tank destroyers, no medium or heavy tanks.
+DEFENSIVE_VEHICLES = {
+    # transports
+    'german/vehicles/opel_blitz_truck/opel_blitz_truck': [],
+    'german/vehicles/halftrack_sdkfz_251/halftrack_sdkfz_251_mp': ['scout_car_223_lockdown', 'opel_supply_territory_check'],
+    'german/vehicles/light_halftrack_250/infantry_250_halftrack_mp': ['halftrack_250_lockdown_mp'],
+    'west_german/vehicles/sws_halftrack/sws_halftrack_mp': [],
+    'west_german/vehicles/kubelwagen_type_82/kubelwagen_type_82_mp': [],
+    'aef/vehicles/dodge_wc51/dodge_wc51_mp': [],
+    'aef/vehicles/m3_halftrack/m3_halftrack_mp': [],
+    'soviet/vehicles/zis_6_transport/zis_6_transport_mp': [],
+    'british/vehicles/universal_carrier/universal_carrier_mp': [],
+    # light vehicles and light tanks
+    'german/vehicles/armored_car_sdkfz_222/armored_car_sdkfz_222_mp': ['scout_car_223_lockdown', 'opel_supply_territory_check'],
+    'west_german/vehicles/panzer_ii_luchs_sdkfz_123/panzer_ii_luchs_sdkfz_123_mp': [],
+    'aef/vehicles/m20_utility_car/m20_utility_car_mp': [],
+    'aef/vehicles/m8_greyhound/m8_greyhound_mp': [],
+    'aef/vehicles/m5a1_stuart/m5a1_stuart_mp': [],
+    'soviet/vehicles/t_70m/t_70m_mp': [],
+    'soviet/vehicles/t_60/t_60_mp': [],
+    'british/vehicles/aec_armoured_car/aec_armoured_car_mp': [],
+}
+def vehicle_defensive_mode():
+    """The SS Angriff defensive mode / lockdown (generalvehicle_lockdown_mp) on transports and light vehicles, the same way that mod
+    hands it out. The vehicle stops; at once it takes -25%% damage, gains +25%% range and reloads 21%% faster; after 6 s it takes -50%%
+    damage and gains +10 range, and sandbags appear. Light halftracks get the vanilla halftrack_250_lockdown_mp back and the 251 and
+    armoured cars the vanilla scout_car_223_lockdown, as in that mod. Only vehicle abilities change, nothing else in V+."""
+    src = os.path.join(HERE, 'ref', 'defensive_mode_source.rgd')
     d0, t = rgd.load(src); t = copy.deepcopy(t)
     child(t, 'pbgid')[2] = new_id()
     def renum(tab):
@@ -1425,26 +1443,37 @@ def transports_lockdown():
             if e[0] == 0x3251a3ee and e[1] == 1: e[2] = new_action_id()
             elif e[1] in (100, 101): renum(e[2])
     renum(child(t, 'ability_bag')[2])
-    rel = 'abilities/german/modal_ability/commander_ability/%s.rgd' % LOCKDOWN_ABILITY
+    # button text and help from the vanilla light halftrack lockdown (the source mod's own strings do not exist here)
+    _, van = rgd.load(os.path.join(VANILLA_ATTR, 'abilities/german/toggle_ability/halftrack_250_lockdown_mp.rgd'))
+    ui_src = child(child(van, 'ability_bag')[2], 'ui_info')[2]; ui_dst = child(child(t, 'ability_bag')[2], 'ui_info')[2]
+    for k in ('help_text', 'extra_text', 'screen_name', 'screen_name_alternate', 'help_text_alternate'):
+        a_, b_ = child(ui_dst, k), child(ui_src, k)
+        if a_ and b_: a_[1], a_[2] = b_[1], b_[2]
+    rel = 'abilities/german/modal_ability/commander_ability/%s.rgd' % DEFENSIVE_ABILITY
     added[rel] = (d0, t)
-    log['radio'].append([rel, 'new ability', 'Supply truck lockdown for transports'])
-    _, sup = rgd.load(os.path.join(VANILLA_ATTR, 'ebps/races/german/vehicles/opel_blitz_truck/opel_blitz_supply_truck_mp.rgd'))
-    supply_ext = copy.deepcopy(child(sup, 'supply_ext'))
-    for r in LOCKDOWN_TRANSPORTS:
+    log['radio'].append([rel, 'new ability', 'Defensive mode / lockdown for transports and light vehicles'])
+    ak = H('ability')
+    for r, extra in DEFENSIVE_VEHICLES.items():
         erel = 'ebps/races/%s.rgd' % r
         if os.path.exists(os.path.join(ATTR, erel)): et = load(erel)
         elif os.path.exists(os.path.join(VANILLA_ATTR, erel)):
             d1, et = rgd.load(os.path.join(VANILLA_ATTR, erel)); added[erel] = (d1, et)
-        else: log['radio_skipped'].append([erel, 'lockdown: file missing']); continue
+        else: log['radio_skipped'].append([erel, 'defensive mode: file missing']); continue
         lst = node(et, 'ability_ext', 'abilities')
-        if not lst: log['radio_skipped'].append([erel, 'lockdown: no ability list']); continue
+        if not lst: log['radio_skipped'].append([erel, 'defensive mode: no ability list']); continue
         have = [e[2].split(':')[-1] for e in lst[2] if e[1] == 3]
-        if LOCKDOWN_ABILITY in have: continue
-        ak = H('ability')
-        lst[2].append([ak, 3, G + LOCKDOWN_ABILITY])
-        if 'opel_supply_territory_check' not in have: lst[2].append([ak, 3, 'opel_supply_territory_check'])
-        if not child(et, 'supply_ext'): et.append(copy.deepcopy(supply_ext))
-        log['ai'].append([erel, 'ability_ext/abilities + supply_ext (lockdown button)', '', LOCKDOWN_ABILITY])
+        for ab in ([] if 'halftrack_250_lockdown_mp' in extra else [G + DEFENSIVE_ABILITY]) + extra:   # the 250 keeps its own vanilla lockdown, as in the source mod
+            if ab.split(':')[-1] not in have: lst[2].append([ak, 3, ab])
+        log['ai'].append([erel, 'ability_ext/abilities (defensive mode)', '', ' + '.join([DEFENSIVE_ABILITY] + extra)])
+
+def ig_manual_without_radio():
+    """Infantry support gun: no automatic fire at all without a Radio Man. Its direct-fire weapons (HE and HEAT) stop searching for targets;
+    barrages are placed by hand. Radio Man adds the slow auto barrage weapon as before. Damage, range and projectile stay V+."""
+    for f in glob.glob(os.path.join(ATTR, 'weapon', '**', 'le_ig_18_howitzer_75mm_*direct_mp.rgd'), recursive=True):
+        rel = os.path.relpath(f, ATTR).replace('\\', '/'); t = load(rel)
+        e = node(t, 'weapon_bag', 'behaviour', 'enable_auto_target_search')
+        if e and e[2]:
+            e[2] = False; log['radio'].append([rel, 'weapon_bag/behaviour/enable_auto_target_search', True, False])
 
 NO_RADIO = os.environ.get('VPLUS_NO_RADIO') == '1'
 
@@ -1455,8 +1484,9 @@ def main():
         except Exception: pass
     ref = json.load(open(os.path.join(REP, 'vanilla_gunfire_reference.json')))
     gunfire(ref); ranges(); infantry_same_range(); barrage_abilities(); additive_range_modifiers(); no_forced_retreat(); ai(); perf(); no_artillery_sandbags(); at_gun_sight(); no_soldier_camouflage(); remove_camo_prone(); add_bar_suppression(); cover_and_manpower_and_at_los(); pop_cap_125(); m5_halftrack_tougher(); aa_halftrack_tougher(); light_vehicles_vanilla(); defences_vanilla_territory(); expert_ai(); mg_cover_and_priority(); small_arms_cover(); mg_target_infantry_first(); gun_elevation_free(); infantry_no_trace(); artillery_shell_no_trace(); mg_pin_shorter(); bar_suppression_swap_ui(); bar_suppression_text_kriegspiel(); mg_squad_abilities_kriegspiel(); flak_infantry_and_camo(); light_vehicle_damage_plus_10()
-    grenades_scratch_tanks(); structures_tougher(); flak_cover_and_light_vehicles(); explosion_decals_off(); human_manpower(); transports_lockdown()
+    grenades_scratch_tanks(); structures_tougher(); flak_cover_and_light_vehicles(); explosion_decals_off(); human_manpower(); vehicle_defensive_mode()
     if not NO_RADIO: radio_man()
+    ig_manual_without_radio()
     if os.path.isdir(MOD): shutil.rmtree(MOD)
     n_mod = n_add = 0
     for rel, (orig, tab) in changed.items():
