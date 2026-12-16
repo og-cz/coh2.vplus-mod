@@ -568,6 +568,13 @@ def halftrack_front_mg_effects():
         a = node(fr, 'weapon_bag', k); b = node(rr, 'weapon_bag', k)
         if a and b and a[2] != b[2]:
             log['ai'].append([d + 'halftrack_mg42_vehicle_mp.rgd', 'weapon_bag/' + k + ' (front MG takes the rear effect)', a[2], b[2]]); a[2] = b[2]
+def walk_find(tab, name_hint):
+    out = []
+    def rec(t):
+        for e in t:
+            if e[1] in (100, 101) and isinstance(e[2], list): rec(e[2])
+            elif e[1] == 0 and e[0] == H(name_hint): out.append(e)
+    rec(tab); return out
 PAK43_HEAVY = os.environ.get('VPLUS_PAK43_HEAVY', '1') == '1'
 def pak43_heavy_slow():
     """Pak 43: damage x1.5, traverse speed halved (slow to swing left / right)."""
@@ -578,6 +585,17 @@ def pak43_heavy_slow():
             e = node(t, *path)
             if e and isinstance(e[2], float):
                 old = e[2]; e[2] = r4(old * k); log['ai'].append([rel, '/'.join(path) + ' (Pak 43 x%s)' % k, old, e[2]])
+        # one shot kills half-tracks and light trucks: 132+ damage x 3 is above a half-track's 288 hitpoints
+        def tt(tab):
+            for e_ in tab:
+                if e_[1] in (100, 101) and isinstance(e_[2], list):
+                    u = [x for x in e_[2] if x[1] == 3 and isinstance(x[2], str) and x[2] in ('m5_halftrack', 'aef_wc51')]
+                    if u:
+                        m = [x for x in walk_find(e_[2], 'damage_multiplier')]
+                        for x in m:
+                            log['ai'].append([rel, 'target table %s damage_multiplier (Pak 43 one-shots half-tracks)' % u[0][2], x[2], 3.0]); x[2] = 3.0
+                    tt(e_[2])
+        tt(t)
 def races_files(folder):
     """Files under <folder>/races/**: the pack's own plus vanilla ones the pack does not contain."""
     seen = {}

@@ -1,3 +1,7 @@
+## 1.3.28
+- Pak 43 (all four gun weapons): against half-tracks and light trucks the damage multiplier is now 3.0 (was 0.3 to 0.4), so one hit kills a half-track (132 x 3 is above its 288 hitpoints). Heavier tanks keep their old multipliers. Untested in game.
+- Rollback: git tag `v1.3.27`.
+
 ## 1.3.27
 - Pak 43 (all four gun weapons): damage x1.5 and traverse speed halved (5 to 2.5), so it hits harder but swings slowly. `VPLUS_PAK43_HEAVY=0` turns it off. Untested in game.
 - Rollback: git tag `v1.3.26`.
