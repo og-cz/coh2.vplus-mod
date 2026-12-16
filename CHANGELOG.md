@@ -1,36 +1,7 @@
-## 1.3.17
-- Rocket launchers (Walking Stuka, Land Mattress, Z-battery, Katyusha and the rest) are checked against the 1.3.10 build: their weapons, rockets and barrage abilities are the same, and the rockets are visible. The only Stuka change since then was the Hull Down button, so the Wurfrahmen halftrack no longer gets it and its blueprint is the pack's own again.
-- The launch point of the Land Mattress and Z-battery rockets is the pack's own again (the vanilla muzzle position is only used for guns that fire shells).
-
-## 1.3.16
-- Fixed: vehicle machine guns had lost their bullet trace (armoured cars, halftracks, light tanks and every tank hull and coax MG). The step that removes the infantry trace also caught vehicle MGs that sit in the same weapon folder, and it hid the 9 mm bullet the Churchill hull guns share with pistols. Vehicle MGs have their tracer again; infantry rifles, SMGs and carried LMGs still have none. Damage values were not touched.
-- New: Defensive Mode (the SS Angriff lockdown: the vehicle stops, takes less damage, gains range and reload speed, sandbags appear, with its animation) on armed light vehicles: Kubelwagen, 50 cal Dodge, M20, 222, Luchs, Greyhound, Stuart, T-70, T-60, AEC. Nothing else is added to them.
-- New: territory Lockdown (yellow sector, extra fuel or munitions from the point beside it) on transports only: Opel truck, 251, 250, SWS, Dodge, M3, ZIS-6, Universal Carrier. The Hull Down button stays on them. The Kubelwagen and the 50 cal Dodge no longer get the transport Hull Down button, as they have Defensive Mode.
-- Infantry Mod: vanilla vehicle copies get their own action ids, so none are shared with other files.
-
-## 1.3.15
-- Back to the Hull Down button on transports (1.3.12 behaviour). The lockdown and defensive mode experiments from 1.3.13 and 1.3.14 are removed: they added the supply extension to vehicles, which could turn light MG vehicles into transport-type units and stop them shooting. Vehicles are as in 1.3.12.
-- Kept from 1.3.14: the infantry support gun does not fire on its own without a Radio Man.
-
-## 1.3.14
-- The Kubelwagen (an MG jeep) has the defensive mode and lockdown like the source mod, and gets its vanilla sight toggle (kubelwagen_detection_mp) back. Nothing else on the vehicle changes: its weapon, range and sight are as before until the ability is switched on.
-- Lockdown and defensive mode on transports and light vehicles now work like the SS Angriff mod. The vehicle stops; at once it takes 25% less damage, gains +25% range and reloads 21% faster; after 6 s it takes 50% less damage and gains +10 range, and sandbags appear. Light halftracks get the vanilla halftrack_250_lockdown back, the 251 and armoured cars the vanilla scout_car_223_lockdown. It is on trucks, halftracks, jeeps, carriers, armoured cars and light tanks only. Weapon vehicles (Wurfrahmen, flak and mortar halftracks, 50 cal Dodge), tank destroyers and heavier tanks do not have it. The supply truck lockdown from 1.3.13 is gone; the supply trucks keep the vanilla one.
-- Infantry support gun without a Radio Man no longer fires on its own: its direct-fire weapons stop searching for targets, barrages are placed by hand. The Radio Man's slow auto barrage stays, with V+ damage.
-
-## 1.3.13
-- Transports get the supply-truck **Lockdown** button instead of Hull Down. It is the vanilla supply truck toggle: the vehicle stops and sandbags in, the sector turns yellow, and the player gains fuel or munitions income from the resource point beside it. It no longer needs a commander. Added to every transport (Opel Blitz, halftracks, Kubelwagen, Dodge, M3, Universal Carrier, ZIS-6); each one also gets the supply extension the ability switches on. The Hull Down button on transports is gone.
-
-## 1.3.12
-- Two builds from the same source: **COH2 V+ Mod** (everything) and **COH2 V+ Infantry Mod** (`VanillaPlus_Infantry.sga`). The infantry build keeps all V+ infantry, machine gun, support weapon, Radio Man and transport changes. Every combat vehicle (tanks, armoured cars, tank destroyers, self-propelled guns, AA, aircraft) and its gun is vanilla. Transports (trucks, halftracks, jeeps, carriers) keep V+ and the Hull Down button.
-- Build the infantry one with `VPLUS_VARIANT=infantry python tools/pack.py`.
-
-## 1.3.11
-- Infantry support gun and field guns shoot with the vanilla animation: the direct-fire shells (IG 18 HE and HEAT) now take aim, tracking, setup and pacing from the vanilla IG 18 weapon, and every shot leaves the barrel at the vanilla muzzle position (V+ had it 0.25 to the side and lower, so shells came out of the wrong spot). Range, shell physics, damage and impact stay V+.
-- Mortar, howitzer and infantry-gun shells are no longer drawn in flight (no shell trace). Explosions, impacts, smoke and damage are unchanged. Rockets keep theirs.
-
-## 1.3.10
-- Radio Man auto fire is slow and steady: guns and mortars fire one round every 12 s (the vanilla range multipliers that made them fire every 2-3 s up close are neutralised), rocket vehicles fire a salvo of 4 rockets 2.5 s apart, then pause 40 s. Manual barrages are untouched until the radio upgrade is bought; after it the barrage weapon itself uses this pace.
-- Hull Down button on every transport (Opel Blitz, Sd.Kfz 251, 250, SWS, Kubelwagen, Dodge, M3, ZiS-6, Universal Carrier, Wurfrahmen halftrack), all factions, no commander and no command points: new toggle `vplus_hulldown_transport_mp`, a copy of the German tank toggle (stops the vehicle, -25% damage received, +25% range after 10 s). Tanks keep the original.
+## 1.3.18
+- Everything from the Hull Down work onward is removed: the Hull Down button, Defensive Mode, the territory lockdown, the supply-extension changes and the `hull_down` tags on vehicles. Vehicles are back to how they were in 1.3.9.
+- Kept as separate fixes: vehicle machine-gun tracers are visible again (the infantry no-trace step had also blanked the vehicle MGs in the shared `light_machine_gun` folder), and the Infantry Mod build is kept (its vanilla vehicle copies get their own action ids).
+- Not carried over from 1.3.10 to 1.3.17: the slow Radio Man auto fire change and the support-gun animation and shell-trace changes. They came after the Hull Down button and were removed with it.
 
 ## 1.3.9
 - Machine guns back to how they acted in 1.2.1: damage per hit, burst, reload and cooldown are Kriegspiel's again (1.3.x had them halfway to vanilla, 20% weaker and on vanilla bursts); hit chance is 0.35 x vanilla near range (was 0.28), with the range falloff from 1.3.0 kept (x0.85 mid, x0.6 far).

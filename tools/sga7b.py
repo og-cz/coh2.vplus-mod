@@ -8,7 +8,7 @@ import struct, zlib, hashlib, time
 B = 0x98
 
 def build(tpl_path, out_path, replace=lambda path, i: None, additions=None,
-          name_map=lambda b: b, archive_name=None, mtime=None, drop=lambda path: False):
+          name_map=lambda b: b, archive_name=None, mtime=None):
     """additions: {'attrib/attrib/upgrade/x.rgd': bytes}  (folder must already exist)"""
     additions = additions or {}
     d = open(tpl_path, 'rb').read()
@@ -34,7 +34,6 @@ def build(tpl_path, out_path, replace=lambda path, i: None, additions=None,
     per = {fi: [] for fi in range(fc)}
     for fi, f in enumerate(folders):
         for k in range(f[3], f[4]):
-            if drop(fpath[fi] + '/' + nm(files[k][0])): continue
             per[fi].append((nm(files[k][0]), 'old', k))
     for p, data in additions.items():
         folder, fname = p.rsplit('/', 1)

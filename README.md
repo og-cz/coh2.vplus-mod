@@ -278,8 +278,3 @@ See [`CHANGELOG.md`](CHANGELOG.md). Current version: **1.3.1**.
 
 - **RebelSoldier**, for the original realism overhaul this mod is built on.
 - **Company of Heroes 2** © Relic Entertainment / SEGA. This is a fan-made mod, not affiliated with Relic or SEGA.
-
-## Two versions
-
-- **COH2 V+ Mod**: the full pack.
-- **COH2 V+ Infantry Mod**: infantry, machine guns, support weapons, Radio Man and transports only. Tanks and other combat vehicles stay vanilla. Install it instead of, not together with, the full pack.
