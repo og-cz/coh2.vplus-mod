@@ -432,6 +432,30 @@ def at_gun_sight():
         e = child(sp[2], 'outer_height') if isinstance(sp[2], list) else None
         if e and e[2] > -6.0:
             log['ai'].append([rel, 'sight_ext/sight_package/outer_height (anti-tank gun: see further down)', e[2], -6.0]); e[2] = -6.0
+def tank_sight_covers_gun():
+    """A tank can only fire at what is seen. Tank sight radius stayed at 75 while the main gun reaches 105, so a target
+    between 75 and 105 was inside the yellow ring but unseen, and the tank drove closer before it shot. Raise the
+    vehicle's own sight radius up to its main gun range (only that; damage and accuracy are untouched)."""
+    guns = {}
+    for f, rel in weapon_files('*.rgd'):
+        if '/tank_gun/' in rel: guns[os.path.basename(rel)[:-4]] = rel
+    for f, rel in races_files('ebps'):
+        if '/vehicles/' not in rel: continue
+        t = load(rel); sp = node(t, 'sight_ext', 'sight_package')
+        if sp is None or not isinstance(sp[2], list): continue
+        e = child(sp[2], 'outer_radius')
+        if not e: continue
+        names = []
+        def grab(path, en):
+            if path and path[-1] == 'weapon' and en[1] == 3 and isinstance(en[2], str) and en[2]: names.append(en[2].split(':')[-1])
+        walk(t, grab)
+        m = 0.0
+        for g in names:
+            if g in guns:
+                r = node(load(guns[g]), 'weapon_bag', 'range', 'max')
+                if r and isinstance(r[2], (int, float)) and r[2] <= 150.0: m = max(m, float(r[2]))
+        if m > e[2]:
+            log['ai'].append([rel, 'sight_ext/sight_package/outer_radius (tank sees as far as its gun reaches)', e[2], m]); e[2] = m
 def races_files(folder):
     """Files under <folder>/races/**: the pack's own plus vanilla ones the pack does not contain."""
     seen = {}
@@ -1482,7 +1506,7 @@ def main():
         try: _collect(rgd.load(f)[1])
         except Exception: pass
     ref = json.load(open(os.path.join(REP, 'vanilla_gunfire_reference.json')))
-    gunfire(ref); ranges(); infantry_same_range(); barrage_abilities(); additive_range_modifiers(); no_forced_retreat(); ai(); perf(); no_artillery_sandbags(); at_gun_sight(); no_soldier_camouflage(); remove_camo_prone(); add_bar_suppression(); cover_and_manpower_and_at_los(); pop_cap_125(); m5_halftrack_tougher(); aa_halftrack_tougher(); light_vehicles_vanilla(); defences_vanilla_territory(); expert_ai(); mg_cover_and_priority(); small_arms_cover(); mg_target_infantry_first(); gun_elevation_free(); infantry_no_trace(); lmg_moving_variants_same_range(); mg_pin_shorter(); bar_suppression_swap_ui(); bar_suppression_text_kriegspiel(); mg_squad_abilities_kriegspiel(); flak_infantry_and_camo(); light_vehicle_damage_plus_10()
+    gunfire(ref); ranges(); infantry_same_range(); barrage_abilities(); additive_range_modifiers(); no_forced_retreat(); ai(); perf(); no_artillery_sandbags(); at_gun_sight(); tank_sight_covers_gun(); no_soldier_camouflage(); remove_camo_prone(); add_bar_suppression(); cover_and_manpower_and_at_los(); pop_cap_125(); m5_halftrack_tougher(); aa_halftrack_tougher(); light_vehicles_vanilla(); defences_vanilla_territory(); expert_ai(); mg_cover_and_priority(); small_arms_cover(); mg_target_infantry_first(); gun_elevation_free(); infantry_no_trace(); lmg_moving_variants_same_range(); mg_pin_shorter(); bar_suppression_swap_ui(); bar_suppression_text_kriegspiel(); mg_squad_abilities_kriegspiel(); flak_infantry_and_camo(); light_vehicle_damage_plus_10()
     grenades_scratch_tanks(); structures_tougher(); flak_cover_and_light_vehicles(); explosion_decals_off(); human_manpower(); transports_hull_down()
     if not NO_RADIO: radio_man()
     if os.path.isdir(MOD): shutil.rmtree(MOD)

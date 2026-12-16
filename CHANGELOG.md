@@ -1,3 +1,6 @@
+## 1.3.24
+- Tanks no longer drive closer before firing at a target that is inside the gun's range ring. A tank's own sight radius was 75 while its main gun reaches 105, so a target between those two distances was in range but not seen. Each tank's sight radius is now raised up to its main gun range (guns up to 150 only). Damage, accuracy, penetration and reload are unchanged. Untested in game.
+
 ## 1.3.23
 - Stuka halftrack (Wurfrahmen) with a Radio Man: the automatic salvo now comes once every 2.5 minutes (150 s reload) instead of every 14 s, so it no longer kills squads on its own. The manual barrage ability is unchanged.
 
