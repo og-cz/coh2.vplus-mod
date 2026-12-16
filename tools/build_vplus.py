@@ -596,6 +596,44 @@ def pak43_heavy_slow():
                             log['ai'].append([rel, 'target table %s damage_multiplier (Pak 43 one-shots half-tracks)' % u[0][2], x[2], 3.0]); x[2] = 3.0
                     tt(e_[2])
         tt(t)
+IG_BASE = os.environ.get('VPLUS_IG_BASE', '1') == '1'
+def ig_base_game():
+    """Infantry support gun (leIG 18) exactly as in the base game: squad, gun entity and every leIG 18 weapon file are the
+    unmodified base-game files (crew, abilities, auto-fire, ranges, damage, shells)."""
+    if not IG_BASE: return
+    rels = ['sbps/races/west_german/team_weapons/le_ig_18_inf_support_gun_squad/le_ig_18_inf_support_gun_squad_mp.rgd',
+            'ebps/races/west_german/team_weapons/le_ig_18_inf_support_gun/le_ig_18_inf_support_gun_mp.rgd']
+    for f in glob.glob(os.path.join(VANILLA_ATTR, 'weapon', '**', 'le_ig_18_*_mp.rgd'), recursive=True):
+        rels.append(os.path.relpath(f, VANILLA_ATTR).replace('\\', '/'))
+    for rel in rels:
+        t = load(rel); t[:] = rgd.load(os.path.join(VANILLA_ATTR, rel))[1]
+        log['ai'].append([rel, 'infantry support gun: base game file', '', 'restored'])
+def okw_pak43_like_vplus():
+    """The West German 8.8 cm Pak 43 team is made the same as the V+ Pak 43 team: the gun entity is a copy of the V+ gun
+    (weapons, shells, abilities, health, sight) and the squad a copy of the V+ squad. Each keeps its own id, the West German
+    unlock requirement, and the entity keeps its own cost."""
+    src_e = 'ebps/races/german/team_weapons/at_gun/pak43_88mm_at_gun_mp.rgd'; dst_e = 'ebps/races/west_german/team_weapons/at_gun/pak43_88mm_at_gun_westgerman_mp.rgd'
+    src_s = 'sbps/races/german/vehicles/at_gun_squad/pak43_88mm_at_gun_squad_mp.rgd'; dst_s = 'sbps/races/west_german/vehicles/at_gun_squad/pak43_88mm_at_gun_squad_westgerman_mp.rgd'
+    def renum(tab):
+        for e in tab:
+            if e[1] == 1 and e[0] == 0x3251a3ee: e[2] = new_action_id()
+            elif e[1] in (100, 101): renum(e[2])
+    def clone(src, dst, keep):
+        d = load(dst); new = copy.deepcopy(load(src))
+        kept = {e[0]: e for e in d if e[0] in [H(k) for k in keep]}
+        new = [kept.get(e[0], e) for e in new]
+        for e in new:
+            if e[0] == H('pbgid'): e[2] = child(d, 'pbgid')[2]
+        renum(new); d[:] = new
+        log['ai'].append([dst, 'copy of ' + src + ' (West German Pak 43 = V+ Pak 43)', '', 'kept ' + ', '.join(keep)])
+    clone(src_e, dst_e, ('cost_ext',))
+    clone(src_s, dst_s, ('squad_requirement_ext',))
+    lt = load(dst_s)
+    def fixtype(tab):
+        for e in tab:
+            if e[1] == 3 and e[2] == 'pak43_88mm_at_gun_mp': e[2] = 'pak43_88mm_at_gun_westgerman_mp'
+            elif e[1] in (100, 101): fixtype(e[2])
+    fixtype(lt)
 def races_files(folder):
     """Files under <folder>/races/**: the pack's own plus vanilla ones the pack does not contain."""
     seen = {}
@@ -1646,8 +1684,8 @@ def main():
         try: _collect(rgd.load(f)[1])
         except Exception: pass
     ref = json.load(open(os.path.join(REP, 'vanilla_gunfire_reference.json')))
-    gunfire(ref); ss_angriff_infantry_support_gun(); ranges(); pak43_same_and_longer(); pak43_heavy_slow(); halftrack_front_mg_effects(); infantry_same_range(); barrage_abilities(); additive_range_modifiers(); no_forced_retreat(); ai(); perf(); no_artillery_sandbags(); at_gun_sight(); tank_sight_covers_gun(); no_soldier_camouflage(); remove_camo_prone(); add_bar_suppression(); cover_and_manpower_and_at_los(); pop_cap_125(); m5_halftrack_tougher(); aa_halftrack_tougher(); light_vehicles_vanilla(); defences_vanilla_territory(); expert_ai(); mg_cover_and_priority(); small_arms_cover(); mg_target_infantry_first(); cover_defense_plus(); gun_elevation_free(); infantry_no_trace(); lmg_moving_variants_same_range(); mg_pin_shorter(); bar_suppression_swap_ui(); bar_suppression_text_kriegspiel(); mg_squad_abilities_kriegspiel(); flak_infantry_and_camo(); light_vehicle_damage_plus_10()
-    grenades_scratch_tanks(); structures_tougher(); flak_cover_and_light_vehicles(); explosion_decals_off(); human_manpower(); transports_hull_down()
+    gunfire(ref); ranges(); pak43_same_and_longer(); pak43_heavy_slow(); infantry_same_range(); barrage_abilities(); additive_range_modifiers(); no_forced_retreat(); ai(); perf(); no_artillery_sandbags(); at_gun_sight(); tank_sight_covers_gun(); no_soldier_camouflage(); remove_camo_prone(); add_bar_suppression(); cover_and_manpower_and_at_los(); pop_cap_125(); m5_halftrack_tougher(); aa_halftrack_tougher(); light_vehicles_vanilla(); defences_vanilla_territory(); expert_ai(); mg_cover_and_priority(); small_arms_cover(); mg_target_infantry_first(); cover_defense_plus(); gun_elevation_free(); infantry_no_trace(); lmg_moving_variants_same_range(); mg_pin_shorter(); bar_suppression_swap_ui(); bar_suppression_text_kriegspiel(); mg_squad_abilities_kriegspiel(); flak_infantry_and_camo(); light_vehicle_damage_plus_10()
+    grenades_scratch_tanks(); structures_tougher(); flak_cover_and_light_vehicles(); explosion_decals_off(); human_manpower(); transports_hull_down(); ig_base_game(); okw_pak43_like_vplus()
     if not NO_RADIO: radio_man()
     if os.path.isdir(MOD): shutil.rmtree(MOD)
     n_mod = n_add = 0

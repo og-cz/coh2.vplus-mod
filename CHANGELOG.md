@@ -1,3 +1,9 @@
+## 1.3.29
+- Infantry support gun (leIG 18): back to the base game exactly. Squad, crew, gun and every leIG 18 weapon are the unmodified base-game files (no SS Angriff crew). Turn off with `VPLUS_IG_BASE=0`.
+- West German 8.8 cm Pak 43 team: now a copy of the V+ Pak 43 team (same gun weapons and shells, abilities, health, sight, squad), keeping its own id, cost and unlock requirement.
+- sdkfz 251 front MG: the tracer change from 1.3.26 is undone; the front MG shoots exactly as before. The muzzle flash is not changed: the front MG weapon and the game's front gunner model are the same as the base game and already contain the muzzle-flash effect, so no tuning value turns it off.
+- Untested in game. Rollback: git tag `v1.3.28`.
+
 ## 1.3.28
 - Pak 43 (all four gun weapons): against half-tracks and light trucks the damage multiplier is now 3.0 (was 0.3 to 0.4), so one hit kills a half-track (132 x 3 is above its 288 hitpoints). Heavier tanks keep their old multipliers. Untested in game.
 - Rollback: git tag `v1.3.27`.

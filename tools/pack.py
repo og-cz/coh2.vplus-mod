@@ -26,7 +26,6 @@ DESCRIPTION = (
     "- Subtle infantry fire, heavy visible tracers for every machine gun (infantry and vehicles)\\n"
     "- Realistic engagement ranges and deadly shrapnel\\n"
     "- Aggressive AI that keeps attacking fortified lines, flanks, smokes MGs and calls artillery\\n"
-    "- Radio Man: optional 60 munition upgrade for mortars, infantry guns and howitzers\\n"
     "- Performance pass for huge battles\\n\\n"
     "Coming: more units, more detailed soldiers and real historical tank variants.\\n\\n"
     "Credits: RebelSoldier (original realism overhaul). Company of Heroes 2 (c) Relic Entertainment / SEGA."
@@ -34,7 +33,7 @@ DESCRIPTION = (
 if VARIANT == 'infantry':
     DESCRIPTION = (
         "COH2 V+ Infantry Mod v%s - the V+ infantry, support-weapon and transport changes only.\\n\\n"
-        "Infantry, machine guns, mortars, infantry guns, howitzers, the Radio Man and every transport (trucks, halftracks, jeeps, carriers) "
+        "Infantry, machine guns, mortars, infantry guns, howitzers, and every transport (trucks, halftracks, jeeps, carriers) "
         "come from V+. Tanks, armoured cars, tank destroyers, self-propelled guns and aircraft stay exactly as in vanilla.\\n\\n"
         "Credits: RebelSoldier (original realism overhaul). Company of Heroes 2 (c) Relic Entertainment / SEGA."
     ) % ID['version']
@@ -50,6 +49,7 @@ def drop_path(path):
     if VARIANT != 'infantry': return False
     m = VEH.match(path)
     if m: return m.group(1) not in KEEP_VEHICLES
+    if '/le_ig_18_' in path and path.startswith(('attrib/attrib/sbps/', 'attrib/attrib/ebps/', 'attrib/attrib/weapon/')): return True   # Infantry build: the infantry support gun is the plain base-game one
     return '/tank_gun/' in path and path.startswith('attrib/attrib/weapon/')
 def guid_swap(b):
     return (b.replace(OLD_GUID.encode(), NEW_GUID.encode())

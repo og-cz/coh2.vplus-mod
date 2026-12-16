@@ -110,7 +110,7 @@ unexpected = collections.Counter(); proj_mg_changed = []; proj_inf_bad = []
 for p, a in OF.items():
     b = NF[p]; rel = p.split('attrib/attrib/', 1)[1]
     structural = rel in gun_ebps or rel in squads or rel in SS_IG
-    if rel in SS_IG: continue
+    if rel in SS_IG or '/le_ig_18_' in rel or 'pak43_88mm_at_gun_westgerman_mp' in rel or 'pak43_88mm_at_gun_squad_westgerman_mp' in rel: continue   # base-game leIG 18 (1.3.29), West German Pak 43 = V+ Pak 43 (1.3.29)
     for k in a:
         if k not in b:
             if '/retreat_action' in k: continue                     # forced retreat removed on purpose
@@ -147,7 +147,7 @@ def tt(f): return [f[k] for k in sorted((k for k in f if re.match(r'^/weapon_bag
 tbad = [p for p in mg if 'heavy_vehicle' in tt(W[p]) and 'vehicle' in tt(W[p]) and tt(W[p]).index('heavy_vehicle') > tt(W[p]).index('vehicle')]
 ok(not tbad, f'MG: tanks (heavy_vehicle) matched before generic vehicle, so MGs do not kill tanks ({tbad[:2]})')
 STATS = re.compile(r'^/weapon_bag/(damage|accuracy|penetration|burst|cooldown|reload|aim|suppression|scatter|area_effect|moving|suppressed|deflection|critical|cover_table)/')
-other = [p for p in W if p not in mg]
+other = [p for p in W if p not in mg and '/le_ig_18_' not in p]
 diff_stats = [(p, k) for p in other for k in W[p] if not (p in FEEL_FILES and FEEL_KEY.match(k)) and STATS.match(k) and W[p][k] != OF[p].get(k) and not k.startswith('/weapon_bag/cover_table/tp_light/') and not re.match(r'^/weapon_bag/cover_table/(tp_defcover|tp_defcover_narrow)/damage_multiplier$', k) and not k.startswith('/weapon_bag/suppression/') and not (k.startswith('/weapon_bag/cover_table/') and k.endswith('/suppression_multiplier')) and not (k.startswith('/weapon_bag/cover_table/') and k.endswith('/damage_multiplier') and '/small_arms/' in p)]
 diff_stats = [(p, k) for p, k in diff_stats if not ('pak43_88mm_atg' in p and (k.startswith('/weapon_bag/damage/') or k.endswith('/0xef876010/damage_multiplier'))) and not (k == '/weapon_bag/deflection/deflection_damage_multiplier' and '/grenade/' in p) and not ('/tank_gun/' in p and (k.startswith('/weapon_bag/cover_table/') and k.endswith('/damage_multiplier') or '/0x919f2f95/' in k and k.endswith('/damage_multiplier')))]
 ok(not diff_stats, f'DAMAGE MODEL: all {len(other)} other Kriegspiel weapons (rifles, SMGs, AT, guns, artillery) identical ({len(diff_stats)} diffs)')
