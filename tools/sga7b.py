@@ -35,17 +35,54 @@ def build(tpl_path, out_path, replace=lambda path, i: None, additions=None,
     for fi, f in enumerate(folders):
         for k in range(f[3], f[4]):
             per[fi].append((nm(files[k][0]), 'old', k))
+    # folders the template lacks are created (with their missing ancestors); they get their place in the tree below
+    drive_names = [drive_raw[i][64:128].rstrip(b'\0').decode() for i in range(dc)]
+    kids = {fi: list(range(f[1], f[2])) for fi, f in enumerate(folders)}
+    parent_of = {}
+    for fi, ks in kids.items():
+        for k in ks: parent_of[k] = fi
+    new_folder_count = 0
+    def ensure_folder(path):
+        nonlocal new_folder_count
+        if path in path_to_folder: return path_to_folder[path]
+        if '/' not in path: raise ValueError('cannot create folder: ' + path)
+        par = ensure_folder(path.rsplit('/', 1)[0])
+        off = len(names); names.extend(path.split('/', 1)[1].replace('/', '\\').encode('latin1') + b'\0')
+        fi = len(folders); folders.append([off, 0, 0, 0, 0]); kids[fi] = []; per[fi] = []
+        fpath[fi] = path; path_to_folder[path] = fi; parent_of[fi] = par
+        last = path.rsplit('/', 1)[1].lower()
+        sib = kids[par]; pos = 0
+        while pos < len(sib) and fpath[sib[pos]].rsplit('/', 1)[1].lower() < last: pos += 1
+        sib.insert(pos, fi); new_folder_count += 1
+        return fi
+    for p in additions:
+        ensure_folder(p.rsplit('/', 1)[0])
     for p, data in additions.items():
         folder, fname = p.rsplit('/', 1)
-        if folder not in path_to_folder: raise ValueError('folder does not exist in template: ' + folder)
         fi = path_to_folder[folder]
         if any(e[0] == fname for e in per[fi]): raise ValueError('already exists: ' + p)
         per[fi].append((fname, 'new', data))
         per[fi].sort(key=lambda e: e[0])           # template keeps files sorted
-    # file order: by original file_start of each folder (stable), empty folders keep place
-    order = sorted(range(fc), key=lambda fi: (folders[fi][3], fi))
+    # folder order inside each drive: a folder's sub folders contiguous (the template's layout, with new folders in place)
+    order = []; new_idx = {}; drive_span = []; forder = []
+    for di in range(dc):
+        r = drives[di][4]; lst = [r]; sub = {}
+        def rec(n):          # the template lays a folder's sub folders out contiguously, then each sub folder's own sub folders
+            ks = kids[n]; st = len(lst); lst.extend(ks); sub[n] = (st, st + len(ks))
+            for k in ks: rec(k)
+        rec(r)
+        pre = []
+        def rec2(n):
+            pre.append(n)
+            for k in kids[n]: rec2(k)
+        rec2(r); forder += pre
+        base = len(order); drive_span.append((base, base + len(lst)))
+        for j, fi in enumerate(lst): new_idx[fi] = base + j
+        order += lst
+        for fi in lst: folders[fi][1], folders[fi][2] = base + sub[fi][0], base + sub[fi][1]
+    assert len(order) == len(folders)
     new_files = []; blobs = []; idx = 0
-    for fi in order:
+    for fi in forder:
         s = idx
         for fname, kind, pay in per[fi]:
             if kind == 'old':
@@ -62,11 +99,11 @@ def build(tpl_path, out_path, replace=lambda path, i: None, additions=None,
                 blob = zlib.compress(pay, 9)
                 f = [name_off, 0, len(blob), len(pay), int(mtime or time.time()), 4, 2, zlib.crc32(blob) & 0xffffffff, 0]
             new_files.append(f); blobs.append((f, blob, files[pay][1] if kind == 'old' else 1 << 62)); idx += 1
-        if per[fi] or folders[fi][4] > folders[fi][3]:
-            folders[fi][3], folders[fi][4] = s, idx
+        folders[fi][3], folders[fi][4] = s, idx
     for di, dv in enumerate(drives):
-        fis = range(dv[0], dv[1])
+        lo, hi = drive_span[di]; fis = order[lo:hi]
         nonempty = [fi for fi in fis if folders[fi][4] > folders[fi][3]]
+        dv[0], dv[1], dv[4] = lo, hi, new_idx[dv[4]]
         if nonempty:
             dv[2] = min(folders[fi][3] for fi in nonempty); dv[3] = max(folders[fi][4] for fi in nonempty)
     names = bytearray(name_map(bytes(names)))
@@ -86,12 +123,12 @@ def build(tpl_path, out_path, replace=lambda path, i: None, additions=None,
     dp2 = len(toc);
     for i in range(dc): toc += drive_raw[i] + struct.pack('<5I', *drives[i])
     fp2 = len(toc)
-    for f in folders: toc += struct.pack('<5I', *f)
+    for fi in order: toc += struct.pack('<5I', *folders[fi])
     ip2 = len(toc)
     for f in new_files: toc += struct.pack('<5I2B2I', *f)
     np2 = len(toc); toc += names
     hp2 = len(toc); toc += hb
-    struct.pack_into('<10I', toc, 0, dp2, dc, fp2, fc, ip2, nfiles, np2, nc + len(additions), hp2, blk)
+    struct.pack_into('<10I', toc, 0, dp2, dc, fp2, len(order), ip2, nfiles, np2, nc + len(additions) + new_folder_count, hp2, blk)
     head = bytearray(d[:B])
     if archive_name: head[12:140] = archive_name.encode('utf-16-le').ljust(128, b'\0')
     struct.pack_into('<3I', head, 0x8C, len(toc), B + len(toc) + 256, unk)

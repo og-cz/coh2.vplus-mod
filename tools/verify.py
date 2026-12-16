@@ -190,7 +190,7 @@ rr = list(csv.DictReader(open(os.path.join(ROOT, 'reports', 'ranges_changes.csv'
 def _f(rel):
     b = os.path.basename(rel).lower()
     return 0.8 if ('at_gun' in b or b.startswith('pak') or '_pak' in b or 'antitank' in b or 'anti_tank' in b) else 0.7
-rr2 = [r for r in rr if r['name'] != 'SAME_INFANTRY_RANGE']
+rr2 = [r for r in rr if r['name'] not in ('SAME_INFANTRY_RANGE', 'LMG_MOVING_SAME_AS_GENERIC')]
 ok(all(abs(float(r['new_max']) - round(float(r['old_max']) * _f(r['file']), 4)) < 1e-3 for r in rr2), f'{len(rr2)} weapon max ranges are 0.70 x Kriegspiel (anti-tank guns 0.80)')
 rr3 = [r for r in rr if r['name'] == 'SAME_INFANTRY_RANGE']
 ok(len(rr3) > 0 and all(float(r['new_max']) == 105.0 for r in rr3), f'{len(rr3)} infantry rifles, SMGs and pistols set to the Ostruppen range (105)')

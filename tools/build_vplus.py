@@ -98,7 +98,9 @@ changed = {}   # rel -> (orig_bytes, table)      rel is relative to attrib/attri
 added = {}     # rel -> (template_bytes, table)  new files
 def load(rel):
     if rel in changed: return changed[rel][1]
-    d, t = rgd.load(os.path.join(ATTR, rel)); changed[rel] = (d, t); return t
+    pth = os.path.join(ATTR, rel)
+    if not os.path.exists(pth): pth = os.path.join(VANILLA_ATTR, rel)    # a vanilla weapon the pack never touched
+    d, t = rgd.load(pth); changed[rel] = (d, t); return t
 def rel_of(name, folder):
     hits = glob.glob(os.path.join(ATTR, folder, '**', name + '.rgd'), recursive=True)
     return os.path.relpath(hits[0], ATTR).replace('\\', '/') if hits else None
@@ -138,6 +140,7 @@ def disable_deformation(t, rel, why):
     if vs and vs[2]: log['perf'].append([rel, 'explosion_ext/terrain_hit/deformation/vertical_scale', vs[2], 0.0, why]); vs[2] = 0.0
 
 # ---- machine guns: vanilla hitscan fire, Kriegspiel damage
+BUILT_PACK_ATTR = ATTR
 VANILLA_ATTR = os.environ.get('VPLUS_VANILLA_ATTR', '/home/claude/vanilla/out/attribdata/attrib')
 MG_VANILLA_MAP = {   # Kriegspiel-only MG weapons -> closest vanilla weapon for the hit model
     'aef_base_m2hb_50_cal_api_mp': 'aef_base_m2hb_50cal_mp', 'm1919a4_30cal_api_mp': 'm1919a4_30cal_mp',
@@ -269,13 +272,22 @@ def in_scope(rel):
     if p[0] != 'weapon' or len(p) < 3: return False
     if not any('/'.join(p[2:]).startswith(d) for d in RANGE_DIRS): return False
     return not any(tok in rel.lower() for tok in EXCLUDE_TOKENS)
+def weapon_files(*parts):
+    """Weapon files under weapon/**/<parts>: the pack's own plus vanilla ones the pack does not contain (units the pack never touched,
+    such as Obersoldaten, still use those)."""
+    seen = {}
+    for root in (ATTR, VANILLA_ATTR):
+        for f in glob.glob(os.path.join(root, 'weapon', '**', *parts), recursive=True):
+            rel = os.path.relpath(f, root).replace('\\', '/')
+            if rel not in seen: seen[rel] = os.path.join(root, rel)
+    for rel in sorted(seen): yield seen[rel], rel
 INFANTRY_RANGE = {'max': 105.0, 'near': 35.0, 'mid': 70.0, 'far': 105.0}   # Ostruppen Kar98k range, the standard for all infantry
 def infantry_same_range():
     """Every infantry rifle, SMG and pistol (all factions and squads) gets the same range: the Ostruppen Kar98k values.
     Machine guns, snipers, AT guns and grenades keep their own ranges."""
-    for f in sorted(glob.glob(os.path.join(ATTR, 'weapon', '**', 'small_arms', '**', '*.rgd'), recursive=True)):
-        rel = os.path.relpath(f, ATTR).replace('\\', '/'); low = rel.lower()
-        if ('machine_gun' in low and 'sub_machine_gun' not in low) or 'sniper' in low or 'scoped' in low: continue
+    for f, rel in weapon_files('small_arms', '**', '*.rgd'):
+        low = rel.lower()
+        if ('machine_gun' in low and 'sub_machine_gun' not in low) or 'sniper' in low or 'scoped' in low or 'tank_gun' in low or 'snipe' in low or 'flare' in low or 'fake_' in low or 'dummy' in low: continue
         t = load(rel); wb = child(t, 'weapon_bag'); rg = child(wb[2], 'range')
         if not rg: continue
         mx = node(t, 'weapon_bag', 'range', 'max')
@@ -758,10 +770,11 @@ def infantry_vanilla_trace():
                 if e and v is not None and e[2] != v: log['ai'].append([rel, 'weapon_bag/%s (vanilla trace)' % k, e[2], v]); e[2] = v
 
 
-INFANTRY_WEAPON_DIRS = ('single_fire', 'sub_machine_gun', 'light_machine_gun', 'infantry_anti_tank_weapon')   # rifles, pistols, shotguns, SMGs, carried LMGs, AT rifles
+INFANTRY_WEAPON_DIRS = ('single_fire', 'sub_machine_gun', 'infantry_anti_tank_weapon')   # rifles, pistols, shotguns, SMGs, AT rifles. Carried LMGs (light_machine_gun folder) keep the vanilla trace
 VEHICLE_WORDS = ('vehicle', 'pintle', 'coax', 'hull', 'turret', 'scout_car', 'kubelwagen', 'halftrack', 'sdkfz', 'luchs', 'puma', 'hetzer', 'panther', 'stug',
                  'tiger', 'jagd', 'brummbar', 'ostwind', 'panzer', 'sherman', 'pershing', 'stuart', 'greyhound', 'm20', 'churchill', 'cromwell', 'comet', 'aec',
                  't34', 't-70', 't-60', 'firefly', 'croc', 'avre', 'dodge', 'carrier', 'sws', 'wurfrahmen', 'goliath', 'sturmtiger', 'elefant', 'stuka', 'mounted')
+INFANTRY_NAME_WORDS = ('panzerbusche', 'panzer_grenadier', 'panzergren', 'panzerfusilier', 'vehicle_crew', 'avre_crew')   # infantry weapons whose name contains a vehicle word
 _VEH_WEAPONS = None
 def vehicle_weapon_names():
     """Weapons that a vehicle blueprint mounts. The light_machine_gun folder holds both carried LMGs and vehicle MGs, so the folder alone
@@ -780,11 +793,31 @@ def vehicle_weapon_names():
     return _VEH_WEAPONS
 def infantry_weapon_files():
     veh = vehicle_weapon_names()
-    for f in sorted(glob.glob(os.path.join(ATTR, 'weapon', '**', '*.rgd'), recursive=True)):
-        rel = os.path.relpath(f, ATTR).replace('\\', '/')
+    for f, rel in weapon_files('*.rgd'):
         nm = os.path.basename(rel)[:-4]
-        if nm in veh or any(w in nm for w in VEHICLE_WORDS): continue
+        if nm in veh or (any(w in nm for w in VEHICLE_WORDS) and not any(w in nm for w in INFANTRY_NAME_WORDS)): continue
         if any('/' + d + '/' in rel for d in INFANTRY_WEAPON_DIRS): yield f, rel
+
+
+def lmg_moving_variants_same_range():
+    """Carried LMG '_moving' / '_moving_no_prone' weapons exist only in vanilla (range 35); the pack's generic LMG has the V+ range.
+    A squad that fires on the move (Obersoldaten MG34, Grenadier MG42 ...) has to get close with them. They get the generic weapon's range."""
+    for f, rel in weapon_files('light_machine_gun', '*.rgd'):
+        nm = os.path.basename(rel)[:-4]
+        if '_moving' not in nm: continue
+        base = nm.split('_moving')[0]
+        gen = [r for r in (rel.rsplit('/', 1)[0] + '/' + base + '_generic_mp.rgd', rel.rsplit('/', 1)[0] + '/' + base + '_mp.rgd', rel.rsplit('/', 1)[0] + '/' + base + '_moving_mp.rgd')
+               if os.path.exists(os.path.join(BUILT_PACK_ATTR, r)) or r in changed]
+        if not gen: continue
+        g = load(gen[0]); t = load(rel)
+        for k in ('max', 'min'):
+            a_ = node(g, 'weapon_bag', 'range', k); b_ = node(t, 'weapon_bag', 'range', k)
+            if a_ and b_ and a_[2] != b_[2]:
+                if k == 'max': log['ranges'].append([rel, 'LMG_MOVING_SAME_AS_GENERIC', '', b_[2], a_[2], '', '', '', '', '', ''])
+                b_[2] = a_[2]
+        for k in ('near', 'mid', 'far'):
+            a_ = node(g, 'weapon_bag', 'range', 'distance', k); b_ = node(t, 'weapon_bag', 'range', 'distance', k)
+            if a_ and b_ and a_[2] != b_[2]: b_[2] = a_[2]
 
 
 def infantry_no_trace():
@@ -792,8 +825,8 @@ def infantry_no_trace():
     physics, damage and impacts, but it is not drawn, and the weapon plays no tracer effect. Team MGs, vehicle MGs and guns keep theirs."""
     seen = set()
     veh = vehicle_weapon_names(); veh_bullets = set()      # a bullet entity that a vehicle weapon also fires stays visible
-    for vf in glob.glob(os.path.join(ATTR, 'weapon', '**', '*.rgd'), recursive=True):
-        if os.path.basename(vf)[:-4] in veh:
+    for vf, _r in weapon_files('*.rgd'):
+        if os.path.basename(vf)[:-4] in veh or '/light_machine_gun/' in vf.replace('\\','/') or '/machine_gun/' in vf.replace('\\','/'):
             pe = node(rgd.load(vf)[1], 'weapon_bag', 'projectile', 'projectile')
             if pe and pe[2]: veh_bullets.add(pe[2].split(':')[-1])
     seen |= veh_bullets
@@ -808,7 +841,7 @@ def infantry_no_trace():
         if name in seen: continue
         seen.add(name)
         brel = 'ebps/projectile/%s.rgd' % name
-        if not os.path.exists(os.path.join(ATTR, brel)): continue
+        if not (os.path.exists(os.path.join(ATTR, brel)) or os.path.exists(os.path.join(VANILLA_ATTR, brel))): continue
         bt = load(brel); vis = node(bt, 'entity_blueprint_ext', 'is_visible_in_game')
         if vis and vis[2]:
             log['gunfire_new_blueprints'].append([brel, 'infantry bullet', 'is_visible_in_game=False']); vis[2] = False
@@ -1410,7 +1443,7 @@ def main():
         try: _collect(rgd.load(f)[1])
         except Exception: pass
     ref = json.load(open(os.path.join(REP, 'vanilla_gunfire_reference.json')))
-    gunfire(ref); ranges(); infantry_same_range(); barrage_abilities(); additive_range_modifiers(); no_forced_retreat(); ai(); perf(); no_artillery_sandbags(); at_gun_sight(); no_soldier_camouflage(); remove_camo_prone(); add_bar_suppression(); cover_and_manpower_and_at_los(); pop_cap_125(); m5_halftrack_tougher(); aa_halftrack_tougher(); light_vehicles_vanilla(); defences_vanilla_territory(); expert_ai(); mg_cover_and_priority(); small_arms_cover(); mg_target_infantry_first(); gun_elevation_free(); infantry_no_trace(); mg_pin_shorter(); bar_suppression_swap_ui(); bar_suppression_text_kriegspiel(); mg_squad_abilities_kriegspiel(); flak_infantry_and_camo(); light_vehicle_damage_plus_10()
+    gunfire(ref); ranges(); infantry_same_range(); barrage_abilities(); additive_range_modifiers(); no_forced_retreat(); ai(); perf(); no_artillery_sandbags(); at_gun_sight(); no_soldier_camouflage(); remove_camo_prone(); add_bar_suppression(); cover_and_manpower_and_at_los(); pop_cap_125(); m5_halftrack_tougher(); aa_halftrack_tougher(); light_vehicles_vanilla(); defences_vanilla_territory(); expert_ai(); mg_cover_and_priority(); small_arms_cover(); mg_target_infantry_first(); gun_elevation_free(); infantry_no_trace(); lmg_moving_variants_same_range(); mg_pin_shorter(); bar_suppression_swap_ui(); bar_suppression_text_kriegspiel(); mg_squad_abilities_kriegspiel(); flak_infantry_and_camo(); light_vehicle_damage_plus_10()
     grenades_scratch_tanks(); structures_tougher(); flak_cover_and_light_vehicles(); explosion_decals_off(); human_manpower(); transports_hull_down()
     if not NO_RADIO: radio_man()
     if os.path.isdir(MOD): shutil.rmtree(MOD)
@@ -1430,7 +1463,7 @@ def main():
         out = os.path.join(MOD, 'attrib', 'attrib', rel); os.makedirs(os.path.dirname(out), exist_ok=True)
         open(out, 'wb').write(rgd.save(tpl, tab)); n_add += 1
     if not NO_RADIO: locale()
-    json.dump(sorted(added), open(os.path.join(REP, 'added_files.json'), 'w'), indent=1)
+    json.dump(sorted(set(added) | {r for r in changed if not os.path.exists(os.path.join(ATTR, r))}), open(os.path.join(REP, 'added_files.json'), 'w'), indent=1)   # new files + vanilla weapons the pack never had
     hdr = {'gunfire': ['file', 'class', 'fx_tracer_name', 'old_projectile', 'new_projectile', 'old_tracer_speed', 'new_tracer_speed', 'old_munition', 'new_munition'],
            'gunfire_new_blueprints': ['file', 'source', 'change'],
            'ranges': ['file', 'name', 'min(kept)', 'old_max', 'new_max', 'old_near', 'new_near', 'old_mid', 'new_mid', 'old_far', 'new_far'],

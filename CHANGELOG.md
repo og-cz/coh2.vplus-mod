@@ -1,3 +1,8 @@
+## 1.3.19
+- Infantry bullet trace: every infantry weapon except machine guns has no trace. Carried LMGs (MG42 LMG, 1919A6, BAR, FG42, MG34, DP-28, Bren) now have the vanilla tracer again and their bullets stay visible. Rifles, SMGs, pistols, shotguns and AT rifles (including the Panzerbüchse) have no trace, also those the original pack never contained (Obersoldaten, Panzergrenadier, Panzerfüsilier, Volksgrenadier and others).
+- Obersoldaten had to get close to shoot: their rifle (and several other units' rifles, SMGs and pistols) came straight from the base game with range 35 because the original pack never touched them, and the carried-LMG "moving" weapons (Obersoldaten MG34, Grenadier MG42, DP-28, Bren, 1919A6) had range 35 too. All of them now have the V+ infantry range (105), the LMG ones the same range as their normal weapon.
+- Packer: the archive builder can now create folders the template does not have (needed to carry those weapons).
+
 ## 1.3.18
 - Everything from the Hull Down work onward is removed: the Hull Down button, Defensive Mode, the territory lockdown, the supply-extension changes and the `hull_down` tags on vehicles. Vehicles are back to how they were in 1.3.9.
 - Kept as separate fixes: vehicle machine-gun tracers are visible again (the infantry no-trace step had also blanked the vehicle MGs in the shared `light_machine_gun` folder), and the Infantry Mod build is kept (its vanilla vehicle copies get their own action ids).
