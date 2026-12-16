@@ -770,7 +770,7 @@ def infantry_vanilla_trace():
                 if e and v is not None and e[2] != v: log['ai'].append([rel, 'weapon_bag/%s (vanilla trace)' % k, e[2], v]); e[2] = v
 
 
-INFANTRY_WEAPON_DIRS = ('single_fire', 'sub_machine_gun', 'infantry_anti_tank_weapon')   # rifles, pistols, shotguns, SMGs, AT rifles. Carried LMGs (light_machine_gun folder) keep the vanilla trace
+INFANTRY_WEAPON_DIRS = ('single_fire', 'sub_machine_gun', 'light_machine_gun', 'infantry_anti_tank_weapon')   # rifles, pistols, shotguns, SMGs, carried LMGs, AT rifles. Team MGs (heavy_machine_gun) and vehicle weapons keep theirs
 VEHICLE_WORDS = ('vehicle', 'pintle', 'coax', 'hull', 'turret', 'scout_car', 'kubelwagen', 'halftrack', 'sdkfz', 'luchs', 'puma', 'hetzer', 'panther', 'stug',
                  'tiger', 'jagd', 'brummbar', 'ostwind', 'panzer', 'sherman', 'pershing', 'stuart', 'greyhound', 'm20', 'churchill', 'cromwell', 'comet', 'aec',
                  't34', 't-70', 't-60', 'firefly', 'croc', 'avre', 'dodge', 'carrier', 'sws', 'wurfrahmen', 'goliath', 'sturmtiger', 'elefant', 'stuka', 'mounted')
@@ -826,7 +826,7 @@ def infantry_no_trace():
     seen = set()
     veh = vehicle_weapon_names(); veh_bullets = set()      # a bullet entity that a vehicle weapon also fires stays visible
     for vf, _r in weapon_files('*.rgd'):
-        if os.path.basename(vf)[:-4] in veh or '/light_machine_gun/' in vf.replace('\\','/') or '/machine_gun/' in vf.replace('\\','/'):
+        if os.path.basename(vf)[:-4] in veh or '/heavy_machine_gun/' in vf.replace('\\','/'):
             pe = node(rgd.load(vf)[1], 'weapon_bag', 'projectile', 'projectile')
             if pe and pe[2]: veh_bullets.add(pe[2].split(':')[-1])
     seen |= veh_bullets
