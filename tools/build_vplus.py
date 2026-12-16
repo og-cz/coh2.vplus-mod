@@ -529,6 +529,45 @@ def ss_angriff_infantry_support_gun():
         if a is not None and b is not None:
             b[2] = copy.deepcopy(a[2]) if isinstance(b, list) else b[2]
             log['ai'].append([SS_IG_GUN, '/'.join(path) + ' (SS Angriff)', '', 'copied'])
+PAK43_DIR = 'weapon/axis/ballistic_weapon/anti_tank_gun/'
+PAK43_RANGE = float(os.environ.get('VPLUS_PAK43_RANGE', '1.3'))
+def pak43_same_and_longer():
+    """The Wehrmacht Pak 43 and the West German one are the same gun but used different data: the Wehrmacht gun uses the pack's
+    shells, the West German one still used the base game AP shell (pak43_88mm_atg_ap_mp: 320 damage, range 80). That weapon file now
+    takes everything from the pack's APCR shell (how it shoots, projectile, target table, aim), keeping its own id. Then all four Pak 43
+    gun weapons get 30 percent more range, and the two gun entities see as far as they can shoot."""
+    ap = PAK43_DIR + 'pak43_88mm_atg_ap_mp.rgd'; src = PAK43_DIR + 'pak43_88mm_atg_apcr_mp.rgd'
+    t_ap = load(ap); pb = child(t_ap, 'pbgid')[2]
+    new = copy.deepcopy(load(src)); child(new, 'pbgid')[2] = pb
+    def renum(tab):
+        for e in tab:
+            if e[1] == 1 and e[0] == 0x3251a3ee: e[2] = new_action_id()
+            elif e[1] in (100, 101): renum(e[2])
+    renum(new)
+    t_ap[:] = new
+    log['ai'].append([ap, 'West German Pak 43 AP shell now identical to the pack APCR shell', '', 'pbgid kept'])
+    longest = 0.0
+    for n in ('pak43_88mm_atg_mp', 'pak43_88mm_atg_he_mp', 'pak43_88mm_atg_apcr_mp', 'pak43_88mm_atg_ap_mp'):
+        t = load(PAK43_DIR + n + '.rgd')
+        for path in (('weapon_bag', 'range', 'max'), ('weapon_bag', 'range', 'distance', 'near'), ('weapon_bag', 'range', 'distance', 'mid'), ('weapon_bag', 'range', 'distance', 'far')):
+            e = node(t, *path)
+            if e and isinstance(e[2], float) and e[2] > 0:
+                old = e[2]; e[2] = r4(old * PAK43_RANGE)
+                log['ai'].append([PAK43_DIR + n + '.rgd', '/'.join(path) + ' (Pak 43 range +30%)', old, e[2]])
+                if path[-1] == 'max': longest = max(longest, e[2])
+    for rel in ('ebps/races/german/team_weapons/at_gun/pak43_88mm_at_gun_mp.rgd', 'ebps/races/west_german/team_weapons/at_gun/pak43_88mm_at_gun_westgerman_mp.rgd'):
+        t = load(rel); e = node(t, 'sight_ext', 'sight_package', 'outer_radius')
+        if e and e[2] < longest:
+            log['ai'].append([rel, 'sight_ext/sight_package/outer_radius (Pak 43 sees as far as it shoots)', e[2], longest]); e[2] = longest
+def halftrack_front_mg_effects():
+    """sdkfz 251 front MG shows no muzzle flash, the rear MG does. The front weapon used its own effect set (pintle_mg42_*), the rear
+    the rear set. Give the front weapon the rear MG's tracer effect and speed (the only fx fields that differ between the two)."""
+    d = 'weapon/axis/small_arms/machine_gun/light_machine_gun/'
+    fr = load(d + 'halftrack_mg42_vehicle_mp.rgd'); rr = load(d + '_halftrack_mg42_vehicle_rear_mp.rgd')
+    for k in ('fx_tracer_name', 'fx_tracer_speed'):
+        a = node(fr, 'weapon_bag', k); b = node(rr, 'weapon_bag', k)
+        if a and b and a[2] != b[2]:
+            log['ai'].append([d + 'halftrack_mg42_vehicle_mp.rgd', 'weapon_bag/' + k + ' (front MG takes the rear effect)', a[2], b[2]]); a[2] = b[2]
 def races_files(folder):
     """Files under <folder>/races/**: the pack's own plus vanilla ones the pack does not contain."""
     seen = {}
@@ -1579,7 +1618,7 @@ def main():
         try: _collect(rgd.load(f)[1])
         except Exception: pass
     ref = json.load(open(os.path.join(REP, 'vanilla_gunfire_reference.json')))
-    gunfire(ref); ss_angriff_infantry_support_gun(); ranges(); infantry_same_range(); barrage_abilities(); additive_range_modifiers(); no_forced_retreat(); ai(); perf(); no_artillery_sandbags(); at_gun_sight(); tank_sight_covers_gun(); no_soldier_camouflage(); remove_camo_prone(); add_bar_suppression(); cover_and_manpower_and_at_los(); pop_cap_125(); m5_halftrack_tougher(); aa_halftrack_tougher(); light_vehicles_vanilla(); defences_vanilla_territory(); expert_ai(); mg_cover_and_priority(); small_arms_cover(); mg_target_infantry_first(); cover_defense_plus(); gun_elevation_free(); infantry_no_trace(); lmg_moving_variants_same_range(); mg_pin_shorter(); bar_suppression_swap_ui(); bar_suppression_text_kriegspiel(); mg_squad_abilities_kriegspiel(); flak_infantry_and_camo(); light_vehicle_damage_plus_10()
+    gunfire(ref); ss_angriff_infantry_support_gun(); ranges(); pak43_same_and_longer(); halftrack_front_mg_effects(); infantry_same_range(); barrage_abilities(); additive_range_modifiers(); no_forced_retreat(); ai(); perf(); no_artillery_sandbags(); at_gun_sight(); tank_sight_covers_gun(); no_soldier_camouflage(); remove_camo_prone(); add_bar_suppression(); cover_and_manpower_and_at_los(); pop_cap_125(); m5_halftrack_tougher(); aa_halftrack_tougher(); light_vehicles_vanilla(); defences_vanilla_territory(); expert_ai(); mg_cover_and_priority(); small_arms_cover(); mg_target_infantry_first(); cover_defense_plus(); gun_elevation_free(); infantry_no_trace(); lmg_moving_variants_same_range(); mg_pin_shorter(); bar_suppression_swap_ui(); bar_suppression_text_kriegspiel(); mg_squad_abilities_kriegspiel(); flak_infantry_and_camo(); light_vehicle_damage_plus_10()
     grenades_scratch_tanks(); structures_tougher(); flak_cover_and_light_vehicles(); explosion_decals_off(); human_manpower(); transports_hull_down()
     if not NO_RADIO: radio_man()
     if os.path.isdir(MOD): shutil.rmtree(MOD)
