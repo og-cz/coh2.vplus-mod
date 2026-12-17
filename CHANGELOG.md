@@ -1,3 +1,7 @@
+## 1.3.37
+- Anti-tank guns (every faction, both builds): range +20 percent (120 to 144; OKW Pak 40 60 to 72, its critical shot 80 to 96; Puppchen 105 to 126), and each gun sees as far as it shoots. The Pak 43 keeps its +30 percent (156). `VPLUS_AT_RANGE=1.0` turns it off. Untested in game.
+- Rollback: git tag `v1.3.36`.
+
 ## 1.3.36
 - sdkfz 251 front MG test from 1.3.35 undone: the 251s use the V+ front MG again (V+ damage, fire rate and bursts). Same as 1.3.34.
 

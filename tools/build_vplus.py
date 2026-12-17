@@ -713,6 +713,38 @@ def halftrack_251_front_mg_test():
                     e[2] = G + 'halftrack_mg42_vehicle_251_mp'; n[0] += 1
                 elif e[1] in (100, 101): sw(e[2])
         sw(t); log['ai'].append([rel, 'front MG weapon -> halftrack_mg42_vehicle_251_mp (test)', 'halftrack_mg42_vehicle_mp', n[0]])
+AT_RANGE = float(os.environ.get('VPLUS_AT_RANGE', '1.2'))
+def at_guns_range_plus():
+    """1.3.37: every anti-tank gun team (all factions; the Pak 43 keeps its own +30 percent) shoots 20 percent further, and each
+    gun sees as far as it shoots so it can fire at that range by itself. Only the AT gun weapons are changed (no other unit uses them)."""
+    if AT_RANGE == 1.0: return
+    ents = []
+    for f in glob.glob(os.path.join(ATTR, 'ebps', 'races', '*', 'team_weapons', '**', '*_mp.rgd'), recursive=True) + \
+             glob.glob(os.path.join(VANILLA_ATTR, 'ebps', 'races', '*', 'team_weapons', '**', '*_mp.rgd'), recursive=True):
+        rel = os.path.relpath(f, ATTR if f.startswith(ATTR) else VANILLA_ATTR).replace('\\', '/')
+        if 'pak43' in rel or rel in ents: continue
+        t = load(rel); r = node(t, 'team_weapon_ext', 'role_state_name')
+        if (r and r[2] == 'AntiTankGun_Role') or 'raketenwerfer43' in rel: ents.append(rel)
+    done = set()
+    for rel in sorted(ents):
+        t = load(rel); names = []
+        walk(t, lambda p_, e: names.append(e[2].split(':')[-1]) if p_[-1] == 'weapon' and e[1] == 3 and e[2] else None)
+        longest = 0.0
+        for n in names:
+            hits = glob.glob(os.path.join(ATTR, 'weapon', '**', n + '.rgd'), recursive=True) or glob.glob(os.path.join(VANILLA_ATTR, 'weapon', '**', n + '.rgd'), recursive=True)
+            if not hits: continue
+            h = hits[0]; wrel = os.path.relpath(h, ATTR if h.startswith(ATTR) else VANILLA_ATTR).replace('\\', '/')
+            wt = load(wrel); mx = node(wt, 'weapon_bag', 'range', 'max')
+            if wrel not in done and mx and isinstance(mx[2], float) and mx[2] > 1.0:
+                done.add(wrel)
+                for path in (('max',), ('distance', 'near'), ('distance', 'mid'), ('distance', 'far')):
+                    e = node(wt, 'weapon_bag', 'range', *path)
+                    if e and isinstance(e[2], float) and e[2] > 0:
+                        old = e[2]; e[2] = r4(old * AT_RANGE); log['ai'].append([wrel, 'weapon_bag/range/' + '/'.join(path) + ' (AT gun +20%)', old, e[2]])
+            if mx: longest = max(longest, mx[2])
+        sr = node(t, 'sight_ext', 'sight_package', 'outer_radius')
+        if sr and sr[2] < longest:
+            log['ai'].append([rel, 'sight_ext/sight_package/outer_radius (AT gun sees as far as it shoots)', sr[2], longest]); sr[2] = longest
 def races_files(folder):
     """Files under <folder>/races/**: the pack's own plus vanilla ones the pack does not contain."""
     seen = {}
@@ -1769,7 +1801,7 @@ def main():
         except Exception: pass
     ref = json.load(open(os.path.join(REP, 'vanilla_gunfire_reference.json')))
     gunfire(ref); ranges(); pak43_same_and_longer(); pak43_heavy_slow(); infantry_same_range(); barrage_abilities(); additive_range_modifiers(); no_forced_retreat(); ai(); perf(); no_artillery_sandbags(); at_gun_sight(); tank_sight_covers_gun(); no_soldier_camouflage(); remove_camo_prone(); add_bar_suppression(); cover_and_manpower_and_at_los(); pop_cap_125(); m5_halftrack_tougher(); aa_halftrack_tougher(); light_vehicles_vanilla(); defences_vanilla_territory(); expert_ai(); mg_cover_and_priority(); small_arms_cover(); mg_target_infantry_first(); cover_defense_plus(); gun_elevation_free(); infantry_no_trace(); lmg_moving_variants_same_range(); mg_pin_shorter(); bar_suppression_swap_ui(); bar_suppression_text_kriegspiel(); mg_squad_abilities_kriegspiel(); flak_infantry_and_camo(); light_vehicle_damage_plus_10()
-    grenades_scratch_tanks(); structures_tougher(); flak_cover_and_light_vehicles(); explosion_decals_off(); human_manpower(); transports_hull_down(); ig_base_game(); ig_vplus_autofire(); okw_pak43_like_vplus(); halftrack_251_front_mg_test()
+    grenades_scratch_tanks(); structures_tougher(); flak_cover_and_light_vehicles(); explosion_decals_off(); human_manpower(); transports_hull_down(); ig_base_game(); ig_vplus_autofire(); okw_pak43_like_vplus(); at_guns_range_plus(); halftrack_251_front_mg_test()
     if not NO_RADIO: radio_man()
     if os.path.isdir(MOD): shutil.rmtree(MOD)
     n_mod = n_add = 0
