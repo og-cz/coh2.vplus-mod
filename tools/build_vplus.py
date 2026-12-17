@@ -688,7 +688,7 @@ def ig_vplus_autofire():
             a = node(t, *path); b = node(base, *path)
             if a and b and a[2] != b[2]:
                 a[2] = copy.deepcopy(b[2]); log['ai'].append([rel, '/'.join(path) + ' (base-game auto-fire)', 'V+', 'base game'])
-MG251_TEST = os.environ.get('VPLUS_251_MG_TEST', '1') == '1'
+MG251_TEST = os.environ.get('VPLUS_251_MG_TEST', '0') == '1'   # test reverted in 1.3.36
 def halftrack_251_front_mg_test():
     """TEST (1.3.35): the sdkfz 251s (Wehrmacht and West German) get their own front MG weapon,
     halftrack_mg42_vehicle_251_mp, which is the plain base-game front MG. Every other unit that shares the V+ front MG

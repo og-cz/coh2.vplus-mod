@@ -1,3 +1,6 @@
+## 1.3.36
+- sdkfz 251 front MG test from 1.3.35 undone: the 251s use the V+ front MG again (V+ damage, fire rate and bursts). Same as 1.3.34.
+
 ## 1.3.35 (TEST)
 - sdkfz 251 (Wehrmacht and West German) only: the front MG is its own weapon, `halftrack_mg42_vehicle_251_mp`, a plain copy of the base-game front MG. Test to find whether a V+ weapon setting hides the front muzzle flash. Every other unit is unchanged. Turn off with `VPLUS_251_MG_TEST=0`.
 - Rollback: git tag `v1.3.34`.
