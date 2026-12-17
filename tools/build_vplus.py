@@ -688,6 +688,31 @@ def ig_vplus_autofire():
             a = node(t, *path); b = node(base, *path)
             if a and b and a[2] != b[2]:
                 a[2] = copy.deepcopy(b[2]); log['ai'].append([rel, '/'.join(path) + ' (base-game auto-fire)', 'V+', 'base game'])
+MG251_TEST = os.environ.get('VPLUS_251_MG_TEST', '1') == '1'
+def halftrack_251_front_mg_test():
+    """TEST (1.3.35): the sdkfz 251s (Wehrmacht and West German) get their own front MG weapon,
+    halftrack_mg42_vehicle_251_mp, which is the plain base-game front MG. Every other unit that shares the V+ front MG
+    (the Dodge WC51 trucks) keeps it unchanged. Used to find whether a V+ weapon setting hides the front MG muzzle flash."""
+    if not MG251_TEST: return
+    d = 'weapon/axis/small_arms/machine_gun/light_machine_gun/'
+    new_rel = d + 'halftrack_mg42_vehicle_251_mp.rgd'
+    d_, t_ = rgd.load(os.path.join(VANILLA_ATTR, d + 'halftrack_mg42_vehicle_mp.rgd'))
+    child(t_, 'pbgid')[2] = new_id()
+    def renum(tab):
+        for e in tab:
+            if e[1] == 1 and e[0] == 0x3251a3ee: e[2] = new_action_id()
+            elif e[1] in (100, 101): renum(e[2])
+    renum(t_); added[new_rel] = (d_, t_)
+    log['ai'].append([new_rel, 'new weapon: base-game front MG for the sdkfz 251 only (test)', '', 'added'])
+    for rel in ('ebps/races/german/vehicles/halftrack_sdkfz_251/halftrack_sdkfz_251_mp.rgd',
+                'ebps/races/west_german/vehicles/halftrack_sdkfz_251/halftrack_sdkfz_251_mp_2.rgd'):
+        t = load(rel); n = [0]
+        def sw(tab):
+            for e in tab:
+                if e[1] == 3 and isinstance(e[2], str) and e[2].split(':')[-1] == 'halftrack_mg42_vehicle_mp':
+                    e[2] = G + 'halftrack_mg42_vehicle_251_mp'; n[0] += 1
+                elif e[1] in (100, 101): sw(e[2])
+        sw(t); log['ai'].append([rel, 'front MG weapon -> halftrack_mg42_vehicle_251_mp (test)', 'halftrack_mg42_vehicle_mp', n[0]])
 def races_files(folder):
     """Files under <folder>/races/**: the pack's own plus vanilla ones the pack does not contain."""
     seen = {}
@@ -1744,7 +1769,7 @@ def main():
         except Exception: pass
     ref = json.load(open(os.path.join(REP, 'vanilla_gunfire_reference.json')))
     gunfire(ref); ranges(); pak43_same_and_longer(); pak43_heavy_slow(); infantry_same_range(); barrage_abilities(); additive_range_modifiers(); no_forced_retreat(); ai(); perf(); no_artillery_sandbags(); at_gun_sight(); tank_sight_covers_gun(); no_soldier_camouflage(); remove_camo_prone(); add_bar_suppression(); cover_and_manpower_and_at_los(); pop_cap_125(); m5_halftrack_tougher(); aa_halftrack_tougher(); light_vehicles_vanilla(); defences_vanilla_territory(); expert_ai(); mg_cover_and_priority(); small_arms_cover(); mg_target_infantry_first(); cover_defense_plus(); gun_elevation_free(); infantry_no_trace(); lmg_moving_variants_same_range(); mg_pin_shorter(); bar_suppression_swap_ui(); bar_suppression_text_kriegspiel(); mg_squad_abilities_kriegspiel(); flak_infantry_and_camo(); light_vehicle_damage_plus_10()
-    grenades_scratch_tanks(); structures_tougher(); flak_cover_and_light_vehicles(); explosion_decals_off(); human_manpower(); transports_hull_down(); ig_base_game(); ig_vplus_autofire(); okw_pak43_like_vplus()
+    grenades_scratch_tanks(); structures_tougher(); flak_cover_and_light_vehicles(); explosion_decals_off(); human_manpower(); transports_hull_down(); ig_base_game(); ig_vplus_autofire(); okw_pak43_like_vplus(); halftrack_251_front_mg_test()
     if not NO_RADIO: radio_man()
     if os.path.isdir(MOD): shutil.rmtree(MOD)
     n_mod = n_add = 0

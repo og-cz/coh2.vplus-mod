@@ -1,3 +1,7 @@
+## 1.3.35 (TEST)
+- sdkfz 251 (Wehrmacht and West German) only: the front MG is its own weapon, `halftrack_mg42_vehicle_251_mp`, a plain copy of the base-game front MG. Test to find whether a V+ weapon setting hides the front muzzle flash. Every other unit is unchanged. Turn off with `VPLUS_251_MG_TEST=0`.
+- Rollback: git tag `v1.3.34`.
+
 ## 1.3.34
 - sdkfz 251 front MG: every change from 1.3.30 and 1.3.33 undone (turning speed and on-the-move fire). It is exactly the V+ front MG again: damage, fire rate, bursts, turning and trace unchanged. The muzzle flash and smoke come from the game's gunner model, not from tuning data, so they are not changed.
 

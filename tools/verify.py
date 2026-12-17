@@ -124,6 +124,7 @@ for p, a in OF.items():
         if p in FEEL_FILES and FEEL_KEY.match(k): continue   # support weapons: vanilla aim / tracking / pacing (1.3.8)
         if k == '/weapon_bag/projectile/projectile':
             proj_mg_changed.append(p); continue
+        if 'halftrack_sdkfz_251' in rel and k == '/combat_ext/hardpoints/hardpoint#2/weapon_table/weapon/weapon': continue   # 1.3.35 251 front MG test weapon
         if 'halftrack_mg42_vehicle_mp' in rel and k.startswith(('/weapon_bag/tracking/', '/weapon_bag/moving/burst_multiplier', '/weapon_bag/moving/cooldown_multiplier')): continue   # 251 front MG base-game tracking (1.3.30)
         if 'pak43_88mm_atg' in rel and re.match(r'^/weapon_bag/(damage/(min|max)|tracking/normal/speed_horizontal|0x919f2f95/0x39ba6fe8(#\d+)?/0xef876010/damage_multiplier)$', k): continue   # Pak 43 x1.5 damage, half traverse (1.3.27)
         if not any(x.match(k) for x in ALLOWED): unexpected[k] += 1
