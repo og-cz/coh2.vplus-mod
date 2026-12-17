@@ -1,3 +1,7 @@
+## 1.3.38
+- Team weapon steel shields (AT guns, MG teams, field guns, infantry support gun, recoilless rifle, flak emplacement): the crew takes about 17 percent less damage from bullets hitting the shield from the front (every small-arms weapon's multiplier against shield cover divided by 1.2: 1.0 to 0.83, 0.5 to 0.42). The game only applies shield cover from the front, so the back and sides are unchanged. Explosives unchanged. `VPLUS_SHIELD_PLUS=1.0` turns it off. Untested in game.
+- Rollback: git tag `v1.3.37`.
+
 ## 1.3.37
 - Anti-tank guns (every faction, both builds): range +20 percent (120 to 144; OKW Pak 40 60 to 72, its critical shot 80 to 96; Puppchen 105 to 126), and each gun sees as far as it shoots. The Pak 43 keeps its +30 percent (156). `VPLUS_AT_RANGE=1.0` turns it off. Untested in game.
 - Rollback: git tag `v1.3.36`.

@@ -745,6 +745,21 @@ def at_guns_range_plus():
         sr = node(t, 'sight_ext', 'sight_package', 'outer_radius')
         if sr and sr[2] < longest:
             log['ai'].append([rel, 'sight_ext/sight_package/outer_radius (AT gun sees as far as it shoots)', sr[2], longest]); sr[2] = longest
+SHIELD_PLUS = float(os.environ.get('VPLUS_SHIELD_PLUS', '1.2'))
+def team_weapon_shield_plus():
+    """1.3.38: the steel shield of team weapons (AT guns, MG teams, field guns; cover type tp_zz_team_weapon_heavy, which the game
+    applies only from the front) protects the crew about 17 percent more against bullets: every small-arms weapon's damage
+    multiplier against that cover is divided by 1.2. Shots from the back or sides ignore the shield as before."""
+    if SHIELD_PLUS == 1.0: return
+    for f in glob.glob(os.path.join(ATTR, 'weapon', '**', 'small_arms', '**', '*.rgd'), recursive=True) + \
+             glob.glob(os.path.join(VANILLA_ATTR, 'weapon', '**', 'small_arms', '**', '*.rgd'), recursive=True):
+        rel = os.path.relpath(f, ATTR if f.startswith(ATTR) else VANILLA_ATTR).replace('\\', '/')
+        if '/campaign/' in rel or not rel.endswith('_mp.rgd'): continue
+        if f.startswith(VANILLA_ATTR) and os.path.exists(os.path.join(ATTR, rel)): continue
+        if b'tp_zz_team_weapon_heavy' not in open(f, 'rb').read() and rel not in changed: continue
+        t = load(rel); e = node(t, 'weapon_bag', 'cover_table', 'tp_zz_team_weapon_heavy', 'damage_multiplier')
+        if e and isinstance(e[2], float) and 0 < e[2] < 5:
+            old = e[2]; e[2] = r4(old / SHIELD_PLUS); log['ai'].append([rel, 'cover_table/tp_zz_team_weapon_heavy/damage_multiplier (shield +17%)', old, e[2]])
 def races_files(folder):
     """Files under <folder>/races/**: the pack's own plus vanilla ones the pack does not contain."""
     seen = {}
@@ -1801,7 +1816,7 @@ def main():
         except Exception: pass
     ref = json.load(open(os.path.join(REP, 'vanilla_gunfire_reference.json')))
     gunfire(ref); ranges(); pak43_same_and_longer(); pak43_heavy_slow(); infantry_same_range(); barrage_abilities(); additive_range_modifiers(); no_forced_retreat(); ai(); perf(); no_artillery_sandbags(); at_gun_sight(); tank_sight_covers_gun(); no_soldier_camouflage(); remove_camo_prone(); add_bar_suppression(); cover_and_manpower_and_at_los(); pop_cap_125(); m5_halftrack_tougher(); aa_halftrack_tougher(); light_vehicles_vanilla(); defences_vanilla_territory(); expert_ai(); mg_cover_and_priority(); small_arms_cover(); mg_target_infantry_first(); cover_defense_plus(); gun_elevation_free(); infantry_no_trace(); lmg_moving_variants_same_range(); mg_pin_shorter(); bar_suppression_swap_ui(); bar_suppression_text_kriegspiel(); mg_squad_abilities_kriegspiel(); flak_infantry_and_camo(); light_vehicle_damage_plus_10()
-    grenades_scratch_tanks(); structures_tougher(); flak_cover_and_light_vehicles(); explosion_decals_off(); human_manpower(); transports_hull_down(); ig_base_game(); ig_vplus_autofire(); okw_pak43_like_vplus(); at_guns_range_plus(); halftrack_251_front_mg_test()
+    grenades_scratch_tanks(); structures_tougher(); flak_cover_and_light_vehicles(); explosion_decals_off(); human_manpower(); transports_hull_down(); ig_base_game(); ig_vplus_autofire(); okw_pak43_like_vplus(); at_guns_range_plus(); team_weapon_shield_plus(); halftrack_251_front_mg_test()
     if not NO_RADIO: radio_man()
     if os.path.isdir(MOD): shutil.rmtree(MOD)
     n_mod = n_add = 0
