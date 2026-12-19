@@ -1,3 +1,13 @@
+## 1.3.39 (audited fixes)
+- Cover: the game's own tuning file defines tp_heavy = GREEN, tp_light = YELLOW, tp_defcover = no cover shield. Earlier V+ cover changes were put on tp_light / tp_defcover by mistake, so green cover gave no damage protection against bullets and yellow protected more than green. Every bullet weapon (small arms, MGs, snipers, light flak) now: green damage x0.5, yellow x0.75 (then the existing +20 percent cover bonus: green 0.42, yellow 0.63); tp_defcover back to its original value. Accuracy multipliers unchanged. `VPLUS_COVER_FIX=0` turns it off.
+- M16 (USF M5 half-track with quad .50): damage against light vehicles in its general 'vehicle' target entry x0.5 -> x0.35 (Kubelwagen, 250, Puma, scout cars, trucks). Infantry damage unchanged.
+- German light vehicles that still had the original pack's tiny health get the V+ light-vehicle rule (base game -10%): Kubelwagen 20 -> 173, 250 infantry / mortar half-track 64 -> 216, Opel Blitz 23 -> 144.
+- Flak / AA guns (flak guns and emplacements, Ostwind, Bofors, 72-K, Centaur, M15A1 37 mm) do x0.5 damage to the armoured light-vehicle class (M16 and every M5 / M3 / 250 / 251 half-track, 222, M8, M20, Universal Carrier): about twice as long to kill.
+- Elefant 88 mm destroys an M16 / armoured half-track in one hit, like the Pak 43.
+- Tank and tank-destroyer main guns (AP / APCR shells): base-game target weights (threat 20, penetration 40, distance flat) so they choose vehicles over nearby infantry; HE, smoke, howitzer, flak and all machine guns unchanged. `VPLUS_MAINGUN_PRIORITY=0` turns it off.
+- TEST: anti-tank gun AP / APCR shells skip the engine's pre-shot blocking check, so low railings and rubble no longer stop the gun from firing; the shell is a real projectile and still hits a real wall. `VPLUS_AT_IGNORE_BLOCK=0` turns it off.
+- Untested in game. M16 switches: `VPLUS_M16_FIX=0`. Rollback: git tag `v1.3.38`.
+
 ## 1.3.38
 - Team weapon steel shields (AT guns, MG teams, field guns, infantry support gun, recoilless rifle, flak emplacement): the crew takes about 17 percent less damage from bullets hitting the shield from the front (every small-arms weapon's multiplier against shield cover divided by 1.2: 1.0 to 0.83, 0.5 to 0.42). The game only applies shield cover from the front, so the back and sides are unchanged. Explosives unchanged. `VPLUS_SHIELD_PLUS=1.0` turns it off. Untested in game.
 - Rollback: git tag `v1.3.37`.

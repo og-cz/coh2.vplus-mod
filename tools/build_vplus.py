@@ -468,7 +468,7 @@ def cover_defense_plus():
         if '/campaign/' in low: continue
         t = load(rel)
         k = 0.8 if any(w in low for w in ARTILLERY_WORDS) else 1.0 / 1.2
-        for ct in ('tp_light', 'tp_defcover', 'tp_defcover_narrow'):
+        for ct in (('tp_heavy', 'tp_light') if COVER_FIX else ('tp_light', 'tp_defcover', 'tp_defcover_narrow')):
             e = node(t, 'weapon_bag', 'cover_table', ct, 'damage_multiplier')
             if e and e[1] == 0 and 0 < e[2] < 5:
                 nv = r4(e[2] * k); log['ai'].append([rel, 'cover_table/%s/damage_multiplier (cover +%d%%)' % (ct, round((1 / k - 1) * 100)), e[2], nv]); e[2] = nv
@@ -760,6 +760,131 @@ def team_weapon_shield_plus():
         t = load(rel); e = node(t, 'weapon_bag', 'cover_table', 'tp_zz_team_weapon_heavy', 'damage_multiplier')
         if e and isinstance(e[2], float) and 0 < e[2] < 5:
             old = e[2]; e[2] = r4(old / SHIELD_PLUS); log['ai'].append([rel, 'cover_table/tp_zz_team_weapon_heavy/damage_multiplier (shield +17%)', old, e[2]])
+# ---------------- 1.3.39: audited gameplay fixes (each has its own switch) ----------------
+def tt_entries(t):
+    """Target-table entries of a weapon: list of (unit_type, multiplier table) in table order."""
+    out = []; tt = node(t, 'weapon_bag', 0x919f2f95)
+    if not tt or tt[1] not in (100, 101): return out
+    for item in tt[2]:
+        if item[1] not in (100, 101): continue
+        ut = child(item[2], 'unit_type'); mt = child(item[2], 0xef876010)
+        if ut and mt and mt[1] in (100, 101): out.append((ut[2], mt[2]))
+    return out
+def weapon_rels_built():
+    """Every weapon file in the built set: the pack's own plus base-game weapons already loaded or changed."""
+    rels = {os.path.relpath(f, ATTR).replace('\\', '/') for f in glob.glob(os.path.join(ATTR, 'weapon', '**', '*.rgd'), recursive=True)}
+    rels |= {r for r in changed if r.startswith('weapon/')}
+    return sorted(r for r in rels if '/campaign/' not in r)
+COVER_FIX = os.environ.get('VPLUS_COVER_FIX', '1') == '1'
+COVER_GREEN, COVER_YELLOW = 0.5, 0.75
+def cover_green_yellow_fix():
+    """Cover types (from the game's tuning file): tp_heavy = GREEN (cover level 2), tp_light = YELLOW (level 1), tp_defcover =
+    no cover shield (level 0). Earlier V+ functions put the green-cover protection on tp_light and tp_defcover by mistake, so green
+    cover gave no damage protection against bullets and yellow protected more than green. For every bullet weapon (small arms,
+    machine guns, snipers, light flak): green takes damage x0.5, yellow x0.75; tp_defcover / tp_defcover_narrow go back to the
+    pack's own value. Hit-chance (accuracy) multipliers stay as they are."""
+    if not COVER_FIX: return
+    for rel in weapon_rels_built():
+        low = rel.lower(); base = os.path.basename(low)
+        bullet = '/small_arms/' in low or ('tank_gun' in low and any(x in base for x in FLAK_TOKENS))
+        if not bullet: continue
+        t = load(rel)
+        src = os.path.join(ATTR, rel) if os.path.exists(os.path.join(ATTR, rel)) else os.path.join(VANILLA_ATTR, rel)
+        st = rgd.load(src)[1]
+        for ct, want in (('tp_heavy', COVER_GREEN), ('tp_light', COVER_YELLOW), ('tp_defcover', None), ('tp_defcover_narrow', None)):
+            e = node(t, 'weapon_bag', 'cover_table', ct, 'damage_multiplier')
+            if not e or e[1] != 0: continue
+            if want is None:
+                o = node(st, 'weapon_bag', 'cover_table', ct, 'damage_multiplier'); want = o[2] if o else e[2]
+            if e[2] != want: log['ai'].append([rel, 'cover_table/%s/damage_multiplier (cover fix: green %s, yellow %s)' % (ct, COVER_GREEN, COVER_YELLOW), e[2], want]); e[2] = want
+M16_FIX = os.environ.get('VPLUS_M16_FIX', '1') == '1'
+M16_QUAD = 'weapon/soviet/small_arms/machine_gun/heavy_machine_gun/m5_halftrack_quad_50cal_m2hb_mp.rgd'
+M16_VS_LIGHT = 0.35
+def m16_quad_vs_light_vehicles():
+    """M16 (USF M5 half-track with the quad .50 package): against light vehicles that match the target table's general 'vehicle'
+    entry (Kubelwagen, SdKfz 250, Puma, scout cars, trucks) damage x0.5 -> x0.35. Its damage and accuracy against infantry are
+    not changed; armoured half-tracks / the 222 already only take 25 percent penetrating hits from it."""
+    if not M16_FIX or not os.path.exists(os.path.join(ATTR, M16_QUAD)): return
+    t = load(M16_QUAD)
+    for ut, mt in tt_entries(t):
+        if ut == 'vehicle':
+            e = child(mt, 'damage_multiplier')
+            if e and e[2] > M16_VS_LIGHT: log['ai'].append([M16_QUAD, 'target vehicle damage_multiplier (M16 vs light vehicles)', e[2], M16_VS_LIGHT]); e[2] = M16_VS_LIGHT
+def german_light_vehicle_health():
+    """German light vehicles (Ostheer and OKW) that still had the pack's tiny health (Kubelwagen 20, 250 infantry/mortar 64,
+    Opel Blitz 23, Wurfrahmen / Panzerwerfer 144) get the same rule V+ already uses for light vehicles: base-game hitpoints -10%.
+    Health is only raised, never lowered."""
+    if not M16_FIX: return
+    for f in sorted(glob.glob(os.path.join(ATTR, 'ebps', 'races', '*german', 'vehicles', '**', '*_mp.rgd'), recursive=True)):
+        rel = os.path.relpath(f, ATTR).replace('\\', '/')
+        vf = os.path.join(VANILLA_ATTR, rel)
+        if not os.path.exists(vf): continue
+        t = load(rel); tl = []
+        walk(t, lambda p_, e: tl.append(e[2]) if e[1] == 3 and 'unit_type_list' in p_ else None)
+        if 'light_vehicle' not in tl: continue
+        hp = node(t, 'health_ext', 'hitpoints'); vhp = node(rgd.load(vf)[1], 'health_ext', 'hitpoints')
+        if hp and vhp and hp[2] < round(vhp[2] * 0.9, 1):
+            nv = round(vhp[2] * 0.9, 1); log['ai'].append([rel, 'health_ext/hitpoints (German light vehicle: base -10%)', hp[2], nv]); hp[2] = nv
+FLAK_VS_M5 = 0.5
+def flak_vs_m5_family():
+    """Flak / AA guns (flak guns and emplacements, Ostwind, Bofors, 72-K, Centaur, M15A1 37 mm) against the pack's armoured light-vehicle class
+    (target table 'm5_halftrack' entry: M16 and every M5 / M3 / 250 / 251 half-track, 222, M8, M20, Universal Carrier): damage x0.5,
+    so these vehicles survive about twice as long under flak instead of dying in a few seconds. Aircraft and light-vehicle 20 mm
+    cannons are not included."""
+    if not M16_FIX: return
+    for rel in weapon_rels_built():
+        base = os.path.basename(rel).lower()
+        if 'tank_gun' not in rel or not any(x in base for x in ('flak', 'bofor', '72-k', 'ostwind', 'centaur', 'm15a1_halftrack_37mm')) or any(x in base for x in ('stuka', 'typhoon', 'il2', 't60', 'luchs', '222')): continue
+        t = load(rel)
+        for ut, mt in tt_entries(t):
+            if ut == 'm5_halftrack':
+                e = child(mt, 'damage_multiplier')
+                if e and e[1] == 0 and e[2] > 0:
+                    nv = r4(e[2] * FLAK_VS_M5); log['ai'].append([rel, 'target m5_halftrack damage_multiplier (flak vs M5 family x0.5)', e[2], nv]); e[2] = nv
+def elefant_one_shots_m16():
+    """Elefant 88 mm (AP and APCR): one hit destroys an M5-family half-track (M16), like the Pak 43."""
+    if not M16_FIX: return
+    for n in ('elefant_88mm_gun_mp', 'elefant_88mm_gun_apcr_mp'):
+        hits = glob.glob(os.path.join(ATTR, 'weapon', '**', n + '.rgd'), recursive=True)
+        if not hits: continue
+        rel = os.path.relpath(hits[0], ATTR).replace('\\', '/'); t = load(rel)
+        dmin = node(t, 'weapon_bag', 'damage', 'min'); dmax = node(t, 'weapon_bag', 'damage', 'max')
+        if not dmin or not dmin[2]: continue
+        need = r4(330.0 / dmin[2])     # minimum roll x multiplier > 288 hitpoints
+        for ut, mt in tt_entries(t):
+            if ut == 'm5_halftrack':
+                e = child(mt, 'damage_multiplier')
+                if e and e[2] < need: log['ai'].append([rel, 'target m5_halftrack damage_multiplier (Elefant one-shots the M16)', e[2], need]); e[2] = need
+MAINGUN_FIX = os.environ.get('VPLUS_MAINGUN_PRIORITY', '1') == '1'
+MAINGUN_PRIORITY = {'threat': 20.0, 'penetration': 40.0, 'current_target': 3.0, 'distance/near': 1.0, 'distance/mid': 1.0, 'distance/far': 1.0}
+def main_gun_vehicle_priority():
+    """Tank and tank-destroyer main guns (armour-piercing / APCR shells) kept the pack's target weights (threat 2, penetration 1,
+    distance 3/2/1), so a nearby infantry squad outscored an enemy tank. They get the base game's main-gun weights (threat 20,
+    penetration 40 - favours targets the shell can pierce - distance flat). HE / smoke / howitzer / flak / autocannon weapons and
+    every machine gun are not touched."""
+    if not MAINGUN_FIX: return
+    SKIP = ('_he', 'he_', 'smoke', '_wp', 'wp_', 'howitzer', 'flak', '20mm', '25mm', '37mm_flak', 'canister', 'mortar', 'rocket', 'mg', 'coax', 'hull', 'dummy', 'flame', 'barrage', 'shrapnel', 'frag', 'heat', 'demolition', 'm15a1', 'quad', 'brummbar', 'stuka', 'il2', 'typhoon', 'bofor', 'ramming', 'croc')
+    for rel in weapon_rels_built():
+        if '/tank_gun/' not in rel: continue
+        base = os.path.basename(rel).lower()
+        if any(x in base for x in SKIP): continue
+        t = load(rel); pen = node(t, 'weapon_bag', 'penetration', 'near'); th = node(t, 'weapon_bag', 'priority', 'penetration')
+        if not pen or not isinstance(pen[2], float) or pen[2] < 500 or not th or th[2] != 1.0: continue
+        for k, v in MAINGUN_PRIORITY.items():
+            e = node(t, 'weapon_bag', 'priority', *k.split('/'))
+            if e and e[2] != v: log['ai'].append([rel, 'weapon_bag/priority/%s (main gun: vehicles first)' % k, e[2], v]); e[2] = v
+AT_IGNORE_BLOCK = os.environ.get('VPLUS_AT_IGNORE_BLOCK', '1') == '1'
+def at_guns_ignore_shot_blocking():
+    """TEST: anti-tank gun teams (all factions, the AP/APCR shells of each gun) skip the engine's pre-shot blocking check
+    (behaviour/ignore_shot_blocking). Their shells are real projectiles, so a low railing or rubble the shell clears no longer
+    stops the gun firing, while a real wall still stops the shell when it hits it. VPLUS_AT_IGNORE_BLOCK=0 turns it off."""
+    if not AT_IGNORE_BLOCK: return
+    for rel in weapon_rels_built():
+        if '/anti_tank_gun/' not in rel: continue
+        base = os.path.basename(rel).lower()
+        if any(x in base for x in ('_he', 'he_', 'smoke', 'frag', 'canister', 'critical')): continue
+        t = load(rel); e = node(t, 'weapon_bag', 'behaviour', 'ignore_shot_blocking')
+        if e and e[2] is False: log['ai'].append([rel, 'behaviour/ignore_shot_blocking (AT gun test)', False, True]); e[2] = True
 def races_files(folder):
     """Files under <folder>/races/**: the pack's own plus vanilla ones the pack does not contain."""
     seen = {}
@@ -1815,8 +1940,8 @@ def main():
         try: _collect(rgd.load(f)[1])
         except Exception: pass
     ref = json.load(open(os.path.join(REP, 'vanilla_gunfire_reference.json')))
-    gunfire(ref); ranges(); pak43_same_and_longer(); pak43_heavy_slow(); infantry_same_range(); barrage_abilities(); additive_range_modifiers(); no_forced_retreat(); ai(); perf(); no_artillery_sandbags(); at_gun_sight(); tank_sight_covers_gun(); no_soldier_camouflage(); remove_camo_prone(); add_bar_suppression(); cover_and_manpower_and_at_los(); pop_cap_125(); m5_halftrack_tougher(); aa_halftrack_tougher(); light_vehicles_vanilla(); defences_vanilla_territory(); expert_ai(); mg_cover_and_priority(); small_arms_cover(); mg_target_infantry_first(); cover_defense_plus(); gun_elevation_free(); infantry_no_trace(); lmg_moving_variants_same_range(); mg_pin_shorter(); bar_suppression_swap_ui(); bar_suppression_text_kriegspiel(); mg_squad_abilities_kriegspiel(); flak_infantry_and_camo(); light_vehicle_damage_plus_10()
-    grenades_scratch_tanks(); structures_tougher(); flak_cover_and_light_vehicles(); explosion_decals_off(); human_manpower(); transports_hull_down(); ig_base_game(); ig_vplus_autofire(); okw_pak43_like_vplus(); at_guns_range_plus(); team_weapon_shield_plus(); halftrack_251_front_mg_test()
+    gunfire(ref); ranges(); pak43_same_and_longer(); pak43_heavy_slow(); infantry_same_range(); barrage_abilities(); additive_range_modifiers(); no_forced_retreat(); ai(); perf(); no_artillery_sandbags(); at_gun_sight(); tank_sight_covers_gun(); no_soldier_camouflage(); remove_camo_prone(); add_bar_suppression(); cover_and_manpower_and_at_los(); pop_cap_125(); m5_halftrack_tougher(); aa_halftrack_tougher(); light_vehicles_vanilla(); defences_vanilla_territory(); expert_ai(); mg_cover_and_priority(); small_arms_cover(); mg_target_infantry_first();  gun_elevation_free(); infantry_no_trace(); lmg_moving_variants_same_range(); mg_pin_shorter(); bar_suppression_swap_ui(); bar_suppression_text_kriegspiel(); mg_squad_abilities_kriegspiel(); flak_infantry_and_camo(); light_vehicle_damage_plus_10()
+    grenades_scratch_tanks(); structures_tougher(); flak_cover_and_light_vehicles(); explosion_decals_off(); human_manpower(); transports_hull_down(); ig_base_game(); ig_vplus_autofire(); okw_pak43_like_vplus(); at_guns_range_plus(); team_weapon_shield_plus(); cover_green_yellow_fix(); cover_defense_plus(); m16_quad_vs_light_vehicles(); german_light_vehicle_health(); flak_vs_m5_family(); elefant_one_shots_m16(); main_gun_vehicle_priority(); at_guns_ignore_shot_blocking(); halftrack_251_front_mg_test()
     if not NO_RADIO: radio_man()
     if os.path.isdir(MOD): shutil.rmtree(MOD)
     n_mod = n_add = 0
