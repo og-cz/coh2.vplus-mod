@@ -1,3 +1,8 @@
+## 1.3.45
+- Ostwind against tanks: the frag shell had penetration multiplier 0 against every tank class and the AP shell 0 against heavy tanks, so those hits could never penetrate, and a non-penetrating hit did 1 percent damage (about 0.5). Now the frag shell has 0.1 against medium tanks and 0.05 against heavy tanks, the AP shell 0.1 against heavy tanks (0.25 against medium tanks unchanged), and non-penetrating hits do 5 percent damage. Average hits to kill a Panzer IV: about 31 from the front, 9-11 from behind (was about 420 with frag); Tiger / IS-2: 89-152 from the front. Infantry, light vehicles (Puma 18 hits, 222 37 hits) and light tanks unchanged. Only the two Ostwind weapon files (used by the Ostheer and OKW Ostwind) changed. `VPLUS_OSTWIND_TANKS=0` turns it off.
+- Baseline backup: the exact 1.3.44 archives are kept in original_backup/V+_1.3.44_baseline (with SHA-256), and git tag v1.3.44.
+- Untested in game. Rollback: git tag `v1.3.44`.
+
 ## 1.3.44
 - Panzer II Luchs main gun: its shells launched from the model marker "Marker_Tank_Barrel_End", which the Luchs model does not have (the base game's Luchs shell uses "fx_muzzle_maingun"), so shots started from the wrong place: nothing visible and no damage. The Luchs now has its own copy of its two shells using its real gun marker.
 - Sd.Kfz. 222 and Ostwind (and the Luchs): their autocannon shells flew at 900-1125 m/s, so they crossed 100 m in about 0.1 s and were never seen (projectile weapons don't draw the tracer effect). Each vehicle now has its own shell copies flying at 250 m/s, so the shots are visible. Damage, penetration, area effect and hit effects unchanged; the shared shells used by the 251/17 and others are not touched. `VPLUS_AUTOCANNON_FIX=0` turns it off.

@@ -1447,6 +1447,31 @@ def last_crew_withdraw():
         aid = child(ne[2], 0x3251a3ee)
         if aid and ks is None: aid[2] = new_action_id()
         oa[2].insert(0, ne); log['ai'].append([rel, 'team_weapon_ext/on_abandon_action: withdraw_to_edge (last crewman leaves)', '', 'added'])
+# ---------------- 1.3.45: Ostwind against tanks ----------------
+OSTWIND_TANK_FIX = os.environ.get('VPLUS_OSTWIND_TANKS', '1') == '1'
+OSTWIND_TANK_PEN = {   # (weapon, target entry) -> penetration multiplier (was 0.0)
+    ('ostwind_flak_43_37mm_mp', 'aef_m4a3_sherman'): 0.1, ('ostwind_flak_43_37mm_mp', 'm26_pershing'): 0.05,
+    ('ostwind_flak_43_37mm_mp', 'kv_1'): 0.05, ('ostwind_flak_43_37mm_mp', 'wg_jagdtiger'): 0.05,
+    ('ostwind_flak_43_37mm_api_mp', 'm26_pershing'): 0.1, ('ostwind_flak_43_37mm_api_mp', 'kv_1'): 0.1, ('ostwind_flak_43_37mm_api_mp', 'wg_jagdtiger'): 0.1}
+OSTWIND_DEFLECT = 0.05
+def ostwind_vs_tanks():
+    """Ostwind 37 mm against tanks: the frag shell had penetration multiplier 0 against every tank class (medium and heavy) and the AP
+    shell 0 against heavy tanks, so those hits could never penetrate; a non-penetrating hit did 1 percent damage (deflection damage
+    multiplier 0.01), about 0.5 damage. Now: frag shell 0.1 against medium tanks and 0.05 against heavy tanks, AP shell 0.1 against
+    heavy tanks (its 0.25 against medium tanks unchanged), and non-penetrating hits do 5 percent damage. Infantry, light-vehicle and
+    light-tank entries unchanged. Only the two Ostwind weapon files (Ostheer and OKW Ostwind) are changed."""
+    if not OSTWIND_TANK_FIX: return
+    for rel in weapon_rels_built():
+        b = os.path.basename(rel)[:-4]
+        if b not in ('ostwind_flak_43_37mm_mp', 'ostwind_flak_43_37mm_api_mp'): continue
+        t = load(rel)
+        for ut, mt in tt_entries(t):
+            v = OSTWIND_TANK_PEN.get((b, ut))
+            if v is None: continue
+            e = child(mt, 'penetration_multiplier')
+            if e and e[2] < v: log['ai'].append([rel, 'target %s penetration_multiplier (Ostwind vs tanks)' % ut, e[2], v]); e[2] = v
+        d = node(t, 'weapon_bag', 'deflection', 'deflection_damage_multiplier')
+        if d and d[1] == 0 and d[2] < OSTWIND_DEFLECT: log['ai'].append([rel, 'deflection/deflection_damage_multiplier (Ostwind vs tanks)', d[2], OSTWIND_DEFLECT]); d[2] = OSTWIND_DEFLECT
 def races_files(folder):
     """Files under <folder>/races/**: the pack's own plus vanilla ones the pack does not contain."""
     seen = {}
@@ -2503,7 +2528,7 @@ def main():
         except Exception: pass
     ref = json.load(open(os.path.join(REP, 'vanilla_gunfire_reference.json')))
     gunfire(ref); ranges(); pak43_same_and_longer(); pak43_heavy_slow(); infantry_same_range(); barrage_abilities(); additive_range_modifiers(); no_forced_retreat(); ai(); perf(); no_artillery_sandbags(); at_gun_sight(); tank_sight_covers_gun(); no_soldier_camouflage(); remove_camo_prone(); add_bar_suppression(); cover_and_manpower_and_at_los(); pop_cap_125(); m5_halftrack_tougher(); aa_halftrack_tougher(); light_vehicles_vanilla(); defences_vanilla_territory(); expert_ai(); mg_cover_and_priority(); small_arms_cover(); mg_target_infantry_first();  gun_elevation_free(); infantry_no_trace(); lmg_moving_variants_same_range(); mg_pin_shorter(); bar_suppression_swap_ui(); bar_suppression_text_kriegspiel(); mg_squad_abilities_kriegspiel(); flak_infantry_and_camo(); light_vehicle_damage_plus_10()
-    grenades_scratch_tanks(); structures_tougher(); flak_cover_and_light_vehicles(); explosion_decals_off(); human_manpower(); transports_hull_down(); ig_base_game(); ig_vplus_autofire(); okw_pak43_like_vplus(); at_guns_range_plus(); team_weapon_shield_plus(); cover_green_yellow_fix(); cover_defense_plus(); m16_quad_vs_light_vehicles(); german_light_vehicle_health(); flak_vs_m5_family(); elefant_one_shots_m16(); main_gun_vehicle_priority(); at_guns_ignore_shot_blocking(); tank_armour_scale(); ostwind_vs_light_tanks(); cover_pin_protection(); sandbags_resist_small_arms(); trucks_like_opel(); team_weapon_gun_priority(); ai_fewer_team_weapons(); ai_tanks_less_repositioning(); pak_hits(); flak_light_vehicles_and_depression(); tank_guns_ignore_shot_blocking(); suppression_minus_75(); cover_no_pinning(); soldier_pin_criticals(); pak43_crew_kills(); cover_blocks_instant_kills(); autocannon_projectiles(); ostwind_api_vs_light_tanks(); range_damage_rate(); last_crew_withdraw(); corpses_stay(); halftrack_251_front_mg_test()
+    grenades_scratch_tanks(); structures_tougher(); flak_cover_and_light_vehicles(); explosion_decals_off(); human_manpower(); transports_hull_down(); ig_base_game(); ig_vplus_autofire(); okw_pak43_like_vplus(); at_guns_range_plus(); team_weapon_shield_plus(); cover_green_yellow_fix(); cover_defense_plus(); m16_quad_vs_light_vehicles(); german_light_vehicle_health(); flak_vs_m5_family(); elefant_one_shots_m16(); main_gun_vehicle_priority(); at_guns_ignore_shot_blocking(); tank_armour_scale(); ostwind_vs_light_tanks(); cover_pin_protection(); sandbags_resist_small_arms(); trucks_like_opel(); team_weapon_gun_priority(); ai_fewer_team_weapons(); ai_tanks_less_repositioning(); pak_hits(); flak_light_vehicles_and_depression(); tank_guns_ignore_shot_blocking(); suppression_minus_75(); cover_no_pinning(); soldier_pin_criticals(); pak43_crew_kills(); cover_blocks_instant_kills(); autocannon_projectiles(); ostwind_api_vs_light_tanks(); range_damage_rate(); last_crew_withdraw(); ostwind_vs_tanks(); corpses_stay(); halftrack_251_front_mg_test()
     if not NO_RADIO: radio_man()
     if os.path.isdir(MOD): shutil.rmtree(MOD)
     n_mod = n_add = 0
