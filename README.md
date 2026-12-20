@@ -1,12 +1,12 @@
 <img src="workshop/logo.jpg" alt="COH2 V+ Mod" width="420">
 
-### Latest Release <a href="https://github.com/og-cz/coh2.vanilla-plus/releases/latest"><img src="https://img.shields.io/github/v/release/og-cz/coh2.vanilla-plus?style=for-the-badge&color=green" align="top"></a>
-[![Downloads](https://img.shields.io/github/downloads/og-cz/coh2.vanilla-plus/total?label=Downloads&color=6b5b3a)](https://github.com/og-cz/coh2.vanilla-plus/releases) [![Game](https://img.shields.io/badge/Company%20of%20Heroes%202-Tuning%20Pack-8b0000)](#installation) [![Platform](https://img.shields.io/badge/Platform-Windows-0078D6)](#installation) [![Factions](https://img.shields.io/badge/Factions-All%205-556b2f)](#features) [![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)](#building-from-source) [![Steam Workshop](https://img.shields.io/badge/Steam%20Workshop-Coming%20soon-1b2838?logo=steam&logoColor=white)](#installation)
+### Latest Release <a href="https://github.com/og-cz/coh2.vplus-mod/releases/latest"><img src="https://img.shields.io/github/v/release/og-cz/coh2.vplus-mod?style=for-the-badge&color=green" align="top"></a>
+[![Downloads](https://img.shields.io/github/downloads/og-cz/coh2.vplus-mod/total?label=Downloads&color=6b5b3a)](https://github.com/og-cz/coh2.vplus-mod/releases) [![Game](https://img.shields.io/badge/Company%20of%20Heroes%202-Tuning%20Pack-8b0000)](#installation) [![Platform](https://img.shields.io/badge/Platform-Windows-0078D6)](#installation) [![Factions](https://img.shields.io/badge/Factions-All%205-556b2f)](#features) [![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)](#building-from-source) [![Steam Workshop](https://img.shields.io/badge/Steam%20Workshop-Coming%20soon-1b2838?logo=steam&logoColor=white)](#installation)
 ----
 
-An ambitious, large-scale overhaul for Company of Heroes 2: real bullets, deadly machine guns and an enemy that attacks.
+A large-scale realism overhaul for Company of Heroes 2: real bullets, cover that saves lives, armour that matters and an enemy that attacks.
 
-Version 1.3.1 · Skirmish and Custom Games · All 5 factions · Singleplayer and Multiplayer (tuning pack)
+Version 1.3.45 · Skirmish and Custom Games · All 5 factions · Singleplayer and Multiplayer (tuning pack) · Two builds: **COH2 V+ Mod** and **COH2 V+ Infantry Mod**
 
 <picture>![COH2 V+ Mod](workshop/preview_banner.jpg)</picture>
 <sub>In-game screenshots coming soon.</sub>
@@ -18,11 +18,6 @@ Version 1.3.1 · Skirmish and Custom Games · All 5 factions · Singleplayer and
 1. [About](#about)
 2. [Screenshots](#screenshots)
 3. [Features](#features)
-   - [Weapons and gunfire](#weapons-and-gunfire)
-   - [Engagement ranges](#engagement-ranges)
-   - [Aggressive AI](#aggressive-ai)
-   - [Radio Man support upgrade](#radio-man-support-upgrade)
-   - [Performance](#performance)
 4. [Roadmap](#roadmap)
 5. [Installation](#installation)
 6. [How to play](#how-to-play)
@@ -38,12 +33,15 @@ Version 1.3.1 · Skirmish and Custom Games · All 5 factions · Singleplayer and
 ## About
 
 **COH2 V+ Mod** turns Company of Heroes 2 into a harder, more brutal and more realistic battlefield.
-Rifle rounds are real projectiles, machine-gun nests pin and stop an assault cold, and the AI keeps pushing
-into fortified lines with smoke, artillery and flanking waves instead of hiding behind its own defences.
+Rifle rounds are real projectiles, cover decides who lives, armour and penetration decide what a gun can kill,
+and the AI keeps pushing instead of hiding behind its own defences.
 
-This is a big project with a long roadmap. Version 1.0 lays the combat foundation. Future versions will
-add **new units, more detailed soldiers, historically accurate elite infantry and real tank variants
-that are not in the base game**.
+It comes in two builds:
+
+| Build | File | Contents |
+|---|---|---|
+| **COH2 V+ Mod** | `VanillaPlus.sga` | Everything: infantry, support weapons, vehicles and tanks |
+| **COH2 V+ Infantry Mod** | `VanillaPlus_Infantry.sga` | Infantry, support weapons and transports only (no tanks or combat vehicles changed) |
 
 ---
 
@@ -65,85 +63,75 @@ Put images in docs/screenshots/ and add them here, for example:
 
 | | |
 |---|---|
-| **Real rifle bullets** | Every rifle, carbine and SMG round physically flies downrange. A missed shot keeps going and can hit the soldier behind your target, so firing into a crowd is deadly. |
-| **Machine guns that pin** | Every machine gun (HMG and LMG teams, tank, halftrack, car and aircraft MGs) fires classic CoH2 hit-scan bursts with the classic look, hit chance and suppression, so MG nests pin infantry first and then cut them down. Fire rhythm (bursts and reloads) and hit chance are vanilla, damage per hit is halfway between Kriegspiel and vanilla, and penetration and criticals are Kriegspiel. Tanks shrug off MG fire; light cars and halftracks don't. |
-| **Subtle infantry fire** | Rifles, carbines, SMGs, pistols and snipers fire quick, low-key rounds, without big glowing tracers on every shot. |
-| **Vanilla impacts** | Classic CoH2 bullet impacts and tracer speeds. No phosphorus or other custom hit effects. |
+| **Real rifle bullets** | Every rifle, carbine and SMG round physically flies downrange. A missed shot keeps going and can hit the soldier behind your target. |
+| **Machine guns** | Every machine gun fires classic CoH2 hit-scan bursts with the classic look, so MG nests stop an assault in the open. |
+| **Distance matters** | Infantry weapons and MGs fire faster up close (about 1.2x damage per second) and slower at long range (about 0.85x). |
+| **Subtle infantry fire** | Rifles, carbines, SMGs and pistols fire low-key rounds without big glowing tracers. |
+| **Visible autocannons** | Panzer II Luchs, Sd.Kfz. 222 and Ostwind shells are visible in flight and hit where they should. |
 | **Deadly shrapnel** | Shells burst into fragments that kill. Cover and spacing matter. |
-| **Criticals and morale** | Weapon jams, crew and engine criticals, suppression and pinning all stay part of every fight. |
-| **No forced retreats** | Your squads never run away on their own. Shell shock and heavy losses stress, pin and slow them down, but only you can order a retreat. |
-| **Artillery is just a gun** | Field howitzers (le.FH 18, ML-20, B-4) no longer build a scripted ring of sandbags and props when placed or spawned. |
+| **Criticals** | Weapon jams, crew and engine criticals and vehicle damage stay part of every fight. |
+
+### Cover and suppression
+
+| | |
+|---|---|
+| **Green cover saves lives** | Soldiers in green cover take reduced damage and no longer die to instant-kill rolls from small arms, so a squad in green cover takes about 3x more hits to kill. |
+| **No pinning in cover** | Infantry in green or yellow cover cannot be pinned, from any weapon. They still take damage. |
+| **Suppression -75%** | Infantry can fight back: MGs, vehicles and tanks suppress far less, but open ground is still dangerous. |
+| **AT gun shields** | Crews behind a gun's steel shield are protected from the front like green cover. Flanks, explosives and heavy guns still kill them. |
+| **Sandbags hold** | Rifles, SMGs and MGs do 5% damage to sandbags and wire. Grenades, explosives and cannons are unchanged. |
+
+### Armour and anti-tank
+
+| | |
+|---|---|
+| **One armour scale** | Every tank uses the same armour scale, so penetration works the same against all of them. |
+| **Pak 40 (75 mm)** | About 2.5 shots for light vehicles, 1-2 for trucks. AT guns reach 144 m. |
+| **Pak 43 (88 mm)** | About 2.6-3.8 shots for heavy tanks, 2-2.7 for medium tanks, 1-2 for light vehicles. It rarely kills tank crews outright (about 13% of penetrating hits). |
+| **Flak** | M16, Ostwind, 251/17 and other flak guns shred infantry but do 2.5x less damage to light vehicles, and can aim down at nearby infantry. |
+| **Ostwind** | Damages tanks properly: about 31 hits to kill a Panzer IV from the front, about 10 from behind. |
+| **Tank targeting** | Tank main guns prefer enemy vehicles over infantry, and can fire over low obstacles. |
+| **Trucks** | The WC54 ambulance and OKW Opel take MG fire like the Ostheer Opel truck. |
+
+### Support weapons
+
+- Enemies aim at the crew, not the gun, so crewed weapons are not lost to stray fire.
+- When a gun (AT gun, infantry support gun, field gun, mortar, launcher) is down to its last crewman, he abandons it and leaves the battlefield, as in the base game.
+- Machine-gun teams keep fighting with one man, as in the base game.
+
+### AI
+
+- Attacks along several axes, flanks MG nests and keeps pushing after losses.
+- Builds more infantry and fewer support weapons, so late games are not flooded with mortars, MGs and AT guns.
+- Tanks pull back less often.
+- The AI gets no unit bonuses. On higher difficulties it gets more manpower to keep reinforcing.
+
+### Battlefield
+
+- Infantry bodies stay on the battlefield.
+- No scorch or crater decals from bullets and shells (better performance in big battles).
+- Population cap 150 for every faction.
 
 ### Engagement ranges
 
-Ranges are realistic but not extreme. Every weapon class keeps the same balance relative to the others.
-
 | Weapon class | Range |
 |---|---|
-| Rifles, SMGs, LMGs, HMGs | 120 |
-| AT guns, infantry AT weapons, tank guns | 120 |
-| Mortars | 240 |
-| Light artillery | 320–600 |
-| Heavy artillery | 320–800 |
-| Flamethrowers | 20–40 |
-
-The "hold fire" range toggles and the cast range of barrage abilities are scaled to match.
-
-### Aggressive AI
-
-The AI is built to **attack**, not to wait.
-
-- **Breaks fortified lines.** It no longer treats MGs behind heavy cover as untouchable, so it keeps advancing.
-- **Several attack axes.** It runs up to 4 attack objectives at once and hits the line from different directions.
-- **Flanks MG nests.** Its pathing avoids firing arcs, so infantry go around the gun instead of walking into it.
-- **Uses its toolbox.** Mortars, artillery and off-map strikes on static positions. Grenades and smoke are used when they matter, not thrown at every squad it sees.
-- **Retreats when it's beaten.** The AI pulls back broken squads like a real commander. Nothing in the game can force *your* squads to retreat.
-- **Stays on the offensive.** Squads don't camp in cover or hold one spot for long, assault squads rush, and attacks are re-launched after losses.
-- **Same aggression on every difficulty.** Easy to Expert all fight the same way.
-- **Fair.** It gets no extra units or production bonuses. The AI just fights better with what it has.
-
-### What changed in 1.3.0
-
-- **Abandoned vehicles and guns can be walked and driven through**, so one cannot block a choke point. They still give cover and can be repaired or recrewed.
-- **Frag grenades scratch tanks** (about 3% of their damage gets through armor). Smoke, blinding and anti-tank grenades are unchanged.
-- **Buildings and defenses have 40% more hitpoints, team weapons 20% more.**
-- **Flak and light autocannons follow cover rules** and do 30% less damage to light vehicles.
-- **MG accuracy falls with range**: full at close range, 85% at mid range and 60% at long range (on top of the normal MG tuning).
-- **Population cap 150** for every faction.
-- **No explosion decals** on the terrain.
-- **Radio Man adds no soldier and no extra weapon**: it improves the gun's own fire (+60% accuracy, +15% range, +20% sight).
-- **AI manpower x2** on Standard, Hard and Expert (x1.5 on Easy), so it can keep reinforcing through long fights.
-
-### Radio Man support upgrade
-
-An optional **per-unit upgrade (60 munitions, 20 s)** for mortars, infantry guns, howitzers and rocket artillery in all factions.
-
-**What it means:** a field radio corrects the crew's fire. It adds no soldier, so there is nothing to reinforce.
-
-**How it plays:** the gun keeps its normal animations and fire. With the radio it hits **60% more accurately**, reaches **15% farther**
-and the crew sees **20% farther**. It works on normal fire and on manual barrages, counter-barrages and smoke.
-
-### Performance
-
-Built for huge battles on regular PCs:
-
-- Bullets, shrapnel and explosions no longer stamp scorch or crater decals on the terrain.
-- Infantry rounds don't render a glowing shell model.
-- Shrapnel fragments don't spawn an extra collision effect each.
+| Rifles, SMGs, LMGs, HMGs, tank guns | 105 |
+| AT guns | 144 |
+| Pak 43 | 156 |
 
 ---
 
 ## Roadmap
 
-COH2 V+ Mod is planned as a long-term project. Upcoming work:
+COH2 V+ Mod is a long-term project. Upcoming work:
 
 - [ ] **New units** for every faction
 - [ ] **More detailed soldiers**: better loadouts and squad compositions
-- [ ] **Historically accurate elite infantry**, including Waffen-SS formations
-- [ ] **Real tank variants not in the base game**, such as Sd.Kfz. 222 scout car variants and other historical versions
+- [ ] **Historically accurate elite infantry**
+- [ ] **Real tank variants not in the base game**
 - [ ] More special and rare vehicles
 - [ ] Further AI work for very large battles
-- [ ] More performance options
 
 Ideas and feedback are welcome. Open an issue.
 
@@ -155,7 +143,7 @@ Ideas and feedback are welcome. Open an issue.
 Subscribe on the Workshop page (link coming soon). Steam downloads it automatically.
 
 ### Manual install
-1. Download `VanillaPlus.sga` from the Releases page, or build it yourself (see below).
+1. Download `VanillaPlus.sga` (or `VanillaPlus_Infantry.sga`) from the [Releases](https://github.com/og-cz/coh2.vplus-mod/releases/latest) page.
 2. Copy it to:
    ```
    Documents\My Games\Company of Heroes 2\mods\tuning\
@@ -168,54 +156,43 @@ Subscribe on the Workshop page (link coming soon). Steam downloads it automatica
 ## How to play
 
 1. **Play → Custom Game** (or Skirmish).
-2. Add AI opponents. **Hard** or **Expert** is recommended to see the aggressive AI at its best.
-3. **Game Options → Tuning Pack → COH2 V+ Mod**.
+2. Add AI opponents. **Hard** or **Expert** is recommended.
+3. **Game Options → Tuning Pack → COH2 V+ Mod** (or **COH2 V+ Infantry Mod**).
    *The mod list can take about 20 seconds to appear after the game starts.*
 4. Start the match.
 
 **Tips**
-- Keep MGs in cover with flanks covered. The AI *will* try to go around them.
-- Buy **Radio Man** on mortars, howitzers and rocket artillery for more accurate, longer-reaching fire.
+- Fight from green cover: it decides who lives.
+- Flank AT guns; their shields protect the crew from the front.
 - Spread your infantry out. Bullets that miss keep flying, and shrapnel kills.
 
 ---
 
 ## Building from source
 
-**Requirements:** Windows, Company of Heroes 2, and Python 3.9+ (no extra packages).
+**Requirements:** Windows, Company of Heroes 2, Python 3.9+ (no extra packages), and the base game's attribute data extracted to `vanilla/attribdata/attrib` (or set `VPLUS_VANILLA_ATTR` to its folder).
 
 ```bat
 build.bat
 ```
 
-This runs the full pipeline:
-
 | Step | Script | What it does |
 |---|---|---|
-| 1 | `tools/build_vplus.py` | Applies every change (gunfire, ranges, AI, performance, Radio Man) and writes `modified/` plus `reports/` |
-| 2 | `tools/pack.py` | Packs everything into `output/VanillaPlus.sga` with the mod's own identity |
-| 3 | `tools/verify.py` | Re-reads the pack and checks integrity, references and that combat stats are unchanged |
-| 4 | `tools/audit.py` | Writes `reports/AUDIT.md`: every squad in every faction and how its weapons were treated |
+| 1 | `tools/build_vplus.py` | Applies every change and writes `modified/` plus `reports/` |
+| 2 | `tools/pack.py` | Packs everything into `output/VanillaPlus.sga` with the mod's own identity (`VPLUS_VARIANT=infantry` for the Infantry build) |
+| 3 | `tools/verify.py` | Re-reads the pack and checks integrity, ids, references and that only intended values changed |
+| 4 | `tools/audit.py` | Writes `reports/AUDIT.md` |
 
 Then run `install.bat` to copy the result into the game.
 
-**Tuning:** all numbers live at the top of `tools/build_vplus.py`:
-
-| Setting | Default | Meaning |
-|---|---|---|
-| `RANGE_FACTOR` | `0.70` | Global weapon range multiplier |
-| `RADIO['munition_cost']` | `60` | Radio Man price |
-| `SUPPORT_GUNS` | see file | Which units get Radio Man |
-| `RADIO['sight_multiplier']` | `1.2` | Radio Man sight bonus |
-| `RADIO['accuracy']`, `RADIO['range']` | `1.6`, `1.15` | Radio Man accuracy and range bonus |
-| `COVER_RATING`, `AI_SETTINGS` | see file | AI aggression |
+Every gameplay change is a function in `tools/build_vplus.py` with its own on/off switch (environment variables such as `VPLUS_COVER_KILLS=0`); `CHANGELOG.md` lists them. Every changed value is logged in `reports/`.
 
 ---
 
 ## Project structure
 
 ```
-coh2.vanilla-plus/
+coh2.vplus-mod/
 ├── build.bat / install.bat     one-click build and install
 ├── tools/                      build pipeline (Python)
 │   ├── build_vplus.py          all gameplay changes
@@ -228,49 +205,38 @@ coh2.vanilla-plus/
 ├── workshop/                   Workshop banner + release checklist
 ├── docs/screenshots/           screenshots
 ├── CHANGELOG.md  MODIFICATION_LOG.md  TESTING_REPORT.md
-└── (not in git) original_backup/ extracted_assets/ modified/ output/
+└── (not in git) original_backup/ extracted_assets/ modified/ output/ vanilla/
 ```
 
 ---
 
 ## FAQ
 
-**Does it work in multiplayer?**
-Yes, in custom games where everyone uses the tuning pack. It is not for automatch.
+**Does it work in multiplayer?** Yes, in custom games where everyone uses the tuning pack. It is not for automatch.
 
-**Do I need any other mod?**
-No. COH2 V+ Mod is standalone.
+**Do I need any other mod?** No. COH2 V+ Mod is standalone.
 
-**Bodies disappear quickly.**
-The mod keeps bodies for 5 minutes. If they vanish sooner, raise **Physics** in CoH2's graphics settings. On Low, the game removes ragdolls early.
+**Bodies disappear.** The mod keeps bodies indefinitely. If they vanish anyway, raise Physics in CoH2's graphics settings; on Low the game removes ragdolls early.
 
-**The mod doesn't show up in the list.**
-Wait about 20 seconds after the game starts, or restart the game. Check that `VanillaPlus.sga` is in `mods\tuning\`, not in `mods\tuning\subscriptions\`.
+**The mod doesn't show up in the list.** Wait about 20 seconds after the game starts, or restart the game. Check that the `.sga` is in `mods\tuning\`, not in `mods\tuning\subscriptions\`.
 
-**Why don't my rifles show big tracers?**
-That's intentional. Infantry fire is subtle, while machine guns use the classic CoH2 tracer look.
-
-**Will the AI buy Radio Man?**
-No. It's a player option.
-
-**Why no thin infantry bullet trace?**
-The game only has one visible bullet model (the glowing flak-shell one), so infantry bullets are hidden instead.
+**Why don't my rifles show big tracers?** That's intentional. Infantry fire is subtle, while machine guns use the classic CoH2 tracer look.
 
 ---
 
 ## Known limitations
 
-- Radio Man does not fire by itself. A separate auto-fire weapon cannot be animated in a tuning pack (the gun fires sideways without turning), so the radio improves the gun's own weapons instead.
-- Machine-gun damage and hit chance are tuning values (`MG_DAMAGE_MIX`, `MG_ACCURACY` in `tools/build_vplus.py`).
-- The AI's top-level strategy script is part of the base game. The mod tunes all the data the AI uses, not the script itself.
+- There is no per-hit damage falloff by distance in the game engine, so distance changes fire rate instead.
+- Blood on the ground would need new art, which a tuning pack cannot add.
+- The AI's top-level strategy script is part of the base game. The mod tunes the data the AI uses, not the script itself.
 
-See `TESTING_REPORT.md` for the full test plan.
+See `TESTING_REPORT.md` for the test plan.
 
 ---
 
 ## Changelog
 
-See [`CHANGELOG.md`](CHANGELOG.md). Current version: **1.3.1**.
+See [`CHANGELOG.md`](CHANGELOG.md). Current version: **1.3.45**.
 
 ---
 
