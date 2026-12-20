@@ -129,10 +129,11 @@ for p, a in OF.items():
             proj_mg_changed.append(p); continue
         if 'halftrack_sdkfz_251' in rel and k == '/combat_ext/hardpoints/hardpoint#2/weapon_table/weapon/weapon': continue   # 1.3.35 251 front MG test weapon
         if 'halftrack_mg42_vehicle_mp' in rel and k.startswith(('/weapon_bag/tracking/', '/weapon_bag/moving/burst_multiplier', '/weapon_bag/moving/cooldown_multiplier')): continue   # 251 front MG base-game tracking (1.3.30)
+        if 'pak43_88mm_atg' in rel and re.match(r'^/weapon_bag/damage/on_penetrated_actions/requirement_action(#\d+)?/action_table/random_action(#\d+)?/random_actions/0x07c4b0c2(#\d+)?/weight$', k): continue   # 1.3.43 88 mm crew kills
         if 'pak43_88mm_atg' in rel and re.match(r'^/weapon_bag/(damage/(min|max)|tracking/normal/speed_horizontal|0x919f2f95/0x39ba6fe8(#\d+)?/0xef876010/damage_multiplier)$', k): continue   # Pak 43 x1.5 damage, half traverse (1.3.27)
         if not any(x.match(k) for x in ALLOWED): unexpected[k] += 1
     extra = set(b) - set(a)
-    if extra and not structural and not (all(k.startswith('/weapon_bag/0x919f2f95/') for k in extra) or (rel == 'ai_economy/complete/default.rgd' and all(k.startswith('/ai_economy_bag/squads/') for k in extra)) or (rel == 'critical/soldier_pinned.rgd' and all(k.startswith('/critical_bag/requirements/') for k in extra))): unexpected['<new keys in> ' + rel] += 1
+    if extra and not structural and not (all(k.startswith('/weapon_bag/0x919f2f95/') or '/requirement_table/required_not' in k for k in extra) or (rel == 'ai_economy/complete/default.rgd' and all(k.startswith('/ai_economy_bag/squads/') for k in extra)) or (rel == 'critical/soldier_pinned.rgd' and all(k.startswith('/critical_bag/requirements/') for k in extra))): unexpected['<new keys in> ' + rel] += 1
     if extra and rel in gun_ebps and not all(k.startswith(('/combat_ext/hardpoints/hardpoint#', '/action_apply_ext/actions/apply_modifiers_action')) for k in extra):
         unexpected['<unexpected new keys in gun> ' + rel] += 1
     if extra and rel in squads and not all(k.startswith(('/squad_upgrade_ext/upgrades/upgrade', '/squad_action_apply_ext/')) for k in extra):
@@ -155,6 +156,7 @@ ok(not tbad, f'MG: tanks (heavy_vehicle) matched before generic vehicle, so MGs 
 STATS = re.compile(r'^/weapon_bag/(damage|accuracy|penetration|burst|cooldown|reload|aim|suppression|scatter|area_effect|moving|suppressed|deflection|critical|cover_table)/')
 other = [p for p in W if p not in mg and '/le_ig_18_' not in p]
 diff_stats = [(p, k) for p in other for k in W[p] if not (p in FEEL_FILES and FEEL_KEY.match(k)) and STATS.match(k) and W[p][k] != OF[p].get(k) and not k.startswith(('/weapon_bag/cover_table/tp_light/', '/weapon_bag/cover_table/tp_heavy/damage_multiplier')) and not re.match(r'^/weapon_bag/cover_table/(tp_defcover|tp_defcover_narrow)/damage_multiplier$', k) and not k.startswith('/weapon_bag/suppression/') and not (k.startswith('/weapon_bag/cover_table/') and k.endswith('/suppression_multiplier')) and not (k.startswith('/weapon_bag/cover_table/') and k.endswith('/damage_multiplier') and '/small_arms/' in p)]
+diff_stats = [(p, k) for p, k in diff_stats if '/requirement_table/required_not' not in k]   # 1.3.43 kill criticals skipped in green cover / behind shield
 diff_stats = [(p, k) for p, k in diff_stats if not ('pak43_88mm_atg' in p and (k.startswith('/weapon_bag/damage/') or k.endswith('/0xef876010/damage_multiplier'))) and not (k == '/weapon_bag/deflection/deflection_damage_multiplier' and '/grenade/' in p) and not ('/tank_gun/' in p and (k.startswith('/weapon_bag/cover_table/') and k.endswith('/damage_multiplier') or '/0x919f2f95/' in k and k.endswith('/damage_multiplier')))]
 ok(not diff_stats, f'DAMAGE MODEL: all {len(other)} other Kriegspiel weapons (rifles, SMGs, AT, guns, artillery) identical ({len(diff_stats)} diffs)')
 ok(all((W[p].get('/weapon_bag/projectile/projectile') or '').replace('_inf', '') == (OF[p].get('/weapon_bag/projectile/projectile') or '') for p in other),

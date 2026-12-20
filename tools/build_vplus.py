@@ -1288,6 +1288,69 @@ def soldier_pin_criticals():
                                 if new != wn[2]: log['ai'].append([rel, 'random %s chance x%s (no_action weight)' % (str(_find(crit[0][2], H('critical'))[2]).split(':')[-1], PIN_CRIT_SCALE), wn[2], new]); wn[2] = new; n += 1
                     walk_ra(e[2])
         walk_ra(t)
+# ---------------- 1.3.43: 88 mm crew kills, green cover and AT-gun shield ----------------
+CREW88_FIX = os.environ.get('VPLUS_88_CREW', '1') == '1'
+def pak43_crew_kills():
+    """Pak 43 88 mm (every pak43 weapon file): each penetrating hit on a vehicle rolled four separate crew checks - loader, driver,
+    gunner (1 in 8 killed, 2 in 8 injured each) and commander (1 in 6 killed) - so about 44 percent of penetrating hits killed a
+    crewman. Kill chances cut to 1 in 32 (loader / driver / gunner) and 1 in 24 (commander), injuries unchanged: about 13 percent
+    of penetrating hits kill a crewman. Damage, penetration and every other critical unchanged."""
+    if not CREW88_FIX: return
+    for rel in weapon_rels_built():
+        if 'pak43' not in os.path.basename(rel): continue
+        t = load(rel); pen = node(t, 'weapon_bag', 'damage', 'on_penetrated_actions')
+        if not pen: continue
+        def walk(tab):
+            for e in tab:
+                if e[1] not in (100, 101): continue
+                ra = child(e[2], 'random_actions') if e[1] == 100 else None
+                if ra and ra[1] in (100, 101):
+                    items = [i for i in ra[2] if i[1] == 100]
+                    crit = lambda i: str((_find(i[2], H('critical')) or [0, 0, ''])[2]).split(':')[-1]
+                    kill = [i for i in items if crit(i).startswith('vehicle_kill_')]
+                    inj = [i for i in items if crit(i).endswith('_injured')]
+                    none = [i for i in items if crit(i) == '_no_critical']
+                    if len(kill) == 1 and len(none) == 1:
+                        wk, wn = child(kill[0][2], 'weight'), child(none[0][2], 'weight')
+                        wi = child(inj[0][2], 'weight') if inj else None
+                        old = wk[2] / float(wk[2] + wn[2] + (wi[2] if wi else 0))
+                        if old > 0.05:
+                            if wi: tot = 32; wi_new = int(round(wi[2] / float(wk[2] + wn[2] + wi[2]) * tot)); wn_new = tot - wk[2] - wi_new; wi[2] = wi_new
+                            else: wn_new = 24 * wk[2] - wk[2]
+                            log['ai'].append([rel, 'crew kill %s chance %.3f -> %.3f' % (crit(kill[0]), old, wk[2] / float(wk[2] + wn_new + (wi[2] if wi else 0))), wn[2], wn_new]); wn[2] = wn_new
+                walk(e[2])
+        walk(pen[2])
+COVER_KILL_FIX = os.environ.get('VPLUS_COVER_KILLS', '1') == '1'
+def cover_blocks_instant_kills():
+    """ROOT CAUSE of green-cover infantry dying fast: every penetrating small-arms hit on a soldier rolls for instant-death criticals
+    (soldier_killed / soldier_sniped / make_casualty: typically 5 in 20) that kill outright whatever the soldier's health, so the
+    green-cover damage reduction never mattered. The roll is now skipped when the soldier is in GREEN cover (tp_heavy) or behind a
+    weapon's steel SHIELD (tp_zz_team_weapon_heavy, which the game applies only from the front): those soldiers take ordinary
+    reduced damage only. Small arms only; explosives, tank guns and artillery keep their kill rolls. Shield damage from small arms
+    is also capped at the green-cover value (0.4167)."""
+    if not COVER_KILL_FIX: return
+    tpl = _find(load('critical/soldier_suppressed.rgd'), H('required_not'))
+    if tpl is None: log['ai'].append(['', 'cover kills', '', 'skipped: no template']); return
+    tpl = copy.deepcopy(tpl); ctab = _find(tpl[2], H('cover_type_table'))
+    for x in ctab[2]: x[2] = ''
+    child(ctab[2], 'cover_type_01')[2] = 'tp_heavy'; child(ctab[2], 'cover_type_02')[2] = 'tp_zz_team_weapon_heavy'
+    KILLS = ('soldier_killed', 'soldier_sniped', 'make_casualty')
+    for rel in all_used_weapons():
+        if '/small_arms/' not in rel: continue
+        t = load(rel); pen = node(t, 'weapon_bag', 'damage', 'on_penetrated_actions')
+        if pen and pen[1] in (100, 101):
+            for ra in pen[2]:
+                if ra[1] != 100: continue
+                rt = child(ra[2], 'requirement_table'); at = child(ra[2], 'action_table')
+                if not rt or not at: continue
+                ut = _find(rt[2], H('unit_type'))
+                if not ut or ut[2] != 'infantry': continue
+                names = set(); _strings(at[2], names)
+                if not any(n.split(':')[-1].startswith(KILLS) for n in names): continue
+                if _find(rt[2], H('required_in_cover')): continue
+                rt[2].append(copy.deepcopy(tpl)); log['ai'].append([rel, 'infantry kill criticals skipped in green cover / behind shield', '', 'added'])
+        e = node(t, 'weapon_bag', 'cover_table', 'tp_zz_team_weapon_heavy', 'damage_multiplier')
+        if e and e[1] == 0 and e[2] > 0.4167: log['ai'].append([rel, 'cover_table/tp_zz_team_weapon_heavy/damage_multiplier (shield = green)', e[2], 0.4167]); e[2] = 0.4167
 def races_files(folder):
     """Files under <folder>/races/**: the pack's own plus vanilla ones the pack does not contain."""
     seen = {}
@@ -2344,7 +2407,7 @@ def main():
         except Exception: pass
     ref = json.load(open(os.path.join(REP, 'vanilla_gunfire_reference.json')))
     gunfire(ref); ranges(); pak43_same_and_longer(); pak43_heavy_slow(); infantry_same_range(); barrage_abilities(); additive_range_modifiers(); no_forced_retreat(); ai(); perf(); no_artillery_sandbags(); at_gun_sight(); tank_sight_covers_gun(); no_soldier_camouflage(); remove_camo_prone(); add_bar_suppression(); cover_and_manpower_and_at_los(); pop_cap_125(); m5_halftrack_tougher(); aa_halftrack_tougher(); light_vehicles_vanilla(); defences_vanilla_territory(); expert_ai(); mg_cover_and_priority(); small_arms_cover(); mg_target_infantry_first();  gun_elevation_free(); infantry_no_trace(); lmg_moving_variants_same_range(); mg_pin_shorter(); bar_suppression_swap_ui(); bar_suppression_text_kriegspiel(); mg_squad_abilities_kriegspiel(); flak_infantry_and_camo(); light_vehicle_damage_plus_10()
-    grenades_scratch_tanks(); structures_tougher(); flak_cover_and_light_vehicles(); explosion_decals_off(); human_manpower(); transports_hull_down(); ig_base_game(); ig_vplus_autofire(); okw_pak43_like_vplus(); at_guns_range_plus(); team_weapon_shield_plus(); cover_green_yellow_fix(); cover_defense_plus(); m16_quad_vs_light_vehicles(); german_light_vehicle_health(); flak_vs_m5_family(); elefant_one_shots_m16(); main_gun_vehicle_priority(); at_guns_ignore_shot_blocking(); tank_armour_scale(); ostwind_vs_light_tanks(); cover_pin_protection(); sandbags_resist_small_arms(); trucks_like_opel(); team_weapon_gun_priority(); ai_fewer_team_weapons(); ai_tanks_less_repositioning(); pak_hits(); flak_light_vehicles_and_depression(); tank_guns_ignore_shot_blocking(); suppression_minus_75(); cover_no_pinning(); soldier_pin_criticals(); corpses_stay(); halftrack_251_front_mg_test()
+    grenades_scratch_tanks(); structures_tougher(); flak_cover_and_light_vehicles(); explosion_decals_off(); human_manpower(); transports_hull_down(); ig_base_game(); ig_vplus_autofire(); okw_pak43_like_vplus(); at_guns_range_plus(); team_weapon_shield_plus(); cover_green_yellow_fix(); cover_defense_plus(); m16_quad_vs_light_vehicles(); german_light_vehicle_health(); flak_vs_m5_family(); elefant_one_shots_m16(); main_gun_vehicle_priority(); at_guns_ignore_shot_blocking(); tank_armour_scale(); ostwind_vs_light_tanks(); cover_pin_protection(); sandbags_resist_small_arms(); trucks_like_opel(); team_weapon_gun_priority(); ai_fewer_team_weapons(); ai_tanks_less_repositioning(); pak_hits(); flak_light_vehicles_and_depression(); tank_guns_ignore_shot_blocking(); suppression_minus_75(); cover_no_pinning(); soldier_pin_criticals(); pak43_crew_kills(); cover_blocks_instant_kills(); corpses_stay(); halftrack_251_front_mg_test()
     if not NO_RADIO: radio_man()
     if os.path.isdir(MOD): shutil.rmtree(MOD)
     n_mod = n_add = 0
