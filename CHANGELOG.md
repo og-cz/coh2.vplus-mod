@@ -1,3 +1,10 @@
+## 1.3.41
+- Crewed weapons (MGs, mortars, AT guns, field guns; 35 guns): enemies now aim at the crew, not the gun. The guns had target preference 0, the same as a soldier, so they were shot to pieces (60-300 health); the squad was then only crew and reinforcing brought the gun back instead of soldiers. Preference is now -100 (the base game's value); gun health unchanged, explosions still damage it. `VPLUS_GUN_PRIORITY=0` turns it off.
+- AI build mix (skirmish, every difficulty): every crewed-weapon squad (58 mortar, MG, AT gun, field gun and launcher squads, all factions) gets AI build preference 40 instead of 100 and a stronger penalty for building more of the same, so the AI builds more infantry and fewer support weapons. Experiment: the exact effect of these AI weights is not documented. `VPLUS_AI_TEAMWEAPON=0` turns it off.
+- AI tanks: the "reposition to a safer spot" behaviour goes back from 1000 to the base game's 250 in the 5 vehicle AI files that had 1000, so tanks pull back less. `VPLUS_AI_TANK_TACTIC=0` turns it off.
+- Correction: the vehicle AI values listed earlier as hold / cover "time limits" (15 / 25) are actually search ranges in metres. Unchanged.
+- Untested in game. Rollback: git tag `v1.3.40`.
+
 ## 1.3.40 (audited fixes, part 2)
 - Tanks that were plain base-game copies (OKW and Ostheer Panzer IV J, Panzer IV commander, Panzer III, OKW Panther and Panther commander, OKW Tiger, OKW Ostwind, KV-1 commander, British M10, M4A3 76 commander) had base-game armour (90-300) against V+ penetration (1000-5000), so every V+ weapon pierced them every time. Each now has its V+ counterpart's armour, rear armour, health and armour-class tag (OKW / Ostheer Panzer IV J = V+ Panzer IV 1000 / 250, 235 HP; Panzer III = V+ StuG III E; OKW Panther / Tiger / Ostwind = the Ostheer ones). The Ostwind frag shell can no longer penetrate a Panzer IV from the front. `VPLUS_TANK_SCALE=0` turns it off.
 - Ostwind 37 mm against light tanks (Luchs, Stuart, T-70): damage x0.5. Rate of fire, infantry, aircraft and light-vehicle damage unchanged.

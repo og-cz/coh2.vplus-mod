@@ -1016,6 +1016,61 @@ def trucks_like_opel():
         for k in keys:
             a = node(t, 'health_ext', k); b = node(ref, 'health_ext', k)
             if a and b and a[2] != b[2]: log['ai'].append([rel, 'health_ext/%s (like the Ostheer Opel truck)' % k, a[2], b[2]]); a[2] = b[2]
+# ---------------- 1.3.41: support weapons, AI build mix, AI tanks ----------------
+GUN_PRIORITY_FIX = os.environ.get('VPLUS_GUN_PRIORITY', '1') == '1'
+def team_weapon_gun_priority():
+    """Crewed guns (MGs, mortars, AT guns, field guns) are their own unit with health. In the pack most have target preference 0
+    (health_ext/weapon_priority, officially 'extra bonus or penalty to weapons deciding to attack this target'), so enemies shoot
+    the gun like a crewman and kill it (60-300 health); the squad is then only crew and reinforcing puts the gun back first. The
+    base game uses -100 so enemies aim at the crew. Set -100 on every crewed gun that has 0; health unchanged."""
+    if not GUN_PRIORITY_FIX: return
+    for f in sorted(glob.glob(os.path.join(ATTR, 'ebps', 'races', '*', 'team_weapons', '**', '*_mp.rgd'), recursive=True)):
+        rel = os.path.relpath(f, ATTR).replace('\\', '/'); t = load(rel)
+        if child(t, 'team_weapon_ext') is None: continue
+        wp = node(t, 'health_ext', 'weapon_priority')
+        if wp and wp[1] == 0 and wp[2] == 0.0: log['ai'].append([rel, 'health_ext/weapon_priority (crewed gun: enemies aim at crew)', 0.0, -100.0]); wp[2] = -100.0
+AI_TEAMWEAPON = os.environ.get('VPLUS_AI_TEAMWEAPON', '1') == '1'
+AI_TW_UTILITY, AI_TW_PER_UNIT = 40.0, 0.15
+def ai_fewer_team_weapons():
+    """Skirmish AI (every difficulty) -> economy group 'default' -> ai_economy/complete/default. That file (inherited) has no
+    per-squad rows, so every squad uses the default utility 100 / per-unit scale 0.3. Add a row for each multiplayer crewed-weapon
+    squad (mortar, MG, AT gun, field gun, launcher) with utility 40 and per-unit scale 0.15, so the AI prefers infantry and builds
+    fewer copies of the same support weapon. EXPERIMENT: the exact effect of these weights is not documented."""
+    if not AI_TEAMWEAPON: return
+    rel = 'ai_economy/complete/default.rgd'; t = load(rel)
+    sq = node(t, 'ai_economy_bag', 'squads')
+    if not sq or sq[1] != 101: log['ai'].append([rel, 'squads', '', 'skipped: no list']); return
+    have = {child(e[2], 'blueprint')[2] for e in sq[2] if child(e[2], 'blueprint')}
+    gun_ebps = set()
+    for root in (ATTR, VANILLA_ATTR):
+        for f in glob.glob(os.path.join(root, 'ebps', 'races', '*', 'team_weapons', '**', '*_mp.rgd'), recursive=True):
+            if child(rgd.load(f)[1], 'team_weapon_ext') is not None: gun_ebps.add(os.path.basename(f)[:-4])
+    sb = {}
+    for root in (VANILLA_ATTR, ATTR):
+        for f in glob.glob(os.path.join(root, 'sbps', 'races', '*', '**', '*_mp.rgd'), recursive=True): sb[os.path.relpath(f, root).replace('\\', '/')] = f
+    for rel_s, f in sorted(sb.items()):
+        if 'emplacement' in rel_s or 'bunker' in rel_s or '/campaign/' in rel_s: continue
+        st = rgd.load(f)[1]; ul = node(st, 'squad_loadout_ext', 'unit_list')
+        if not ul: continue
+        types = [child(e[2], 'type')[2].split(':')[-1] for e in ul[2] if e[1] in (100, 101) and child(e[2], 'type')]
+        if not any(x in gun_ebps for x in types): continue
+        name = os.path.basename(rel_s)[:-4]
+        ref = name if os.path.exists(os.path.join(VANILLA_ATTR, rel_s)) else OLD_GUID_KS + ':' + name
+        if ref in have: continue
+        sq[2].append([H('squad_utility'), 100, [[H('per_unit_scale'), 0, AI_TW_PER_UNIT], [H('blueprint'), 3, ref], [H('utility_random_range_offset'), 0, -1.0], [H('utility'), 0, AI_TW_UTILITY], [H('per_unit_scale_historical'), 0, -1.0]]])
+        have.add(ref); log['ai'].append([rel, 'squads/squad_utility %s (utility 100 -> %s, per-unit 0.3 -> %s)' % (ref, AI_TW_UTILITY, AI_TW_PER_UNIT), '', 'added'])
+OLD_GUID_KS = '3f698c4a5048428d9fdb675aa488f596'
+AI_TANK_TACTIC = os.environ.get('VPLUS_AI_TANK_TACTIC', '1') == '1'
+def ai_tanks_less_repositioning():
+    """vehicle_tactic ('repositions a vehicle based squad so that it is in safer positions relative to its enemies') priority was
+    raised 250 -> 1000 in the inherited AI files; with V+ AT guns outranging tanks the AI keeps pulling tanks back. Back to the base
+    game's 250 in every vehicle AI file that has 1000."""
+    if not AI_TANK_TACTIC: return
+    for f in sorted(glob.glob(os.path.join(ATTR, 'ai_squad', '**', '*.rgd'), recursive=True)):
+        rel = os.path.relpath(f, ATTR).replace('\\', '/')
+        if '/vehicles/' not in rel: continue
+        t = load(rel); pr = node(t, 'ai_squad_bag', 'tactics', 'vehicle_tactic', 'priority')
+        if pr and pr[1] == 0 and pr[2] > 250.0: log['ai'].append([rel, 'tactics/vehicle_tactic/priority (less pulling back)', pr[2], 250.0]); pr[2] = 250.0
 def races_files(folder):
     """Files under <folder>/races/**: the pack's own plus vanilla ones the pack does not contain."""
     seen = {}
@@ -2072,7 +2127,7 @@ def main():
         except Exception: pass
     ref = json.load(open(os.path.join(REP, 'vanilla_gunfire_reference.json')))
     gunfire(ref); ranges(); pak43_same_and_longer(); pak43_heavy_slow(); infantry_same_range(); barrage_abilities(); additive_range_modifiers(); no_forced_retreat(); ai(); perf(); no_artillery_sandbags(); at_gun_sight(); tank_sight_covers_gun(); no_soldier_camouflage(); remove_camo_prone(); add_bar_suppression(); cover_and_manpower_and_at_los(); pop_cap_125(); m5_halftrack_tougher(); aa_halftrack_tougher(); light_vehicles_vanilla(); defences_vanilla_territory(); expert_ai(); mg_cover_and_priority(); small_arms_cover(); mg_target_infantry_first();  gun_elevation_free(); infantry_no_trace(); lmg_moving_variants_same_range(); mg_pin_shorter(); bar_suppression_swap_ui(); bar_suppression_text_kriegspiel(); mg_squad_abilities_kriegspiel(); flak_infantry_and_camo(); light_vehicle_damage_plus_10()
-    grenades_scratch_tanks(); structures_tougher(); flak_cover_and_light_vehicles(); explosion_decals_off(); human_manpower(); transports_hull_down(); ig_base_game(); ig_vplus_autofire(); okw_pak43_like_vplus(); at_guns_range_plus(); team_weapon_shield_plus(); cover_green_yellow_fix(); cover_defense_plus(); m16_quad_vs_light_vehicles(); german_light_vehicle_health(); flak_vs_m5_family(); elefant_one_shots_m16(); main_gun_vehicle_priority(); at_guns_ignore_shot_blocking(); tank_armour_scale(); ostwind_vs_light_tanks(); cover_pin_protection(); sandbags_resist_small_arms(); trucks_like_opel(); halftrack_251_front_mg_test()
+    grenades_scratch_tanks(); structures_tougher(); flak_cover_and_light_vehicles(); explosion_decals_off(); human_manpower(); transports_hull_down(); ig_base_game(); ig_vplus_autofire(); okw_pak43_like_vplus(); at_guns_range_plus(); team_weapon_shield_plus(); cover_green_yellow_fix(); cover_defense_plus(); m16_quad_vs_light_vehicles(); german_light_vehicle_health(); flak_vs_m5_family(); elefant_one_shots_m16(); main_gun_vehicle_priority(); at_guns_ignore_shot_blocking(); tank_armour_scale(); ostwind_vs_light_tanks(); cover_pin_protection(); sandbags_resist_small_arms(); trucks_like_opel(); team_weapon_gun_priority(); ai_fewer_team_weapons(); ai_tanks_less_repositioning(); halftrack_251_front_mg_test()
     if not NO_RADIO: radio_man()
     if os.path.isdir(MOD): shutil.rmtree(MOD)
     n_mod = n_add = 0
