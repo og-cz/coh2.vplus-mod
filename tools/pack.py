@@ -18,6 +18,7 @@ VARIANT = os.environ.get('VPLUS_VARIANT', '')
 NEW_GUID = ID['infantry_guid'] if VARIANT == 'infantry' else ID['guid']; assert len(NEW_GUID) == len(OLD_GUID)
 TPL = os.path.join(ROOT, 'original_backup', 'Kriegspiel_V5_2162940169.sga')
 MOD = os.path.join(ROOT, 'modified')
+MOD_INF = os.path.join(ROOT, 'modified_infantry')   # files that differ in the Infantry build (written by build_vplus.py)
 OUT = os.path.join(ROOT, 'output', 'VanillaPlus_Infantry.sga' if VARIANT == 'infantry' else 'VanillaPlus.sga')
 
 DESCRIPTION = (
@@ -52,6 +53,11 @@ def drop_path(path):
     # (1.3.30) leIG 18 now built the same in both builds
     #     if '/le_ig_18_' in path and path.startswith(('attrib/attrib/sbps/', 'attrib/attrib/ebps/', 'attrib/attrib/weapon/')): return True   # Infantry build: the infantry support gun is the plain base-game one
     return '/tank_gun/' in path and path.startswith('attrib/attrib/weapon/')
+def local_path(path):
+    if VARIANT == 'infantry':
+        o = os.path.join(MOD_INF, *path.split('/'))
+        if os.path.exists(o): return o
+    return os.path.join(MOD, *path.split('/'))
 def guid_swap(b):
     return (b.replace(OLD_GUID.encode(), NEW_GUID.encode())
              .replace(OLD_GUID.encode('utf-16-le'), NEW_GUID.encode('utf-16-le')))
@@ -96,7 +102,7 @@ def replace(path, i):
                         tab.remove(e)
             nocamo(t0)
         return fix_rgd_crc(rgd.save(d0, t0))
-    local = os.path.join(MOD, *path.split('/'))
+    local = local_path(path)
     data = open(local, 'rb').read() if os.path.exists(local) else sga7w.content(A, i)
     new = guid_swap(data)
     if path.startswith('info/') and path.endswith('.info'): new = info_file(new)
@@ -107,7 +113,7 @@ for r, ds, fs in os.walk(MOD):
     for f in fs:
         p = os.path.relpath(os.path.join(r, f), MOD).replace('\\', '/')
         if drop_path(p): continue
-        if p not in tpl_paths: additions[p] = fix_rgd_crc(guid_swap(open(os.path.join(r, f), 'rb').read()))
+        if p not in tpl_paths: additions[p] = fix_rgd_crc(guid_swap(open(local_path(p), 'rb').read()))
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 sga7b.build(TPL, OUT, replace=replace, additions=additions, name_map=guid_swap, archive_name=NEW_GUID)
 print('written', OUT, os.path.getsize(OUT), 'bytes;', len(additions), 'new files')

@@ -13,7 +13,7 @@ Sections
   4. Performance           - per-bullet / per-fragment terrain deformation off
   5. Radio Man upgrade     - optional per-unit upgrade for mortars, infantry guns, howitzers
 """
-import os, sys, json, csv, glob, copy, struct, collections, statistics
+import os, sys, shutil, json, csv, glob, copy, struct, collections, statistics
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import rgd
@@ -1472,6 +1472,79 @@ def ostwind_vs_tanks():
             if e and e[2] < v: log['ai'].append([rel, 'target %s penetration_multiplier (Ostwind vs tanks)' % ut, e[2], v]); e[2] = v
         d = node(t, 'weapon_bag', 'deflection', 'deflection_damage_multiplier')
         if d and d[1] == 0 and d[2] < OSTWIND_DEFLECT: log['ai'].append([rel, 'deflection/deflection_damage_multiplier (Ostwind vs tanks)', d[2], OSTWIND_DEFLECT]); d[2] = OSTWIND_DEFLECT
+# ---------------- 1.3.46: vehicle mobility (main build), Infantry build: AI builds no tanks ----------------
+INFANTRY_OVERLAY = {}   # rel -> (template bytes, table) written to modified_infantry/ and used only by the Infantry build
+def infantry_keep(rel):
+    """Remember the current state of rel as the Infantry build's version (before a main-build-only change)."""
+    if rel in INFANTRY_OVERLAY: return
+    orig = changed[rel][0] if rel in changed else rgd.load(os.path.join(ATTR if os.path.exists(os.path.join(ATTR, rel)) else VANILLA_ATTR, rel))[0]
+    INFANTRY_OVERLAY[rel] = (orig, copy.deepcopy(load(rel)))
+VEH_SPEED = os.environ.get('VPLUS_VEHICLE_SPEED', '1') == '1'
+VEH_LIGHT, VEH_LIGHT_TANK, VEH_TRACKED = 1.40, 1.40, 1.35
+VEH_SPEED_CAP = 11.0   # m/s: the already-fast wheeled cars (M8, M20, AEC, 250) stop here instead of reaching 12-13
+LIGHT_TANK_NAMES = ('m5a1_stuart', 't_70m', 't_60', 'panzer_ii_luchs')
+def vehicle_mobility():
+    """MAIN BUILD ONLY. Vehicles faster: top speed x1.45 for light vehicles, armoured cars, half-tracks and trucks, x1.40 for light
+    tanks, x1.35 for medium and heavy tanks, tank destroyers, assault guns and SPGs. Acceleration and braking are scaled by the same
+    factor, so every vehicle still takes the same time as before to reach top speed or stop (same sense of weight); turning rate is
+    unchanged, so nothing handles twitchier. Aircraft, the Goliath and the 11 tanks that already run at base-game speed (the
+    base-game copies given pack armour in 1.3.40) are not changed. The Infantry build keeps its transports as they were."""
+    if not VEH_SPEED: return
+    log['ai'].append(['', 'vehicle mobility: light x%s (cap %s m/s), light tanks x%s, tracked x%s' % (VEH_LIGHT, VEH_SPEED_CAP, VEH_LIGHT_TANK, VEH_TRACKED), '', ''])
+    rels = [os.path.relpath(f, ATTR).replace('\\', '/') for f in glob.glob(os.path.join(ATTR, 'ebps', 'races', '*', 'vehicles', '**', '*_mp.rgd'), recursive=True)]
+    rels += [r for r in vanilla_used_rels() if r.startswith('ebps/') and '/vehicles/' in r]
+    rels += [r for r in list(changed) if r.startswith('ebps/races/') and '/vehicles/' in r and r.endswith('_mp.rgd') and vanilla_safe(r)]   # base-game vehicles earlier steps already changed (Puma and others)
+    for rel in sorted(set(rels)):
+        if rel in TANK_COUNTERPART or 'goliath' in rel: continue
+        t = load(rel); sp = node(t, 'moving_ext', 'speed_max'); rot = node(t, 'moving_ext', 'rotation_rate')
+        if not sp or sp[1] != 0 or sp[2] <= 0 or (rot and rot[2] >= 1000): continue
+        tl = node(t, 'type_ext', 'unit_type_list'); tags = {e[2] for e in tl[2] if e[1] == 3} if tl else set()
+        b = os.path.basename(rel)
+        if tags & {'light_vehicle', 'm5_halftrack', 'aef_wc51', 'halftrack'}: f = VEH_LIGHT
+        elif any(n in b for n in LIGHT_TANK_NAMES): f = VEH_LIGHT_TANK
+        else: f = VEH_TRACKED
+        f = min(f, max(1.0, VEH_SPEED_CAP / sp[2]))
+        if f <= 1.0: continue
+        infantry_keep(rel)
+        for k in ('speed_max', 'acceleration', 'deceleration'):
+            e = node(t, 'moving_ext', k)
+            if e and e[1] == 0 and e[2] > 0: nv = r4(e[2] * f); log['ai'].append([rel, 'moving_ext/%s (x%s, main build)' % (k, r4(f)), e[2], nv]); e[2] = nv
+INF_NO_TANKS = os.environ.get('VPLUS_INFANTRY_AI_NO_TANKS', '1') == '1'
+def infantry_ai_no_tanks():
+    """INFANTRY BUILD ONLY. The skirmish AI (every difficulty -> economy group 'default' -> ai_economy/complete/default) gets build
+    preference 0 for every tank, tank destroyer, assault gun and SPG squad (60 multiplayer squads, all factions; matched by their
+    vehicle's armour class), so it builds infantry, support weapons and transports only. No ability in the game spawns these squads
+    directly, so production is the only route. The player can still build them; the main build is unchanged."""
+    if not INF_NO_TANKS: return
+    rel = 'ai_economy/complete/default.rgd'
+    if rel not in changed: load(rel)
+    orig = changed[rel][0]; t = copy.deepcopy(load(rel))
+    sq = node(t, 'ai_economy_bag', 'squads')
+    if not sq or sq[1] != 101: log['ai'].append([rel, 'infantry no tanks', '', 'skipped: no list']); return
+    have = {child(e[2], 'blueprint')[2] for e in sq[2] if child(e[2], 'blueprint')}
+    TRACKED = ('medium_tank', 'heavy_tank')
+    def etags(name):
+        for root in (ATTR, VANILLA_ATTR):
+            h = glob.glob(os.path.join(root, 'ebps', '**', name + '.rgd'), recursive=True)
+            if h:
+                et = rgd.load(h[0])[1]; tl = node(et, 'type_ext', 'unit_type_list'); mv = node(et, 'moving_ext', 'speed_max'); ro = node(et, 'moving_ext', 'rotation_rate')
+                return ({e[2] for e in tl[2] if e[1] == 3} if tl else set()), mv is not None, (ro[2] if ro else 0)
+        return set(), False, 0
+    n = 0
+    for f in sorted(glob.glob(os.path.join(VANILLA_ATTR, 'sbps', 'races', '*', '**', '*_mp.rgd'), recursive=True)):
+        st = rgd.load(f)[1]; ul = node(st, 'squad_loadout_ext', 'unit_list')
+        if not ul: continue
+        for e in ul[2]:
+            ty = child(e[2], 'type') if e[1] in (100, 101) else None
+            if not ty or not ty[2]: continue
+            tags, moves, rot = etags(ty[2].split(':')[-1])
+            if moves and rot < 1000 and ('heavy_vehicle' in tags or tags & set(TRACKED)) and not tags & {'light_vehicle', 'm5_halftrack', 'aef_wc51', 'halftrack'}:
+                name = os.path.basename(f)[:-4]
+                if name not in have:
+                    sq[2].append([H('squad_utility'), 100, [[H('per_unit_scale'), 0, 0.0], [H('blueprint'), 3, name], [H('utility_random_range_offset'), 0, -1.0], [H('utility'), 0, 0.0], [H('per_unit_scale_historical'), 0, 0.0]]])
+                    have.add(name); n += 1; log['ai'].append([rel + ' (Infantry build)', 'squads/squad_utility %s utility 0 (AI builds no tanks)' % name, '', 'added'])
+                break
+    INFANTRY_OVERLAY[rel] = (orig, t)
 def races_files(folder):
     """Files under <folder>/races/**: the pack's own plus vanilla ones the pack does not contain."""
     seen = {}
@@ -2528,7 +2601,7 @@ def main():
         except Exception: pass
     ref = json.load(open(os.path.join(REP, 'vanilla_gunfire_reference.json')))
     gunfire(ref); ranges(); pak43_same_and_longer(); pak43_heavy_slow(); infantry_same_range(); barrage_abilities(); additive_range_modifiers(); no_forced_retreat(); ai(); perf(); no_artillery_sandbags(); at_gun_sight(); tank_sight_covers_gun(); no_soldier_camouflage(); remove_camo_prone(); add_bar_suppression(); cover_and_manpower_and_at_los(); pop_cap_125(); m5_halftrack_tougher(); aa_halftrack_tougher(); light_vehicles_vanilla(); defences_vanilla_territory(); expert_ai(); mg_cover_and_priority(); small_arms_cover(); mg_target_infantry_first();  gun_elevation_free(); infantry_no_trace(); lmg_moving_variants_same_range(); mg_pin_shorter(); bar_suppression_swap_ui(); bar_suppression_text_kriegspiel(); mg_squad_abilities_kriegspiel(); flak_infantry_and_camo(); light_vehicle_damage_plus_10()
-    grenades_scratch_tanks(); structures_tougher(); flak_cover_and_light_vehicles(); explosion_decals_off(); human_manpower(); transports_hull_down(); ig_base_game(); ig_vplus_autofire(); okw_pak43_like_vplus(); at_guns_range_plus(); team_weapon_shield_plus(); cover_green_yellow_fix(); cover_defense_plus(); m16_quad_vs_light_vehicles(); german_light_vehicle_health(); flak_vs_m5_family(); elefant_one_shots_m16(); main_gun_vehicle_priority(); at_guns_ignore_shot_blocking(); tank_armour_scale(); ostwind_vs_light_tanks(); cover_pin_protection(); sandbags_resist_small_arms(); trucks_like_opel(); team_weapon_gun_priority(); ai_fewer_team_weapons(); ai_tanks_less_repositioning(); pak_hits(); flak_light_vehicles_and_depression(); tank_guns_ignore_shot_blocking(); suppression_minus_75(); cover_no_pinning(); soldier_pin_criticals(); pak43_crew_kills(); cover_blocks_instant_kills(); autocannon_projectiles(); ostwind_api_vs_light_tanks(); range_damage_rate(); last_crew_withdraw(); ostwind_vs_tanks(); corpses_stay(); halftrack_251_front_mg_test()
+    grenades_scratch_tanks(); structures_tougher(); flak_cover_and_light_vehicles(); explosion_decals_off(); human_manpower(); transports_hull_down(); ig_base_game(); ig_vplus_autofire(); okw_pak43_like_vplus(); at_guns_range_plus(); team_weapon_shield_plus(); cover_green_yellow_fix(); cover_defense_plus(); m16_quad_vs_light_vehicles(); german_light_vehicle_health(); flak_vs_m5_family(); elefant_one_shots_m16(); main_gun_vehicle_priority(); at_guns_ignore_shot_blocking(); tank_armour_scale(); ostwind_vs_light_tanks(); cover_pin_protection(); sandbags_resist_small_arms(); trucks_like_opel(); team_weapon_gun_priority(); ai_fewer_team_weapons(); ai_tanks_less_repositioning(); pak_hits(); flak_light_vehicles_and_depression(); tank_guns_ignore_shot_blocking(); suppression_minus_75(); cover_no_pinning(); soldier_pin_criticals(); pak43_crew_kills(); cover_blocks_instant_kills(); autocannon_projectiles(); ostwind_api_vs_light_tanks(); range_damage_rate(); last_crew_withdraw(); ostwind_vs_tanks(); vehicle_mobility(); infantry_ai_no_tanks(); corpses_stay(); halftrack_251_front_mg_test()
     if not NO_RADIO: radio_man()
     if os.path.isdir(MOD): shutil.rmtree(MOD)
     n_mod = n_add = 0
@@ -2542,6 +2615,10 @@ def main():
         for e in tab:
             if e[0] == 0x3251a3ee and e[1] == 1: e[2] = new_action_id()
             elif e[1] in (100, 101): renumber(e[2])
+    MODI = os.path.join(ROOT, 'modified_infantry'); shutil.rmtree(MODI, ignore_errors=True)
+    for rel, (tpl, tab) in INFANTRY_OVERLAY.items():   # Infantry build's own versions (pack.py uses them when VPLUS_VARIANT=infantry)
+        out = os.path.join(MODI, 'attrib', 'attrib', rel); os.makedirs(os.path.dirname(out), exist_ok=True)
+        open(out, 'wb').write(rgd.save(tpl, tab))
     for rel in sorted(added): renumber(added[rel][1])
     for rel, (tpl, tab) in added.items():
         out = os.path.join(MOD, 'attrib', 'attrib', rel); os.makedirs(os.path.dirname(out), exist_ok=True)

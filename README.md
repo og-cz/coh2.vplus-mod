@@ -6,7 +6,7 @@
 
 A large-scale realism overhaul for Company of Heroes 2: real bullets, cover that saves lives, armour that matters and an enemy that attacks.
 
-Version 1.3.45 · Skirmish and Custom Games · All 5 factions · Singleplayer and Multiplayer (tuning pack) · Two builds: **COH2 V+ Mod** and **COH2 V+ Infantry Mod**
+Version 1.3.46 · Skirmish and Custom Games · All 5 factions · Singleplayer and Multiplayer (tuning pack) · Two builds: **COH2 V+ Mod** and **COH2 V+ Infantry Mod**
 
 <picture>![COH2 V+ Mod](workshop/preview_banner.jpg)</picture>
 <sub>In-game screenshots coming soon.</sub>
@@ -105,6 +105,11 @@ Put images in docs/screenshots/ and add them here, for example:
 - Builds more infantry and fewer support weapons, so late games are not flooded with mortars, MGs and AT guns.
 - Tanks pull back less often.
 - The AI gets no unit bonuses. On higher difficulties it gets more manpower to keep reinforcing.
+
+### Vehicles
+
+- Vehicles are 35-40% faster than before (light cars capped at 11 m/s), with the same acceleration time and turning, so they still feel heavy.
+- In the Infantry Mod the AI does not build tanks.
 
 ### Battlefield
 
@@ -236,7 +241,7 @@ See `TESTING_REPORT.md` for the test plan.
 
 ## Changelog
 
-See [`CHANGELOG.md`](CHANGELOG.md). Current version: **1.3.45**.
+See [`CHANGELOG.md`](CHANGELOG.md). Current version: **1.3.46**.
 
 ---
 

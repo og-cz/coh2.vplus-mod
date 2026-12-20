@@ -89,6 +89,7 @@ FEEL_KEY = re.compile(r'^/weapon_bag/(aim|tracking|behaviour|priority|moving|set
 ALLOWED = [re.compile(x) for x in [
     r'^/explosion_ext/on_detonate_actions/target/subactions/random_action(#\d+)?/random_actions/0x07c4b0c2#2/weight$', r'^.*/required_in_cover/cover_type_table/cover_type_02$',   # 1.3.42 pin criticals
     r'^/weapon_bag/cooldown/duration_multiplier/(near|far)$', r'^/team_weapon_ext/on_abandon_action/retreat_action/0x3251a3ee$',   # 1.3.44 range damage rate, last crew withdraw
+    r'^/moving_ext/(speed_max|acceleration|deceleration)$',   # 1.3.46 vehicle mobility (main build)
     r'^/health_ext/weapon_priority$', r'^/health_ext/death_seconds$', r'^/squad_combat_behaviour_ext/suppression/cover_info/tp_(heavy|light)/recover_multiplier$',   # 1.3.42
     r'^/ai_squad_bag/tactics/vehicle_tactic/priority$',   # 1.3.41 crewed guns, AI tanks
     r'^/weapon_bag/fx_tracer_speed$', r'^/weapon_bag/fx_munition_name$', r'^/weapon_bag/fx_tracer_name$', r'^/weapon_bag/fx_action_target_name$', r'^/weapon_bag/fx_always_visible$', r'^/weapon_bag/suppression/(amount|nearby_suppression_radius|nearby_suppression_multiplier|target_suppressed_multipliers/(suppression|accuracy)_multiplier|target_pinned_multipliers/(suppression|accuracy)_multiplier)$',
