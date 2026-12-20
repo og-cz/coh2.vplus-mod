@@ -68,7 +68,7 @@ def info_file(b):
 
 A = sga7w.read(TPL); tpl_paths = set(A['paths'])
 rgd.load_dict()
-VAN = '/home/claude/vanilla/out/attribdata/attrib/'
+VAN = os.environ.get('VPLUS_VANILLA_ATTR', os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'vanilla', 'attribdata', 'attrib')) + '/'
 _vid = [0x50000000]
 def replace(path, i):
     drop = False

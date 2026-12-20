@@ -142,7 +142,7 @@ def disable_deformation(t, rel, why):
 
 # ---- machine guns: vanilla hitscan fire, Kriegspiel damage
 BUILT_PACK_ATTR = ATTR
-VANILLA_ATTR = os.environ.get('VPLUS_VANILLA_ATTR', '/home/claude/vanilla/out/attribdata/attrib')
+VANILLA_ATTR = os.environ.get('VPLUS_VANILLA_ATTR', os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'vanilla', 'attribdata', 'attrib'))
 MG_VANILLA_MAP = {   # Kriegspiel-only MG weapons -> closest vanilla weapon for the hit model
     'aef_base_m2hb_50_cal_api_mp': 'aef_base_m2hb_50cal_mp', 'm1919a4_30cal_api_mp': 'm1919a4_30cal_mp',
     'm2hb_50cal_api_mp': 'm2hb_50cal_mp', 'rifleman_m2stinger_lmg_mp': 'riflemen_30cal_lmg_mp',

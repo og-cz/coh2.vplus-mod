@@ -3,7 +3,7 @@
 import sys, os, glob, collections, pickle
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); sys.path.insert(0, HERE)
 import rgd; rgd.load_dict()
-SRC = [sys.argv[1] if len(sys.argv) > 1 else '/home/claude/vanilla/out/attribdata/attrib', os.path.join(ROOT, 'extracted_assets', 'attrib', 'attrib')]
+SRC = [sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'vanilla', 'attribdata', 'attrib'), os.path.join(ROOT, 'extracted_assets', 'attrib', 'attrib')]
 cache = os.path.join(ROOT, 'reports', '.schema_cache.pkl')
 def walk(tab, acc):
     ref = [x for x in tab if x[0] == rgd.h('$REF')]

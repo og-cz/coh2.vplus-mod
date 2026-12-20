@@ -6,3 +6,4 @@ modified/
 __pycache__/
 *.pyc
 tools/ss_angriff_ig/
+vanilla/
