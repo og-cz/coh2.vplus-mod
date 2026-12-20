@@ -129,7 +129,7 @@ for p, a in OF.items():
         if 'pak43_88mm_atg' in rel and re.match(r'^/weapon_bag/(damage/(min|max)|tracking/normal/speed_horizontal|0x919f2f95/0x39ba6fe8(#\d+)?/0xef876010/damage_multiplier)$', k): continue   # Pak 43 x1.5 damage, half traverse (1.3.27)
         if not any(x.match(k) for x in ALLOWED): unexpected[k] += 1
     extra = set(b) - set(a)
-    if extra and not structural and not (rel.lower().find('flak') >= 0 and all(k.startswith('/weapon_bag/0x919f2f95/') for k in extra)): unexpected['<new keys in> ' + rel] += 1
+    if extra and not structural and not all(k.startswith('/weapon_bag/0x919f2f95/') for k in extra): unexpected['<new keys in> ' + rel] += 1
     if extra and rel in gun_ebps and not all(k.startswith(('/combat_ext/hardpoints/hardpoint#', '/action_apply_ext/actions/apply_modifiers_action')) for k in extra):
         unexpected['<unexpected new keys in gun> ' + rel] += 1
     if extra and rel in squads and not all(k.startswith(('/squad_upgrade_ext/upgrades/upgrade', '/squad_action_apply_ext/')) for k in extra):

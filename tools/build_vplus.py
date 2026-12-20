@@ -885,6 +885,137 @@ def at_guns_ignore_shot_blocking():
         if any(x in base for x in ('_he', 'he_', 'smoke', 'frag', 'canister', 'critical')): continue
         t = load(rel); e = node(t, 'weapon_bag', 'behaviour', 'ignore_shot_blocking')
         if e and e[2] is False: log['ai'].append([rel, 'behaviour/ignore_shot_blocking (AT gun test)', False, True]); e[2] = True
+# ---------------- 1.3.40: audited fixes, part 2 ----------------
+TANK_SCALE = os.environ.get('VPLUS_TANK_SCALE', '1') == '1'
+TANK_COUNTERPART = {   # base-game tank copies (base armour scale) -> the pack's counterpart (pack armour scale)
+    'ebps/races/west_german/vehicles/panzer_iv_sdkfz_161/panzer_iv_sdkfz_ausf_j_mp.rgd': 'ebps/races/german/vehicles/panzer_iv_sdkfz_161/panzer_iv_sdkfz_161_mp.rgd',
+    'ebps/races/german/vehicles/panzer_iv_sdkfz_161/panzer_iv_sdkfz_ausf_j_ostheer_mp.rgd': 'ebps/races/german/vehicles/panzer_iv_sdkfz_161/panzer_iv_sdkfz_161_mp.rgd',
+    'ebps/races/german/vehicles/panzer_iv_sdkfz_161/panzer_iv_commander_sdkfz_161_mp.rgd': 'ebps/races/german/vehicles/panzer_iv_sdkfz_161/panzer_iv_sdkfz_161_mp.rgd',
+    'ebps/races/german/vehicles/panzer_iii_sdkfz_161/panzer_iii_mp.rgd': 'ebps/races/german/vehicles/stug_iii_sdkfz_141_1/stug_iii_e_sdkfz_141_1_mp.rgd',
+    'ebps/races/west_german/vehicles/panther_sdkfz_171_ausf_g/panther_sdkfz_171_ausf_g_mp.rgd': 'ebps/races/german/vehicles/panther_sdkfz_171/panther_sdkfz_171_mp.rgd',
+    'ebps/races/west_german/vehicles/panther_sdkfz_171/panther_sdkfz_171_commander_mp.rgd': 'ebps/races/german/vehicles/panther_sdkfz_171/panther_sdkfz_171_mp.rgd',
+    'ebps/races/west_german/vehicles/tiger_sdkfz_181/west_german_tiger_sdkfz_181_mp.rgd': 'ebps/races/german/vehicles/tiger_sdkfz_181/tiger_sdkfz_181_mp.rgd',
+    'ebps/races/west_german/vehicles/ostwind_flak_panzer/ostwind_flak_panzer_west_german_mp.rgd': 'ebps/races/german/vehicles/ostwind_flak_panzer/ostwind_flak_panzer_mp.rgd',
+    'ebps/races/soviet/vehicles/kv-1/kv-1_commander_mp.rgd': 'ebps/races/soviet/vehicles/kv-1/kv-1_mp.rgd',
+    'ebps/races/aef/vehicles/m10_tank_destroyer/m10_tank_destroyer_british_mp.rgd': 'ebps/races/aef/vehicles/m10_tank_destroyer/m10_tank_destroyer_mp.rgd',
+    'ebps/races/aef/vehicles/m4a3_sherman/m4a3_76mm_commander_mp.rgd': 'ebps/races/aef/vehicles/m4a3_sherman/m4a3_76mm_sherman_mp.rgd'}
+def tank_armour_scale():
+    """11 tanks were base-game copies: base armour scale (90-300) against the pack's penetration scale (1000-5000), and none of the
+    pack's armour-class tags, so every pack weapon pierced them every time and no weapon's tank entry applied (Ostwind melted the
+    OKW Panzer IV J). Each gets its pack counterpart's armour, rear armour and hitpoints, plus the counterpart's armour-class tags that
+    weapon target tables use (added into empty type slots; faction tags kept)."""
+    if not TANK_SCALE: return
+    used = set()
+    for rel in weapon_rels_built():
+        for ut, _ in tt_entries(load(rel)): used.add(ut)
+    for dst, src in TANK_COUNTERPART.items():
+        if not os.path.exists(os.path.join(ATTR, src)): log['ai'].append([dst, 'tank scale', '', 'skipped: no counterpart ' + src]); continue
+        t = load(dst); c = load(src)
+        for k in ('armor', 'rear_armor', 'hitpoints'):
+            a = node(t, 'health_ext', k); b = node(c, 'health_ext', k)
+            if a and b and a[2] != b[2]: log['ai'].append([dst, 'health_ext/%s (pack scale from %s)' % (k, os.path.basename(src)), a[2], b[2]]); a[2] = b[2]
+        tl = node(t, 'type_ext', 'unit_type_list'); cl = node(c, 'type_ext', 'unit_type_list')
+        if not tl or not cl: continue
+        have = {e[2] for e in tl[2] if e[1] == 3}
+        want = [e[2] for e in cl[2] if e[1] == 3 and e[2] and e[2] in used and e[2] not in have]
+        for tag in want:
+            slot = next((e for e in tl[2] if e[1] == 3 and e[2] == ''), None)
+            if slot is None: log['ai'].append([dst, 'type tag', tag, 'no empty slot']); continue
+            slot[2] = tag; log['ai'].append([dst, 'type_ext/unit_type_list (pack armour-class tag)', '', tag])
+def ostwind_vs_light_tanks():
+    """Ostwind 37 mm (both shells) against light tanks (target entry 'panzer_ii_luchs': Luchs, Stuart, T-70): damage x0.5.
+    Infantry, aircraft and light-vehicle damage unchanged."""
+    if not TANK_SCALE: return
+    for rel in weapon_rels_built():
+        if 'ostwind_flak_43_37mm' not in rel: continue
+        t = load(rel)
+        for ut, mt in tt_entries(t):
+            if ut == 'panzer_ii_luchs':
+                e = child(mt, 'damage_multiplier')
+                if e and e[1] == 0: nv = r4(e[2] * 0.5); log['ai'].append([rel, 'target panzer_ii_luchs damage_multiplier (Ostwind vs light tanks x0.5)', e[2], nv]); e[2] = nv
+PIN_FIX = os.environ.get('VPLUS_PIN_FIX', '1') == '1'
+def all_weapon_rels():
+    """Built weapons plus every base-game multiplayer weapon (they are written into the pack only if changed)."""
+    rels = set(weapon_rels_built())
+    for f in glob.glob(os.path.join(VANILLA_ATTR, 'weapon', '**', '*_mp.rgd'), recursive=True):
+        r = os.path.relpath(f, VANILLA_ATTR).replace('\\', '/')
+        if '/campaign/' in r or r in rels: continue
+        if has_action_ids(rgd.load(f)[1]): continue   # base weapon with its own action ids: copying it in would collide with pack ids
+        rels.add(r)
+    return sorted(rels)
+def has_action_ids(tab):
+    for h_, t_, v_ in tab:
+        if t_ == 1 and h_ == 0x3251a3ee: return True
+        if t_ in (100, 101) and has_action_ids(v_): return True
+    return False
+def vanilla_untouched_with_actions(rel):
+    """A base-game file V+ has not modified: leave it out (the infantry V+ uses are already modified pack files)."""
+    if os.path.exists(os.path.join(ATTR, rel)): return False
+    if rel in changed and rgd.save(*changed[rel]) != changed[rel][0]: return False
+    return True   # untouched base-game file: not written into the pack (avoids pbgid / action id clashes with pack copies)
+def cover_pin_protection():
+    """Suppression in cover, every direct-fire weapon (small arms, MGs, vehicle and tank guns, autocannons, grenades; mortars,
+    howitzers, rockets and bombs excluded): GREEN cover (tp_heavy) suppression multiplier 0, so infantry in green cover cannot be
+    pinned (damage still applies); YELLOW cover (tp_light) = 20 percent of the weapon's open-ground value, about 5x more fire to pin."""
+    if not PIN_FIX: return
+    for rel in all_weapon_rels():
+        low = rel.lower()
+        if any(w in low for w in ARTILLERY_WORDS) or '/bomb' in low or 'stuka' in low or 'il2' in low or 'typhoon' in low or 'p47' in low: continue
+        if vanilla_untouched_with_actions(rel): continue
+        src = os.path.join(ATTR, rel) if os.path.exists(os.path.join(ATTR, rel)) else os.path.join(VANILLA_ATTR, rel)
+        if rel not in changed:
+            st = rgd.load(src)[1]
+            if has_action_ids(st): continue   # writing it would duplicate action ids (crash at load)
+            g = node(st, 'weapon_bag', 'cover_table', 'tp_heavy', 'suppression_multiplier'); o = node(st, 'weapon_bag', 'cover_table', 'tp_open', 'suppression_multiplier'); y = node(st, 'weapon_bag', 'cover_table', 'tp_light', 'suppression_multiplier')
+            if not (g and o and y) or (g[2] == 0 and abs(y[2] - 0.2 * o[2]) < 1e-6): continue
+        t = load(rel)
+        o = node(t, 'weapon_bag', 'cover_table', 'tp_open', 'suppression_multiplier')
+        for ct in ('tp_heavy', 'tp_light'):
+            e = node(t, 'weapon_bag', 'cover_table', ct, 'suppression_multiplier')
+            if not e or e[1] != 0: continue
+            want = 0.0 if ct == 'tp_heavy' else r4(0.2 * (o[2] if o else 1.0))
+            if e[2] != want: log['ai'].append([rel, 'cover_table/%s/suppression_multiplier (%s)' % (ct, 'green: no pinning' if ct == 'tp_heavy' else 'yellow: 80% less'), e[2], want]); e[2] = want
+SANDBAG_FIX = os.environ.get('VPLUS_SANDBAG_FIX', '1') == '1'
+SANDBAG_SMALLARMS = 0.05
+def sandbags_resist_small_arms():
+    """Sandbags and barbed wire (unit type 'wire_sandbags') against small arms (rifles, SMGs, LMGs, MGs, pistols, snipers): damage
+    x0.05, about 20x longer. A target-table entry is placed before the weapon's 'building' / 'tactical_structure' entries (first
+    match wins), so houses and other buildings are unchanged. Grenades, explosives, cannons and artillery are not touched."""
+    if not SANDBAG_FIX: return
+    tpl = None
+    for rel in weapon_rels_built():
+        for ut, mt in tt_entries(load(rel)):
+            if ut == 'building':
+                tt = node(load(rel), 'weapon_bag', 0x919f2f95)
+                tpl = next(copy.deepcopy(i) for i in tt[2] if i[1] in (100, 101) and child(i[2], 'unit_type') and child(i[2], 'unit_type')[2] == 'building'); break
+        if tpl: break
+    if tpl is None: log['ai'].append(['', 'sandbags', '', 'skipped: no template entry']); return
+    child(tpl[2], 'unit_type')[2] = 'wire_sandbags'
+    for e in child(tpl[2], 0xef876010)[2]:
+        if e[1] == 0: e[2] = SANDBAG_SMALLARMS if e[0] == H('damage_multiplier') else 1.0
+    for rel in all_weapon_rels():
+        if '/small_arms/' not in rel or vanilla_untouched_with_actions(rel): continue
+        src = os.path.join(ATTR, rel) if os.path.exists(os.path.join(ATTR, rel)) else os.path.join(VANILLA_ATTR, rel)
+        if rel not in changed and node(rgd.load(src)[1], 'weapon_bag', 0x919f2f95) is None: continue
+        t = load(rel); tt = node(t, 'weapon_bag', 0x919f2f95)
+        if not tt or tt[1] not in (100, 101): continue
+        if any(ut == 'wire_sandbags' for ut, _ in tt_entries(t)): continue
+        idx = next((i for i, it in enumerate(tt[2]) if it[1] in (100, 101) and child(it[2], 'unit_type') and child(it[2], 'unit_type')[2] in ('building', 'tactical_structure', 'ambient_building')), len(tt[2]))
+        tt[2].insert(idx, copy.deepcopy(tpl)); log['ai'].append([rel, 'target table wire_sandbags damage x%s (sandbags resist small arms)' % SANDBAG_SMALLARMS, '', 'added'])
+TRUCK_FIX = os.environ.get('VPLUS_TRUCK_FIX', '1') == '1'
+def trucks_like_opel():
+    """WC54 ambulance (base-game file, armour 4 / 1.8) takes the Ostheer Opel truck's armour 35 / 35, so MG fire penetrates about 3
+    times less often (comparable survivability; anti-tank weapons and explosives still pierce it). The OKW Opel truck becomes the
+    same as the Ostheer Opel: armour 35 / 35 and the same hitpoints."""
+    if not TRUCK_FIX: return
+    ref = load('ebps/races/german/vehicles/opel_blitz_truck/opel_blitz_supply_truck_mp.rgd')
+    for rel, keys in (('ebps/races/aef/vehicles/dodge_wc51/dodge_wc51_ambulance_mp.rgd', ('armor', 'rear_armor')),
+                      ('ebps/races/west_german/vehicles/opel_blitz_truck/opel_blitz_supply_truck_west_german_mp.rgd', ('armor', 'rear_armor', 'hitpoints'))):
+        if not (os.path.exists(os.path.join(ATTR, rel)) or os.path.exists(os.path.join(VANILLA_ATTR, rel))): log['ai'].append([rel, 'truck', '', 'skipped: not found']); continue
+        t = load(rel)
+        for k in keys:
+            a = node(t, 'health_ext', k); b = node(ref, 'health_ext', k)
+            if a and b and a[2] != b[2]: log['ai'].append([rel, 'health_ext/%s (like the Ostheer Opel truck)' % k, a[2], b[2]]); a[2] = b[2]
 def races_files(folder):
     """Files under <folder>/races/**: the pack's own plus vanilla ones the pack does not contain."""
     seen = {}
@@ -1941,7 +2072,7 @@ def main():
         except Exception: pass
     ref = json.load(open(os.path.join(REP, 'vanilla_gunfire_reference.json')))
     gunfire(ref); ranges(); pak43_same_and_longer(); pak43_heavy_slow(); infantry_same_range(); barrage_abilities(); additive_range_modifiers(); no_forced_retreat(); ai(); perf(); no_artillery_sandbags(); at_gun_sight(); tank_sight_covers_gun(); no_soldier_camouflage(); remove_camo_prone(); add_bar_suppression(); cover_and_manpower_and_at_los(); pop_cap_125(); m5_halftrack_tougher(); aa_halftrack_tougher(); light_vehicles_vanilla(); defences_vanilla_territory(); expert_ai(); mg_cover_and_priority(); small_arms_cover(); mg_target_infantry_first();  gun_elevation_free(); infantry_no_trace(); lmg_moving_variants_same_range(); mg_pin_shorter(); bar_suppression_swap_ui(); bar_suppression_text_kriegspiel(); mg_squad_abilities_kriegspiel(); flak_infantry_and_camo(); light_vehicle_damage_plus_10()
-    grenades_scratch_tanks(); structures_tougher(); flak_cover_and_light_vehicles(); explosion_decals_off(); human_manpower(); transports_hull_down(); ig_base_game(); ig_vplus_autofire(); okw_pak43_like_vplus(); at_guns_range_plus(); team_weapon_shield_plus(); cover_green_yellow_fix(); cover_defense_plus(); m16_quad_vs_light_vehicles(); german_light_vehicle_health(); flak_vs_m5_family(); elefant_one_shots_m16(); main_gun_vehicle_priority(); at_guns_ignore_shot_blocking(); halftrack_251_front_mg_test()
+    grenades_scratch_tanks(); structures_tougher(); flak_cover_and_light_vehicles(); explosion_decals_off(); human_manpower(); transports_hull_down(); ig_base_game(); ig_vplus_autofire(); okw_pak43_like_vplus(); at_guns_range_plus(); team_weapon_shield_plus(); cover_green_yellow_fix(); cover_defense_plus(); m16_quad_vs_light_vehicles(); german_light_vehicle_health(); flak_vs_m5_family(); elefant_one_shots_m16(); main_gun_vehicle_priority(); at_guns_ignore_shot_blocking(); tank_armour_scale(); ostwind_vs_light_tanks(); cover_pin_protection(); sandbags_resist_small_arms(); trucks_like_opel(); halftrack_251_front_mg_test()
     if not NO_RADIO: radio_man()
     if os.path.isdir(MOD): shutil.rmtree(MOD)
     n_mod = n_add = 0
