@@ -87,7 +87,9 @@ import csv as _csv
 FEEL_FILES = {'attrib/attrib/' + r[0] for r in _csv.reader(open(os.path.join(ROOT, 'reports', 'radio_changes.csv'))) if r[1] == 'vanilla feel'}
 FEEL_KEY = re.compile(r'^/weapon_bag/(aim|tracking|behaviour|priority|moving|setup|fire|cooldown|reload)/|^/weapon_bag/flinch_radius$')
 ALLOWED = [re.compile(x) for x in [
-    r'^/health_ext/weapon_priority$', r'^/ai_squad_bag/tactics/vehicle_tactic/priority$',   # 1.3.41 crewed guns, AI tanks
+    r'^/explosion_ext/on_detonate_actions/target/subactions/random_action(#\d+)?/random_actions/0x07c4b0c2#2/weight$', r'^.*/required_in_cover/cover_type_table/cover_type_02$',   # 1.3.42 pin criticals
+    r'^/health_ext/weapon_priority$', r'^/health_ext/death_seconds$', r'^/squad_combat_behaviour_ext/suppression/cover_info/tp_(heavy|light)/recover_multiplier$',   # 1.3.42
+    r'^/ai_squad_bag/tactics/vehicle_tactic/priority$',   # 1.3.41 crewed guns, AI tanks
     r'^/weapon_bag/fx_tracer_speed$', r'^/weapon_bag/fx_munition_name$', r'^/weapon_bag/fx_tracer_name$', r'^/weapon_bag/fx_action_target_name$', r'^/weapon_bag/fx_always_visible$', r'^/weapon_bag/suppression/(amount|nearby_suppression_radius|nearby_suppression_multiplier|target_suppressed_multipliers/(suppression|accuracy)_multiplier|target_pinned_multipliers/(suppression|accuracy)_multiplier)$',
     r'^/type_ext/unit_type_list/unit_type\d+$', r'^/0xaa8be387/start_actions/apply_modifiers_action/modifiers/income_manpower_player_modifier/value$', r'^/weapon_bag/priority/distance/(near|mid|far)$', r'^/ability_bag/action_list/start_self_actions/apply_modifiers_action/modifiers/(accuracy_weapon_modifier|weapon_burst_length_modifier|cooldown_weapon_modifier|weapon_scatter)/value$', r'^/ability_bag/ui_info/(icon_name|icon_alternate_name|screen_name|screen_name_alternate|help_text|help_text_alternate)$', r'^/weapon_bag/scatter/angle_scatter$', r'^/weapon_bag/projectile/projectile$',
     r'^/ability_ext/abilities/ability(#\d+)?$',   # camouflage abilities removed (1.3.21)
@@ -130,7 +132,7 @@ for p, a in OF.items():
         if 'pak43_88mm_atg' in rel and re.match(r'^/weapon_bag/(damage/(min|max)|tracking/normal/speed_horizontal|0x919f2f95/0x39ba6fe8(#\d+)?/0xef876010/damage_multiplier)$', k): continue   # Pak 43 x1.5 damage, half traverse (1.3.27)
         if not any(x.match(k) for x in ALLOWED): unexpected[k] += 1
     extra = set(b) - set(a)
-    if extra and not structural and not (all(k.startswith('/weapon_bag/0x919f2f95/') for k in extra) or (rel == 'ai_economy/complete/default.rgd' and all(k.startswith('/ai_economy_bag/squads/') for k in extra))): unexpected['<new keys in> ' + rel] += 1
+    if extra and not structural and not (all(k.startswith('/weapon_bag/0x919f2f95/') for k in extra) or (rel == 'ai_economy/complete/default.rgd' and all(k.startswith('/ai_economy_bag/squads/') for k in extra)) or (rel == 'critical/soldier_pinned.rgd' and all(k.startswith('/critical_bag/requirements/') for k in extra))): unexpected['<new keys in> ' + rel] += 1
     if extra and rel in gun_ebps and not all(k.startswith(('/combat_ext/hardpoints/hardpoint#', '/action_apply_ext/actions/apply_modifiers_action')) for k in extra):
         unexpected['<unexpected new keys in gun> ' + rel] += 1
     if extra and rel in squads and not all(k.startswith(('/squad_upgrade_ext/upgrades/upgrade', '/squad_action_apply_ext/')) for k in extra):
