@@ -88,6 +88,7 @@ FEEL_FILES = {'attrib/attrib/' + r[0] for r in _csv.reader(open(os.path.join(ROO
 FEEL_KEY = re.compile(r'^/weapon_bag/(aim|tracking|behaviour|priority|moving|setup|fire|cooldown|reload)/|^/weapon_bag/flinch_radius$')
 ALLOWED = [re.compile(x) for x in [
     r'^/explosion_ext/on_detonate_actions/target/subactions/random_action(#\d+)?/random_actions/0x07c4b0c2#2/weight$', r'^.*/required_in_cover/cover_type_table/cover_type_02$',   # 1.3.42 pin criticals
+    r'^/weapon_bag/cooldown/duration_multiplier/(near|far)$', r'^/team_weapon_ext/on_abandon_action/retreat_action/0x3251a3ee$',   # 1.3.44 range damage rate, last crew withdraw
     r'^/health_ext/weapon_priority$', r'^/health_ext/death_seconds$', r'^/squad_combat_behaviour_ext/suppression/cover_info/tp_(heavy|light)/recover_multiplier$',   # 1.3.42
     r'^/ai_squad_bag/tactics/vehicle_tactic/priority$',   # 1.3.41 crewed guns, AI tanks
     r'^/weapon_bag/fx_tracer_speed$', r'^/weapon_bag/fx_munition_name$', r'^/weapon_bag/fx_tracer_name$', r'^/weapon_bag/fx_action_target_name$', r'^/weapon_bag/fx_always_visible$', r'^/weapon_bag/suppression/(amount|nearby_suppression_radius|nearby_suppression_multiplier|target_suppressed_multipliers/(suppression|accuracy)_multiplier|target_pinned_multipliers/(suppression|accuracy)_multiplier)$',
@@ -156,10 +157,11 @@ ok(not tbad, f'MG: tanks (heavy_vehicle) matched before generic vehicle, so MGs 
 STATS = re.compile(r'^/weapon_bag/(damage|accuracy|penetration|burst|cooldown|reload|aim|suppression|scatter|area_effect|moving|suppressed|deflection|critical|cover_table)/')
 other = [p for p in W if p not in mg and '/le_ig_18_' not in p]
 diff_stats = [(p, k) for p in other for k in W[p] if not (p in FEEL_FILES and FEEL_KEY.match(k)) and STATS.match(k) and W[p][k] != OF[p].get(k) and not k.startswith(('/weapon_bag/cover_table/tp_light/', '/weapon_bag/cover_table/tp_heavy/damage_multiplier')) and not re.match(r'^/weapon_bag/cover_table/(tp_defcover|tp_defcover_narrow)/damage_multiplier$', k) and not k.startswith('/weapon_bag/suppression/') and not (k.startswith('/weapon_bag/cover_table/') and k.endswith('/suppression_multiplier')) and not (k.startswith('/weapon_bag/cover_table/') and k.endswith('/damage_multiplier') and '/small_arms/' in p)]
-diff_stats = [(p, k) for p, k in diff_stats if '/requirement_table/required_not' not in k]   # 1.3.43 kill criticals skipped in green cover / behind shield
+diff_stats = [(p, k) for p, k in diff_stats if '/requirement_table/required_not' not in k and not (k.startswith('/weapon_bag/cooldown/duration_multiplier/') and '/small_arms/' in p)]   # 1.3.43 kill criticals skipped in green cover / behind shield
 diff_stats = [(p, k) for p, k in diff_stats if not ('pak43_88mm_atg' in p and (k.startswith('/weapon_bag/damage/') or k.endswith('/0xef876010/damage_multiplier'))) and not (k == '/weapon_bag/deflection/deflection_damage_multiplier' and '/grenade/' in p) and not ('/tank_gun/' in p and (k.startswith('/weapon_bag/cover_table/') and k.endswith('/damage_multiplier') or '/0x919f2f95/' in k and k.endswith('/damage_multiplier')))]
 ok(not diff_stats, f'DAMAGE MODEL: all {len(other)} other Kriegspiel weapons (rifles, SMGs, AT, guns, artillery) identical ({len(diff_stats)} diffs)')
-ok(all((W[p].get('/weapon_bag/projectile/projectile') or '').replace('_inf', '') == (OF[p].get('/weapon_bag/projectile/projectile') or '') for p in other),
+AUTOCANNON = ('luchs_kwk38_20mm', 'kwk38_20mm', 'ostwind_flak_43_37mm')   # 1.3.44: own visible shell copies
+ok(all((W[p].get('/weapon_bag/projectile/projectile') or '').replace('_inf', '') == (OF[p].get('/weapon_bag/projectile/projectile') or '') for p in other if not any(a in p for a in AUTOCANNON)),
    'DAMAGE MODEL: rifles / SMGs / AT rifles / guns keep their original Kriegspiel projectile (infantry may point at its invisible _inf copy)')
 
 # ---------------- 3. Radio Man

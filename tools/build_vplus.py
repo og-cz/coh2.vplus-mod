@@ -1351,6 +1351,102 @@ def cover_blocks_instant_kills():
                 rt[2].append(copy.deepcopy(tpl)); log['ai'].append([rel, 'infantry kill criticals skipped in green cover / behind shield', '', 'added'])
         e = node(t, 'weapon_bag', 'cover_table', 'tp_zz_team_weapon_heavy', 'damage_multiplier')
         if e and e[1] == 0 and e[2] > 0.4167: log['ai'].append([rel, 'cover_table/tp_zz_team_weapon_heavy/damage_multiplier (shield = green)', e[2], 0.4167]); e[2] = 0.4167
+# ---------------- 1.3.44: autocannon projectiles, Ostwind vs light tanks, range DPS, last-crew withdraw ----------------
+AUTOCANNON_FIX = os.environ.get('VPLUS_AUTOCANNON_FIX', '1') == '1'
+AUTOCANNON_SPEED = float(os.environ.get('VPLUS_AUTOCANNON_SPEED', '250'))
+AUTOCANNON_PLAN = {   # weapon -> (copy suffix, launcher marker or None to keep)
+    'luchs_kwk38_20mm_mp': ('luchs', 'fx_muzzle_maingun'), 'luchs_kwk38_20mm_api_mp': ('luchs', 'fx_muzzle_maingun'),
+    'sdkfz_222_kwk38_20mm__mp': ('222', None), 'sdfkz_222_kwk38_20mm_api_mp': ('222', None),
+    'ostwind_flak_43_37mm_mp': ('ostwind', None), 'ostwind_flak_43_37mm_api_mp': ('ostwind', None)}
+def autocannon_projectiles():
+    """Panzer II Luchs, Sd.Kfz. 222 and Ostwind autocannons fire the pack's shared flak shells. (1) Those shells launch from the
+    model marker 'Marker_Tank_Barrel_End', which the Luchs model does not have (its gun marker is 'fx_muzzle_maingun', the marker the
+    base game's Luchs shell uses), so Luchs shells started from the wrong place: no visible shot and no damage. (2) The shells fly at
+    900-1125 m/s, so even when they work they cross 100 m in about 0.1 s and are never seen; for these weapons the tracer effect is
+    not drawn because they are projectile weapons. Each of the three vehicles gets its own copy of its shells: the Luchs copy uses
+    the Luchs marker, and all copies fly at 250 m/s so the shot is visible. Damage, penetration, area effect and every hit effect
+    are unchanged. The shared originals (251/17 and others) are not touched."""
+    if not AUTOCANNON_FIX: return
+    made = {}
+    for rel in weapon_rels_built():
+        b = os.path.basename(rel)[:-4]
+        if b not in AUTOCANNON_PLAN: continue
+        suf, marker = AUTOCANNON_PLAN[b]; t = load(rel); pr = node(t, 'weapon_bag', 'projectile', 'projectile')
+        if not pr or not pr[2]: continue
+        src = pr[2].split(':')[-1]; new = '%s_%s_mp' % (src[:-3] if src.endswith('_mp') else src, suf); nrel = 'ebps/projectile/%s.rgd' % new
+        if nrel not in made:
+            srel = 'ebps/projectile/%s.rgd' % src
+            if not os.path.exists(os.path.join(ATTR, srel)): log['ai'].append([rel, 'autocannon projectile', src, 'skipped: source not in pack']); continue
+            d0 = rgd.load(os.path.join(ATTR, srel))[0]; nt = copy.deepcopy(load(srel)); child(nt, 'pbgid')[2] = new_id()
+            sp = node(nt, 'projectile_ext', 'speed'); old_sp = sp[2]; sp[2] = AUTOCANNON_SPEED
+            lm = node(nt, 'projectile_ext', 'launcher_marker'); old_m = lm[2]
+            if marker: lm[2] = marker
+            added[nrel] = (d0, nt); made[nrel] = True
+            log['ai'].append([nrel, 'new projectile (copy of %s): speed %s -> %s, launcher_marker %s -> %s' % (src, old_sp, AUTOCANNON_SPEED, old_m, lm[2]), '', 'added'])
+        nv = OLD_GUID_KS + ':' + new
+        if pr[2] != nv: log['ai'].append([rel, 'weapon_bag/projectile/projectile (own visible shell)', pr[2], nv]); pr[2] = nv
+OSTWIND_LT_FIX = os.environ.get('VPLUS_OSTWIND_LIGHT_TANKS', '1') == '1'
+def ostwind_api_vs_light_tanks():
+    """Ostwind armour-piercing (API) shell against light tanks (target entry panzer_ii_luchs: Stuart, T-70, Luchs): penetration
+    multiplier 0.25 -> 1.0, so the 37 mm AP shell goes through light-tank armour instead of 1 in 4 times. Damage multiplier (already
+    halved in 1.3.40) unchanged; frag shell, light vehicles, medium tanks and infantry unchanged."""
+    if not OSTWIND_LT_FIX: return
+    for rel in weapon_rels_built():
+        if os.path.basename(rel) != 'ostwind_flak_43_37mm_api_mp.rgd': continue
+        t = load(rel)
+        for ut, mt in tt_entries(t):
+            if ut == 'panzer_ii_luchs':
+                e = child(mt, 'penetration_multiplier')
+                if e and e[2] < 1.0: log['ai'].append([rel, 'target panzer_ii_luchs penetration_multiplier (AP vs light tanks)', e[2], 1.0]); e[2] = 1.0
+RANGE_DPS = os.environ.get('VPLUS_RANGE_DPS', '1') == '1'
+RANGE_DPS_NEAR, RANGE_DPS_FAR = 1.2, 0.85
+def range_damage_rate():
+    """The engine has no per-hit damage falloff by target distance for direct fire (official weapon fields: area-effect damage is by
+    distance from the impact point; accuracy, penetration, aim, burst, cooldown and reload have near/mid/far). The closest supported
+    lever on effective damage is fire rate: infantry small arms and machine guns get cooldown x1/1.2 at close range (about 1.2x damage
+    per second) and x1/0.85 at long range (about 0.85x), mid range unchanged. Damage per hit, accuracy, cover and suppression are not
+    touched, so green cover keeps its full protection."""
+    if not RANGE_DPS: return
+    for rel in all_used_weapons():
+        if '/small_arms/' not in rel or 'sniper' in os.path.basename(rel): continue
+        t = load(rel)
+        for k, f in (('near', 1.0 / RANGE_DPS_NEAR), ('far', 1.0 / RANGE_DPS_FAR)):
+            e = node(t, 'weapon_bag', 'cooldown', 'duration_multiplier', k)
+            if e and e[1] == 0 and e[2] > 0: nv = r4(e[2] * f); log['ai'].append([rel, 'cooldown/duration_multiplier/%s (range damage rate)' % k, e[2], nv]); e[2] = nv
+LAST_CREW = os.environ.get('VPLUS_LAST_CREW_WITHDRAW', '1') == '1'
+def last_crew_withdraw():
+    """Crewed guns with two required crew roles (gunner + loader: AT guns, infantry support gun, field guns, mortars, launchers) are
+    abandoned by the engine when only one crewman is left. In the base game the weapon's on_abandon_action then sends the crew to
+    the map edge ('withdraw_to_edge' retreat) and they leave the battle; the pack removed that action from most guns, so the lone
+    crewman stayed and could be reinforced back into a team. The base game's withdraw action is restored on every such gun that
+    lacks it (copied from the base-game file of the same gun, or from the base-game Pak 40 for pack-only guns). Machine guns have
+    one crew role (one man can fire them, as in the base game), so they are not affected."""
+    if not LAST_CREW: return
+    def find_retreat(t):
+        oa = node(t, 'team_weapon_ext', 'on_abandon_action')
+        if not oa: return None, None
+        for e in oa[2]:
+            if e[1] == 100 and child(e[2], 0x49d60fae) and child(e[2], 0x49d60fae)[2].endswith('retreat_action.lua'): return oa, e
+        return oa, None
+    gen = None
+    gp = glob.glob(os.path.join(VANILLA_ATTR, 'ebps', '**', 'pak40_75mm_at_gun_mp.rgd'), recursive=True)
+    if gp: gen = find_retreat(rgd.load(gp[0])[1])[1]
+    rels = [os.path.relpath(f, ATTR).replace('\\', '/') for f in glob.glob(os.path.join(ATTR, 'ebps', 'races', '*', 'team_weapons', '**', '*_mp.rgd'), recursive=True)]
+    rels += [r for r in vanilla_used_rels() if r.startswith('ebps/') and '/team_weapons/' in r]
+    for rel in sorted(set(rels)):
+        t = load(rel); rl = node(t, 'team_weapon_ext', 'role_list')
+        if not rl: continue
+        req = [r for r in rl[2] if r[1] == 100 and child(r[2], 'required') and child(r[2], 'required')[2] is True]
+        if len(req) < 2: continue
+        oa, have = find_retreat(t)
+        if oa is None or have is not None: continue
+        af = os.path.join(ATTR, rel); ks = find_retreat(rgd.load(af)[1])[1] if os.path.exists(af) else None   # the pack's own original (removed in 1.1.0)
+        vf = os.path.join(VANILLA_ATTR, rel); tpl = ks or (find_retreat(rgd.load(vf)[1])[1] if os.path.exists(vf) else None) or gen
+        if tpl is None: continue
+        ne = copy.deepcopy(tpl)
+        aid = child(ne[2], 0x3251a3ee)
+        if aid and ks is None: aid[2] = new_action_id()
+        oa[2].insert(0, ne); log['ai'].append([rel, 'team_weapon_ext/on_abandon_action: withdraw_to_edge (last crewman leaves)', '', 'added'])
 def races_files(folder):
     """Files under <folder>/races/**: the pack's own plus vanilla ones the pack does not contain."""
     seen = {}
@@ -2407,7 +2503,7 @@ def main():
         except Exception: pass
     ref = json.load(open(os.path.join(REP, 'vanilla_gunfire_reference.json')))
     gunfire(ref); ranges(); pak43_same_and_longer(); pak43_heavy_slow(); infantry_same_range(); barrage_abilities(); additive_range_modifiers(); no_forced_retreat(); ai(); perf(); no_artillery_sandbags(); at_gun_sight(); tank_sight_covers_gun(); no_soldier_camouflage(); remove_camo_prone(); add_bar_suppression(); cover_and_manpower_and_at_los(); pop_cap_125(); m5_halftrack_tougher(); aa_halftrack_tougher(); light_vehicles_vanilla(); defences_vanilla_territory(); expert_ai(); mg_cover_and_priority(); small_arms_cover(); mg_target_infantry_first();  gun_elevation_free(); infantry_no_trace(); lmg_moving_variants_same_range(); mg_pin_shorter(); bar_suppression_swap_ui(); bar_suppression_text_kriegspiel(); mg_squad_abilities_kriegspiel(); flak_infantry_and_camo(); light_vehicle_damage_plus_10()
-    grenades_scratch_tanks(); structures_tougher(); flak_cover_and_light_vehicles(); explosion_decals_off(); human_manpower(); transports_hull_down(); ig_base_game(); ig_vplus_autofire(); okw_pak43_like_vplus(); at_guns_range_plus(); team_weapon_shield_plus(); cover_green_yellow_fix(); cover_defense_plus(); m16_quad_vs_light_vehicles(); german_light_vehicle_health(); flak_vs_m5_family(); elefant_one_shots_m16(); main_gun_vehicle_priority(); at_guns_ignore_shot_blocking(); tank_armour_scale(); ostwind_vs_light_tanks(); cover_pin_protection(); sandbags_resist_small_arms(); trucks_like_opel(); team_weapon_gun_priority(); ai_fewer_team_weapons(); ai_tanks_less_repositioning(); pak_hits(); flak_light_vehicles_and_depression(); tank_guns_ignore_shot_blocking(); suppression_minus_75(); cover_no_pinning(); soldier_pin_criticals(); pak43_crew_kills(); cover_blocks_instant_kills(); corpses_stay(); halftrack_251_front_mg_test()
+    grenades_scratch_tanks(); structures_tougher(); flak_cover_and_light_vehicles(); explosion_decals_off(); human_manpower(); transports_hull_down(); ig_base_game(); ig_vplus_autofire(); okw_pak43_like_vplus(); at_guns_range_plus(); team_weapon_shield_plus(); cover_green_yellow_fix(); cover_defense_plus(); m16_quad_vs_light_vehicles(); german_light_vehicle_health(); flak_vs_m5_family(); elefant_one_shots_m16(); main_gun_vehicle_priority(); at_guns_ignore_shot_blocking(); tank_armour_scale(); ostwind_vs_light_tanks(); cover_pin_protection(); sandbags_resist_small_arms(); trucks_like_opel(); team_weapon_gun_priority(); ai_fewer_team_weapons(); ai_tanks_less_repositioning(); pak_hits(); flak_light_vehicles_and_depression(); tank_guns_ignore_shot_blocking(); suppression_minus_75(); cover_no_pinning(); soldier_pin_criticals(); pak43_crew_kills(); cover_blocks_instant_kills(); autocannon_projectiles(); ostwind_api_vs_light_tanks(); range_damage_rate(); last_crew_withdraw(); corpses_stay(); halftrack_251_front_mg_test()
     if not NO_RADIO: radio_man()
     if os.path.isdir(MOD): shutil.rmtree(MOD)
     n_mod = n_add = 0
