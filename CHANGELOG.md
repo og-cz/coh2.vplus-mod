@@ -1,3 +1,10 @@
+## 1.4.5
+Built on 1.4.4.
+- USF and British no longer build the GMC 2.5 Ton truck (a German Opel Blitz with an Allied name). In its slot they now build the Soviet ZiS-6 supply truck.
+- The Soviet ZiS-6 4-Ton transport truck is added for USF (vehicle building, slot 31, because the USF base is full) and British (HQ, slot 24).
+- Soviets already had both ZiS-6 trucks; unchanged. `VPLUS_ALLIED_ZIS=0` turns this off.
+- Untested in game.
+
 ## 1.4.4
 Built on 1.4.3.
 - Infantry support gun: back to 1.4.2 (barrel lift kept).

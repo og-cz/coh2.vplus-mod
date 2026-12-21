@@ -1273,6 +1273,30 @@ def command_king_tiger_seed():
     if any((child(e[2], 'squad')[2] or '').endswith('command_king_tiger_squad_mp') for e in items[2]): return
     ne = copy.deepcopy(items[2][0]); child(ne[2], 'squad')[2] = 'command_king_tiger_squad_mp'; child(ne[2], 'ui_position')[2] = 34
     items[2].append(ne); log['ai'].append([rel, 'spawn_items: command_king_tiger_squad_mp (slot 34, Ostheer and OKW)', '', 'added'])
+ALLIED_ZIS = os.environ.get('VPLUS_ALLIED_ZIS', '1') == '1'
+ALLIED_ZIS_PLAN = [   # building, slot of the ZiS-6 supply truck (replaces the GMC 2.5 Ton), building + slot of the ZiS-6 4-Ton transport
+    ('ebps/races/aef/buildings/base_building/rifle_command_mp.rgd', 'ebps/races/aef/buildings/base_building/armored_rifle_command_mp.rgd', 31),
+    ('ebps/races/british/buildings/base_building/british_hq/british_hq_truck_mp.rgd', 'ebps/races/british/buildings/base_building/british_hq/british_hq_truck_mp.rgd', 24)]
+def allied_zis_trucks():
+    """USF and British built the GMC 2.5 Ton truck (the Opel Blitz supply truck with an Allied name), which is a German truck.
+    It is replaced by the Soviet ZiS-6 supply truck in the same slot, and the Soviet ZiS-6 4-Ton transport truck is added
+    (British HQ slot 24; USF base is full, so the USF one goes in the vehicle building, slot 31). Soviets already have both."""
+    if not ALLIED_ZIS: return
+    sup = 'vplus141_zis_6_supply_truck_mp'
+    rel_s, t_s = _vanilla_copy('zis_6_supply_truck_mp', 'sbps', sup)
+    _set_req(t_s, [])   # was Soviet-only; every building that lists it belongs to one faction
+    log['ai'].append([rel_s, 'requirements: any faction (USF / British / Soviet buildings)', 'soviet', 'none'])
+    for brel, trel, slot in ALLIED_ZIS_PLAN:
+        items = node(load(brel), 'spawner_ext', 'spawn_items')
+        hit = [e for e in items[2] if (child(e[2], 'squad')[2] or '').split(':')[-1] == 'opel_blitz_supply_squad']
+        if not hit: raise SystemExit('allied ZiS: GMC truck not found in ' + brel)
+        for e in hit:
+            child(e[2], 'squad')[2] = G + sup
+            log['ai'].append([brel, 'spawn_items: GMC 2.5 Ton truck', 'opel_blitz_supply_squad', 'ZiS-6 supply truck'])
+        titems = node(load(trel), 'spawner_ext', 'spawn_items')
+        if any(child(e[2], 'ui_position')[2] == slot for e in titems[2]): raise SystemExit('allied ZiS: slot %d taken in %s' % (slot, trel))
+        ne = copy.deepcopy(titems[2][0]); child(ne[2], 'squad')[2] = 'zis_6_transport_truck_mp'; child(ne[2], 'ui_position')[2] = slot
+        titems[2].append(ne); log['ai'].append([trel, 'spawn_items: ZiS-6 4-Ton truck (slot %d)' % slot, '', 'added'])
 BLOOD = os.environ.get('VPLUS_BLOOD', '1') == '1'
 BLOOD_SPLAT = 'NM_Stains\\wounded'   # the game's own wounded-soldier blood stain (casualty_ext/splat_filename)
 def blood_on_death():
@@ -3230,7 +3254,7 @@ def main():
         except Exception: pass
     ref = json.load(open(os.path.join(REP, 'vanilla_gunfire_reference.json')))
     post_seed(); gunfire(ref); ranges(); pak43_same_and_longer(); pak43_heavy_slow(); infantry_same_range(); barrage_abilities(); additive_range_modifiers(); no_forced_retreat(); ai(); perf(); no_artillery_sandbags(); at_gun_sight(); tank_sight_covers_gun(); no_soldier_camouflage(); remove_camo_prone(); add_bar_suppression(); cover_and_manpower_and_at_los(); pop_cap_125(); m5_halftrack_tougher(); aa_halftrack_tougher(); light_vehicles_vanilla(); defences_vanilla_territory(); expert_ai(); mg_cover_and_priority(); small_arms_cover(); mg_target_infantry_first();  gun_elevation_free(); infantry_no_trace(); lmg_moving_variants_same_range(); mg_pin_shorter(); bar_suppression_swap_ui(); bar_suppression_text_kriegspiel(); mg_squad_abilities_kriegspiel(); flak_infantry_and_camo(); light_vehicle_damage_plus_10()
-    grenades_scratch_tanks(); structures_tougher(); flak_cover_and_light_vehicles(); explosion_decals_off(); human_manpower(); transports_hull_down(); ig_base_game(); ig_vplus_autofire(); okw_pak43_like_vplus(); at_guns_range_plus(); team_weapon_shield_plus(); cover_green_yellow_fix(); cover_defense_plus(); m16_quad_vs_light_vehicles(); german_light_vehicle_health(); flak_vs_m5_family(); elefant_one_shots_m16(); main_gun_vehicle_priority(); at_guns_ignore_shot_blocking(); tank_armour_scale(); ostwind_vs_light_tanks(); cover_pin_protection(); sandbags_resist_small_arms(); trucks_like_opel(); team_weapon_gun_priority(); ai_fewer_team_weapons(); ai_tanks_less_repositioning(); pak_hits(); flak_light_vehicles_and_depression(); tank_guns_ignore_shot_blocking(); suppression_minus_75(); cover_no_pinning(); soldier_pin_criticals(); pak43_crew_kills(); cover_blocks_instant_kills(); autocannon_projectiles(); ostwind_api_vs_light_tanks(); range_damage_rate(); last_crew_withdraw(); ostwind_vs_tanks(); vehicle_mobility(); infantry_ai_no_tanks(); corpses_stay(); ig_no_doctrine(); vehicle_ks_deaths(); camo_no_buff_effect(); artillery_ranges(); arty_barrel_raise(); bg_hq_medics(); post_finalize(); v141_finalize(); arty_barrel_anim(); sturmpioneers_both(); fortified_wire(); arty_heavy_turn(); arty_salvo(); blood_on_death(); halftrack_251_front_mg_test()
+    grenades_scratch_tanks(); structures_tougher(); flak_cover_and_light_vehicles(); explosion_decals_off(); human_manpower(); transports_hull_down(); ig_base_game(); ig_vplus_autofire(); okw_pak43_like_vplus(); at_guns_range_plus(); team_weapon_shield_plus(); cover_green_yellow_fix(); cover_defense_plus(); m16_quad_vs_light_vehicles(); german_light_vehicle_health(); flak_vs_m5_family(); elefant_one_shots_m16(); main_gun_vehicle_priority(); at_guns_ignore_shot_blocking(); tank_armour_scale(); ostwind_vs_light_tanks(); cover_pin_protection(); sandbags_resist_small_arms(); trucks_like_opel(); team_weapon_gun_priority(); ai_fewer_team_weapons(); ai_tanks_less_repositioning(); pak_hits(); flak_light_vehicles_and_depression(); tank_guns_ignore_shot_blocking(); suppression_minus_75(); cover_no_pinning(); soldier_pin_criticals(); pak43_crew_kills(); cover_blocks_instant_kills(); autocannon_projectiles(); ostwind_api_vs_light_tanks(); range_damage_rate(); last_crew_withdraw(); ostwind_vs_tanks(); vehicle_mobility(); infantry_ai_no_tanks(); corpses_stay(); ig_no_doctrine(); vehicle_ks_deaths(); camo_no_buff_effect(); artillery_ranges(); arty_barrel_raise(); bg_hq_medics(); post_finalize(); v141_finalize(); allied_zis_trucks(); arty_barrel_anim(); sturmpioneers_both(); fortified_wire(); arty_heavy_turn(); arty_salvo(); blood_on_death(); halftrack_251_front_mg_test()
     if not NO_RADIO: radio_man()
     if os.path.isdir(MOD): shutil.rmtree(MOD)
     n_mod = n_add = 0
