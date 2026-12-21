@@ -1,3 +1,19 @@
+## 1.4.1
+Built on 1.3.54. `VPLUS_141=0` turns all of it off (gives 1.3.54).
+- Tech 1 (Squad Command Post) sells base-game infantry instead of the V+ sections. Ostheer and OKW share the building but each sees only its own soldiers. No commander or doctrine unlock needed.
+  - Ostheer: Grenadiers, Panzergrenadiers, Osttruppen, Osttruppen Reserves, Sniper, Stormtroopers, Assault Grenadiers, Urban Assault Panzergrenadiers, Luftwaffe Field Officer.
+  - OKW: Volksgrenadiers, Panzerfüsiliers, Obersoldaten, Fallschirmjäger, Jäger Light Infantry.
+  - Soviet: Conscripts, Penal Battalion, Sniper Team, Guards, Assault Guards, Guards Airborne, Shock Troops, Partisan LMG, Partisan Riflemen, Partisan Tank Hunters, Ania.
+  - USF (Rifle Command is also the USF HQ): Rear Echelon, Opel Blitz, Lieutenant, Captain, Major, Riflemen, Paratroopers, Rangers, Pathfinders, Cavalry Riflemen, Dodge WC51 truck; Audie Murphy stays.
+  - British (the machine guns and mortars stay in this building): Infantry Section, Assault Section, Tank Hunter Section, Raid Section, Commandos, Sniper, Infiltration Commandos.
+  - Not placed (no free slot): USF I&R Pathfinders, Assault Engineers, Medics, Veteran Riflemen, Paratrooper Support Squad; British Reconnaissance Section, Flamethrower Section, PIAT Commandos, Medics.
+- HQ:
+  - Ostheer/OKW Field HQ: sWS half-track and two more Opel Blitz trucks (cargo and the campaign cargo truck, 200 manpower) for both; German Officer, Assault Officer, Jäger Command Squad (Ostheer); Sturm Offizier (OKW).
+  - Soviet HQ: Commissar Command Squad, Isakovich, ZiS-6 supply truck, US6 truck.
+  - British HQ: Air Support Officer, resupply Universal Carrier, resupply M3 half-track.
+- Soldier health: every one of these squads has the V+ soldier health (30); some base-game squads came with 80. `VPLUS_141_HP=80` gives them all 80 instead.
+- The other buildings, tech order and build menus are not changed. The AI can build every squad listed. Untested in game. Rollback: tag `v1.3.54`, or original_backup/V+_1.3.54_baseline.
+
 ## 1.3.54
 Built on 1.3.53. Each change has a switch.
 - Close range: infantry small arms (rifles, SMGs, LMGs, pistols; snipers excluded) and every machine gun (team MGs and MGs on tanks, light tanks and light vehicles) do 1.5x damage per second at close range (was 1.2x). The game has no per-bullet damage by distance, so this works through fire rate at close range: each bullet still has to hit. Mid range unchanged, long range unchanged (0.85x as before). `VPLUS_CLOSE_DAMAGE=1.2` gives the old value.

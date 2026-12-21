@@ -960,7 +960,7 @@ def _elite(finalize):
             log['ai'].append([POSTS[post], 'upgrade_ext + spawn_items: %s upgrade and %s (slot 34)' % (gname, uname), '', 'added'])
 def post_seed():
     """1.3.48 first step: base-game squad copies are registered so the files they use are pulled into the pack and get every V+ change."""
-    _post_squads(False); _elite(False)
+    _post_squads(False); _elite(False); v141_seed()
 def post_finalize():
     """1.3.48 last step: Squad Command Post sells the base-game squads instead of the Kriegspiel rifle/MG sections (AT sections and
     every other squad stay), and gets one paid upgrade per faction that unlocks one new squad with its own look."""
@@ -993,6 +993,129 @@ def artillery_ranges():
         rg = node(load(rel), 'ability_bag', 'range')
         if not rg or rg[1] != 0 or rg[2] <= 0: continue
         old = rg[2]; rg[2] = r4(old * f); log['ai'].append([rel, 'ability_bag/range (%s x%g)' % ('infantry support gun barrage' if ig else 'artillery barrage', f), old, rg[2]])
+
+def _vanilla_copy(src_name, folder, new_name):
+    h = glob.glob(os.path.join(VANILLA_ATTR, folder, '**', src_name + '.rgd'), recursive=True)
+    if not h: return None, None
+    src_rel = os.path.relpath(h[0], VANILLA_ATTR).replace('\\', '/')
+    new_rel = os.path.dirname(src_rel) + '/' + new_name + '.rgd'
+    if new_rel in added: return new_rel, added[new_rel][1]
+    d_, t = rgd.load(h[0])
+    child(t, 'pbgid')[2] = new_id(); _renum(t); added[new_rel] = (d_, t)
+    return new_rel, t
+
+# ---------------- 1.4.1: base-game infantry in Tech 1, officers and trucks in HQ ----------------
+V141 = os.environ.get('VPLUS_141', '1') == '1'
+V141_HP = float(os.environ.get('VPLUS_141_HP', '30'))   # the V+ soldier health; the copied base-game squads mix 30 and 80
+GH = 'ebps/races/german/buildings/base_building/hq/german_hq_mp.rgd'
+SH = 'ebps/races/soviet/buildings/base_building/hq/hq_mp.rgd'
+BH = 'ebps/races/british/buildings/base_building/british_hq/british_hq_truck_mp.rgd'
+# building -> [(race or None, [(slot, base-game squad, kind)])]; kind: 'inf' (80 health), 'truck', 'freetruck' (gets a manpower cost)
+V141_PLAN = {
+    POSTS['german']: [
+        ('german', [(11, 'grenadier_squad_mp', 'inf'), (12, 'panzer_grenadier_squad_mp', 'inf'), (13, 'ostruppen_squad_mp', 'inf'),
+                    (14, 'ostruppen_squad_reserves_mp', 'inf'), (21, 'sniper_squad_mp', 'inf'), (22, 'stormtrooper_squad_mp', 'inf'),
+                    (23, 'assault_grenadier_squad_mp', 'inf'), (24, 'urban_assault_panzer_grenadier_squad_mp', 'inf'),
+                    (31, 'assault_officer_squad_luftwaffe_variant_mp', 'inf')]),
+        ('west_german', [(11, 'volksgrenadier_squad_mp', 'inf'), (12, 'panzerfusilier_squad_mp', 'inf'), (13, 'obersoldaten_squad_mp', 'inf'),
+                         (14, 'fallschirmjager_squad_mp', 'inf'), (21, 'jaeger_light_infantry_recon_squad_mp', 'inf')])],
+    POSTS['soviet']: [
+        ('soviet', [(11, 'conscript_squad_mp', 'inf'), (12, 'penal_battalion_mp', 'inf'), (13, 'sniper_team_mp', 'inf'), (14, 'guards_troops_mp', 'inf'),
+                    (21, 'guards_troops_assault_mp', 'inf'), (22, 'guards_airbourne_mp', 'inf'), (23, 'shock_troops_mp', 'inf'),
+                    (24, 'partisans_lmg_mp', 'inf'), (31, 'partisans_rifle_mp', 'inf'), (32, 'partisans_panzerschreck_mp', 'inf'),
+                    (34, 'm11_ania_sniper_squad', 'inf')])],
+    POSTS['aef']: [
+        ('aef', [(11, 'rear_echelon_squad_mp', 'inf'), (12, 'opel_blitz_supply_squad', 'keep'), (13, 'lieutenant_squad_mp', 'inf'),
+                 (14, 'captain_squad_mp', 'inf'), (21, 'major_squad_mp', 'inf'), (22, 'riflemen_squad_mp', 'inf'), (23, 'paratrooper_squad_mp', 'inf'),
+                 (24, 'ranger_squad_mp', 'inf'), (31, 'pathfinder_squad_mp', 'inf'), (32, 'riflemen_cavalry_squad_mp', 'inf'),
+                 (34, 'dodge_wc51_squad_mp', 'truck')])],
+    POSTS['british']: [
+        ('british', [(11, 'tommy_squad_mp', 'inf'), (12, 'tommy_squad_assault_mp', 'inf'), (13, 'tommy_squad_tank_hunter_mp', 'inf'),
+                     (14, 'tommy_squad_raid_mp', 'inf'), (21, 'commando_squad_mp', 'inf'), (33, 'sniper_british_squad_mp', 'inf'),
+                     (34, 'infiltration_commando_squad_mp', 'inf')])],
+    GH: [(None, [(22, 'sws_halftrack_squad_mp', 'truck'), (23, 'opel_blitz_squad_mp', 'truck'), (24, 'opel_blitz_squad', 'freetruck')]),
+         ('german', [(31, 'officer_squad_mp', 'inf'), (32, 'assault_officer_squad_mp', 'inf'), (34, 'jaeger_officer_squad_mp', 'inf')]),
+         ('west_german', [(31, 'terror_officer_squad_mp', 'inf')])],
+    SH: [('soviet', [(22, 'commissar_commander_squad_mp', 'inf'), (23, 'm11_isakovich_squad', 'inf'), (24, 'zis_6_supply_truck_mp', 'truck'),
+                     (31, 'us6_truck_squad', 'freetruck')])],
+    BH: [('british', [(21, 'air_support_officer_squad_mp', 'inf'), (22, 'universal_carrier_resupply', 'truck'),
+                      (23, 'm3_halftrack_squad__resupply_mp', 'truck')])],
+}
+V141_KEEP_IN_POST = {POSTS['british']: {'british_machine_gun_squad_mp', 'british_m2hb_squad_mp', 'brit_2_inch_mortar_team_mp',
+                                        'brit_3_inch_mortar_team_mp', 'brit_4.2_inch_mortar_team_mp'},
+                     POSTS['aef']: {'aef_hero_audiemurphy_mp'}}
+V141_FREE_COST = 200.0   # manpower for trucks that cost nothing in the game files (campaign Opel Blitz)
+def _v141_name(n): return 'vplus141_' + n
+def v141_seed():
+    """Registers the base-game squad copies first, so every file they use is pulled into the pack and gets the V+ changes."""
+    if not V141: return
+    for brel, groups in V141_PLAN.items():
+        for race, items in groups:
+            for slot, n, kind in items:
+                if kind == 'keep': continue
+                r, t = _vanilla_copy(n, 'sbps', _v141_name(n))
+                if r is None: raise SystemExit('1.4.1: base-game squad not found: ' + n)
+def _v141_entity(base, edit, tag):
+    """Copy of entity <base> (current V+ state) with edit() applied; one copy per base and tag."""
+    src = None
+    for root in (ATTR, VANILLA_ATTR):
+        h = glob.glob(os.path.join(root, 'ebps', '**', base + '.rgd'), recursive=True)
+        if h: src = os.path.relpath(h[0], root).replace('\\\\', '/'); break
+    new_name = 'vplus141_%s_%s' % (tag, base)
+    new_rel = os.path.dirname(src) + '/' + new_name + '.rgd'
+    if new_rel not in added:
+        t = _copy_file(src, new_rel, True); edit(t)
+    return new_name
+def v141_finalize():
+    """Tech 1 (Squad Command Post) sells base-game infantry, one list per faction (OKW only OKW soldiers, Ostheer only Ostheer soldiers,
+    by race requirement), with no commander or doctrine unlock. Every soldier of these squads has 80 health. The HQ gets the officers
+    and every truck / transport of the faction (hidden campaign ones included). Building layout, tech and the other buildings unchanged."""
+    if not V141: return
+    for brel, groups in V141_PLAN.items():
+        bt = load(brel); items = node(bt, 'spawner_ext', 'spawn_items')
+        tmpl = copy.deepcopy(items[2][0])
+        if brel in POSTS.values():
+            keep = V141_KEEP_IN_POST.get(brel, set())
+            old = [e for e in items[2] if (child(e[2], 'squad')[2] or '').split(':')[-1] not in keep]
+            items[2][:] = [e for e in items[2] if (child(e[2], 'squad')[2] or '').split(':')[-1] in keep]
+            for e in old: log['ai'].append([brel, 'spawn_items: %s' % (child(e[2], 'squad')[2] or '').split(':')[-1], 'V+ squad', 'removed (1.4.1)'])
+        for race, its in groups:
+            for slot, n, kind in its:
+                if kind == 'keep':
+                    sq = n
+                else:
+                    rel, t = _vanilla_copy(n, 'sbps', _v141_name(n)); sq = G + _v141_name(n)
+                    _set_req(t, [_req_race(race)] if race else [])
+                    if kind in ('inf', 'freetruck'):
+                        ul = node(t, 'squad_loadout_ext', 'unit_list')
+                        for ue in ul[2]:
+                            ty = child(ue[2], 'type') if ue[1] in (100, 101) else None
+                            if not ty or not isinstance(ty[2], str) or not ty[2]: continue
+                            base = ty[2].split(':')[-1]
+                            et = load_any_ebps(base)
+                            if kind == 'inf':
+                                hp = node(et, 'health_ext', 'hitpoints')
+                                if hp and hp[2] != V141_HP:
+                                    def ed(x, b=base):
+                                        node(x, 'health_ext', 'hitpoints')[2] = V141_HP
+                                    ty[2] = G + _v141_entity(base, ed, 'hp80')
+                                    log['ai'].append([rel, '%s health (1.4.1 same health for every soldier)' % base, hp[2], V141_HP])
+                            else:
+                                mp = node(et, 'cost_ext', 'time_cost', 'cost', 'manpower')
+                                if mp and mp[2] == 0.0:
+                                    def ed(x):
+                                        node(x, 'cost_ext', 'time_cost', 'cost', 'manpower')[2] = V141_FREE_COST
+                                    ty[2] = G + _v141_entity(base, ed, 'cost')
+                                    log['ai'].append([rel, '%s manpower cost (free in the game files)' % base, 0.0, V141_FREE_COST])
+                    log['ai'].append([rel, 'requirements: %s only, no commander / doctrine unlock' % (race or 'Ostheer and OKW'), '', 'set'])
+                ne = copy.deepcopy(tmpl); child(ne[2], 'squad')[2] = sq; child(ne[2], 'ui_position')[2] = slot
+                items[2].append(ne)
+                log['ai'].append([brel, 'spawn_items: %s %s (slot %d)' % (n, '(%s)' % race if race else '', slot), '', 'added (1.4.1)'])
+def load_any_ebps(base):
+    for root in (ATTR, VANILLA_ATTR):
+        h = glob.glob(os.path.join(root, 'ebps', '**', base + '.rgd'), recursive=True)
+        if h: return load(os.path.relpath(h[0], root).replace('\\\\', '/'))
+    raise SystemExit('1.4.1: entity not found: ' + base)
 MG251_TEST = os.environ.get('VPLUS_251_MG_TEST', '0') == '1'   # test reverted in 1.3.36
 def halftrack_251_front_mg_test():
     """TEST (1.3.35): the sdkfz 251s (Wehrmacht and West German) get their own front MG weapon,
@@ -2909,7 +3032,7 @@ def main():
         except Exception: pass
     ref = json.load(open(os.path.join(REP, 'vanilla_gunfire_reference.json')))
     post_seed(); gunfire(ref); ranges(); pak43_same_and_longer(); pak43_heavy_slow(); infantry_same_range(); barrage_abilities(); additive_range_modifiers(); no_forced_retreat(); ai(); perf(); no_artillery_sandbags(); at_gun_sight(); tank_sight_covers_gun(); no_soldier_camouflage(); remove_camo_prone(); add_bar_suppression(); cover_and_manpower_and_at_los(); pop_cap_125(); m5_halftrack_tougher(); aa_halftrack_tougher(); light_vehicles_vanilla(); defences_vanilla_territory(); expert_ai(); mg_cover_and_priority(); small_arms_cover(); mg_target_infantry_first();  gun_elevation_free(); infantry_no_trace(); lmg_moving_variants_same_range(); mg_pin_shorter(); bar_suppression_swap_ui(); bar_suppression_text_kriegspiel(); mg_squad_abilities_kriegspiel(); flak_infantry_and_camo(); light_vehicle_damage_plus_10()
-    grenades_scratch_tanks(); structures_tougher(); flak_cover_and_light_vehicles(); explosion_decals_off(); human_manpower(); transports_hull_down(); ig_base_game(); ig_vplus_autofire(); okw_pak43_like_vplus(); at_guns_range_plus(); team_weapon_shield_plus(); cover_green_yellow_fix(); cover_defense_plus(); m16_quad_vs_light_vehicles(); german_light_vehicle_health(); flak_vs_m5_family(); elefant_one_shots_m16(); main_gun_vehicle_priority(); at_guns_ignore_shot_blocking(); tank_armour_scale(); ostwind_vs_light_tanks(); cover_pin_protection(); sandbags_resist_small_arms(); trucks_like_opel(); team_weapon_gun_priority(); ai_fewer_team_weapons(); ai_tanks_less_repositioning(); pak_hits(); flak_light_vehicles_and_depression(); tank_guns_ignore_shot_blocking(); suppression_minus_75(); cover_no_pinning(); soldier_pin_criticals(); pak43_crew_kills(); cover_blocks_instant_kills(); autocannon_projectiles(); ostwind_api_vs_light_tanks(); range_damage_rate(); last_crew_withdraw(); ostwind_vs_tanks(); vehicle_mobility(); infantry_ai_no_tanks(); corpses_stay(); ig_no_doctrine(); vehicle_ks_deaths(); camo_no_buff_effect(); artillery_ranges(); post_finalize(); halftrack_251_front_mg_test()
+    grenades_scratch_tanks(); structures_tougher(); flak_cover_and_light_vehicles(); explosion_decals_off(); human_manpower(); transports_hull_down(); ig_base_game(); ig_vplus_autofire(); okw_pak43_like_vplus(); at_guns_range_plus(); team_weapon_shield_plus(); cover_green_yellow_fix(); cover_defense_plus(); m16_quad_vs_light_vehicles(); german_light_vehicle_health(); flak_vs_m5_family(); elefant_one_shots_m16(); main_gun_vehicle_priority(); at_guns_ignore_shot_blocking(); tank_armour_scale(); ostwind_vs_light_tanks(); cover_pin_protection(); sandbags_resist_small_arms(); trucks_like_opel(); team_weapon_gun_priority(); ai_fewer_team_weapons(); ai_tanks_less_repositioning(); pak_hits(); flak_light_vehicles_and_depression(); tank_guns_ignore_shot_blocking(); suppression_minus_75(); cover_no_pinning(); soldier_pin_criticals(); pak43_crew_kills(); cover_blocks_instant_kills(); autocannon_projectiles(); ostwind_api_vs_light_tanks(); range_damage_rate(); last_crew_withdraw(); ostwind_vs_tanks(); vehicle_mobility(); infantry_ai_no_tanks(); corpses_stay(); ig_no_doctrine(); vehicle_ks_deaths(); camo_no_buff_effect(); artillery_ranges(); post_finalize(); v141_finalize(); halftrack_251_front_mg_test()
     if not NO_RADIO: radio_man()
     if os.path.isdir(MOD): shutil.rmtree(MOD)
     n_mod = n_add = 0

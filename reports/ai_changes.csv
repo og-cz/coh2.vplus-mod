@@ -9831,6 +9831,8 @@ weapon/aef/explosive_weapons/grenade/m15_wp_hand_grenade_mp.rgd,cover_table/tp_l
 weapon/aef/explosive_weapons/grenade/m17_frag_rifle_grenade_mp.rgd,cover_table/tp_light/suppression_multiplier (no pinning in cover),0.2,0.0
 weapon/aef/explosive_weapons/grenade/m23_smoke_hand_grenade_mp.rgd,cover_table/tp_light/suppression_multiplier (no pinning in cover),0.2,0.0
 weapon/aef/explosive_weapons/grenade/mk2_frag_hand_grenade_mp.rgd,cover_table/tp_light/suppression_multiplier (no pinning in cover),0.2,0.0
+weapon/aef/explosive_weapons/grenade/rear_echelon_m17_rifle_grenade_commander_mp.rgd,cover_table/tp_heavy/suppression_multiplier (no pinning in cover),0.10000000149011612,0.0
+weapon/aef/explosive_weapons/grenade/rear_echelon_m17_rifle_grenade_commander_mp.rgd,cover_table/tp_light/suppression_multiplier (no pinning in cover),0.5,0.0
 weapon/aef/explosive_weapons/heavy_artillery/m7b1_priest_m2a1_105mm_airburst_mp.rgd,cover_table/tp_heavy/suppression_multiplier (no pinning in cover),1.0,0.0
 weapon/aef/explosive_weapons/heavy_artillery/m7b1_priest_m2a1_105mm_airburst_mp.rgd,cover_table/tp_light/suppression_multiplier (no pinning in cover),1.0,0.0
 weapon/aef/explosive_weapons/heavy_artillery/m7b1_priest_m2a1_105mm_barrage_mp.rgd,cover_table/tp_heavy/suppression_multiplier (no pinning in cover),0.25,0.0
@@ -9884,6 +9886,8 @@ weapon/aef/explosive_weapons/mines/m2_ap_mine_mp.rgd,cover_table/tp_light/suppre
 weapon/aef/explosive_weapons/mines/m5_mp_mine_mp.rgd,cover_table/tp_light/suppression_multiplier (no pinning in cover),0.2,0.0
 weapon/aef/explosive_weapons/mines/m6_at_mine_mp.rgd,cover_table/tp_light/suppression_multiplier (no pinning in cover),0.2,0.0
 weapon/aef/explosive_weapons/mines/m83_cluster_mine_mp.rgd,cover_table/tp_light/suppression_multiplier (no pinning in cover),0.2,0.0
+weapon/aef/explosive_weapons/mines/rear_echelon_mines_mp.rgd,cover_table/tp_heavy/suppression_multiplier (no pinning in cover),0.10000000149011612,0.0
+weapon/aef/explosive_weapons/mines/rear_echelon_mines_mp.rgd,cover_table/tp_light/suppression_multiplier (no pinning in cover),0.5,0.0
 weapon/aef/explosive_weapons/mortar/m1_81mm_mortar_barrage_mp.rgd,cover_table/tp_heavy/suppression_multiplier (no pinning in cover),0.25,0.0
 weapon/aef/explosive_weapons/mortar/m1_81mm_mortar_barrage_mp.rgd,cover_table/tp_light/suppression_multiplier (no pinning in cover),0.5,0.0
 weapon/aef/explosive_weapons/mortar/m1_81mm_mortar_barrage_victor_target_mp.rgd,cover_table/tp_heavy/suppression_multiplier (no pinning in cover),0.25,0.0
@@ -10177,6 +10181,8 @@ weapon/axis/flame_throwers/mortar/halftrack_mortar_incendiary_dot_mp.rgd,cover_t
 weapon/axis/flame_throwers/mortar/halftrack_mortar_incendiary_dot_mp.rgd,cover_table/tp_light/suppression_multiplier (no pinning in cover),1.0,0.0
 weapon/axis/flame_throwers/pioneer_flamethrower_dot.rgd,cover_table/tp_light/suppression_multiplier (no pinning in cover),0.2,0.0
 weapon/axis/flame_throwers/pioneer_flamethrower_mp.rgd,cover_table/tp_light/suppression_multiplier (no pinning in cover),0.2,0.0
+weapon/axis/flame_throwers/urban_assault_flamethrower_mp.rgd,cover_table/tp_heavy/suppression_multiplier (no pinning in cover),0.10000000149011612,0.0
+weapon/axis/flame_throwers/urban_assault_flamethrower_mp.rgd,cover_table/tp_light/suppression_multiplier (no pinning in cover),0.5,0.0
 weapon/axis/small_arms/machine_gun/heavy_machine_gun/base_building_dummy_weapon_mp.rgd,cover_table/tp_heavy/suppression_multiplier (no pinning in cover),0.10000000149011612,0.0
 weapon/axis/small_arms/machine_gun/heavy_machine_gun/base_building_dummy_weapon_mp.rgd,cover_table/tp_light/suppression_multiplier (no pinning in cover),0.5,0.0
 weapon/axis/small_arms/machine_gun/heavy_machine_gun/bunker_mg42_mp.rgd,cover_table/tp_light/suppression_multiplier (no pinning in cover),0.2,0.0
@@ -11083,6 +11089,8 @@ sbps/races/german/soldiers/mortar_team/mortar_team_50mm_mp.rgd,suppression/cover
 sbps/races/german/soldiers/mortar_team/mortar_team_50mm_mp.rgd,suppression/cover_info/tp_light/recover_multiplier (clears in cover),1.5,500.0
 sbps/races/german/soldiers/mortar_team/mortar_team_81mm_mp.rgd,suppression/cover_info/tp_heavy/recover_multiplier (clears in cover),2.0,500.0
 sbps/races/german/soldiers/mortar_team/mortar_team_81mm_mp.rgd,suppression/cover_info/tp_light/recover_multiplier (clears in cover),1.5,500.0
+sbps/races/german/soldiers/officer_squad/assault_officer_squad_luftwaffe_variant_mp.rgd,suppression/cover_info/tp_heavy/recover_multiplier (clears in cover),5.0,500.0
+sbps/races/german/soldiers/officer_squad/assault_officer_squad_luftwaffe_variant_mp.rgd,suppression/cover_info/tp_light/recover_multiplier (clears in cover),2.5,500.0
 sbps/races/german/soldiers/officer_squad/assault_officer_squad_mp.rgd,suppression/cover_info/tp_heavy/recover_multiplier (clears in cover),2.0,500.0
 sbps/races/german/soldiers/officer_squad/assault_officer_squad_mp.rgd,suppression/cover_info/tp_light/recover_multiplier (clears in cover),1.5,500.0
 sbps/races/german/soldiers/officer_squad/officer_squad_mp.rgd,suppression/cover_info/tp_heavy/recover_multiplier (clears in cover),2.0,500.0
@@ -13171,6 +13179,7 @@ ebps/races/soviet/soldiers/conscript_soldier/conscript_svt_mp.rgd,health_ext/dea
 ebps/races/soviet/soldiers/guards/guard_mosin_mp.rgd,health_ext/death_seconds (bodies stay),300.0,-1.0
 ebps/races/soviet/soldiers/guards/guard_svt_mp.rgd,health_ext/death_seconds (bodies stay),300.0,-1.0
 ebps/races/soviet/soldiers/hero/roza_shanina_mp.rgd,health_ext/death_seconds (bodies stay),300.0,-1.0
+ebps/races/soviet/soldiers/medic/medic_mp.rgd,health_ext/death_seconds (bodies stay),30.0,-1.0
 ebps/races/soviet/soldiers/paratroopers/paratrooper_mosin_mp.rgd,health_ext/death_seconds (bodies stay),300.0,-1.0
 ebps/races/soviet/soldiers/paratroopers/paratrooper_svt_mp.rgd,health_ext/death_seconds (bodies stay),300.0,-1.0
 ebps/races/soviet/soldiers/partisan_troops/partisan_troop_kar98k_mp.rgd,health_ext/death_seconds (bodies stay),300.0,-1.0
@@ -13535,3 +13544,203 @@ abilities/west_german/modal_ability/artillery/mortar_barrage_ability/le_ig_18_ba
 abilities/west_german/modal_ability/artillery/mortar_barrage_ability/le_ig_18_hollow_charge_barrage_wg_mp.rgd,ability_bag/range (infantry support gun barrage x1.5),210.0,315.0
 abilities/west_german/modal_ability/artillery/mortar_barrage_ability/le_ig_18_incendiary_barrage_wg_mp.rgd,ability_bag/range (infantry support gun barrage x1.5),210.0,315.0
 abilities/west_german/modal_ability/artillery/mortar_barrage_ability/le_ig_18_walking_barrage_mp.rgd,ability_bag/range (infantry support gun barrage x1.5),300.0,450.0
+ebps/races/german/buildings/base_building/bereich_festung_mp.rgd,spawn_items: ostruppen_squad_rifle_section_mp,V+ squad,removed (1.4.1)
+ebps/races/german/buildings/base_building/bereich_festung_mp.rgd,spawn_items: ostruppen_squad_mg_section_mp,V+ squad,removed (1.4.1)
+ebps/races/german/buildings/base_building/bereich_festung_mp.rgd,spawn_items: ger_panzergrenadier_squad_mg_section_mp,V+ squad,removed (1.4.1)
+ebps/races/german/buildings/base_building/bereich_festung_mp.rgd,spawn_items: ger_panzergrenadier_squad_rifle_section_mp,V+ squad,removed (1.4.1)
+ebps/races/german/buildings/base_building/bereich_festung_mp.rgd,spawn_items: panzerfusilier_mg_section_mp,V+ squad,removed (1.4.1)
+ebps/races/german/buildings/base_building/bereich_festung_mp.rgd,spawn_items: panzerfusilier_rifle_section_mp,V+ squad,removed (1.4.1)
+ebps/races/german/buildings/base_building/bereich_festung_mp.rgd,spawn_items: assault_grenadier_squad_mp,V+ squad,removed (1.4.1)
+ebps/races/german/buildings/base_building/bereich_festung_mp.rgd,spawn_items: stormtrooper_squad_mp,V+ squad,removed (1.4.1)
+ebps/races/german/buildings/base_building/bereich_festung_mp.rgd,spawn_items: sniper_squad_mp,V+ squad,removed (1.4.1)
+ebps/races/german/buildings/base_building/bereich_festung_mp.rgd,spawn_items: ostruppen_antitank_section_mp,V+ squad,removed (1.4.1)
+ebps/races/german/buildings/base_building/bereich_festung_mp.rgd,spawn_items: ger_panzergrenadier_antitank_section_mp,V+ squad,removed (1.4.1)
+ebps/races/german/buildings/base_building/bereich_festung_mp.rgd,spawn_items: panzerfusilier_antitank_section_mp,V+ squad,removed (1.4.1)
+ebps/races/german/buildings/base_building/bereich_festung_mp.rgd,spawn_items: volksgrenadier_squad_mg_section_mp,V+ squad,removed (1.4.1)
+ebps/races/german/buildings/base_building/bereich_festung_mp.rgd,spawn_items: volksgrenadier_squad_rifle_section_mp,V+ squad,removed (1.4.1)
+ebps/races/german/buildings/base_building/bereich_festung_mp.rgd,spawn_items: ss_assault_panzergrenadier_section_mp,V+ squad,removed (1.4.1)
+ebps/races/german/buildings/base_building/bereich_festung_mp.rgd,spawn_items: ss_stormtrooper_section_mp,V+ squad,removed (1.4.1)
+ebps/races/german/buildings/base_building/bereich_festung_mp.rgd,spawn_items: ss_panzergrenadier_mg_section_mp,V+ squad,removed (1.4.1)
+ebps/races/german/buildings/base_building/bereich_festung_mp.rgd,spawn_items: ss_panzergrenadier_rifle_section_mp,V+ squad,removed (1.4.1)
+ebps/races/german/buildings/base_building/bereich_festung_mp.rgd,spawn_items: volksgrenadier_antitank_section_mp,V+ squad,removed (1.4.1)
+ebps/races/german/buildings/base_building/bereich_festung_mp.rgd,spawn_items: ss_panzergrenadier_antitank_section_mp,V+ squad,removed (1.4.1)
+sbps/races/german/soldiers/grenadier_squad/vplus141_grenadier_squad_mp.rgd,"requirements: german only, no commander / doctrine unlock",,set
+ebps/races/german/buildings/base_building/bereich_festung_mp.rgd,spawn_items: grenadier_squad_mp (german) (slot 11),,added (1.4.1)
+sbps/races/german/soldiers/panzer_grenadier_squad/vplus141_panzer_grenadier_squad_mp.rgd,"requirements: german only, no commander / doctrine unlock",,set
+ebps/races/german/buildings/base_building/bereich_festung_mp.rgd,spawn_items: panzer_grenadier_squad_mp (german) (slot 12),,added (1.4.1)
+sbps/races/german/soldiers/ostruppen_squad/vplus141_ostruppen_squad_mp.rgd,"requirements: german only, no commander / doctrine unlock",,set
+ebps/races/german/buildings/base_building/bereich_festung_mp.rgd,spawn_items: ostruppen_squad_mp (german) (slot 13),,added (1.4.1)
+sbps/races/german/soldiers/ostruppen_squad/vplus141_ostruppen_squad_reserves_mp.rgd,"requirements: german only, no commander / doctrine unlock",,set
+ebps/races/german/buildings/base_building/bereich_festung_mp.rgd,spawn_items: ostruppen_squad_reserves_mp (german) (slot 14),,added (1.4.1)
+sbps/races/german/soldiers/sniper_squad/vplus141_sniper_squad_mp.rgd,"requirements: german only, no commander / doctrine unlock",,set
+ebps/races/german/buildings/base_building/bereich_festung_mp.rgd,spawn_items: sniper_squad_mp (german) (slot 21),,added (1.4.1)
+sbps/races/german/soldiers/stormtrooper_squad/vplus141_stormtrooper_squad_mp.rgd,"requirements: german only, no commander / doctrine unlock",,set
+ebps/races/german/buildings/base_building/bereich_festung_mp.rgd,spawn_items: stormtrooper_squad_mp (german) (slot 22),,added (1.4.1)
+sbps/races/german/soldiers/grenadier_squad/vplus141_assault_grenadier_squad_mp.rgd,"requirements: german only, no commander / doctrine unlock",,set
+ebps/races/german/buildings/base_building/bereich_festung_mp.rgd,spawn_items: assault_grenadier_squad_mp (german) (slot 23),,added (1.4.1)
+sbps/races/german/soldiers/panzer_grenadier_squad/vplus141_urban_assault_panzer_grenadier_squad_mp.rgd,urban_assault_panzer_grenadiers_mp health (1.4.1 same health for every soldier),80.0,30.0
+sbps/races/german/soldiers/panzer_grenadier_squad/vplus141_urban_assault_panzer_grenadier_squad_mp.rgd,"requirements: german only, no commander / doctrine unlock",,set
+ebps/races/german/buildings/base_building/bereich_festung_mp.rgd,spawn_items: urban_assault_panzer_grenadier_squad_mp (german) (slot 24),,added (1.4.1)
+sbps/races/german/soldiers/officer_squad/vplus141_assault_officer_squad_luftwaffe_variant_mp.rgd,assault_officer_luftwaffe_mp health (1.4.1 same health for every soldier),80.0,30.0
+sbps/races/german/soldiers/officer_squad/vplus141_assault_officer_squad_luftwaffe_variant_mp.rgd,fallschirmjager_bodyguard_mp health (1.4.1 same health for every soldier),80.0,30.0
+sbps/races/german/soldiers/officer_squad/vplus141_assault_officer_squad_luftwaffe_variant_mp.rgd,"requirements: german only, no commander / doctrine unlock",,set
+ebps/races/german/buildings/base_building/bereich_festung_mp.rgd,spawn_items: assault_officer_squad_luftwaffe_variant_mp (german) (slot 31),,added (1.4.1)
+sbps/races/west_german/soldiers/volksgrenadier_squad/vplus141_volksgrenadier_squad_mp.rgd,"requirements: west_german only, no commander / doctrine unlock",,set
+ebps/races/german/buildings/base_building/bereich_festung_mp.rgd,spawn_items: volksgrenadier_squad_mp (west_german) (slot 11),,added (1.4.1)
+sbps/races/west_german/soldiers/panzerfusilier_squad/vplus141_panzerfusilier_squad_mp.rgd,"requirements: west_german only, no commander / doctrine unlock",,set
+ebps/races/german/buildings/base_building/bereich_festung_mp.rgd,spawn_items: panzerfusilier_squad_mp (west_german) (slot 12),,added (1.4.1)
+sbps/races/west_german/soldiers/obersoldaten/vplus141_obersoldaten_squad_mp.rgd,obersoldaten_mp health (1.4.1 same health for every soldier),80.0,30.0
+sbps/races/west_german/soldiers/obersoldaten/vplus141_obersoldaten_squad_mp.rgd,"requirements: west_german only, no commander / doctrine unlock",,set
+ebps/races/german/buildings/base_building/bereich_festung_mp.rgd,spawn_items: obersoldaten_squad_mp (west_german) (slot 13),,added (1.4.1)
+sbps/races/west_german/soldiers/fallschirmjager_squad/vplus141_fallschirmjager_squad_mp.rgd,"requirements: west_german only, no commander / doctrine unlock",,set
+ebps/races/german/buildings/base_building/bereich_festung_mp.rgd,spawn_items: fallschirmjager_squad_mp (west_german) (slot 14),,added (1.4.1)
+sbps/races/west_german/soldiers/jaeger_light_infantry_squad/vplus141_jaeger_light_infantry_recon_squad_mp.rgd,"requirements: west_german only, no commander / doctrine unlock",,set
+ebps/races/german/buildings/base_building/bereich_festung_mp.rgd,spawn_items: jaeger_light_infantry_recon_squad_mp (west_german) (slot 21),,added (1.4.1)
+ebps/races/soviet/buildings/base_building/barracks_mp.rgd,spawn_items: sov_conscript_squad_mg_section_mp,V+ squad,removed (1.4.1)
+ebps/races/soviet/buildings/base_building/barracks_mp.rgd,spawn_items: sov_conscript_squad_rifle_section_mp,V+ squad,removed (1.4.1)
+ebps/races/soviet/buildings/base_building/barracks_mp.rgd,spawn_items: sov_guard_squad_mg_section_mp,V+ squad,removed (1.4.1)
+ebps/races/soviet/buildings/base_building/barracks_mp.rgd,spawn_items: sov_guard_squad_rifle_section_mp,V+ squad,removed (1.4.1)
+ebps/races/soviet/buildings/base_building/barracks_mp.rgd,spawn_items: sov_conscript_assault_section_mp,V+ squad,removed (1.4.1)
+ebps/races/soviet/buildings/base_building/barracks_mp.rgd,spawn_items: shock_troops_mp,V+ squad,removed (1.4.1)
+ebps/races/soviet/buildings/base_building/barracks_mp.rgd,spawn_items: sniper_team_mp,V+ squad,removed (1.4.1)
+ebps/races/soviet/buildings/base_building/barracks_mp.rgd,spawn_items: sov_airborne_mg_section_mp,V+ squad,removed (1.4.1)
+ebps/races/soviet/buildings/base_building/barracks_mp.rgd,spawn_items: sov_airborne_rifle_section_mp,V+ squad,removed (1.4.1)
+ebps/races/soviet/buildings/base_building/barracks_mp.rgd,spawn_items: sov_airborne_antitank_section_mp,V+ squad,removed (1.4.1)
+ebps/races/soviet/buildings/base_building/barracks_mp.rgd,spawn_items: sov_guard_antitank_section_mp,V+ squad,removed (1.4.1)
+ebps/races/soviet/buildings/base_building/barracks_mp.rgd,spawn_items: sov_conscript_antitank_mp,V+ squad,removed (1.4.1)
+sbps/races/soviet/soldiers/conscript_squad/vplus141_conscript_squad_mp.rgd,"requirements: soviet only, no commander / doctrine unlock",,set
+ebps/races/soviet/buildings/base_building/barracks_mp.rgd,spawn_items: conscript_squad_mp (soviet) (slot 11),,added (1.4.1)
+sbps/races/soviet/soldiers/troops/vplus141_penal_battalion_mp.rgd,"requirements: soviet only, no commander / doctrine unlock",,set
+ebps/races/soviet/buildings/base_building/barracks_mp.rgd,spawn_items: penal_battalion_mp (soviet) (slot 12),,added (1.4.1)
+sbps/races/soviet/soldiers/sniper_team/vplus141_sniper_team_mp.rgd,"requirements: soviet only, no commander / doctrine unlock",,set
+ebps/races/soviet/buildings/base_building/barracks_mp.rgd,spawn_items: sniper_team_mp (soviet) (slot 13),,added (1.4.1)
+sbps/races/soviet/soldiers/troops/vplus141_guards_troops_mp.rgd,"requirements: soviet only, no commander / doctrine unlock",,set
+ebps/races/soviet/buildings/base_building/barracks_mp.rgd,spawn_items: guards_troops_mp (soviet) (slot 14),,added (1.4.1)
+sbps/races/soviet/soldiers/troops/vplus141_guards_troops_assault_mp.rgd,guard_troops_assault_mp health (1.4.1 same health for every soldier),80.0,30.0
+sbps/races/soviet/soldiers/troops/vplus141_guards_troops_assault_mp.rgd,"requirements: soviet only, no commander / doctrine unlock",,set
+ebps/races/soviet/buildings/base_building/barracks_mp.rgd,spawn_items: guards_troops_assault_mp (soviet) (slot 21),,added (1.4.1)
+sbps/races/soviet/soldiers/troops/vplus141_guards_airbourne_mp.rgd,guard_troops_airbourne_mp health (1.4.1 same health for every soldier),80.0,30.0
+sbps/races/soviet/soldiers/troops/vplus141_guards_airbourne_mp.rgd,"requirements: soviet only, no commander / doctrine unlock",,set
+ebps/races/soviet/buildings/base_building/barracks_mp.rgd,spawn_items: guards_airbourne_mp (soviet) (slot 22),,added (1.4.1)
+sbps/races/soviet/soldiers/troops/vplus141_shock_troops_mp.rgd,"requirements: soviet only, no commander / doctrine unlock",,set
+ebps/races/soviet/buildings/base_building/barracks_mp.rgd,spawn_items: shock_troops_mp (soviet) (slot 23),,added (1.4.1)
+sbps/races/soviet/soldiers/partisan_commander_squads/vplus141_partisans_lmg_mp.rgd,partisan_troops_lmg health (1.4.1 same health for every soldier),80.0,30.0
+sbps/races/soviet/soldiers/partisan_commander_squads/vplus141_partisans_lmg_mp.rgd,"requirements: soviet only, no commander / doctrine unlock",,set
+ebps/races/soviet/buildings/base_building/barracks_mp.rgd,spawn_items: partisans_lmg_mp (soviet) (slot 24),,added (1.4.1)
+sbps/races/soviet/soldiers/partisan_commander_squads/vplus141_partisans_rifle_mp.rgd,partisan_troops_rifle health (1.4.1 same health for every soldier),80.0,30.0
+sbps/races/soviet/soldiers/partisan_commander_squads/vplus141_partisans_rifle_mp.rgd,"requirements: soviet only, no commander / doctrine unlock",,set
+ebps/races/soviet/buildings/base_building/barracks_mp.rgd,spawn_items: partisans_rifle_mp (soviet) (slot 31),,added (1.4.1)
+sbps/races/soviet/soldiers/partisan_commander_squads/vplus141_partisans_panzerschreck_mp.rgd,partisan_troops_antitank health (1.4.1 same health for every soldier),80.0,30.0
+sbps/races/soviet/soldiers/partisan_commander_squads/vplus141_partisans_panzerschreck_mp.rgd,"requirements: soviet only, no commander / doctrine unlock",,set
+ebps/races/soviet/buildings/base_building/barracks_mp.rgd,spawn_items: partisans_panzerschreck_mp (soviet) (slot 32),,added (1.4.1)
+sbps/races/soviet/campaign/soldiers/vplus141_m11_ania_sniper_squad.rgd,m11_ania_sniper health (1.4.1 same health for every soldier),80.0,30.0
+sbps/races/soviet/campaign/soldiers/vplus141_m11_ania_sniper_squad.rgd,"requirements: soviet only, no commander / doctrine unlock",,set
+ebps/races/soviet/buildings/base_building/barracks_mp.rgd,spawn_items: m11_ania_sniper_squad (soviet) (slot 34),,added (1.4.1)
+ebps/races/aef/buildings/base_building/rifle_command_mp.rgd,spawn_items: rear_echelon_squad_mp,V+ squad,removed (1.4.1)
+ebps/races/aef/buildings/base_building/rifle_command_mp.rgd,spawn_items: aef_rifle_squad_mg_section_mp,V+ squad,removed (1.4.1)
+ebps/races/aef/buildings/base_building/rifle_command_mp.rgd,spawn_items: aef_rifle_squad_rifle_section_mp,V+ squad,removed (1.4.1)
+ebps/races/aef/buildings/base_building/rifle_command_mp.rgd,spawn_items: pathfinder_squad_recon_mp,V+ squad,removed (1.4.1)
+ebps/races/aef/buildings/base_building/rifle_command_mp.rgd,spawn_items: assault_engineer_squad_mp,V+ squad,removed (1.4.1)
+ebps/races/aef/buildings/base_building/rifle_command_mp.rgd,spawn_items: opel_blitz_supply_squad,V+ squad,removed (1.4.1)
+ebps/races/aef/buildings/base_building/rifle_command_mp.rgd,spawn_items: aef_para_squad_mg_section_mp,V+ squad,removed (1.4.1)
+ebps/races/aef/buildings/base_building/rifle_command_mp.rgd,spawn_items: aef_para_squad_rifle_section_mp,V+ squad,removed (1.4.1)
+ebps/races/aef/buildings/base_building/rifle_command_mp.rgd,spawn_items: aef_cavalry_mg_section_mp,V+ squad,removed (1.4.1)
+ebps/races/aef/buildings/base_building/rifle_command_mp.rgd,spawn_items: aef_cavalry_rifle_section_mp,V+ squad,removed (1.4.1)
+ebps/races/aef/buildings/base_building/rifle_command_mp.rgd,spawn_items: captain_squad_mp,V+ squad,removed (1.4.1)
+ebps/races/aef/buildings/base_building/rifle_command_mp.rgd,spawn_items: ranger_squad_mp,V+ squad,removed (1.4.1)
+ebps/races/aef/buildings/base_building/rifle_command_mp.rgd,spawn_items: ranger_shotgun_squad_mp,V+ squad,removed (1.4.1)
+ebps/races/aef/buildings/base_building/rifle_command_mp.rgd,spawn_items: aef_cavalry_antitank_section_mp,V+ squad,removed (1.4.1)
+ebps/races/aef/buildings/base_building/rifle_command_mp.rgd,spawn_items: aef_rifleman_antitank_section_mp,V+ squad,removed (1.4.1)
+ebps/races/aef/buildings/base_building/rifle_command_mp.rgd,spawn_items: aef_paratrooper_antitank_section_mp,V+ squad,removed (1.4.1)
+sbps/races/aef/soldiers/rear_echelon_squad/vplus141_rear_echelon_squad_mp.rgd,"requirements: aef only, no commander / doctrine unlock",,set
+ebps/races/aef/buildings/base_building/rifle_command_mp.rgd,spawn_items: rear_echelon_squad_mp (aef) (slot 11),,added (1.4.1)
+ebps/races/aef/buildings/base_building/rifle_command_mp.rgd,spawn_items: opel_blitz_supply_squad (aef) (slot 12),,added (1.4.1)
+sbps/races/aef/soldiers/lieutenant_squad/vplus141_lieutenant_squad_mp.rgd,rifleman_soldier_lieutenant_mp health (1.4.1 same health for every soldier),80.0,30.0
+sbps/races/aef/soldiers/lieutenant_squad/vplus141_lieutenant_squad_mp.rgd,"requirements: aef only, no commander / doctrine unlock",,set
+ebps/races/aef/buildings/base_building/rifle_command_mp.rgd,spawn_items: lieutenant_squad_mp (aef) (slot 13),,added (1.4.1)
+sbps/races/aef/soldiers/captain_squad/vplus141_captain_squad_mp.rgd,rifleman_soldier_captain_mp health (1.4.1 same health for every soldier),80.0,30.0
+sbps/races/aef/soldiers/captain_squad/vplus141_captain_squad_mp.rgd,rear_echelon_troop_capt_mp health (1.4.1 same health for every soldier),80.0,30.0
+sbps/races/aef/soldiers/captain_squad/vplus141_captain_squad_mp.rgd,"requirements: aef only, no commander / doctrine unlock",,set
+ebps/races/aef/buildings/base_building/rifle_command_mp.rgd,spawn_items: captain_squad_mp (aef) (slot 14),,added (1.4.1)
+sbps/races/aef/soldiers/major_squad/vplus141_major_squad_mp.rgd,rear_echelon_radioman_mp health (1.4.1 same health for every soldier),80.0,30.0
+sbps/races/aef/soldiers/major_squad/vplus141_major_squad_mp.rgd,"requirements: aef only, no commander / doctrine unlock",,set
+ebps/races/aef/buildings/base_building/rifle_command_mp.rgd,spawn_items: major_squad_mp (aef) (slot 21),,added (1.4.1)
+sbps/races/aef/soldiers/riflemen_squad/vplus141_riflemen_squad_mp.rgd,"requirements: aef only, no commander / doctrine unlock",,set
+ebps/races/aef/buildings/base_building/rifle_command_mp.rgd,spawn_items: riflemen_squad_mp (aef) (slot 22),,added (1.4.1)
+sbps/races/aef/soldiers/paratrooper_squad/vplus141_paratrooper_squad_mp.rgd,"requirements: aef only, no commander / doctrine unlock",,set
+ebps/races/aef/buildings/base_building/rifle_command_mp.rgd,spawn_items: paratrooper_squad_mp (aef) (slot 23),,added (1.4.1)
+sbps/races/aef/soldiers/ranger_squad/vplus141_ranger_squad_mp.rgd,"requirements: aef only, no commander / doctrine unlock",,set
+ebps/races/aef/buildings/base_building/rifle_command_mp.rgd,spawn_items: ranger_squad_mp (aef) (slot 24),,added (1.4.1)
+sbps/races/aef/soldiers/pathfinder_squad/vplus141_pathfinder_squad_mp.rgd,"requirements: aef only, no commander / doctrine unlock",,set
+ebps/races/aef/buildings/base_building/rifle_command_mp.rgd,spawn_items: pathfinder_squad_mp (aef) (slot 31),,added (1.4.1)
+sbps/races/aef/soldiers/riflemen_squad/vplus141_riflemen_cavalry_squad_mp.rgd,"requirements: aef only, no commander / doctrine unlock",,set
+ebps/races/aef/buildings/base_building/rifle_command_mp.rgd,spawn_items: riflemen_cavalry_squad_mp (aef) (slot 32),,added (1.4.1)
+sbps/races/aef/vehicles/dodge_wc51_squad/vplus141_dodge_wc51_squad_mp.rgd,"requirements: aef only, no commander / doctrine unlock",,set
+ebps/races/aef/buildings/base_building/rifle_command_mp.rgd,spawn_items: dodge_wc51_squad_mp (aef) (slot 34),,added (1.4.1)
+ebps/races/british/buildings/defensive_structures/brit_forward_hq_mp.rgd,spawn_items: brit_rifle_squad_mg_section_mp,V+ squad,removed (1.4.1)
+ebps/races/british/buildings/defensive_structures/brit_forward_hq_mp.rgd,spawn_items: brit_rifle_squad_rifle_section_mp,V+ squad,removed (1.4.1)
+ebps/races/british/buildings/defensive_structures/brit_forward_hq_mp.rgd,spawn_items: tommy_smg_squad_mp,V+ squad,removed (1.4.1)
+ebps/races/british/buildings/defensive_structures/brit_forward_hq_mp.rgd,spawn_items: commando_squad_mp,V+ squad,removed (1.4.1)
+ebps/races/british/buildings/defensive_structures/brit_forward_hq_mp.rgd,spawn_items: sniper_british_squad_mp,V+ squad,removed (1.4.1)
+ebps/races/british/buildings/defensive_structures/brit_forward_hq_mp.rgd,spawn_items: brit_para_mg_section_mp,V+ squad,removed (1.4.1)
+ebps/races/british/buildings/defensive_structures/brit_forward_hq_mp.rgd,spawn_items: brit_para_rifle_section_mp,V+ squad,removed (1.4.1)
+ebps/races/british/buildings/defensive_structures/brit_forward_hq_mp.rgd,spawn_items: brit_rifle_squad_at_section_mp,V+ squad,removed (1.4.1)
+ebps/races/british/buildings/defensive_structures/brit_forward_hq_mp.rgd,spawn_items: brit_paratrooper_antitank_mp,V+ squad,removed (1.4.1)
+ebps/races/british/buildings/defensive_structures/brit_forward_hq_mp.rgd,spawn_items: dragoon_mg_section_mp,V+ squad,removed (1.4.1)
+ebps/races/british/buildings/defensive_structures/brit_forward_hq_mp.rgd,spawn_items: dragoon_rifle_section_mp,V+ squad,removed (1.4.1)
+ebps/races/british/buildings/defensive_structures/brit_forward_hq_mp.rgd,spawn_items: dragoon_at_section_mp,V+ squad,removed (1.4.1)
+sbps/races/british/soldiers/tommy_squad/vplus141_tommy_squad_mp.rgd,"requirements: british only, no commander / doctrine unlock",,set
+ebps/races/british/buildings/defensive_structures/brit_forward_hq_mp.rgd,spawn_items: tommy_squad_mp (british) (slot 11),,added (1.4.1)
+sbps/races/british/soldiers/tommy_squad/vplus141_tommy_squad_assault_mp.rgd,tommy_assault_mp health (1.4.1 same health for every soldier),80.0,30.0
+sbps/races/british/soldiers/tommy_squad/vplus141_tommy_squad_assault_mp.rgd,"requirements: british only, no commander / doctrine unlock",,set
+ebps/races/british/buildings/defensive_structures/brit_forward_hq_mp.rgd,spawn_items: tommy_squad_assault_mp (british) (slot 12),,added (1.4.1)
+sbps/races/british/soldiers/tommy_squad/vplus141_tommy_squad_tank_hunter_mp.rgd,"requirements: british only, no commander / doctrine unlock",,set
+ebps/races/british/buildings/defensive_structures/brit_forward_hq_mp.rgd,spawn_items: tommy_squad_tank_hunter_mp (british) (slot 13),,added (1.4.1)
+sbps/races/british/soldiers/tommy_squad/vplus141_tommy_squad_raid_mp.rgd,tommy_raid_mp health (1.4.1 same health for every soldier),80.0,30.0
+sbps/races/british/soldiers/tommy_squad/vplus141_tommy_squad_raid_mp.rgd,"requirements: british only, no commander / doctrine unlock",,set
+ebps/races/british/buildings/defensive_structures/brit_forward_hq_mp.rgd,spawn_items: tommy_squad_raid_mp (british) (slot 14),,added (1.4.1)
+sbps/races/british/soldiers/commando_squad/vplus141_commando_squad_mp.rgd,"requirements: british only, no commander / doctrine unlock",,set
+ebps/races/british/buildings/defensive_structures/brit_forward_hq_mp.rgd,spawn_items: commando_squad_mp (british) (slot 21),,added (1.4.1)
+sbps/races/british/soldiers/sniper_squad/vplus141_sniper_british_squad_mp.rgd,"requirements: british only, no commander / doctrine unlock",,set
+ebps/races/british/buildings/defensive_structures/brit_forward_hq_mp.rgd,spawn_items: sniper_british_squad_mp (british) (slot 33),,added (1.4.1)
+sbps/races/british/soldiers/commando_squad/vplus141_infiltration_commando_squad_mp.rgd,"requirements: british only, no commander / doctrine unlock",,set
+ebps/races/british/buildings/defensive_structures/brit_forward_hq_mp.rgd,spawn_items: infiltration_commando_squad_mp (british) (slot 34),,added (1.4.1)
+sbps/races/west_german/vehicles/sws_halftrack_squad/vplus141_sws_halftrack_squad_mp.rgd,"requirements: Ostheer and OKW only, no commander / doctrine unlock",,set
+ebps/races/german/buildings/base_building/hq/german_hq_mp.rgd,spawn_items: sws_halftrack_squad_mp  (slot 22),,added (1.4.1)
+sbps/races/west_german/vehicles/opel_blitz_squad/vplus141_opel_blitz_squad_mp.rgd,"requirements: Ostheer and OKW only, no commander / doctrine unlock",,set
+ebps/races/german/buildings/base_building/hq/german_hq_mp.rgd,spawn_items: opel_blitz_squad_mp  (slot 23),,added (1.4.1)
+sbps/races/german/campaign/vehicles/vplus141_opel_blitz_squad.rgd,opel_blitz_truck manpower cost (free in the game files),0.0,200.0
+sbps/races/german/campaign/vehicles/vplus141_opel_blitz_squad.rgd,"requirements: Ostheer and OKW only, no commander / doctrine unlock",,set
+ebps/races/german/buildings/base_building/hq/german_hq_mp.rgd,spawn_items: opel_blitz_squad  (slot 24),,added (1.4.1)
+sbps/races/german/soldiers/officer_squad/vplus141_officer_squad_mp.rgd,"requirements: german only, no commander / doctrine unlock",,set
+ebps/races/german/buildings/base_building/hq/german_hq_mp.rgd,spawn_items: officer_squad_mp (german) (slot 31),,added (1.4.1)
+sbps/races/german/soldiers/officer_squad/vplus141_assault_officer_squad_mp.rgd,assault_officer_mp health (1.4.1 same health for every soldier),80.0,30.0
+sbps/races/german/soldiers/officer_squad/vplus141_assault_officer_squad_mp.rgd,assault_officer_grenadiers_bodyguard_mp health (1.4.1 same health for every soldier),80.0,30.0
+sbps/races/german/soldiers/officer_squad/vplus141_assault_officer_squad_mp.rgd,"requirements: german only, no commander / doctrine unlock",,set
+ebps/races/german/buildings/base_building/hq/german_hq_mp.rgd,spawn_items: assault_officer_squad_mp (german) (slot 32),,added (1.4.1)
+sbps/races/german/soldiers/officer_squad/vplus141_jaeger_officer_squad_mp.rgd,jaeger_officer_mp health (1.4.1 same health for every soldier),80.0,30.0
+sbps/races/german/soldiers/officer_squad/vplus141_jaeger_officer_squad_mp.rgd,"requirements: german only, no commander / doctrine unlock",,set
+ebps/races/german/buildings/base_building/hq/german_hq_mp.rgd,spawn_items: jaeger_officer_squad_mp (german) (slot 34),,added (1.4.1)
+sbps/races/west_german/soldiers/field_officer_squad/vplus141_terror_officer_squad_mp.rgd,terror_officer_mp health (1.4.1 same health for every soldier),80.0,30.0
+sbps/races/west_german/soldiers/field_officer_squad/vplus141_terror_officer_squad_mp.rgd,terror_officer_guard_mp health (1.4.1 same health for every soldier),80.0,30.0
+sbps/races/west_german/soldiers/field_officer_squad/vplus141_terror_officer_squad_mp.rgd,"requirements: west_german only, no commander / doctrine unlock",,set
+ebps/races/german/buildings/base_building/hq/german_hq_mp.rgd,spawn_items: terror_officer_squad_mp (west_german) (slot 31),,added (1.4.1)
+sbps/races/soviet/soldiers/soviet_officer_squad/vplus141_commissar_commander_squad_mp.rgd,commissar_officer_mp health (1.4.1 same health for every soldier),80.0,30.0
+sbps/races/soviet/soldiers/soviet_officer_squad/vplus141_commissar_commander_squad_mp.rgd,commissar_guard_troops_mp health (1.4.1 same health for every soldier),80.0,30.0
+sbps/races/soviet/soldiers/soviet_officer_squad/vplus141_commissar_commander_squad_mp.rgd,commissar_medic_mp health (1.4.1 same health for every soldier),80.0,30.0
+sbps/races/soviet/soldiers/soviet_officer_squad/vplus141_commissar_commander_squad_mp.rgd,"requirements: soviet only, no commander / doctrine unlock",,set
+ebps/races/soviet/buildings/base_building/hq/hq_mp.rgd,spawn_items: commissar_commander_squad_mp (soviet) (slot 22),,added (1.4.1)
+sbps/races/soviet/campaign/soldiers/vplus141_m11_isakovich_squad.rgd,m11_isakovich_recon health (1.4.1 same health for every soldier),80.0,30.0
+sbps/races/soviet/campaign/soldiers/vplus141_m11_isakovich_squad.rgd,"requirements: soviet only, no commander / doctrine unlock",,set
+ebps/races/soviet/buildings/base_building/hq/hq_mp.rgd,spawn_items: m11_isakovich_squad (soviet) (slot 23),,added (1.4.1)
+sbps/races/soviet/vehicles/vplus141_zis_6_supply_truck_mp.rgd,"requirements: soviet only, no commander / doctrine unlock",,set
+ebps/races/soviet/buildings/base_building/hq/hq_mp.rgd,spawn_items: zis_6_supply_truck_mp (soviet) (slot 24),,added (1.4.1)
+sbps/races/soviet/campaign/vehicles/us6_truck_squad/vplus141_us6_truck_squad.rgd,"requirements: soviet only, no commander / doctrine unlock",,set
+ebps/races/soviet/buildings/base_building/hq/hq_mp.rgd,spawn_items: us6_truck_squad (soviet) (slot 31),,added (1.4.1)
+sbps/races/british/soldiers/brit_officer_squad/vplus141_air_support_officer_squad_mp.rgd,tommy_officer_guard_mp health (1.4.1 same health for every soldier),80.0,30.0
+sbps/races/british/soldiers/brit_officer_squad/vplus141_air_support_officer_squad_mp.rgd,"requirements: british only, no commander / doctrine unlock",,set
+ebps/races/british/buildings/base_building/british_hq/british_hq_truck_mp.rgd,spawn_items: air_support_officer_squad_mp (british) (slot 21),,added (1.4.1)
+sbps/races/british/vehicles/universal_carrier_squad_mp/vplus141_universal_carrier_resupply.rgd,"requirements: british only, no commander / doctrine unlock",,set
+ebps/races/british/buildings/base_building/british_hq/british_hq_truck_mp.rgd,spawn_items: universal_carrier_resupply (british) (slot 22),,added (1.4.1)
+sbps/races/british/vehicles/m3_halftrack_squad/vplus141_m3_halftrack_squad__resupply_mp.rgd,"requirements: british only, no commander / doctrine unlock",,set
+ebps/races/british/buildings/base_building/british_hq/british_hq_truck_mp.rgd,spawn_items: m3_halftrack_squad__resupply_mp (british) (slot 23),,added (1.4.1)
