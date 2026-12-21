@@ -784,8 +784,8 @@ def camo_no_buff_effect():
         strip(t)
 
 # ---------------- 1.3.48: Squad Command Post ----------------
-POST_BASE_SQUADS = os.environ.get('VPLUS_POST_BASE_SQUADS', '1') == '1'
-POST_ELITE = os.environ.get('VPLUS_POST_ELITE_UPGRADE', '1') == '1'
+POST_BASE_SQUADS = os.environ.get('VPLUS_POST_BASE_SQUADS', '0') == '1'   # 1.3.51: off (replaced by the two Tech 1 rosters)
+POST_ELITE = os.environ.get('VPLUS_POST_ELITE_UPGRADE', '0') == '1'   # 1.3.51: off (on hold)
 NEW_TEXT = {}          # locale id -> text (pack locale)
 _next_loc = [1972]
 def _loc(text):
@@ -954,11 +954,131 @@ def _elite(finalize):
             log['ai'].append([POSTS[post], 'upgrade_ext + spawn_items: %s upgrade and %s (slot 34)' % (gname, uname), '', 'added'])
 def post_seed():
     """1.3.48 first step: base-game squad copies are registered so the files they use are pulled into the pack and get every V+ change."""
-    _post_squads(False); _elite(False)
+    _post_squads(False); _elite(False); _t1_seed()
 def post_finalize():
     """1.3.48 last step: Squad Command Post sells the base-game squads instead of the Kriegspiel rifle/MG sections (AT sections and
     every other squad stay), and gets one paid upgrade per faction that unlocks one new squad with its own look."""
-    _post_squads(True); _elite(True)
+    _post_squads(True); _elite(True); _t1_finalize()
+
+# ---------------- 1.3.51: Tech 1 (Squad Command Post) two rosters ----------------
+T1_ROSTERS = os.environ.get('VPLUS_T1_ROSTERS', '1') == '1'
+T1_ORIG = {   # post -> [(race, [base-game squads in order])]
+    'german': [('german', ['grenadier_squad_mp', 'panzer_grenadier_squad_mp', 'ostruppen_squad_mp', 'pioneer_squad_mp', 'sniper_squad_mp',
+                           'assault_grenadier_squad_mp', 'stormtrooper_squad_mp', 'urban_assault_panzer_grenadier_squad_mp',
+                           'assault_officer_squad_mp', 'jaeger_officer_squad_mp']),
+               ('west_german', ['volksgrenadier_squad_mp', 'panzerfusilier_squad_mp', 'obersoldaten_squad_mp', 'assault_pioneer_squad_mp',
+                                'fallschirmjager_squad_mp', 'jaeger_light_infantry_recon_squad_mp', 'terror_officer_squad_mp'])],
+    'soviet': [('soviet', ['conscript_squad_mp', 'penal_battalion_mp', 'shock_troops_mp', 'guards_troops_mp', 'guards_troops_assault_mp',
+                           'guards_airbourne_mp', 'combat_engineer_squad_mp', 'sniper_team_mp', 'commissar_squad_mp', 'partisans_rifle_mp',
+                           'partisans_smg_mp', 'partisans_lmg_mp', 'partisans_ptrs_mp'])],
+    'aef': [('aef', ['riflemen_squad_mp', 'rear_echelon_squad_mp', 'paratrooper_squad_mp', 'pathfinder_squad_mp', 'ranger_squad_mp',
+                     'riflemen_cavalry_squad_mp', 'assault_engineer_squad_mp'])],
+    'british': [('british', ['tommy_squad_mp', 'tommy_squad_assault_mp', 'tommy_squad_raid_mp', 'tommy_squad_tank_hunter_mp', 'sapper_squad_mp',
+                             'commando_squad_mp', 'infiltration_commando_squad_mp', 'sniper_british_squad_mp'])],
+}
+T1_SLOTS = [11, 12, 13, 14, 21, 22, 23, 24, 31, 32, 33, 34]
+T1_PER_PAGE = 7          # a faction with more than 12 squads is split over two pages of up to 7
+F_VIEW = 'vplus_t1_view_vplus'; F_PAGE = 'vplus_t1_page_2'
+def _req(kind, name_or_race, present=True, reason='usage_and_display'):
+    if kind == 'race':
+        return [H('required_race'), 100, [[H('race'), 3, name_or_race], [H('$REF'), 3, 'requirements\\required_race.lua'], [H('reason'), 3, reason]]]
+    return [H('required_player_upgrade'), 100, [[H('$REF'), 3, 'requirements\\required_player_upgrade.lua'], [H('max_completed'), 0, 100.0],
+            [H('reason'), 3, reason], [H('upgrade_name'), 3, G + name_or_race], [H('is_present'), 2, present], [H('min_completed'), 0, 1.0]]]
+def _vanilla_copy(src_name, folder, new_name):
+    h = glob.glob(os.path.join(VANILLA_ATTR, folder, '**', src_name + '.rgd'), recursive=True)
+    if not h: return None, None
+    src_rel = os.path.relpath(h[0], VANILLA_ATTR).replace('\\', '/')
+    new_rel = os.path.dirname(src_rel) + '/' + new_name + '.rgd'
+    d_, t = rgd.load(h[0])
+    if new_rel in added: return new_rel, added[new_rel][1]
+    child(t, 'pbgid')[2] = new_id(); _renum(t); added[new_rel] = (d_, t)
+    return new_rel, t
+def _pta(op, flag):
+    sub = [H(op), 100, [[0x3251a3ee, 1, new_action_id()], [H('$REF'), 3, 'action\\%s.lua' % op], [H('apply_to_entities_in_squad'), 2, False], [H('upgrade'), 3, G + flag]]]
+    if op == 'upgrade_add': sub[2].append([H('trigger_publish_event'), 2, False])
+    return [H('player_target_action'), 100, [[0x3251a3ee, 1, new_action_id()], [H('$REF'), 3, 'action\\player_target_action.lua'], [H('self'), 2, True],
+            [H('allies'), 2, False], [H('enemies'), 2, False], [H('subactions'), 101, [sub]], [H('neutral'), 2, False]]]
+def _t1_seed():
+    if not T1_ROSTERS: return
+    for post, groups in T1_ORIG.items():
+        for race, names in groups:
+            for n in names: _vanilla_copy(n, 'sbps', 'vplus_orig_' + n)
+def _t1_finalize():
+    if not T1_ROSTERS: return
+    # player flags (free, never bought; only set by the two buttons)
+    for flag, title in ((F_VIEW, 'V+ infantry roster shown'), (F_PAGE, 'Original infantry page 2 shown')):
+        rel, u = _vanilla_copy('battle_phase_2_mp', 'upgrade', flag)
+        ub = child(u, 'upgrade_bag')[2]
+        for e in child(ub, 'ui_info')[2]:
+            if rgd.name(e[0]) in ('screen_name', 'help_text', 'extra_text', 'brief_text'): e[1] = 3; e[2] = _loc(title)
+        tc = child(ub, 'time_cost')[2]; child(tc, 'time_seconds')[2] = 0.0
+        for e in child(tc, 'cost')[2]: e[2] = 0.0
+        child(ub, 'requirements')[2][:] = []; child(ub, 'actions')[2][:] = []
+        log['ai'].append([rel, 'new player flag (free, set only by the Squad Command Post buttons): ' + title, '', 'added'])
+    for post, groups in T1_ORIG.items():
+        prel = POSTS[post]; pt = load(prel)
+        items = node(pt, 'spawner_ext', 'spawn_items')
+        tmpl = copy.deepcopy(items[2][0])
+        # VIEW B: the existing V+ post squads stay, shown only while the V+ roster is open (display only: the AI is not affected)
+        seen = set()
+        for e in items[2]:
+            sq = child(e[2], 'squad'); nm = sq[2].split(':')[-1] if sq and isinstance(sq[2], str) else ''
+            if not nm or nm in seen: continue
+            seen.add(nm)
+            srel = _src_rel(nm)
+            if not srel: continue
+            st = load(srel); rt = node(st, 'squad_requirement_ext', 'requirement_table')
+            if rt is None: _set_req(st, []); rt = node(st, 'squad_requirement_ext', 'requirement_table')
+            rt[2].append(_req('upg', F_VIEW, True, 'display'))
+            log['ai'].append([srel, 'squad_requirement_ext: shown in the V+ roster of the Squad Command Post (display only)', '', 'added'])
+        # VIEW A: base-game squads, shown while the original roster is open
+        paged = False
+        for race, names in groups:
+            n_ok = [n for n in names if glob.glob(os.path.join(VANILLA_ATTR, 'sbps', '**', n + '.rgd'), recursive=True)]
+            pages = [n_ok] if len(n_ok) <= len(T1_SLOTS) else [n_ok[:T1_PER_PAGE], n_ok[T1_PER_PAGE:]]
+            paged = paged or len(pages) > 1
+            for pi, page in enumerate(pages):
+                for slot, n in zip(T1_SLOTS, page):
+                    rel, t = _vanilla_copy(n, 'sbps', 'vplus_orig_' + n)
+                    reqs = [_req('race', race), _req('upg', F_VIEW, False, 'display')]
+                    if len(pages) > 1: reqs.append(_req('upg', F_PAGE, pi == 1, 'display'))
+                    _set_req(t, reqs)
+                    ne = copy.deepcopy(tmpl); child(ne[2], 'squad')[2] = G + 'vplus_orig_' + n; child(ne[2], 'ui_position')[2] = slot
+                    items[2].append(ne)
+                    log['ai'].append([rel, 'base-game %s for the Squad Command Post original roster (%s, page %d, slot %d; commander/doctrine unlock removed)' % (n, race, pi + 1, slot), '', 'added'])
+        # buttons: V+ Infantry <-> Original Infantry, and (only where needed) next / previous page
+        btns = [('view', F_VIEW, 34, 'V+ Infantry', 'Original Infantry', 'Shows the V+ infantry roster of this building.', 'Back to the original infantry roster.',
+                 'Icons_odds_reinforce', 'Icons_abilities_ability_west_german_retreat_point_unlock')]
+        if paged:
+            btns.append(('page', F_PAGE, 33, 'Next page (1/2)', 'Previous page (2/2)', 'Original infantry, page 2 of 2.', 'Original infantry, page 1 of 2.',
+                         'Icons_commander_rally_point', 'Icons_abilities_ability_west_german_retreat_point_unlock_on'))
+        ae = node(pt, 'ability_ext', 'abilities')
+        if ae is None:
+            ext = child(pt, 'ability_ext')
+            if ext is None: ext = [H('ability_ext'), 100, [[H('$REF'), 3, 'ebpextensions\\ability_ext.lua']]]; pt.append(ext)
+            ae = [H('abilities'), 101, []]; ext[2].append(ae)
+        for kind, flag, pos, on, off, h_on, h_off, ic, ic_alt in btns:
+            aname = 'vplus_t1_%s_%s' % (kind, post)
+            rel, a = _vanilla_copy('building_switch_munitions', 'abilities', aname)
+            ab = child(a, 'ability_bag')[2]
+            ui = child(ab, 'ui_info')[2]
+            for e in ui:
+                k = rgd.name(e[0])
+                if k == 'screen_name': e[1] = 3; e[2] = _loc(on)
+                elif k == 'screen_name_alternate': e[1] = 3; e[2] = _loc(off)
+                elif k == 'help_text': e[1] = 3; e[2] = _loc(h_on)
+                elif k == 'extra_text': e[1] = 3; e[2] = _loc(h_off)
+                elif k == 'icon_name': e[2] = ic
+                elif k == 'icon_alternate_name': e[2] = ic_alt
+                elif k == 'hotkey_name': e[2] = 'V' if kind == 'view' else 'N'
+            child(ab, 'ui_position')[2] = pos
+            al = child(ab, 'action_list')[2]
+            child(al, 'start_self_actions')[2][:] = [_pta('upgrade_add', flag)]
+            child(al, 'end_self_actions')[2][:] = [_pta('upgrade_remove', flag)]
+            child(ab, 'requirements')[2][:] = [_req('upg', F_VIEW, False, 'usage_and_display')] if kind == 'page' else []
+            ae[2].append([H('ability'), 3, G + aname])
+            log['ai'].append([rel, 'new building button %s / %s (toggle, ability slot %d)' % (on, off, pos), '', 'added'])
+        log['ai'].append([prel, 'spawn_items + ability_ext: original roster (default view) and V+ roster with view button', '', 'added'])
 MG251_TEST = os.environ.get('VPLUS_251_MG_TEST', '0') == '1'   # test reverted in 1.3.36
 def halftrack_251_front_mg_test():
     """TEST (1.3.35): the sdkfz 251s (Wehrmacht and West German) get their own front MG weapon,

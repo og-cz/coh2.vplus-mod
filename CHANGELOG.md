@@ -1,3 +1,8 @@
+## 1.3.51
+- Tech 1 (Squad Command Post, all factions) has two rosters: the original COH2 infantry (default; 45 base-game squads with their own squad size, commander and doctrine unlocks removed, soldiers and weapons with V+ values) and the V+ infantry (every squad the post had before, unchanged). A building button switches between them ("V+ Infantry" / "Original Infantry"); the Soviet original roster has a second page with its own button. `VPLUS_T1_ROSTERS=0` turns it off.
+- The 1.3.48 squad swap and the paid upgrade are off.
+- Report: docs/TECH1_ROSTERS_1.3.51.md. Untested in game. Rollback: tag `v1.3.50`, or original_backup/V+_1.3.50_baseline.
+
 ## 1.3.50
 - Vehicle deaths for the 29 base-game vehicles reworked: their damage criticals above 0 health stay as before, and the killing blow now depends on what killed the vehicle. AT and tank shells: burning wreck 45%, ammo/fuel explosion (brew-up) 30%, crew bails out 15%, out of control 10%. Artillery, satchels and other big explosives: brew-up 52%, burning wreck 39%, out of control 9%. Small arms, flame and grenades: burning wreck 64%, crew bails out 21%, out of control 14%, never a brew-up. The vehicles built from V+ files are unchanged. `VPLUS_VEHICLE_KS_DEATH=0` turns it off. Untested in game.
 
