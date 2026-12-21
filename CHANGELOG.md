@@ -1,3 +1,9 @@
+## 1.3.48
+- Squad Command Post (all factions): each rifle + MG section pair is replaced by the base-game squad (Ostruppen, Grenadiers, Panzergrenadiers, Volksgrenadiers, Panzerfüsiliers, Obersoldaten, Conscripts, Guards, Airborne Guards, Riflemen, Paratroopers, Cavalry Riflemen, Infantry Section), with the same doctrine and faction requirement as the section it replaces. AT sections and all other squads stay. `VPLUS_POST_BASE_SQUADS=0` turns it off.
+- Squad Command Post upgrade (one per faction, 100 manpower, 40 fuel, 45 s) unlocks a new squad: Jäger Grenadiers (Ostheer), SS Obersoldaten (OKW), Guards Recon Squad (Soviet), Veteran Riflemen (USF), Assault Infantry Section (British), each with an existing alternate look. `VPLUS_POST_ELITE_UPGRADE=0` turns it off.
+- Report: docs/IMPLEMENTATION_REPORT_1.3.47_1.3.48.md; every changed field: docs/changes_1.3.47_1.3.48.csv.
+- Untested in game. Rollback: tag `v1.3.47` or original_backup/V+_1.3.47_baseline.
+
 ## 1.3.47
 - Infantry support gun (Company Weapons Command Post, Ostheer and OKW): no longer locked behind the Fire Superiority doctrine. Other artillery keeps the lock. `VPLUS_IG_NO_DOCTRINE=0` turns it off.
 - Infantry support gun direct fire: setup, aim time and turret turning back to the V+ (Kriegspiel-based) values (setup 1 s, aim 1-2 s) instead of the base-game instant setup; it keeps the base-game auto-fire behaviour and target priority. `VPLUS_IG_KS_SETUP=0` turns it off.

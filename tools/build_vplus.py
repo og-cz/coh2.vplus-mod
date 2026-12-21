@@ -761,6 +761,183 @@ def camo_no_buff_effect():
                 out.append(e)
             tab[:] = out
         strip(t)
+
+# ---------------- 1.3.48: Squad Command Post ----------------
+POST_BASE_SQUADS = os.environ.get('VPLUS_POST_BASE_SQUADS', '1') == '1'
+POST_ELITE = os.environ.get('VPLUS_POST_ELITE_UPGRADE', '1') == '1'
+NEW_TEXT = {}          # locale id -> text (pack locale)
+_next_loc = [1972]
+def _loc(text):
+    i = _next_loc[0]; _next_loc[0] += 1; NEW_TEXT[i] = text; return '$' + G + str(i)
+POSTS = {'german': 'ebps/races/german/buildings/base_building/bereich_festung_mp.rgd',
+         'soviet': 'ebps/races/soviet/buildings/base_building/barracks_mp.rgd',
+         'aef': 'ebps/races/aef/buildings/base_building/rifle_command_mp.rgd',
+         'british': 'ebps/races/british/buildings/defensive_structures/brit_forward_hq_mp.rgd'}
+VS = 'sbps/races/'
+# post, Kriegspiel sections that go (rifle section first: its slot and its requirement are kept), base-game squad(s) that come in
+POST_SWAP = [
+    ('german', ('ostruppen_squad_rifle_section_mp', 'ostruppen_squad_mg_section_mp'), [(VS + 'german/soldiers/ostruppen_squad/ostruppen_squad_mp.rgd', None)]),
+    ('german', ('ger_panzergrenadier_squad_rifle_section_mp', 'ger_panzergrenadier_squad_mg_section_mp'), [(VS + 'german/soldiers/panzer_grenadier_squad/panzer_grenadier_squad_mp.rgd', None)]),
+    ('german', ('panzerfusilier_rifle_section_mp', 'panzerfusilier_mg_section_mp'), [(VS + 'german/soldiers/grenadier_squad/grenadier_squad_mp.rgd', 'german'),
+                                                                                    (VS + 'west_german/soldiers/panzerfusilier_squad/panzerfusilier_squad_mp.rgd', 'west_german')]),
+    ('german', ('volksgrenadier_squad_rifle_section_mp', 'volksgrenadier_squad_mg_section_mp'), [(VS + 'west_german/soldiers/volksgrenadier_squad/volksgrenadier_squad_mp.rgd', None)]),
+    ('german', ('ss_panzergrenadier_rifle_section_mp', 'ss_panzergrenadier_mg_section_mp'), [(VS + 'west_german/soldiers/obersoldaten/obersoldaten_squad_mp.rgd', None)]),
+    ('soviet', ('sov_conscript_squad_rifle_section_mp', 'sov_conscript_squad_mg_section_mp'), [(VS + 'soviet/soldiers/conscript_squad/conscript_squad_mp.rgd', None)]),
+    ('soviet', ('sov_guard_squad_rifle_section_mp', 'sov_guard_squad_mg_section_mp'), [(VS + 'soviet/soldiers/troops/guards_troops_mp.rgd', None)]),
+    ('soviet', ('sov_airborne_rifle_section_mp', 'sov_airborne_mg_section_mp'), [(VS + 'soviet/soldiers/troops/guards_airbourne_mp.rgd', None)]),
+    ('aef', ('aef_rifle_squad_rifle_section_mp', 'aef_rifle_squad_mg_section_mp'), [(VS + 'aef/soldiers/riflemen_squad/riflemen_squad_mp.rgd', None)]),
+    ('aef', ('aef_para_squad_rifle_section_mp', 'aef_para_squad_mg_section_mp'), [(VS + 'aef/soldiers/paratrooper_squad/paratrooper_squad_mp.rgd', None)]),
+    ('aef', ('aef_cavalry_rifle_section_mp', 'aef_cavalry_mg_section_mp'), [(VS + 'aef/soldiers/riflemen_squad/riflemen_cavalry_squad_mp.rgd', None)]),
+    ('british', ('brit_rifle_squad_rifle_section_mp', 'brit_rifle_squad_mg_section_mp'), [(VS + 'british/soldiers/tommy_squad/tommy_squad_mp.rgd', None)]),
+]
+# Squad Command Post upgrade: race, post, base-game squad, soldier look (animator or None = keep), summer skin, unit name, upgrade name
+ELITE = [
+    ('german', 'german', VS + 'german/soldiers/grenadier_squad/grenadier_squad_mp.rgd', 'armies\\german\\soldiers\\sniper\\jeagar', 'jeagar_summer', 'Jäger Grenadiers', 'Heer Jäger Training'),
+    ('west_german', 'german', VS + 'west_german/soldiers/obersoldaten/obersoldaten_squad_mp.rgd', None, 'assault_summer', 'SS Obersoldaten', 'SS Assault Training'),
+    ('soviet', 'soviet', VS + 'soviet/soldiers/troops/guards_troops_mp.rgd', 'armies\\soviet\\soldiers\\recon\\recon', '', 'Guards Recon Squad', 'Guards Recon Training'),
+    ('aef', 'aef', VS + 'aef/soldiers/riflemen_squad/riflemen_squad_mp.rgd', None, 'cavalry_summer', 'Veteran Riflemen', 'Veteran Rifle Training'),
+    ('british', 'british', VS + 'british/soldiers/tommy_squad/tommy_squad_mp.rgd', None, 'assault_summer', 'Assault Infantry Section', 'Assault Section Training'),
+]
+ELITE_COST = {'manpower': 100.0, 'fuel': 40.0, 'munition': 0.0, 'time': 45.0}   # = base-game Ostheer Battle Phase 2 (first tier unlock)
+_POST_PLAN = []    # (new_rel, src_rel, edits_fn)
+def _renum(tab):
+    for e in tab:
+        if e[1] == 1 and e[0] == 0x3251a3ee: e[2] = new_action_id()
+        elif e[1] in (100, 101): _renum(e[2])
+def _src_rel(name):
+    for root in (ATTR, VANILLA_ATTR):
+        h = glob.glob(os.path.join(root, 'sbps', '**', name + '.rgd'), recursive=True)
+        if h: return os.path.relpath(h[0], root).replace('\\', '/')
+def _req_race(race):
+    return [H('required_race'), 100, [[H('race'), 3, race], [H('$REF'), 3, 'requirements\\required_race.lua'], [H('reason'), 3, 'usage_and_display']]]
+def _req_upg(name):
+    return [H('required_player_upgrade'), 100, [[H('$REF'), 3, 'requirements\\required_player_upgrade.lua'], [H('max_completed'), 0, 100.0],
+            [H('reason'), 3, 'usage_and_display'], [H('upgrade_name'), 3, G + name], [H('is_present'), 2, True], [H('min_completed'), 0, 1.0]]]
+def _set_req(tab, reqs):
+    sre = child(tab, 'squad_requirement_ext')
+    new = [H('squad_requirement_ext'), 100, [[H('$REF'), 3, 'sbpextensions\\squad_requirement_ext.lua'], [H('requirement_table'), 101, reqs]]]
+    if sre: sre[2] = new[2]
+    else: tab.append(new)
+def _copy_file(src_rel, new_rel, finalize):
+    d_, base = rgd.load(os.path.join(ATTR if os.path.exists(os.path.join(ATTR, src_rel)) else VANILLA_ATTR, src_rel))
+    t = copy.deepcopy(load(src_rel)) if finalize else copy.deepcopy(base)
+    if new_rel in added:
+        old = added[new_rel][1]; pb = child(old, 'pbgid')[2]
+        acts = []
+        def ga(tab):
+            for e in tab:
+                if e[1] == 1 and e[0] == 0x3251a3ee: acts.append(e[2])
+                elif e[1] in (100, 101): ga(e[2])
+        ga(old); it = iter(acts)
+        def sa(tab):
+            for e in tab:
+                if e[1] == 1 and e[0] == 0x3251a3ee: e[2] = next(it, None) or new_action_id()
+                elif e[1] in (100, 101): sa(e[2])
+        sa(t)
+    else:
+        pb = new_id(); _renum(t)
+    child(t, 'pbgid')[2] = pb
+    added[new_rel] = (d_, t); return t
+def _post_squads(finalize):
+    if not POST_BASE_SQUADS: return
+    for post, secs, bases in POST_SWAP:
+        sec_rel = _src_rel(secs[0])
+        sec_req = copy.deepcopy(node(load(sec_rel), 'squad_requirement_ext', 'requirement_table')[2])
+        for src, race in bases:
+            name = os.path.basename(src)[:-4]; new_name = 'vplus_post_' + name
+            new_rel = os.path.dirname(src) + '/' + new_name + '.rgd'
+            t = _copy_file(src, new_rel, finalize)
+            reqs = copy.deepcopy(sec_req)
+            if race:
+                reqs = [e for e in reqs if rgd.name(e[0]) != 'required_race'] + [_req_race(race)]
+            _set_req(t, reqs)
+            if finalize: log['ai'].append([new_rel, 'copy of base-game ' + name + ' for the Squad Command Post (requirement of ' + secs[0] + (', race ' + race if race else '') + ')', '', 'added'])
+        if not finalize: continue
+        # Squad Command Post: the rifle-section slot gets the base-game squad(s), the MG section slot goes, AT sections stay
+        pt = load(POSTS[post]); items = node(pt, 'spawner_ext', 'spawn_items')
+        keep = []; done = False
+        for e in items[2]:
+            sq = child(e[2], 'squad')
+            nm = sq[2].split(':')[-1] if sq and isinstance(sq[2], str) else ''
+            if nm in secs:
+                if nm == secs[0] and not done:
+                    for src, race in bases:
+                        ne = copy.deepcopy(e); child(ne[2], 'squad')[2] = G + 'vplus_post_' + os.path.basename(src)[:-4]; keep.append(ne)
+                    done = True
+                log['ai'].append([POSTS[post], 'spawn_items: ' + nm, nm, ' + '.join('vplus_post_' + os.path.basename(s)[:-4] for s, _ in bases) if nm == secs[0] else 'removed'])
+                continue
+            keep.append(e)
+        items[2][:] = keep
+def _elite(finalize):
+    if not POST_ELITE: return
+    for race, post, src, anim, skin, uname, gname in ELITE:
+        base = os.path.basename(src)[:-4]
+        # upgrade
+        urel = 'upgrade/vplus/vplus_post_upgrade_%s_mp.rgd' % race
+        u = _copy_file('upgrade/german/research/battle_phase_2_mp.rgd', urel, False)
+        if finalize:
+            ub = child(u, 'upgrade_bag')[2]
+            ui = child(ub, 'ui_info')[2]
+            txt = {'screen_name': gname, 'help_text': 'Unlocks the ' + uname + ' at the Squad Command Post.', 'extra_text': uname, 'brief_text': 'Unlocks the ' + uname + '.'}
+            for e in ui:
+                if rgd.name(e[0]) in txt: e[1] = 3; e[2] = _loc(txt[rgd.name(e[0])])
+            tc = child(ub, 'time_cost')[2]; child(tc, 'time_seconds')[2] = ELITE_COST['time']
+            c = child(tc, 'cost')[2]
+            for k in ('manpower', 'fuel', 'munition'): child(c, k)[2] = ELITE_COST[k]
+            child(ub, 'requirements')[2][:] = [_req_race(race)]
+            child(ub, 'actions')[2][:] = []
+            child(ub, 'ui_position')[2] = 2
+            log['ai'].append([urel, 'new upgrade %s (%s): %d MP, %d fuel, %d s' % (gname, race, ELITE_COST['manpower'], ELITE_COST['fuel'], ELITE_COST['time']), '', 'added'])
+        # soldier + squad
+        st = load(src) if finalize else rgd.load(os.path.join(VANILLA_ATTR, src))[1]
+        ty = None
+        for e in node(st, 'squad_loadout_ext', 'unit_list')[2]:
+            x = child(e[2], 'type') if e[1] in (100, 101) else None
+            if x and x[2]: ty = x[2].split(':')[-1]; break
+        erel = None
+        for root in (ATTR, VANILLA_ATTR):
+            h = glob.glob(os.path.join(root, 'ebps', '**', ty + '.rgd'), recursive=True)
+            if h: erel = os.path.relpath(h[0], root).replace('\\', '/'); break
+        new_e = 'vplus_elite_' + ty; new_erel = os.path.dirname(erel) + '/' + new_e + '.rgd'
+        et = _copy_file(erel, new_erel, finalize)
+        if anim:
+            a = node(et, 'entity_blueprint_ext', 'animator'); a[2] = anim
+        ui = child(et, 'ui_ext')
+        sk = next((e for e in ui[2] if e[0] == 0xd1a71bee), None)
+        if sk is None: sk = [0xd1a71bee, 3, '']; ui[2].append(sk)
+        sk[2] = skin
+        new_s = 'vplus_elite_' + base; new_srel = os.path.dirname(src) + '/' + new_s + '.rgd'
+        t = _copy_file(src, new_srel, finalize)
+        def swap(tab):
+            for e in tab:
+                if e[1] == 3 and isinstance(e[2], str) and e[2].split(':')[-1] == ty and rgd.name(e[0]) == 'type': e[2] = G + new_e
+                elif e[1] in (100, 101): swap(e[2])
+        swap(node(t, 'squad_loadout_ext')[2])
+        _set_req(t, [_req_upg('vplus_post_upgrade_%s_mp' % race), _req_race(race)])
+        if finalize:
+            info = node(t, 'squad_ui_ext', 'race_list')
+            def setname(tab):
+                for e in tab:
+                    if e[1] in (100, 101): setname(e[2])
+                    elif rgd.name(e[0]) == 'screen_name': e[1] = 3; e[2] = _loc(uname)
+            setname(info[2])
+            log['ai'].append([new_erel, 'soldier look: animator %s, skin_summer %s (copy of %s)' % (anim or 'unchanged', skin or 'none', ty), '', 'added'])
+            log['ai'].append([new_srel, 'new squad %s (copy of base-game %s, needs upgrade vplus_post_upgrade_%s_mp)' % (uname, base, race), '', 'added'])
+            pt = load(POSTS[post]); ue = node(pt, 'upgrade_ext')
+            su = child(ue[2], 'standard_upgrades')
+            if not su: su = [H('standard_upgrades'), 101, []]; ue[2].append(su)
+            su[2].append([H('upgrade'), 3, G + 'vplus_post_upgrade_%s_mp' % race])
+            items = node(pt, 'spawner_ext', 'spawn_items')
+            ne = copy.deepcopy(items[2][0]); child(ne[2], 'squad')[2] = G + new_s; child(ne[2], 'ui_position')[2] = 34
+            items[2].append(ne)
+            log['ai'].append([POSTS[post], 'upgrade_ext + spawn_items: %s upgrade and %s (slot 34)' % (gname, uname), '', 'added'])
+def post_seed():
+    """1.3.48 first step: base-game squad copies are registered so the files they use are pulled into the pack and get every V+ change."""
+    _post_squads(False); _elite(False)
+def post_finalize():
+    """1.3.48 last step: Squad Command Post sells the base-game squads instead of the Kriegspiel rifle/MG sections (AT sections and
+    every other squad stay), and gets one paid upgrade per faction that unlocks one new squad with its own look."""
+    _post_squads(True); _elite(True)
 MG251_TEST = os.environ.get('VPLUS_251_MG_TEST', '0') == '1'   # test reverted in 1.3.36
 def halftrack_251_front_mg_test():
     """TEST (1.3.35): the sdkfz 251s (Wehrmacht and West German) get their own front MG weapon,
@@ -2556,7 +2733,10 @@ def locale():
     lines = txt.rstrip('\r\n').split('\r\n')
     have = {l.split('\t', 1)[0] for l in lines}
     # suppression toggle: the second button state ("Cease Suppressing Fire") is renamed Targeted Fire
-    for U in RADIO['upgrades'].values():
+    for i, text in sorted(NEW_TEXT.items()):   # 1.3.48 texts
+        if str(i) in have: raise SystemExit('locale id %d already used' % i)
+        lines.append('%d\t%s' % (i, text))
+    for U in (RADIO['upgrades'].values() if not NO_RADIO else []):
         for k, i in zip(('screen_name', 'help_text', 'extra_text'), U['loc']):
             if str(i) in have: raise SystemExit('locale id %d already used' % i)
             lines.append('%d\t%s' % (i, U[k]))
@@ -2673,8 +2853,8 @@ def main():
         try: _collect(rgd.load(f)[1])
         except Exception: pass
     ref = json.load(open(os.path.join(REP, 'vanilla_gunfire_reference.json')))
-    gunfire(ref); ranges(); pak43_same_and_longer(); pak43_heavy_slow(); infantry_same_range(); barrage_abilities(); additive_range_modifiers(); no_forced_retreat(); ai(); perf(); no_artillery_sandbags(); at_gun_sight(); tank_sight_covers_gun(); no_soldier_camouflage(); remove_camo_prone(); add_bar_suppression(); cover_and_manpower_and_at_los(); pop_cap_125(); m5_halftrack_tougher(); aa_halftrack_tougher(); light_vehicles_vanilla(); defences_vanilla_territory(); expert_ai(); mg_cover_and_priority(); small_arms_cover(); mg_target_infantry_first();  gun_elevation_free(); infantry_no_trace(); lmg_moving_variants_same_range(); mg_pin_shorter(); bar_suppression_swap_ui(); bar_suppression_text_kriegspiel(); mg_squad_abilities_kriegspiel(); flak_infantry_and_camo(); light_vehicle_damage_plus_10()
-    grenades_scratch_tanks(); structures_tougher(); flak_cover_and_light_vehicles(); explosion_decals_off(); human_manpower(); transports_hull_down(); ig_base_game(); ig_vplus_autofire(); okw_pak43_like_vplus(); at_guns_range_plus(); team_weapon_shield_plus(); cover_green_yellow_fix(); cover_defense_plus(); m16_quad_vs_light_vehicles(); german_light_vehicle_health(); flak_vs_m5_family(); elefant_one_shots_m16(); main_gun_vehicle_priority(); at_guns_ignore_shot_blocking(); tank_armour_scale(); ostwind_vs_light_tanks(); cover_pin_protection(); sandbags_resist_small_arms(); trucks_like_opel(); team_weapon_gun_priority(); ai_fewer_team_weapons(); ai_tanks_less_repositioning(); pak_hits(); flak_light_vehicles_and_depression(); tank_guns_ignore_shot_blocking(); suppression_minus_75(); cover_no_pinning(); soldier_pin_criticals(); pak43_crew_kills(); cover_blocks_instant_kills(); autocannon_projectiles(); ostwind_api_vs_light_tanks(); range_damage_rate(); last_crew_withdraw(); ostwind_vs_tanks(); vehicle_mobility(); infantry_ai_no_tanks(); corpses_stay(); ig_no_doctrine(); vehicle_ks_deaths(); camo_no_buff_effect(); halftrack_251_front_mg_test()
+    post_seed(); gunfire(ref); ranges(); pak43_same_and_longer(); pak43_heavy_slow(); infantry_same_range(); barrage_abilities(); additive_range_modifiers(); no_forced_retreat(); ai(); perf(); no_artillery_sandbags(); at_gun_sight(); tank_sight_covers_gun(); no_soldier_camouflage(); remove_camo_prone(); add_bar_suppression(); cover_and_manpower_and_at_los(); pop_cap_125(); m5_halftrack_tougher(); aa_halftrack_tougher(); light_vehicles_vanilla(); defences_vanilla_territory(); expert_ai(); mg_cover_and_priority(); small_arms_cover(); mg_target_infantry_first();  gun_elevation_free(); infantry_no_trace(); lmg_moving_variants_same_range(); mg_pin_shorter(); bar_suppression_swap_ui(); bar_suppression_text_kriegspiel(); mg_squad_abilities_kriegspiel(); flak_infantry_and_camo(); light_vehicle_damage_plus_10()
+    grenades_scratch_tanks(); structures_tougher(); flak_cover_and_light_vehicles(); explosion_decals_off(); human_manpower(); transports_hull_down(); ig_base_game(); ig_vplus_autofire(); okw_pak43_like_vplus(); at_guns_range_plus(); team_weapon_shield_plus(); cover_green_yellow_fix(); cover_defense_plus(); m16_quad_vs_light_vehicles(); german_light_vehicle_health(); flak_vs_m5_family(); elefant_one_shots_m16(); main_gun_vehicle_priority(); at_guns_ignore_shot_blocking(); tank_armour_scale(); ostwind_vs_light_tanks(); cover_pin_protection(); sandbags_resist_small_arms(); trucks_like_opel(); team_weapon_gun_priority(); ai_fewer_team_weapons(); ai_tanks_less_repositioning(); pak_hits(); flak_light_vehicles_and_depression(); tank_guns_ignore_shot_blocking(); suppression_minus_75(); cover_no_pinning(); soldier_pin_criticals(); pak43_crew_kills(); cover_blocks_instant_kills(); autocannon_projectiles(); ostwind_api_vs_light_tanks(); range_damage_rate(); last_crew_withdraw(); ostwind_vs_tanks(); vehicle_mobility(); infantry_ai_no_tanks(); corpses_stay(); ig_no_doctrine(); vehicle_ks_deaths(); camo_no_buff_effect(); post_finalize(); halftrack_251_front_mg_test()
     if not NO_RADIO: radio_man()
     if os.path.isdir(MOD): shutil.rmtree(MOD)
     n_mod = n_add = 0
@@ -2696,7 +2876,7 @@ def main():
     for rel, (tpl, tab) in added.items():
         out = os.path.join(MOD, 'attrib', 'attrib', rel); os.makedirs(os.path.dirname(out), exist_ok=True)
         open(out, 'wb').write(rgd.save(tpl, tab)); n_add += 1
-    if not NO_RADIO: locale()
+    if not NO_RADIO or NEW_TEXT: locale()
     json.dump(sorted(set(added) | {r for r in changed if not os.path.exists(os.path.join(ATTR, r)) and os.path.exists(os.path.join(MOD, 'attrib', 'attrib', r))}), open(os.path.join(REP, 'added_files.json'), 'w'), indent=1)   # new files + vanilla weapons the pack never had
     hdr = {'gunfire': ['file', 'class', 'fx_tracer_name', 'old_projectile', 'new_projectile', 'old_tracer_speed', 'new_tracer_speed', 'old_munition', 'new_munition'],
            'gunfire_new_blueprints': ['file', 'source', 'change'],
