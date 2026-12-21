@@ -25,7 +25,7 @@ Builds: `output/VanillaPlus.sga` (COH2 V+ Mod) and `output/VanillaPlus_Infantry.
 
 Notes:
 - A3: the twin's crew bail-out works through the twin's own crew squads (recrewable_ext and a 5-man crew squad per vehicle). That system was not copied onto the 29: it would change crew, recrewing and squad make-up, which are vehicle stats outside this change. These 29 vehicles now get the burning, repairable wreck, but no crew bail-out: their old base-game table had the abandon critical, the twin's table does not, and the twin's bail-out lives in its crew-squad system. Not done; it needs its own change.
-- A4 trade-off: a low railing or rubble may block AT-gun and tank shots again.
+- A4 reverted in 1.3.49: ignore_shot_blocking is one switch for every obstacle (rubble, railings and anything else that blocks the pre-shot check); there is no smoke-only version, so it is back on.
 - A5 limit: the camouflage data (camouflage_ext: detection_radius, revert times, attack_priority, first_strike_shots and so on) has no field for how a hidden unit is drawn. If hidden units still look see-through, that look comes from the game itself and cannot be changed from a tuning pack.
 
 ## Part B (1.3.48): base-game squads in the Squad Command Post

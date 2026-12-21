@@ -1123,7 +1123,7 @@ def main_gun_vehicle_priority():
         for k, v in MAINGUN_PRIORITY.items():
             e = node(t, 'weapon_bag', 'priority', *k.split('/'))
             if e and e[2] != v: log['ai'].append([rel, 'weapon_bag/priority/%s (main gun: vehicles first)' % k, e[2], v]); e[2] = v
-AT_IGNORE_BLOCK = os.environ.get('VPLUS_AT_IGNORE_BLOCK', '0') == '1'   # 1.3.47: off (smoke test)
+AT_IGNORE_BLOCK = os.environ.get('VPLUS_AT_IGNORE_BLOCK', '1') == '1'   # 1.3.49: back on (1.3.47 smoke test reverted)
 def at_guns_ignore_shot_blocking():
     """TEST: anti-tank gun teams (all factions, the AP/APCR shells of each gun) skip the engine's pre-shot blocking check
     (behaviour/ignore_shot_blocking). Their shells are real projectiles, so a low railing or rubble the shell clears no longer
@@ -1474,7 +1474,7 @@ def corpses_stay():
     for rel in sorted(set(rels)):
         t = load(rel); e = node(t, 'health_ext', 'death_seconds')
         if e and e[1] == 0 and e[2] != -1.0: log['ai'].append([rel, 'health_ext/death_seconds (bodies stay)', e[2], -1.0]); e[2] = -1.0
-TANK_IGNORE_BLOCK = os.environ.get('VPLUS_TANK_IGNORE_BLOCK', '0') == '1'   # 1.3.47: off (smoke test)
+TANK_IGNORE_BLOCK = os.environ.get('VPLUS_TANK_IGNORE_BLOCK', '1') == '1'   # 1.3.49: back on (1.3.47 smoke test reverted)
 def tank_guns_ignore_shot_blocking():
     """Same as the AT-gun test (1.3.39) for tank and tank-destroyer main guns (AP / APCR shells, same weapon selection as the
     main-gun priority fix): low obstacles the shell clears no longer stop the gun firing; the shell is a real projectile, so a real

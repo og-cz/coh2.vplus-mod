@@ -1,3 +1,6 @@
+## 1.3.49
+- Reverted the 1.3.47 smoke test: AT-gun and tank main-gun shells ignore shot blocking again (as in 1.3.39 / 1.3.42), so low railings and rubble don't stop them firing. That setting has no smoke-only option, so smoke behaves as in 1.3.46. Everything else from 1.3.47 and 1.3.48 stays. Untested in game.
+
 ## 1.3.48
 - Squad Command Post (all factions): each rifle + MG section pair is replaced by the base-game squad (Ostruppen, Grenadiers, Panzergrenadiers, Volksgrenadiers, Panzerfüsiliers, Obersoldaten, Conscripts, Guards, Airborne Guards, Riflemen, Paratroopers, Cavalry Riflemen, Infantry Section), with the same doctrine and faction requirement as the section it replaces. AT sections and all other squads stay. `VPLUS_POST_BASE_SQUADS=0` turns it off.
 - Squad Command Post upgrade (one per faction, 100 manpower, 40 fuel, 45 s) unlocks a new squad: Jäger Grenadiers (Ostheer), SS Obersoldaten (OKW), Guards Recon Squad (Soviet), Veteran Riflemen (USF), Assault Infantry Section (British), each with an existing alternate look. `VPLUS_POST_ELITE_UPGRADE=0` turns it off.
