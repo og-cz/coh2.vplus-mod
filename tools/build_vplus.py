@@ -722,26 +722,47 @@ KS_DEATH_TWIN = {   # base-game vehicle file -> Kriegspiel twin whose death tabl
     'm5_halftrack_mp': 'm5_halftrack_usf_mp', 'm5_halftrack_assault_mp': 'm5_halftrack_usf_mp', 'm5_halftrack_british_mp': 'm5_halftrack_usf_mp',
     'm21_mortar_halftrack_mp': 'm21_halftrack_81mm_mortar_mp', 'm3a1_scout_car_mp': 'm20_utility_car_mp',
     'dodge_wc51_ambulance_mp': 'dodge_wc51_mp', 'universal_carrier_resupply_mp': 'universal_carrier_mp'}
+# killing-blow outcomes for the 29 base-game vehicles: (critical, weight, weapon classes that can cause it)
+ALL_W = ('small_arms', 'flame', 'small_explosive', 'ballistic', 'big_explosive')
+KS_DEATH_MIX = [
+    (G + 'vehicle_destroy_no_abandon', 45.0, ALL_W),                                    # burning wreck, repairable
+    (G + 'vehicle_destroy_brewup_no_abandon', 30.0, ('ballistic', 'big_explosive')),    # ammo / fuel explosion (brew-up)
+    (G + 'vehicle_destroy_brewup_no_abandon', 30.0, ('big_explosive',)),               # artillery, satchels, mines: brew-up more often
+    ('vehicle_abandon', 15.0, ('small_arms', 'flame', 'small_explosive', 'ballistic')),  # crew bails out, vehicle can be recrewed
+    ('vehicle_out_of_control_fast', 10.0, ALL_W),                                        # driver hit, vehicle runs on and dies
+]
 def vehicle_ks_deaths():
-    """The vehicles built from base-game files explode the base-game way. Each takes the death table (health_ext/criticals)
-    of its Kriegspiel twin: a burning, repairable wreck instead of the base-game blow-up. Armour, health, guns and speed
-    are not touched; the Kriegspiel vehicles that already have it are not touched."""
+    """The vehicles built from base-game files: their damage criticals above 0 health stay base game; the killing blow gets a mix
+    that depends on what killed them. AT and tank shells: burning wreck 45%, brew-up explosion 30%, crew bails out 15%, out of control 10%.
+    Artillery and big explosives: brew-up 52%, burning wreck 39%, out of control 9%. Small arms, flame and grenades: burning wreck 64%,
+    crew bails out 21%, out of control 14%, never a brew-up. Armour, health, guns and speed are not touched; the vehicles already built
+    from V+ files are not touched."""
     if not VEH_KS_DEATH: return
-    twins = {}
-    for f in glob.glob(os.path.join(ATTR, 'ebps', 'races', '*', 'vehicles', '**', '*.rgd'), recursive=True):
-        twins[os.path.basename(f)[:-4]] = os.path.relpath(f, ATTR).replace('\\', '/').replace(os.sep, '/')
     cands = set(vanilla_used_rels()) | set(changed)
     done = 0
     for rel in sorted(cands):
         b = os.path.basename(rel)[:-4]
         if b not in KS_DEATH_TWIN or os.path.exists(os.path.join(ATTR, rel)) or '/vehicles/' not in rel: continue
-        tw = twins.get(KS_DEATH_TWIN[b])
-        if not tw: log['ai'].append([rel, 'death table: Kriegspiel twin missing', KS_DEATH_TWIN[b], 'skipped']); continue
-        src = node(load(tw), 'health_ext', 'criticals'); dst = node(load(rel), 'health_ext', 'criticals')
-        if not src or not dst: continue
-        dst[2] = copy.deepcopy(src[2]); done += 1
-        log['ai'].append([rel, 'health_ext/criticals (death table of Kriegspiel ' + KS_DEATH_TWIN[b] + ')', 'base game', 'Kriegspiel'])
-    log['ai'].append(['', 'vehicle deaths: %d base-game vehicles take the Kriegspiel death table' % done, '', ''])
+        crit = node(load(rel), 'health_ext', 'criticals')
+        if not crit: continue
+        for g in crit[2]:
+            mh = child(g[2], 'max_health_percentage'); ci = child(g[2], 'critical_info')
+            if not mh or mh[2] != 0.0 or not ci or not ci[2]: continue
+            tpl = ci[2][0]; old = [child(e[2], 'critical')[2] for e in ci[2]]
+            new = []
+            for name, w, cls in KS_DEATH_MIX:
+                e = copy.deepcopy(tpl); child(e[2], 'critical')[2] = name; child(e[2], 'weight')[2] = w
+                aw = child(e[2], 'applicable_weapons')
+                for x in aw[2]:
+                    if x[1] == 2: x[2] = False
+                for c in cls:
+                    x = next((x for x in aw[2] if x[0] == H(c)), None)
+                    if x is None: aw[2].append([H(c), 2, True])
+                    else: x[2] = True
+                new.append(e)
+            ci[2][:] = new; done += 1
+            log['ai'].append([rel, 'health_ext/criticals at 0 health (killing blow by weapon class)', ' / '.join(old), ' / '.join('%s %g' % (n.split(':')[-1], w) for n, w, _ in KS_DEATH_MIX)])
+    log['ai'].append(['', 'vehicle deaths: %d base-game vehicles get the weapon-dependent killing-blow mix' % done, '', ''])
 CAMO_NO_BUFF = os.environ.get('VPLUS_CAMO_NO_BUFF_EFFECT', '1') == '1'
 def camo_no_buff_effect():
     """TEST: the summer/winter vehicle camouflage abilities start an on-unit effect state (animator ability_defensive_buff_state).

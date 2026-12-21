@@ -76,3 +76,15 @@ squad; soldier look and weapons visible on the new squads (summer and winter map
 - Back to 1.3.47 in the game: copy `original_backup\V+_1.3.47_baseline\*.sga` the same way.
 - Source: `git checkout v1.3.46` (or `v1.3.47`).
 - One change only: rebuild with its switch set to 0.
+
+## 1.3.50 update: vehicle deaths (A3)
+The 1.3.47 version gave the 29 base-game vehicles only the V+ twin's wreck table. Now their killing blow depends on the weapon class that kills them
+(health_ext/criticals group at 0 health; classes: small_arms, flame, small_explosive, ballistic, big_explosive):
+
+| Killed by | Burning wreck (repairable) | Brew-up explosion | Crew bails out | Out of control |
+|---|---|---|---|---|
+| AT / tank shells (ballistic) | 45% | 30% | 15% | 10% |
+| Artillery, satchels, mines (big_explosive) | 39% | 52% | - | 9% |
+| Small arms, flame, grenades | 64% | - | 21% | 14% |
+
+The game picks the death by weapon class, not by how much damage the last hit did; a damage-size rule is not available in the data.

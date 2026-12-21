@@ -1,3 +1,6 @@
+## 1.3.50
+- Vehicle deaths for the 29 base-game vehicles reworked: their damage criticals above 0 health stay as before, and the killing blow now depends on what killed the vehicle. AT and tank shells: burning wreck 45%, ammo/fuel explosion (brew-up) 30%, crew bails out 15%, out of control 10%. Artillery, satchels and other big explosives: brew-up 52%, burning wreck 39%, out of control 9%. Small arms, flame and grenades: burning wreck 64%, crew bails out 21%, out of control 14%, never a brew-up. The vehicles built from V+ files are unchanged. `VPLUS_VEHICLE_KS_DEATH=0` turns it off. Untested in game.
+
 ## 1.3.49
 - Reverted the 1.3.47 smoke test: AT-gun and tank main-gun shells ignore shot blocking again (as in 1.3.39 / 1.3.42), so low railings and rubble don't stop them firing. That setting has no smoke-only option, so smoke behaves as in 1.3.46. Everything else from 1.3.47 and 1.3.48 stays. Untested in game.
 
