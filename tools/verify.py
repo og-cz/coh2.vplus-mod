@@ -124,11 +124,17 @@ for p, a in OF.items():
             if k.startswith('/ability_ext/abilities/ability'): continue   # blizzard snow camo removed on purpose (1.3.21)
             if k.startswith('/squad_ability_ext/abilities/ability#'): continue   # camo_prone_mp ability removed on purpose (1.2.7)
             if k.startswith('/ability_bag/action_list/start_self_actions/change_target_action'): continue   # squad target change removed on purpose (1.2.44)
-            if any(x in rel for x in ('bereich_festung_mp', 'base_building/barracks_mp', 'rifle_command_mp', 'brit_forward_hq_mp')) and k.startswith(('/spawner_ext/spawn_items/', '/upgrade_ext/', '/ability_ext/')): continue   # 1.3.48 Squad Command Post
+            if rel.startswith('army/') and k.startswith('/0xaa8be387/0x1d01c610/0x17dac9fe/'): continue   # 1.3.52 tech order
+            if rel.startswith('ebps/') and k.startswith('/combat_ext/hardpoints/') and k.endswith('/receives_attack_commands'): continue   # 1.3.52 MG dummy
+            if 'sapper_squad_mp' in rel and k.startswith('/squad_engineer_ext/'): continue   # 1.3.52 British build menu
+            if any(x in rel for x in ('bereich_festung_mp', 'base_building/barracks_mp', 'rifle_command_mp', 'brit_forward_hq_mp', 'british_building_1_mp', 'british_building_2_mp', 'german_hq_mp')) and k.startswith(('/spawner_ext/spawn_items/', '/upgrade_ext/', '/ability_ext/')): continue   # 1.3.48 Squad Command Post
             if '/vehicle_camo_' in rel and re.search(r'/animator_set_state(#\d+)?/', k): continue   # 1.3.47 camo effect state removed (test)
             unexpected['<removed key> ' + k] += 1; continue
         if a[k] == b[k]: continue
-        if any(x in rel for x in ('bereich_festung_mp', 'base_building/barracks_mp', 'rifle_command_mp', 'brit_forward_hq_mp')) and k.startswith(('/spawner_ext/spawn_items/', '/upgrade_ext/', '/ability_ext/')): continue   # 1.3.48 Squad Command Post
+        if rel.startswith('army/') and k.startswith('/0xaa8be387/0x1d01c610/0x17dac9fe/'): continue   # 1.3.52 tech order
+        if rel.startswith('ebps/') and k.startswith('/combat_ext/hardpoints/') and k.endswith('/receives_attack_commands'): continue   # 1.3.52 MG dummy
+        if 'sapper_squad_mp' in rel and k.startswith('/squad_engineer_ext/'): continue   # 1.3.52 British build menu
+        if any(x in rel for x in ('bereich_festung_mp', 'base_building/barracks_mp', 'rifle_command_mp', 'brit_forward_hq_mp', 'british_building_1_mp', 'british_building_2_mp', 'german_hq_mp')) and k.startswith(('/spawner_ext/spawn_items/', '/upgrade_ext/', '/ability_ext/')): continue   # 1.3.48 Squad Command Post
         if p in mg_files and (MG_HIT.match(k) or MG_RHYTHM.match(k)): continue
         if p in FEEL_FILES and FEEL_KEY.match(k): continue   # support weapons: vanilla aim / tracking / pacing (1.3.8)
         if k == '/weapon_bag/projectile/projectile':
@@ -139,7 +145,7 @@ for p, a in OF.items():
         if 'pak43_88mm_atg' in rel and re.match(r'^/weapon_bag/(damage/(min|max)|tracking/normal/speed_horizontal|0x919f2f95/0x39ba6fe8(#\d+)?/0xef876010/damage_multiplier)$', k): continue   # Pak 43 x1.5 damage, half traverse (1.3.27)
         if not any(x.match(k) for x in ALLOWED): unexpected[k] += 1
     extra = set(b) - set(a)
-    if extra and not structural and not (all(k.startswith('/weapon_bag/0x919f2f95/') or '/requirement_table/required_not' in k for k in extra) or (rel == 'ai_economy/complete/default.rgd' and all(k.startswith('/ai_economy_bag/squads/') for k in extra)) or (rel == 'critical/soldier_pinned.rgd' and all(k.startswith('/critical_bag/requirements/') for k in extra)) or (rel.startswith('sbps/') and all(k.startswith('/squad_requirement_ext/') for k in extra)) or (any(x in rel for x in ('bereich_festung_mp', 'base_building/barracks_mp', 'rifle_command_mp', 'brit_forward_hq_mp')) and all(k.startswith(('/spawner_ext/spawn_items/', '/upgrade_ext/', '/ability_ext/')) for k in extra))): unexpected['<new keys in> ' + rel] += 1
+    if extra and not structural and not (all(k.startswith('/weapon_bag/0x919f2f95/') or '/requirement_table/required_not' in k for k in extra) or (rel == 'ai_economy/complete/default.rgd' and all(k.startswith('/ai_economy_bag/squads/') for k in extra)) or (rel == 'critical/soldier_pinned.rgd' and all(k.startswith('/critical_bag/requirements/') for k in extra)) or (rel.startswith('sbps/') and all(k.startswith(('/squad_requirement_ext/', '/squad_engineer_ext/')) for k in extra)) or (rel.startswith('army/') and all(k.startswith('/0xaa8be387/0x1d01c610/0x17dac9fe/') for k in extra)) or (any(x in rel for x in ('bereich_festung_mp', 'base_building/barracks_mp', 'rifle_command_mp', 'brit_forward_hq_mp', 'british_building_1_mp', 'british_building_2_mp', 'german_hq_mp')) and all(k.startswith(('/spawner_ext/spawn_items/', '/upgrade_ext/', '/ability_ext/')) for k in extra))): unexpected['<new keys in> ' + rel] += 1
     if extra and rel in gun_ebps and not all(k.startswith(('/combat_ext/hardpoints/hardpoint#', '/action_apply_ext/actions/apply_modifiers_action')) for k in extra):
         unexpected['<unexpected new keys in gun> ' + rel] += 1
     if extra and rel in squads and not all(k.startswith(('/squad_upgrade_ext/upgrades/upgrade', '/squad_action_apply_ext/')) for k in extra):

@@ -962,20 +962,24 @@ def post_finalize():
 
 # ---------------- 1.3.51: Tech 1 (Squad Command Post) two rosters ----------------
 T1_ROSTERS = os.environ.get('VPLUS_T1_ROSTERS', '1') == '1'
-T1_ORIG = {   # post -> [(race, [base-game squads in order])]
-    'german': [('german', ['grenadier_squad_mp', 'panzer_grenadier_squad_mp', 'ostruppen_squad_mp', 'pioneer_squad_mp', 'sniper_squad_mp',
-                           'assault_grenadier_squad_mp', 'stormtrooper_squad_mp', 'urban_assault_panzer_grenadier_squad_mp',
-                           'assault_officer_squad_mp', 'jaeger_officer_squad_mp']),
-               ('west_german', ['volksgrenadier_squad_mp', 'panzerfusilier_squad_mp', 'obersoldaten_squad_mp', 'assault_pioneer_squad_mp',
-                                'fallschirmjager_squad_mp', 'jaeger_light_infantry_recon_squad_mp', 'terror_officer_squad_mp'])],
+T1_ORIG = {   # post -> [(race, [base-game squads with a look of their own, in order])]  (1.3.52: one entry per distinct look)
+    'german': [('german', ['grenadier_squad_mp', 'panzer_grenadier_squad_mp', 'ostruppen_squad_mp', 'sniper_squad_mp', 'assault_grenadier_squad_mp',
+                           'stormtrooper_squad_mp', 'assault_officer_squad_mp', 'jaeger_officer_squad_mp']),
+               ('west_german', ['volksgrenadier_squad_mp', 'panzerfusilier_squad_mp', 'obersoldaten_squad_mp', 'fallschirmjager_squad_mp',
+                                'jaeger_light_infantry_recon_squad_mp', 'terror_officer_squad_mp'])],
     'soviet': [('soviet', ['conscript_squad_mp', 'penal_battalion_mp', 'shock_troops_mp', 'guards_troops_mp', 'guards_troops_assault_mp',
-                           'guards_airbourne_mp', 'combat_engineer_squad_mp', 'sniper_team_mp', 'commissar_squad_mp', 'partisans_rifle_mp',
-                           'partisans_smg_mp', 'partisans_lmg_mp', 'partisans_ptrs_mp'])],
-    'aef': [('aef', ['riflemen_squad_mp', 'rear_echelon_squad_mp', 'paratrooper_squad_mp', 'pathfinder_squad_mp', 'ranger_squad_mp',
-                     'riflemen_cavalry_squad_mp', 'assault_engineer_squad_mp'])],
-    'british': [('british', ['tommy_squad_mp', 'tommy_squad_assault_mp', 'tommy_squad_raid_mp', 'tommy_squad_tank_hunter_mp', 'sapper_squad_mp',
-                             'commando_squad_mp', 'infiltration_commando_squad_mp', 'sniper_british_squad_mp'])],
+                           'guards_airbourne_mp', 'sniper_team_mp', 'commissar_squad_mp', 'partisans_rifle_mp', 'vplus_recon_section'])],
+    'aef': [('aef', ['riflemen_squad_mp', 'paratrooper_squad_mp', 'pathfinder_squad_mp', 'ranger_squad_mp', 'riflemen_cavalry_squad_mp'])],
+    'british': [('british', ['tommy_squad_mp', 'tommy_squad_assault_mp', 'tommy_squad_raid_mp', 'commando_squad_mp', 'sniper_british_squad_mp'])],
 }
+# squads whose V+ soldier has another squad's look: the original-roster copy gets its base-game look back (or a verified unused model)
+T1_LOOKS = {'assault_grenadier_squad_mp': ('armies\\west_german\\soldiers\\honour_guard\\assault_grenadier_new', 'assault_summer'),
+            'riflemen_cavalry_squad_mp': ('armies\\aef\\soldiers\\rifleman\\rifleman', 'cavalry_summer'),
+            'vplus_recon_section': ('armies\\soviet\\soldiers\\recon\\recon', None)}
+T1_NEW = {'vplus_recon_section': ('conscript_squad_mp', 'Recon Section')}   # new squad: (base-game squad it copies, name)
+T1_ALWAYS = {'rear_echelon_squad_mp', 'opel_blitz_supply_squad', 'captain_squad_mp', 'aef_hero_audiemurphy_mp'}   # HQ items in the USF post: always shown
+T1_ICONS = {'german': ('Icons_units_unit_german_stormtroopers', 'Icons_units_unit_german_grenadier'), 'soviet': ('Icons_units_unit_soviet_shock', 'Icons_units_unit_soviet_conscript_03'),
+            'aef': ('Icons_units_unit_aef_ranger', 'Icons_units_unit_aef_riflemen'), 'british': ('Icons_units_unit_british_commando', 'Icons_units_unit_british_tommy_with_tommy')}
 T1_SLOTS = [11, 12, 13, 14, 21, 22, 23, 24, 31, 32, 33, 34]
 T1_PER_PAGE = 7          # a faction with more than 12 squads is split over two pages of up to 7
 F_VIEW = 'vplus_t1_view_vplus'; F_PAGE = 'vplus_t1_page_2'
@@ -998,87 +1002,239 @@ def _pta(op, flag):
     if op == 'upgrade_add': sub[2].append([H('trigger_publish_event'), 2, False])
     return [H('player_target_action'), 100, [[0x3251a3ee, 1, new_action_id()], [H('$REF'), 3, 'action\\player_target_action.lua'], [H('self'), 2, True],
             [H('allies'), 2, False], [H('enemies'), 2, False], [H('subactions'), 101, [sub]], [H('neutral'), 2, False]]]
+def _t1_src(n): return T1_NEW[n][0] if n in T1_NEW else n
 def _t1_seed():
     if not T1_ROSTERS: return
     for post, groups in T1_ORIG.items():
         for race, names in groups:
-            for n in names: _vanilla_copy(n, 'sbps', 'vplus_orig_' + n)
+            for n in names: _vanilla_copy(_t1_src(n), 'sbps', 'vplus_orig_' + n)
 def _t1_finalize():
     if not T1_ROSTERS: return
-    # player flags (free, never bought; only set by the two buttons)
-    for flag, title in ((F_VIEW, 'V+ infantry roster shown'), (F_PAGE, 'Original infantry page 2 shown')):
-        rel, u = _vanilla_copy('battle_phase_2_mp', 'upgrade', flag)
-        ub = child(u, 'upgrade_bag')[2]
-        for e in child(ub, 'ui_info')[2]:
-            if rgd.name(e[0]) in ('screen_name', 'help_text', 'extra_text', 'brief_text'): e[1] = 3; e[2] = _loc(title)
-        tc = child(ub, 'time_cost')[2]; child(tc, 'time_seconds')[2] = 0.0
-        for e in child(tc, 'cost')[2]: e[2] = 0.0
-        child(ub, 'requirements')[2][:] = []; child(ub, 'actions')[2][:] = []
-        log['ai'].append([rel, 'new player flag (free, set only by the Squad Command Post buttons): ' + title, '', 'added'])
+    rel, u = _vanilla_copy('battle_phase_2_mp', 'upgrade', F_VIEW)
+    ub = child(u, 'upgrade_bag')[2]
+    for e in child(ub, 'ui_info')[2]:
+        if rgd.name(e[0]) in ('screen_name', 'help_text', 'extra_text', 'brief_text'): e[1] = 3; e[2] = _loc('V+ Special Infantry shown')
+    tc = child(ub, 'time_cost')[2]; child(tc, 'time_seconds')[2] = 0.0
+    for e in child(tc, 'cost')[2]: e[2] = 0.0
+    child(ub, 'requirements')[2][:] = []; child(ub, 'actions')[2][:] = []
+    log['ai'].append([rel, 'player flag V+ Special Infantry shown (free, set only by the Squad Command Post button)', '', 'added'])
+    # squads other buildings also produce: never hidden
+    elsewhere = collections.Counter()
+    for f, brel in races_files('ebps'):
+        if '/buildings/' not in brel or brel in POSTS.values(): continue
+        it = node(load(brel), 'spawner_ext', 'spawn_items')
+        for e in (it[2] if it else []): elsewhere[_sq_name(e)] += 1
     for post, groups in T1_ORIG.items():
         prel = POSTS[post]; pt = load(prel)
         items = node(pt, 'spawner_ext', 'spawn_items')
         tmpl = copy.deepcopy(items[2][0])
-        # VIEW B: the existing V+ post squads stay, shown only while the V+ roster is open (display only: the AI is not affected)
+        always_slots = set()
         seen = set()
         for e in items[2]:
-            sq = child(e[2], 'squad'); nm = sq[2].split(':')[-1] if sq and isinstance(sq[2], str) else ''
-            if not nm or nm in seen: continue
+            nm = _sq_name(e)
+            if not nm: continue
+            if nm in T1_ALWAYS or elsewhere[nm]:
+                always_slots.add(child(e[2], 'ui_position')[2]); continue
+            if nm in seen: continue
             seen.add(nm)
             srel = _src_rel(nm)
             if not srel: continue
             st = load(srel); rt = node(st, 'squad_requirement_ext', 'requirement_table')
             if rt is None: _set_req(st, []); rt = node(st, 'squad_requirement_ext', 'requirement_table')
             rt[2].append(_req('upg', F_VIEW, True, 'display'))
-            log['ai'].append([srel, 'squad_requirement_ext: shown in the V+ roster of the Squad Command Post (display only)', '', 'added'])
-        # VIEW A: base-game squads, shown while the original roster is open
-        paged = False
+            log['ai'].append([srel, 'squad_requirement_ext: shown in the V+ Special Infantry list (display only)', '', 'added'])
+        slots = [x for x in (11, 12, 13, 14, 21, 22, 23, 24, 31, 32) if x not in always_slots]   # 33: rally point, 34: list button
         for race, names in groups:
-            n_ok = [n for n in names if glob.glob(os.path.join(VANILLA_ATTR, 'sbps', '**', n + '.rgd'), recursive=True)]
-            pages = [n_ok] if len(n_ok) <= len(T1_SLOTS) else [n_ok[:T1_PER_PAGE], n_ok[T1_PER_PAGE:]]
-            paged = paged or len(pages) > 1
-            for pi, page in enumerate(pages):
-                for slot, n in zip(T1_SLOTS, page):
-                    rel, t = _vanilla_copy(n, 'sbps', 'vplus_orig_' + n)
-                    reqs = [_req('race', race), _req('upg', F_VIEW, False, 'display')]
-                    if len(pages) > 1: reqs.append(_req('upg', F_PAGE, pi == 1, 'display'))
-                    _set_req(t, reqs)
-                    ne = copy.deepcopy(tmpl); child(ne[2], 'squad')[2] = G + 'vplus_orig_' + n; child(ne[2], 'ui_position')[2] = slot
-                    items[2].append(ne)
-                    log['ai'].append([rel, 'base-game %s for the Squad Command Post original roster (%s, page %d, slot %d; commander/doctrine unlock removed)' % (n, race, pi + 1, slot), '', 'added'])
-        # buttons: V+ Infantry <-> Original Infantry, and (only where needed) next / previous page
-        btns = [('view', F_VIEW, 34, 'V+ Infantry', 'Original Infantry', 'Shows the V+ infantry roster of this building.', 'Back to the original infantry roster.',
-                 'Icons_odds_reinforce', 'Icons_abilities_ability_west_german_retreat_point_unlock')]
-        if paged:
-            btns.append(('page', F_PAGE, 33, 'Next page (1/2)', 'Previous page (2/2)', 'Original infantry, page 2 of 2.', 'Original infantry, page 1 of 2.',
-                         'Icons_commander_rally_point', 'Icons_abilities_ability_west_german_retreat_point_unlock_on'))
+            for slot, n in zip(slots, names):
+                rel, t = _vanilla_copy(_t1_src(n), 'sbps', 'vplus_orig_' + n)
+                _set_req(t, [_req('race', race), _req('upg', F_VIEW, False, 'display')])
+                if n in T1_NEW:
+                    for e in t:
+                        if rgd.name(e[0]) == 'squad_ui_ext':
+                            def nm_(tab):
+                                for x in tab:
+                                    if x[1] in (100, 101): nm_(x[2])
+                                    elif rgd.name(x[0]) == 'screen_name': x[1] = 3; x[2] = _loc(T1_NEW[n][1])
+                            nm_(e[2])
+                if n in T1_LOOKS:
+                    anim, skin = T1_LOOKS[n]
+                    ul = node(t, 'squad_loadout_ext', 'unit_list')
+                    for ue in ul[2]:
+                        ty = child(ue[2], 'type') if ue[1] in (100, 101) else None
+                        if not ty or not ty[2]: continue
+                        base_e = ty[2].split(':')[-1]; erel = None
+                        for root in (ATTR, VANILLA_ATTR):
+                            h = glob.glob(os.path.join(root, 'ebps', '**', base_e + '.rgd'), recursive=True)
+                            if h: erel = os.path.relpath(h[0], root).replace('\\', '/'); break
+                        new_e = 'vplus_orig_' + n + '_' + base_e
+                        et = _copy_file(erel, os.path.dirname(erel) + '/' + new_e + '.rgd', True)
+                        node(et, 'entity_blueprint_ext', 'animator')[2] = anim
+                        ui = child(et, 'ui_ext'); sk = next((x for x in ui[2] if x[0] == 0xd1a71bee), None)
+                        if sk is None: sk = [0xd1a71bee, 3, '']; ui[2].append(sk)
+                        sk[2] = skin or ''
+                        ty[2] = G + new_e
+                        log['ai'].append([os.path.dirname(erel) + '/' + new_e + '.rgd', 'soldier look for the original-roster %s: %s %s (copy of %s)' % (n, anim, skin or '', base_e), '', 'added'])
+                ne = copy.deepcopy(tmpl); child(ne[2], 'squad')[2] = G + 'vplus_orig_' + n; child(ne[2], 'ui_position')[2] = slot
+                items[2].append(ne)
+                log['ai'].append([rel, 'Standard Infantry list: base-game %s (%s, slot %d; commander/doctrine unlock removed)' % (n, race, slot), '', 'added'])
+        ic_vp, ic_std = T1_ICONS[post]
         ae = node(pt, 'ability_ext', 'abilities')
         if ae is None:
             ext = child(pt, 'ability_ext')
             if ext is None: ext = [H('ability_ext'), 100, [[H('$REF'), 3, 'ebpextensions\\ability_ext.lua']]]; pt.append(ext)
             ae = [H('abilities'), 101, []]; ext[2].append(ae)
-        for kind, flag, pos, on, off, h_on, h_off, ic, ic_alt in btns:
-            aname = 'vplus_t1_%s_%s' % (kind, post)
-            rel, a = _vanilla_copy('building_switch_munitions', 'abilities', aname)
-            ab = child(a, 'ability_bag')[2]
-            ui = child(ab, 'ui_info')[2]
-            for e in ui:
-                k = rgd.name(e[0])
-                if k == 'screen_name': e[1] = 3; e[2] = _loc(on)
-                elif k == 'screen_name_alternate': e[1] = 3; e[2] = _loc(off)
-                elif k == 'help_text': e[1] = 3; e[2] = _loc(h_on)
-                elif k == 'extra_text': e[1] = 3; e[2] = _loc(h_off)
-                elif k == 'icon_name': e[2] = ic
-                elif k == 'icon_alternate_name': e[2] = ic_alt
-                elif k == 'hotkey_name': e[2] = 'V' if kind == 'view' else 'N'
-            child(ab, 'ui_position')[2] = pos
-            al = child(ab, 'action_list')[2]
-            child(al, 'start_self_actions')[2][:] = [_pta('upgrade_add', flag)]
-            child(al, 'end_self_actions')[2][:] = [_pta('upgrade_remove', flag)]
-            child(ab, 'requirements')[2][:] = [_req('upg', F_VIEW, False, 'usage_and_display')] if kind == 'page' else []
-            ae[2].append([H('ability'), 3, G + aname])
-            log['ai'].append([rel, 'new building button %s / %s (toggle, ability slot %d)' % (on, off, pos), '', 'added'])
-        log['ai'].append([prel, 'spawn_items + ability_ext: original roster (default view) and V+ roster with view button', '', 'added'])
+        aname = 'vplus_t1_view_%s' % post
+        rel, a = _vanilla_copy('building_switch_munitions', 'abilities', aname)
+        ab = child(a, 'ability_bag')[2]
+        for e in child(ab, 'ui_info')[2]:
+            k = rgd.name(e[0])
+            if k == 'screen_name': e[1] = 3; e[2] = _loc('V+ Special Infantry')
+            elif k == 'screen_name_alternate': e[1] = 3; e[2] = _loc('Standard Infantry')
+            elif k == 'help_text': e[1] = 3; e[2] = _loc('Shows the V+ special infantry of this building. Free: it only changes the list, it buys nothing.')
+            elif k == 'extra_text': e[1] = 3; e[2] = _loc('Press again to go back to the standard infantry.')
+            elif k == 'icon_name': e[2] = ic_vp
+            elif k == 'icon_alternate_name': e[2] = ic_std
+            elif k == 'hotkey_name': e[2] = 'V'
+        child(ab, 'ui_position')[2] = 34
+        al = child(ab, 'action_list')[2]
+        child(al, 'start_self_actions')[2][:] = [_pta('upgrade_add', F_VIEW)]
+        child(al, 'end_self_actions')[2][:] = [_pta('upgrade_remove', F_VIEW)]
+        child(ab, 'requirements')[2][:] = []
+        ae[2].append([H('ability'), 3, G + aname])
+        log['ai'].append([rel, 'building button V+ Special Infantry / Standard Infantry (toggle, slot 34)', '', 'added'])
+# ---------------- 1.3.52 repair ----------------
+FIX_TECH_ORDER = os.environ.get('VPLUS_TECH_ORDER', '1') == '1'
+FIX_HQ_LOGI = os.environ.get('VPLUS_HQ_LOGISTICS', '1') == '1'
+FIX_MG_DUMMY = os.environ.get('VPLUS_MG_DUMMY_FIX', '1') == '1'
+UK_T3 = os.environ.get('VPLUS_UK_LIGHT_ARMOR_POST', '1') == '1'
+TECH_LISTS = {   # army file -> tech building list in Tech order (HQ, T1, T2, T3, T4, doctrine tower)
+    'army/soviet.rgd': ['hq', 'barracks', 'weapon_support_center', 'motorpool', 'tank_depot', G + 'communications_tower_mp'],
+    'army/aef.rgd': ['rifle_command_mp', 'company_weapons_pool_mp', 'armored_rifle_command_mp', 'armor_command_mp', G + 'communications_tower_mp'],
+    'army/british.rgd': ['british_hq_truck_mp', 'brit_forward_hq_mp', 'british_building_1_mp', G + 'vplus_british_light_armor_mp', 'british_building_2_mp', G + 'communications_tower_mp'],
+}
+UKB = 'ebps/races/british/buildings/base_building/'
+UK_FWD = 'ebps/races/british/buildings/defensive_structures/brit_forward_hq_mp.rgd'
+UK_TEAM_WEAPONS = ['british_machine_gun_squad_mp', 'british_m2hb_squad_mp', 'brit_2_inch_mortar_team_mp', 'brit_3_inch_mortar_team_mp', 'brit_4.2_inch_mortar_team_mp']
+UK_LIGHT_FROM_B1 = ['dodge_wc51_50cal_squad_mp', 'universal_carrier_squad_mp', 'm3_halftrack_squad_mp', 'aef_halftrack_squad_mp', 'm15a1_aa_halftrack_squad_mp']
+UK_LIGHT_FROM_B2 = ['valentine_observation_mp', 'aec_armoured_car_squad_mp', 'm5a1_stuart_squad_mp']
+def _spawn_items(rel): return node(load(rel), 'spawner_ext', 'spawn_items')
+def _sq_name(e):
+    s = child(e[2], 'squad'); return s[2].split(':')[-1] if s and isinstance(s[2], str) else ''
+def _take(rel, names):
+    items = _spawn_items(rel); out = []; keep = []
+    for e in items[2]:
+        (out if _sq_name(e) in names else keep).append(e)
+    items[2][:] = keep
+    return out
+def _put(rel, entries, slots):
+    items = _spawn_items(rel)
+    used = {child(e[2], 'ui_position')[2] for e in items[2]}
+    free = [s for s in slots if s not in used]
+    for e, s in zip(entries, free):
+        child(e[2], 'ui_position')[2] = s; items[2].append(e)
+        log['ai'].append([rel, 'spawn_items: %s (slot %d)' % (_sq_name(e), s), '', 'moved here'])
+    return len(entries) <= len(free)
+def tech_structure_fix():
+    """Tech buildings in the same order for every faction (HQ, T1 infantry, T2 team weapons, T3 light vehicles, T4 armour)."""
+    if UK_T3:
+        # British Tech 3: a copy of the Battalion Armor Command Post (same model) that builds the light vehicles
+        new_rel = UKB + 'vplus_british_light_armor_mp.rgd'
+        t = _copy_file(UKB + 'british_building_2_mp.rgd', new_rel, True)
+        def ren(tab):
+            for e in tab:
+                if e[1] == 3 and e[2] == 'british_building_2_mp': e[2] = G + 'vplus_british_light_armor_mp'
+                elif e[1] in (100, 101): ren(e[2])
+        ren(node(t, 'requirement_ext')[2])
+        for e in child(t, 'ui_ext')[2]:
+            if rgd.name(e[0]) == 'screen_name': e[2] = _loc('Light Armor Command Post')
+            elif rgd.name(e[0]) == 'help_text': e[2] = _loc('Builds light vehicles, armoured cars and light tanks.')
+        su = node(t, 'upgrade_ext', 'standard_upgrades')
+        if su: su[2][:] = []
+        node(t, 'spawner_ext', 'spawn_items')[2][:] = []
+        log['ai'].append([new_rel, 'new British Tech 3 building (copy of the Battalion Armor Command Post) for light vehicles', '', 'added'])
+        light = _take(UKB + 'british_building_1_mp.rgd', UK_LIGHT_FROM_B1) + _take(UKB + 'british_building_2_mp.rgd', UK_LIGHT_FROM_B2)
+        added_ok = True
+        items = node(t, 'spawner_ext', 'spawn_items')
+        for e, s in zip(light, [11, 12, 13, 14, 21, 22, 23, 24]):
+            child(e[2], 'ui_position')[2] = s; items[2].append(e)
+            log['ai'].append([new_rel, 'spawn_items: %s (slot %d)' % (_sq_name(e), s), '', 'moved here'])
+        # sapper build menu: T1 12, T2 13, T3 14, T4 21 (the bunker moves to 31)
+        for srel in [r for r in (_src_rel('sapper_squad_mp'),) if r]:
+            st = load(srel)
+            def menu(tab):
+                for e in tab:
+                    if e[1] in (100, 101):
+                        ebp = child(e[2], 'ebp')
+                        if ebp and isinstance(ebp[2], str):
+                            pos = child(e[2], 'ui_position')
+                            if ebp[2] == 'british_building_2_mp': pos[2] = 21
+                            elif ebp[2] == 'british_bunker_starting_position_mp': pos[2] = 31
+                        menu(e[2])
+            menu(st)
+            gl = node(st, 'squad_engineer_ext', 'construction_groups')
+            for g in gl[2]:
+                if child(g[2], 'construction_menu')[2] == 'advanced':
+                    its = child(g[2], 'construction_items')
+                    ne = copy.deepcopy(its[2][0]); child(ne[2], 'ebp')[2] = G + 'vplus_british_light_armor_mp'; child(ne[2], 'ui_position')[2] = 14
+                    its[2].append(ne)
+            log['ai'].append([srel, 'construction menu: Light Armor Command Post slot 14, Battalion Armor 21, bunker 31', '', 'changed'])
+    # British team weapons leave the Squad Command Post for the Company Weapons Command Post
+    tw = _take(UK_FWD, UK_TEAM_WEAPONS)
+    _put(UKB + 'british_building_1_mp.rgd', tw, [12, 13, 14, 21, 22, 31, 32, 33, 34])
+    for e in tw: log['ai'].append([UK_FWD, 'spawn_items: %s' % _sq_name(e), 'Squad Command Post', 'Company Weapons Command Post'])
+    if FIX_TECH_ORDER:
+        for rel, order in TECH_LISTS.items():
+            if not UK_T3: order = [x for x in order if 'vplus_british_light_armor' not in x]
+            t = load(rel); tl = node(t, '0xaa8be387', '0x1d01c610', '0x17dac9fe')
+            if tl is None:
+                ab = next(e for e in t if e[1] == 100); tl = None
+                for e in ab[2]:
+                    if e[0] == 0x1d01c610:
+                        tl = next(x for x in e[2] if x[0] == 0x17dac9fe)
+            old = [e[2] for e in tl[2]]
+            tl[2][:] = [[0x37e673d7, 3, n] for n in order]
+            log['ai'].append([rel, 'tech building list (HQ, T1 infantry, T2 team weapons, T3 light vehicles, T4 armour)', ' / '.join(old), ' / '.join(order)])
+def hq_logistics():
+    """OKW plays from the German Field Headquarters in V+, which had no sWS supply half-track: it is added there for OKW only."""
+    if not FIX_HQ_LOGI: return
+    hq = 'ebps/races/german/buildings/base_building/hq/german_hq_mp.rgd'
+    items = _spawn_items(hq)
+    if not any(_sq_name(e) == 'sws_halftrack_squad_mp' for e in items[2]):
+        ne = copy.deepcopy(items[2][0]); child(ne[2], 'squad')[2] = 'sws_halftrack_squad_mp'; child(ne[2], 'ui_position')[2] = 22
+        items[2].append(ne)
+        srel = _src_rel('sws_halftrack_squad_mp'); st = load(srel)
+        rt = node(st, 'squad_requirement_ext', 'requirement_table')
+        if rt is None: _set_req(st, []); rt = node(st, 'squad_requirement_ext', 'requirement_table')
+        rt[2].append(_req('race', 'west_german'))
+        log['ai'].append([hq, 'spawn_items: sws_halftrack_squad_mp (slot 22, OKW only)', '', 'added'])
+def mg_dummy_fix():
+    """Vehicles with the 35 m 'halftrack_250_dummy' on a hardpoint that takes attack orders drove up to 35 m before firing, because
+    V+ machine guns reach 105 m (base game 35 m, the same as the dummy). The dummy hardpoint stops taking attack orders on every vehicle
+    where another hardpoint that takes attack orders has a longer real weapon. Weapons, ranges and damage are not changed."""
+    if not FIX_MG_DUMMY: return
+    def wr(n):
+        for root in (ATTR, VANILLA_ATTR):
+            h = glob.glob(os.path.join(root, 'weapon', '**', n + '.rgd'), recursive=True)
+            if h:
+                rel = os.path.relpath(h[0], root).replace('\\', '/'); r = node(load(rel), 'weapon_bag', 'range', 'max')
+                return r[2] if r else 0
+        return 0
+    for f, rel in races_files('ebps'):
+        if '/vehicles/' not in rel: continue
+        if not open(f, 'rb').read().count(b'halftrack_250_dummy'): continue
+        t = load(rel); hps = node(t, 'combat_ext', 'hardpoints')
+        if not hps: continue
+        dummy = []; best = 0.0
+        for h in hps[2]:
+            rac = child(h[2], 'receives_attack_commands'); wt = child(h[2], 'weapon_table')
+            names = [x[2].split(':')[-1] for w in (wt[2] if wt else []) for x in w[2] if rgd.name(x[0]) == 'weapon' and isinstance(x[2], str) and x[2]]
+            if not rac or not rac[2]: continue
+            if 'halftrack_250_dummy' in names: dummy.append(rac)
+            else:
+                for n in names: best = max(best, wr(n))
+        if dummy and best > 35.0:
+            for rac in dummy: rac[2] = False
+            log['ai'].append([rel, 'combat_ext hardpoint with halftrack_250_dummy: receives_attack_commands (real weapon reaches %g m)' % best, True, False])
 MG251_TEST = os.environ.get('VPLUS_251_MG_TEST', '0') == '1'   # test reverted in 1.3.36
 def halftrack_251_front_mg_test():
     """TEST (1.3.35): the sdkfz 251s (Wehrmacht and West German) get their own front MG weapon,
@@ -2995,7 +3151,7 @@ def main():
         except Exception: pass
     ref = json.load(open(os.path.join(REP, 'vanilla_gunfire_reference.json')))
     post_seed(); gunfire(ref); ranges(); pak43_same_and_longer(); pak43_heavy_slow(); infantry_same_range(); barrage_abilities(); additive_range_modifiers(); no_forced_retreat(); ai(); perf(); no_artillery_sandbags(); at_gun_sight(); tank_sight_covers_gun(); no_soldier_camouflage(); remove_camo_prone(); add_bar_suppression(); cover_and_manpower_and_at_los(); pop_cap_125(); m5_halftrack_tougher(); aa_halftrack_tougher(); light_vehicles_vanilla(); defences_vanilla_territory(); expert_ai(); mg_cover_and_priority(); small_arms_cover(); mg_target_infantry_first();  gun_elevation_free(); infantry_no_trace(); lmg_moving_variants_same_range(); mg_pin_shorter(); bar_suppression_swap_ui(); bar_suppression_text_kriegspiel(); mg_squad_abilities_kriegspiel(); flak_infantry_and_camo(); light_vehicle_damage_plus_10()
-    grenades_scratch_tanks(); structures_tougher(); flak_cover_and_light_vehicles(); explosion_decals_off(); human_manpower(); transports_hull_down(); ig_base_game(); ig_vplus_autofire(); okw_pak43_like_vplus(); at_guns_range_plus(); team_weapon_shield_plus(); cover_green_yellow_fix(); cover_defense_plus(); m16_quad_vs_light_vehicles(); german_light_vehicle_health(); flak_vs_m5_family(); elefant_one_shots_m16(); main_gun_vehicle_priority(); at_guns_ignore_shot_blocking(); tank_armour_scale(); ostwind_vs_light_tanks(); cover_pin_protection(); sandbags_resist_small_arms(); trucks_like_opel(); team_weapon_gun_priority(); ai_fewer_team_weapons(); ai_tanks_less_repositioning(); pak_hits(); flak_light_vehicles_and_depression(); tank_guns_ignore_shot_blocking(); suppression_minus_75(); cover_no_pinning(); soldier_pin_criticals(); pak43_crew_kills(); cover_blocks_instant_kills(); autocannon_projectiles(); ostwind_api_vs_light_tanks(); range_damage_rate(); last_crew_withdraw(); ostwind_vs_tanks(); vehicle_mobility(); infantry_ai_no_tanks(); corpses_stay(); ig_no_doctrine(); vehicle_ks_deaths(); camo_no_buff_effect(); post_finalize(); halftrack_251_front_mg_test()
+    grenades_scratch_tanks(); structures_tougher(); flak_cover_and_light_vehicles(); explosion_decals_off(); human_manpower(); transports_hull_down(); ig_base_game(); ig_vplus_autofire(); okw_pak43_like_vplus(); at_guns_range_plus(); team_weapon_shield_plus(); cover_green_yellow_fix(); cover_defense_plus(); m16_quad_vs_light_vehicles(); german_light_vehicle_health(); flak_vs_m5_family(); elefant_one_shots_m16(); main_gun_vehicle_priority(); at_guns_ignore_shot_blocking(); tank_armour_scale(); ostwind_vs_light_tanks(); cover_pin_protection(); sandbags_resist_small_arms(); trucks_like_opel(); team_weapon_gun_priority(); ai_fewer_team_weapons(); ai_tanks_less_repositioning(); pak_hits(); flak_light_vehicles_and_depression(); tank_guns_ignore_shot_blocking(); suppression_minus_75(); cover_no_pinning(); soldier_pin_criticals(); pak43_crew_kills(); cover_blocks_instant_kills(); autocannon_projectiles(); ostwind_api_vs_light_tanks(); range_damage_rate(); last_crew_withdraw(); ostwind_vs_tanks(); vehicle_mobility(); infantry_ai_no_tanks(); corpses_stay(); ig_no_doctrine(); vehicle_ks_deaths(); camo_no_buff_effect(); mg_dummy_fix(); tech_structure_fix(); hq_logistics(); post_finalize(); halftrack_251_front_mg_test()
     if not NO_RADIO: radio_man()
     if os.path.isdir(MOD): shutil.rmtree(MOD)
     n_mod = n_add = 0
