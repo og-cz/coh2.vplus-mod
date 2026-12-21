@@ -13544,6 +13544,41 @@ abilities/west_german/modal_ability/artillery/mortar_barrage_ability/le_ig_18_ba
 abilities/west_german/modal_ability/artillery/mortar_barrage_ability/le_ig_18_hollow_charge_barrage_wg_mp.rgd,ability_bag/range (infantry support gun barrage x1.5),210.0,315.0
 abilities/west_german/modal_ability/artillery/mortar_barrage_ability/le_ig_18_incendiary_barrage_wg_mp.rgd,ability_bag/range (infantry support gun barrage x1.5),210.0,315.0
 abilities/west_german/modal_ability/artillery/mortar_barrage_ability/le_ig_18_walking_barrage_mp.rgd,ability_bag/range (infantry support gun barrage x1.5),300.0,450.0
+weapon/aef/explosive_weapons/heavy_artillery/m7b1_priest_m2a1_105mm_mp.rgd,weapon_bag/tracking/fire_cone_angle (barrel lifts before firing),10.0,2.0
+weapon/aef/explosive_weapons/heavy_artillery/m7b1_priest_m2a1_105mm_mp.rgd,weapon_bag/tracking/normal/speed_vertical (barrel lifts before firing),5.0,30.0
+weapon/aef/explosive_weapons/heavy_artillery/m7b1_priest_m2a1_105mm_victor_target_mp.rgd,weapon_bag/tracking/fire_cone_angle (barrel lifts before firing),10.0,2.0
+weapon/aef/explosive_weapons/heavy_artillery/m7b1_priest_m2a1_105mm_victor_target_mp.rgd,weapon_bag/tracking/normal/speed_vertical (barrel lifts before firing),5.0,30.0
+weapon/aef/explosive_weapons/light_artillery/pack_howitzer_75mm_barrage_mp.rgd,weapon_bag/tracking/fire_cone_angle (barrel lifts before firing),10.0,5.0
+weapon/aef/explosive_weapons/light_artillery/pack_howitzer_75mm_barrage_mp.rgd,weapon_bag/tracking/normal/speed_vertical (barrel lifts before firing),7.5,25.0
+weapon/aef/explosive_weapons/light_artillery/pack_howitzer_75mm_barrage_victor_target_mp.rgd,weapon_bag/tracking/fire_cone_angle (barrel lifts before firing),10.0,5.0
+weapon/aef/explosive_weapons/light_artillery/pack_howitzer_75mm_barrage_victor_target_mp.rgd,weapon_bag/tracking/normal/speed_vertical (barrel lifts before firing),7.5,25.0
+weapon/aef/explosive_weapons/light_artillery/pack_howitzer_75mm_heat_mp.rgd,weapon_bag/tracking/fire_cone_angle (barrel lifts before firing),10.0,5.0
+weapon/aef/explosive_weapons/light_artillery/pack_howitzer_75mm_heat_mp.rgd,weapon_bag/tracking/normal/speed_vertical (barrel lifts before firing),7.5,25.0
+weapon/aef/explosive_weapons/light_artillery/pack_howitzer_75mm_white_phosphorous_mp.rgd,weapon_bag/tracking/normal/speed_vertical (barrel lifts before firing),7.5,25.0
+weapon/axis/explosive_weapons/heavy_artillery/howitzer_105mm_gun_mp.rgd,weapon_bag/tracking/normal/speed_vertical (barrel lifts before firing),5.0,25.0
+weapon/axis/explosive_weapons/heavy_artillery/howitzer_105mm_victor_target_gun_mp.rgd,weapon_bag/tracking/normal/speed_vertical (barrel lifts before firing),5.0,25.0
+weapon/british/explosive_weapons/heavy_artillery/sexton_spg_25_pounder_airburst_mp.rgd,weapon_bag/tracking/fire_cone_angle (barrel lifts before firing),10.0,2.0
+weapon/british/explosive_weapons/heavy_artillery/sexton_spg_25_pounder_airburst_mp.rgd,weapon_bag/tracking/normal/speed_vertical (barrel lifts before firing),5.0,30.0
+weapon/british/explosive_weapons/heavy_artillery/sexton_spg_25_pounder_mp.rgd,weapon_bag/tracking/fire_cone_angle (barrel lifts before firing),10.0,2.0
+weapon/british/explosive_weapons/heavy_artillery/sexton_spg_25_pounder_mp.rgd,weapon_bag/tracking/normal/speed_vertical (barrel lifts before firing),5.0,30.0
+weapon/british/explosive_weapons/heavy_artillery/sexton_spg_25_pounder_supercharge_mp.rgd,weapon_bag/tracking/fire_cone_angle (barrel lifts before firing),10.0,2.0
+weapon/british/explosive_weapons/heavy_artillery/sexton_spg_25_pounder_supercharge_mp.rgd,weapon_bag/tracking/normal/speed_vertical (barrel lifts before firing),5.0,30.0
+weapon/soviet/explosive_weapons/heavy_artillery/152mm_m-30_barrage_mp.rgd,weapon_bag/tracking/normal/speed_vertical (barrel lifts before firing),2.5,25.0
+weapon/soviet/explosive_weapons/heavy_artillery/152mm_m-30_mp.rgd,weapon_bag/tracking/normal/speed_vertical (barrel lifts before firing),2.5,25.0
+weapon/soviet/explosive_weapons/heavy_artillery/152mm_m-30_precision_mp.rgd,weapon_bag/tracking/normal/speed_vertical (barrel lifts before firing),2.5,25.0
+weapon/soviet/explosive_weapons/heavy_artillery/203mm_b-4_barrage_mp.rgd,weapon_bag/tracking/normal/speed_vertical (barrel lifts before firing),2.5,25.0
+weapon/soviet/explosive_weapons/heavy_artillery/203mm_b-4_commander_mp.rgd,weapon_bag/tracking/normal/speed_vertical (barrel lifts before firing),2.5,25.0
+weapon/soviet/explosive_weapons/heavy_artillery/203mm_b-4_commander_precise_mp.rgd,weapon_bag/tracking/normal/speed_vertical (barrel lifts before firing),2.5,25.0
+weapon/soviet/explosive_weapons/heavy_artillery/203mm_b-4_mp.rgd,weapon_bag/tracking/normal/speed_vertical (barrel lifts before firing),2.5,25.0
+weapon/west_german/explosive_weapons/light_artillery/le_ig_18_howitzer_75mm_barrage_mp.rgd,weapon_bag/tracking/fire_cone_angle (barrel lifts before firing),20.0,5.0
+weapon/west_german/explosive_weapons/light_artillery/le_ig_18_howitzer_75mm_barrage_mp.rgd,weapon_bag/tracking/normal/speed_vertical (barrel lifts before firing),7.5,15.0
+weapon/west_german/explosive_weapons/light_artillery/le_ig_18_howitzer_75mm_barrage_smoke_mp.rgd,weapon_bag/tracking/fire_cone_angle (barrel lifts before firing),20.0,5.0
+weapon/west_german/explosive_weapons/light_artillery/le_ig_18_howitzer_75mm_barrage_smoke_mp.rgd,weapon_bag/tracking/normal/speed_vertical (barrel lifts before firing),7.5,35.0
+weapon/west_german/explosive_weapons/light_artillery/le_ig_18_howitzer_75mm_hollow_charge_shot_mp.rgd,weapon_bag/tracking/fire_cone_angle (barrel lifts before firing),20.0,5.0
+weapon/west_german/explosive_weapons/light_artillery/le_ig_18_howitzer_75mm_hollow_charge_shot_mp.rgd,weapon_bag/tracking/normal/speed_vertical (barrel lifts before firing),7.5,15.0
+weapon/west_german/explosive_weapons/light_artillery/le_ig_18_howitzer_75mm_incendiary_mp.rgd,weapon_bag/tracking/fire_cone_angle (barrel lifts before firing),20.0,5.0
+weapon/west_german/explosive_weapons/light_artillery/le_ig_18_howitzer_75mm_incendiary_mp.rgd,weapon_bag/tracking/normal/speed_vertical (barrel lifts before firing),7.5,15.0
+ebps/races/west_german/buildings/base_building/heavy_armor_support_mp.rgd,repair_station_ext (base-game medic station) + upgrade medic_healing_mp,none,added
 ebps/races/german/buildings/base_building/bereich_festung_mp.rgd,spawn_items: ostruppen_squad_rifle_section_mp,V+ squad,removed (1.4.1)
 ebps/races/german/buildings/base_building/bereich_festung_mp.rgd,spawn_items: ostruppen_squad_mg_section_mp,V+ squad,removed (1.4.1)
 ebps/races/german/buildings/base_building/bereich_festung_mp.rgd,spawn_items: ger_panzergrenadier_squad_mg_section_mp,V+ squad,removed (1.4.1)

@@ -1116,6 +1116,44 @@ def load_any_ebps(base):
         h = glob.glob(os.path.join(root, 'ebps', '**', base + '.rgd'), recursive=True)
         if h: return load(os.path.relpath(h[0], root).replace('\\\\', '/'))
     raise SystemExit('1.4.1: entity not found: ' + base)
+
+# ---------------- 1.4.2 ----------------
+ARTY_BARREL = os.environ.get('VPLUS_ARTY_BARREL_RAISE', '1') == '1'
+def arty_barrel_raise():
+    """Artillery and infantry support gun barrage weapons fired as soon as the barrel was within 20 degrees of the target, and the
+    barrel turned up at half the base-game speed, so the gun went straight from setup to firing with no visible elevation. The
+    base-game fire cone and vertical turning speed come back, so the barrel lifts to the firing angle before each shot.
+    Range, damage, reload and setup unchanged."""
+    if not ARTY_BARREL: return
+    for rel in all_used_weapons():
+        if not re.search(r'/(heavy_artillery|light_artillery)/', rel): continue
+        b = os.path.basename(rel)[:-4]
+        if ARTY_SKIP.search(b) or '_direct' in b: continue
+        vf = os.path.join(VANILLA_ATTR, rel)
+        if not os.path.exists(vf): continue
+        vt = rgd.load(vf)[1]; t = load(rel)
+        for path in (('weapon_bag', 'tracking', 'fire_cone_angle'), ('weapon_bag', 'tracking', 'normal', 'speed_vertical')):
+            a = node(t, *path); v = node(vt, *path)
+            if not (a and v): continue
+            tighter = v[2] < a[2] if path[-1] == 'fire_cone_angle' else v[2] > a[2]   # only towards a visible lift
+            if tighter:
+                log['ai'].append([rel, '/'.join(path) + ' (barrel lifts before firing)', a[2], v[2]]); a[2] = v[2]
+BG_MEDICS = os.environ.get('VPLUS_BG_HQ_MEDICS', '1') == '1'
+def bg_hq_medics():
+    """OKW Battlegroup Headquarters (heavy_armor_support_mp): the base-game medic upgrade (medic_healing_mp, 50 manpower 10 fuel)
+    comes back. Once researched, medics come out of the building and heal wounded infantry near it (not in combat, not retreating),
+    with the base-game medic station settings for each faction."""
+    if not BG_MEDICS: return
+    rel = 'ebps/races/west_german/buildings/base_building/heavy_armor_support_mp.rgd'
+    t = load(rel); vt = rgd.load(os.path.join(VANILLA_ATTR, rel))[1]
+    vrs = copy.deepcopy(child(vt, 'repair_station_ext')); _renum(vrs[2])
+    rs = child(t, 'repair_station_ext')
+    if rs: rs[2] = vrs[2]
+    else: t.append(vrs)
+    su = node(t, 'upgrade_ext', 'standard_upgrades')
+    if not any(e[2] == 'medic_healing_mp' for e in su[2]):
+        su[2].append([H('upgrade'), 3, 'medic_healing_mp'])
+    log['ai'].append([rel, 'repair_station_ext (base-game medic station) + upgrade medic_healing_mp', 'none', 'added'])
 MG251_TEST = os.environ.get('VPLUS_251_MG_TEST', '0') == '1'   # test reverted in 1.3.36
 def halftrack_251_front_mg_test():
     """TEST (1.3.35): the sdkfz 251s (Wehrmacht and West German) get their own front MG weapon,
@@ -3032,7 +3070,7 @@ def main():
         except Exception: pass
     ref = json.load(open(os.path.join(REP, 'vanilla_gunfire_reference.json')))
     post_seed(); gunfire(ref); ranges(); pak43_same_and_longer(); pak43_heavy_slow(); infantry_same_range(); barrage_abilities(); additive_range_modifiers(); no_forced_retreat(); ai(); perf(); no_artillery_sandbags(); at_gun_sight(); tank_sight_covers_gun(); no_soldier_camouflage(); remove_camo_prone(); add_bar_suppression(); cover_and_manpower_and_at_los(); pop_cap_125(); m5_halftrack_tougher(); aa_halftrack_tougher(); light_vehicles_vanilla(); defences_vanilla_territory(); expert_ai(); mg_cover_and_priority(); small_arms_cover(); mg_target_infantry_first();  gun_elevation_free(); infantry_no_trace(); lmg_moving_variants_same_range(); mg_pin_shorter(); bar_suppression_swap_ui(); bar_suppression_text_kriegspiel(); mg_squad_abilities_kriegspiel(); flak_infantry_and_camo(); light_vehicle_damage_plus_10()
-    grenades_scratch_tanks(); structures_tougher(); flak_cover_and_light_vehicles(); explosion_decals_off(); human_manpower(); transports_hull_down(); ig_base_game(); ig_vplus_autofire(); okw_pak43_like_vplus(); at_guns_range_plus(); team_weapon_shield_plus(); cover_green_yellow_fix(); cover_defense_plus(); m16_quad_vs_light_vehicles(); german_light_vehicle_health(); flak_vs_m5_family(); elefant_one_shots_m16(); main_gun_vehicle_priority(); at_guns_ignore_shot_blocking(); tank_armour_scale(); ostwind_vs_light_tanks(); cover_pin_protection(); sandbags_resist_small_arms(); trucks_like_opel(); team_weapon_gun_priority(); ai_fewer_team_weapons(); ai_tanks_less_repositioning(); pak_hits(); flak_light_vehicles_and_depression(); tank_guns_ignore_shot_blocking(); suppression_minus_75(); cover_no_pinning(); soldier_pin_criticals(); pak43_crew_kills(); cover_blocks_instant_kills(); autocannon_projectiles(); ostwind_api_vs_light_tanks(); range_damage_rate(); last_crew_withdraw(); ostwind_vs_tanks(); vehicle_mobility(); infantry_ai_no_tanks(); corpses_stay(); ig_no_doctrine(); vehicle_ks_deaths(); camo_no_buff_effect(); artillery_ranges(); post_finalize(); v141_finalize(); halftrack_251_front_mg_test()
+    grenades_scratch_tanks(); structures_tougher(); flak_cover_and_light_vehicles(); explosion_decals_off(); human_manpower(); transports_hull_down(); ig_base_game(); ig_vplus_autofire(); okw_pak43_like_vplus(); at_guns_range_plus(); team_weapon_shield_plus(); cover_green_yellow_fix(); cover_defense_plus(); m16_quad_vs_light_vehicles(); german_light_vehicle_health(); flak_vs_m5_family(); elefant_one_shots_m16(); main_gun_vehicle_priority(); at_guns_ignore_shot_blocking(); tank_armour_scale(); ostwind_vs_light_tanks(); cover_pin_protection(); sandbags_resist_small_arms(); trucks_like_opel(); team_weapon_gun_priority(); ai_fewer_team_weapons(); ai_tanks_less_repositioning(); pak_hits(); flak_light_vehicles_and_depression(); tank_guns_ignore_shot_blocking(); suppression_minus_75(); cover_no_pinning(); soldier_pin_criticals(); pak43_crew_kills(); cover_blocks_instant_kills(); autocannon_projectiles(); ostwind_api_vs_light_tanks(); range_damage_rate(); last_crew_withdraw(); ostwind_vs_tanks(); vehicle_mobility(); infantry_ai_no_tanks(); corpses_stay(); ig_no_doctrine(); vehicle_ks_deaths(); camo_no_buff_effect(); artillery_ranges(); arty_barrel_raise(); bg_hq_medics(); post_finalize(); v141_finalize(); halftrack_251_front_mg_test()
     if not NO_RADIO: radio_man()
     if os.path.isdir(MOD): shutil.rmtree(MOD)
     n_mod = n_add = 0

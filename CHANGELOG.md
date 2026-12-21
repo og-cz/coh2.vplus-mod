@@ -1,3 +1,11 @@
+## 1.4.2
+Built on 1.4.1.
+- OKW Battlegroup Headquarters: the medic upgrade is back (base game: 50 manpower, 10 fuel, 25 s). After it, medics come out of the building and heal wounded infantry nearby (not while they are in combat or retreating). `VPLUS_BG_HQ_MEDICS=0` turns it off.
+- Artillery and infantry support gun barrages: the barrel now lifts to its firing angle before each shot. The gun fired as soon as it was within 10-20 degrees of the target and lifted at half the base-game speed, so the lift was skipped; the base-game fire cone and lifting speed are back (only where that makes the lift visible; rocket launchers unchanged). Range, damage, reload and setup unchanged. `VPLUS_ARTY_BARREL_RAISE=0` turns it off.
+- Not done: blood on the ground. The game has no blood ground decal, and a tuning pack cannot add art.
+- Under investigation: tech buildings stuck at 100% construction.
+- Untested in game. Rollback: tag `v1.4.1`, or original_backup/V+_1.4.1.
+
 ## 1.4.1
 Built on 1.3.54. `VPLUS_141=0` turns all of it off (gives 1.3.54).
 - Tech 1 (Squad Command Post) sells base-game infantry instead of the V+ sections. Ostheer and OKW share the building but each sees only its own soldiers. No commander or doctrine unlock needed.
