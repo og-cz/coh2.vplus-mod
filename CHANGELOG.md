@@ -1,3 +1,11 @@
+## 1.4.3
+Built on 1.4.2.
+- Artillery barrel: the barrage weapons of the LeFH 18, ML-20, B-4, Priest, Sexton, pack howitzer and Panzerwerfer had no barrel animation link (also in the base game), so the barrel stayed level while the gun turned and jumped up in the firing animation. They now use the gun's own barrel animation, so the barrel lifts to the firing angle before the shot, at the gun's own lifting speed. Range, damage, reload and setup unchanged. `VPLUS_ARTY_BARREL_ANIM=0` turns it off.
+- Infantry support gun: the 1.4.2 barrel change is undone; it is as in 1.4.1.
+- Sturmpioneers for Ostheer and OKW in the Field Headquarters (slot 21, where the V+ Sturmpioneers were locked behind the Static War doctrine); no doctrine lock. `VPLUS_STURMPIONEERS=0` turns it off.
+- Barbed wire: every squad that built a barbed wire fence builds the fortified (reinforced) barbed wire fence instead. Wire fields unchanged. `VPLUS_FORTIFIED_WIRE=0` turns it off.
+- Untested in game. Rollback: tag `v1.4.2`.
+
 ## 1.4.2
 Built on 1.4.1.
 - OKW Battlegroup Headquarters: the medic upgrade is back (base game: 50 manpower, 10 fuel, 25 s). After it, medics come out of the building and heal wounded infantry nearby (not while they are in combat or retreating). `VPLUS_BG_HQ_MEDICS=0` turns it off.

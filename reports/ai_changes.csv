@@ -13570,14 +13570,6 @@ weapon/soviet/explosive_weapons/heavy_artillery/203mm_b-4_barrage_mp.rgd,weapon_
 weapon/soviet/explosive_weapons/heavy_artillery/203mm_b-4_commander_mp.rgd,weapon_bag/tracking/normal/speed_vertical (barrel lifts before firing),2.5,25.0
 weapon/soviet/explosive_weapons/heavy_artillery/203mm_b-4_commander_precise_mp.rgd,weapon_bag/tracking/normal/speed_vertical (barrel lifts before firing),2.5,25.0
 weapon/soviet/explosive_weapons/heavy_artillery/203mm_b-4_mp.rgd,weapon_bag/tracking/normal/speed_vertical (barrel lifts before firing),2.5,25.0
-weapon/west_german/explosive_weapons/light_artillery/le_ig_18_howitzer_75mm_barrage_mp.rgd,weapon_bag/tracking/fire_cone_angle (barrel lifts before firing),20.0,5.0
-weapon/west_german/explosive_weapons/light_artillery/le_ig_18_howitzer_75mm_barrage_mp.rgd,weapon_bag/tracking/normal/speed_vertical (barrel lifts before firing),7.5,15.0
-weapon/west_german/explosive_weapons/light_artillery/le_ig_18_howitzer_75mm_barrage_smoke_mp.rgd,weapon_bag/tracking/fire_cone_angle (barrel lifts before firing),20.0,5.0
-weapon/west_german/explosive_weapons/light_artillery/le_ig_18_howitzer_75mm_barrage_smoke_mp.rgd,weapon_bag/tracking/normal/speed_vertical (barrel lifts before firing),7.5,35.0
-weapon/west_german/explosive_weapons/light_artillery/le_ig_18_howitzer_75mm_hollow_charge_shot_mp.rgd,weapon_bag/tracking/fire_cone_angle (barrel lifts before firing),20.0,5.0
-weapon/west_german/explosive_weapons/light_artillery/le_ig_18_howitzer_75mm_hollow_charge_shot_mp.rgd,weapon_bag/tracking/normal/speed_vertical (barrel lifts before firing),7.5,15.0
-weapon/west_german/explosive_weapons/light_artillery/le_ig_18_howitzer_75mm_incendiary_mp.rgd,weapon_bag/tracking/fire_cone_angle (barrel lifts before firing),20.0,5.0
-weapon/west_german/explosive_weapons/light_artillery/le_ig_18_howitzer_75mm_incendiary_mp.rgd,weapon_bag/tracking/normal/speed_vertical (barrel lifts before firing),7.5,15.0
 ebps/races/west_german/buildings/base_building/heavy_armor_support_mp.rgd,repair_station_ext (base-game medic station) + upgrade medic_healing_mp,none,added
 ebps/races/german/buildings/base_building/bereich_festung_mp.rgd,spawn_items: ostruppen_squad_rifle_section_mp,V+ squad,removed (1.4.1)
 ebps/races/german/buildings/base_building/bereich_festung_mp.rgd,spawn_items: ostruppen_squad_mg_section_mp,V+ squad,removed (1.4.1)
@@ -13779,3 +13771,94 @@ sbps/races/british/vehicles/universal_carrier_squad_mp/vplus141_universal_carrie
 ebps/races/british/buildings/base_building/british_hq/british_hq_truck_mp.rgd,spawn_items: universal_carrier_resupply (british) (slot 22),,added (1.4.1)
 sbps/races/british/vehicles/m3_halftrack_squad/vplus141_m3_halftrack_squad__resupply_mp.rgd,"requirements: british only, no commander / doctrine unlock",,set
 ebps/races/british/buildings/base_building/british_hq/british_hq_truck_mp.rgd,spawn_items: m3_halftrack_squad__resupply_mp (british) (slot 23),,added (1.4.1)
+weapon/aef/explosive_weapons/heavy_artillery/m7b1_priest_m2a1_105mm_airburst_mp.rgd,"weapon_bag/anim_table/track_vertical (barrel moves before the shot, from m7b1_priest_m2a1_105mm_mp)",,main_gun_vertical
+weapon/aef/explosive_weapons/heavy_artillery/m7b1_priest_m2a1_105mm_airburst_mp.rgd,"weapon_bag/anim_table/track_vertical_speed (barrel moves before the shot, from m7b1_priest_m2a1_105mm_mp)",,main_gun_vertical_speed
+weapon/aef/explosive_weapons/heavy_artillery/m7b1_priest_m2a1_105mm_airburst_mp.rgd,"weapon_bag/anim_table/track_horizontal (barrel moves before the shot, from m7b1_priest_m2a1_105mm_mp)",,main_gun_horiz
+weapon/aef/explosive_weapons/heavy_artillery/m7b1_priest_m2a1_105mm_airburst_mp.rgd,"weapon_bag/anim_table/track_horizontal_speed (barrel moves before the shot, from m7b1_priest_m2a1_105mm_mp)",,main_gun_horiz_speed
+weapon/aef/explosive_weapons/heavy_artillery/m7b1_priest_m2a1_105mm_airburst_mp.rgd,"weapon_bag/tracking/normal/speed_vertical (gun lifting speed, from m7b1_priest_m2a1_105mm_mp)",5.0,30.0
+weapon/aef/explosive_weapons/heavy_artillery/m7b1_priest_m2a1_105mm_barrage_mp.rgd,"weapon_bag/anim_table/track_vertical (barrel moves before the shot, from m7b1_priest_m2a1_105mm_mp)",,main_gun_vertical
+weapon/aef/explosive_weapons/heavy_artillery/m7b1_priest_m2a1_105mm_barrage_mp.rgd,"weapon_bag/anim_table/track_vertical_speed (barrel moves before the shot, from m7b1_priest_m2a1_105mm_mp)",,main_gun_vertical_speed
+weapon/aef/explosive_weapons/heavy_artillery/m7b1_priest_m2a1_105mm_barrage_mp.rgd,"weapon_bag/anim_table/track_horizontal (barrel moves before the shot, from m7b1_priest_m2a1_105mm_mp)",,main_gun_horiz
+weapon/aef/explosive_weapons/heavy_artillery/m7b1_priest_m2a1_105mm_barrage_mp.rgd,"weapon_bag/anim_table/track_horizontal_speed (barrel moves before the shot, from m7b1_priest_m2a1_105mm_mp)",,main_gun_horiz_speed
+weapon/aef/explosive_weapons/heavy_artillery/m7b1_priest_m2a1_105mm_barrage_mp.rgd,"weapon_bag/tracking/normal/speed_vertical (gun lifting speed, from m7b1_priest_m2a1_105mm_mp)",5.0,30.0
+weapon/aef/explosive_weapons/heavy_artillery/m7b1_priest_m2a1_105mm_victor_target_mp.rgd,"weapon_bag/anim_table/track_vertical (barrel moves before the shot, from m7b1_priest_m2a1_105mm_mp)",,main_gun_vertical
+weapon/aef/explosive_weapons/heavy_artillery/m7b1_priest_m2a1_105mm_victor_target_mp.rgd,"weapon_bag/anim_table/track_vertical_speed (barrel moves before the shot, from m7b1_priest_m2a1_105mm_mp)",,main_gun_vertical_speed
+weapon/aef/explosive_weapons/heavy_artillery/m7b1_priest_m2a1_105mm_victor_target_mp.rgd,"weapon_bag/anim_table/track_horizontal (barrel moves before the shot, from m7b1_priest_m2a1_105mm_mp)",,main_gun_horiz
+weapon/aef/explosive_weapons/heavy_artillery/m7b1_priest_m2a1_105mm_victor_target_mp.rgd,"weapon_bag/anim_table/track_horizontal_speed (barrel moves before the shot, from m7b1_priest_m2a1_105mm_mp)",,main_gun_horiz_speed
+weapon/aef/explosive_weapons/light_artillery/pack_howitzer_75mm_barrage_mp.rgd,"weapon_bag/anim_table/track_vertical (barrel moves before the shot, from pack_howitzer_75mm_he_direct_mp)",,aim_vert
+weapon/aef/explosive_weapons/light_artillery/pack_howitzer_75mm_barrage_mp.rgd,"weapon_bag/anim_table/track_horizontal (barrel moves before the shot, from pack_howitzer_75mm_he_direct_mp)",,aim_horiz
+weapon/aef/explosive_weapons/light_artillery/pack_howitzer_75mm_barrage_victor_target_mp.rgd,"weapon_bag/anim_table/track_vertical (barrel moves before the shot, from pack_howitzer_75mm_he_direct_mp)",,aim_vert
+weapon/aef/explosive_weapons/light_artillery/pack_howitzer_75mm_barrage_victor_target_mp.rgd,"weapon_bag/anim_table/track_horizontal (barrel moves before the shot, from pack_howitzer_75mm_he_direct_mp)",,aim_horiz
+weapon/aef/explosive_weapons/light_artillery/pack_howitzer_75mm_heat_mp.rgd,"weapon_bag/anim_table/track_vertical (barrel moves before the shot, from pack_howitzer_75mm_he_direct_mp)",,aim_vert
+weapon/aef/explosive_weapons/light_artillery/pack_howitzer_75mm_heat_mp.rgd,"weapon_bag/anim_table/track_horizontal (barrel moves before the shot, from pack_howitzer_75mm_he_direct_mp)",,aim_horiz
+weapon/aef/explosive_weapons/light_artillery/pack_howitzer_75mm_white_phosphorous_mp.rgd,"weapon_bag/anim_table/track_vertical (barrel moves before the shot, from pack_howitzer_75mm_he_direct_mp)",,aim_vert
+weapon/aef/explosive_weapons/light_artillery/pack_howitzer_75mm_white_phosphorous_mp.rgd,"weapon_bag/anim_table/track_horizontal (barrel moves before the shot, from pack_howitzer_75mm_he_direct_mp)",,aim_horiz
+weapon/axis/explosive_weapons/heavy_artillery/howitzer_105mm_airburst_barrage_mp.rgd,"weapon_bag/anim_table/track_vertical (barrel moves before the shot, from howitzer_105mm_gun_mp)",,artillery_vertical
+weapon/axis/explosive_weapons/heavy_artillery/howitzer_105mm_airburst_barrage_mp.rgd,"weapon_bag/anim_table/track_vertical_speed (barrel moves before the shot, from howitzer_105mm_gun_mp)",,artillery_vertical_speed
+weapon/axis/explosive_weapons/heavy_artillery/howitzer_105mm_airburst_barrage_mp.rgd,"weapon_bag/tracking/normal/speed_vertical (gun lifting speed, from howitzer_105mm_gun_mp)",5.0,25.0
+weapon/axis/explosive_weapons/heavy_artillery/howitzer_105mm_gun_barrage_mp.rgd,"weapon_bag/anim_table/track_vertical (barrel moves before the shot, from howitzer_105mm_gun_mp)",,artillery_vertical
+weapon/axis/explosive_weapons/heavy_artillery/howitzer_105mm_gun_barrage_mp.rgd,"weapon_bag/anim_table/track_vertical_speed (barrel moves before the shot, from howitzer_105mm_gun_mp)",,artillery_vertical_speed
+weapon/axis/explosive_weapons/heavy_artillery/howitzer_105mm_gun_barrage_mp.rgd,"weapon_bag/tracking/normal/speed_vertical (gun lifting speed, from howitzer_105mm_gun_mp)",5.0,25.0
+weapon/axis/explosive_weapons/heavy_artillery/howitzer_105mm_victor_target_gun_mp.rgd,"weapon_bag/anim_table/track_vertical (barrel moves before the shot, from howitzer_105mm_gun_mp)",,artillery_vertical
+weapon/axis/explosive_weapons/heavy_artillery/howitzer_105mm_victor_target_gun_mp.rgd,"weapon_bag/anim_table/track_vertical_speed (barrel moves before the shot, from howitzer_105mm_gun_mp)",,artillery_vertical_speed
+weapon/axis/explosive_weapons/light_artillery/panzerwerfer_counter_barrage_rockets_mp.rgd,"weapon_bag/anim_table/track_vertical (barrel moves before the shot, from panzerwerfer_rockets_mp)",,rocket_vert
+weapon/axis/explosive_weapons/light_artillery/panzerwerfer_counter_barrage_rockets_mp.rgd,"weapon_bag/anim_table/track_vertical_speed (barrel moves before the shot, from panzerwerfer_rockets_mp)",,rocket_vert_speed
+weapon/axis/explosive_weapons/light_artillery/panzerwerfer_counter_barrage_rockets_mp.rgd,"weapon_bag/anim_table/track_horizontal (barrel moves before the shot, from panzerwerfer_rockets_mp)",,rocket_horiz
+weapon/axis/explosive_weapons/light_artillery/panzerwerfer_counter_barrage_rockets_mp.rgd,"weapon_bag/anim_table/track_horizontal_speed (barrel moves before the shot, from panzerwerfer_rockets_mp)",,rocket_horiz_speed
+weapon/axis/explosive_weapons/light_artillery/panzerwerfer_victor_target_rockets_mp.rgd,"weapon_bag/anim_table/track_vertical (barrel moves before the shot, from panzerwerfer_rockets_mp)",,rocket_vert
+weapon/axis/explosive_weapons/light_artillery/panzerwerfer_victor_target_rockets_mp.rgd,"weapon_bag/anim_table/track_vertical_speed (barrel moves before the shot, from panzerwerfer_rockets_mp)",,rocket_vert_speed
+weapon/axis/explosive_weapons/light_artillery/panzerwerfer_victor_target_rockets_mp.rgd,"weapon_bag/anim_table/track_horizontal (barrel moves before the shot, from panzerwerfer_rockets_mp)",,rocket_horiz
+weapon/axis/explosive_weapons/light_artillery/panzerwerfer_victor_target_rockets_mp.rgd,"weapon_bag/anim_table/track_horizontal_speed (barrel moves before the shot, from panzerwerfer_rockets_mp)",,rocket_horiz_speed
+weapon/british/explosive_weapons/heavy_artillery/sexton_spg_25_pounder_airburst_mp.rgd,"weapon_bag/anim_table/track_vertical (barrel moves before the shot, from sexton_spg_25_pounder_mp)",,main_gun_vertical
+weapon/british/explosive_weapons/heavy_artillery/sexton_spg_25_pounder_airburst_mp.rgd,"weapon_bag/anim_table/track_horizontal (barrel moves before the shot, from sexton_spg_25_pounder_mp)",,main_gun_horiz
+weapon/british/explosive_weapons/heavy_artillery/sexton_spg_25_pounder_airburst_mp.rgd,"weapon_bag/anim_table/track_horizontal_speed (barrel moves before the shot, from sexton_spg_25_pounder_mp)",,main_gun_horiz_speed
+weapon/british/explosive_weapons/heavy_artillery/sexton_spg_25_pounder_barrage_mp.rgd,"weapon_bag/anim_table/track_vertical (barrel moves before the shot, from sexton_spg_25_pounder_mp)",,main_gun_vertical
+weapon/british/explosive_weapons/heavy_artillery/sexton_spg_25_pounder_barrage_mp.rgd,"weapon_bag/anim_table/track_horizontal (barrel moves before the shot, from sexton_spg_25_pounder_mp)",,main_gun_horiz
+weapon/british/explosive_weapons/heavy_artillery/sexton_spg_25_pounder_barrage_mp.rgd,"weapon_bag/anim_table/track_horizontal_speed (barrel moves before the shot, from sexton_spg_25_pounder_mp)",,main_gun_horiz_speed
+weapon/british/explosive_weapons/heavy_artillery/sexton_spg_25_pounder_barrage_mp.rgd,"weapon_bag/tracking/normal/speed_vertical (gun lifting speed, from sexton_spg_25_pounder_mp)",5.0,30.0
+weapon/british/explosive_weapons/heavy_artillery/sexton_spg_25_pounder_supercharge_mp.rgd,"weapon_bag/anim_table/track_vertical (barrel moves before the shot, from sexton_spg_25_pounder_mp)",,main_gun_vertical
+weapon/british/explosive_weapons/heavy_artillery/sexton_spg_25_pounder_supercharge_mp.rgd,"weapon_bag/anim_table/track_horizontal (barrel moves before the shot, from sexton_spg_25_pounder_mp)",,main_gun_horiz
+weapon/british/explosive_weapons/heavy_artillery/sexton_spg_25_pounder_supercharge_mp.rgd,"weapon_bag/anim_table/track_horizontal_speed (barrel moves before the shot, from sexton_spg_25_pounder_mp)",,main_gun_horiz_speed
+weapon/soviet/explosive_weapons/heavy_artillery/152mm_m-30_barrage_mp.rgd,"weapon_bag/anim_table/track_vertical (barrel moves before the shot, from 152mm_m-30_mp)",,artillery_vertical
+weapon/soviet/explosive_weapons/heavy_artillery/152mm_m-30_barrage_mp.rgd,"weapon_bag/anim_table/track_vertical_speed (barrel moves before the shot, from 152mm_m-30_mp)",,artillery_vertical_speed
+weapon/soviet/explosive_weapons/heavy_artillery/152mm_m-30_precision_mp.rgd,"weapon_bag/anim_table/track_vertical (barrel moves before the shot, from 152mm_m-30_mp)",,artillery_vertical
+weapon/soviet/explosive_weapons/heavy_artillery/152mm_m-30_precision_mp.rgd,"weapon_bag/anim_table/track_vertical_speed (barrel moves before the shot, from 152mm_m-30_mp)",,artillery_vertical_speed
+weapon/soviet/explosive_weapons/heavy_artillery/203mm_b-4_barrage_mp.rgd,"weapon_bag/anim_table/track_vertical (barrel moves before the shot, from 203mm_b-4_mp)",,artillery_vertical
+weapon/soviet/explosive_weapons/heavy_artillery/203mm_b-4_barrage_mp.rgd,"weapon_bag/anim_table/track_vertical_speed (barrel moves before the shot, from 203mm_b-4_mp)",,artillery_vertical_speed
+weapon/soviet/explosive_weapons/heavy_artillery/203mm_b-4_commander_precise_mp.rgd,"weapon_bag/anim_table/track_vertical (barrel moves before the shot, from 203mm_b-4_mp)",,artillery_vertical
+weapon/soviet/explosive_weapons/heavy_artillery/203mm_b-4_commander_precise_mp.rgd,"weapon_bag/anim_table/track_vertical_speed (barrel moves before the shot, from 203mm_b-4_mp)",,artillery_vertical_speed
+ebps/races/german/buildings/base_building/hq/german_hq_mp.rgd,spawn_items: Sturmpioneers for Ostheer and OKW (no doctrine lock),assault_pioneer_squad_mp,vplus_sturmpioneer_squad_mp
+sbps/races/aef/soldiers/assault_engineer_squad/assault_engineer_squad_mp.rgd,construction item (fortified barbed wire),barbed_wire_fence_mp,reinforced_barbed_wire_fence_mp
+sbps/races/aef/soldiers/rear_echelon_squad/rear_echelon_squad_mp.rgd,construction item (fortified barbed wire),barbed_wire_fence_mp,reinforced_barbed_wire_fence_mp
+sbps/races/aef/soldiers/rear_echelon_squad/vplus141_rear_echelon_squad_mp.rgd,construction item (fortified barbed wire),aef_barbed_wire_fence__construction__mp,reinforced_barbed_wire_fence_mp
+sbps/races/british/soldiers/sapper_squad/sapper_squad_demolition_mp.rgd,construction item (fortified barbed wire),barbed_wire_fence_mp,reinforced_barbed_wire_fence_mp
+sbps/races/british/soldiers/sapper_squad/sapper_squad_mp.rgd,construction item (fortified barbed wire),barbed_wire_fence_mp,reinforced_barbed_wire_fence_mp
+sbps/races/british/soldiers/sapper_squad/sapper_squad_recovery_mp.rgd,construction item (fortified barbed wire),barbed_wire_fence__construction__mp,reinforced_barbed_wire_fence_mp
+sbps/races/british/soldiers/tommy_squad/tommy_squad_mp.rgd,construction item (fortified barbed wire),british_barbed_wire_fence_cmd__construction__mp,reinforced_barbed_wire_fence_mp
+sbps/races/british/soldiers/tommy_squad/vplus141_tommy_squad_mp.rgd,construction item (fortified barbed wire),british_barbed_wire_fence_cmd__construction__mp,reinforced_barbed_wire_fence_mp
+sbps/races/german/soldiers/grenadier_squad/grenadier_squad_mg42lmg_mp.rgd,construction item (fortified barbed wire),barbed_wire_fence_cmd__construction__mp,reinforced_barbed_wire_fence_mp
+sbps/races/german/soldiers/grenadier_squad/grenadier_squad_mp.rgd,construction item (fortified barbed wire),barbed_wire_fence_cmd__construction__mp,reinforced_barbed_wire_fence_mp
+sbps/races/german/soldiers/grenadier_squad/vplus141_assault_grenadier_squad_mp.rgd,construction item (fortified barbed wire),barbed_wire_fence_cmd__construction__mp,reinforced_barbed_wire_fence_mp
+sbps/races/german/soldiers/grenadier_squad/vplus141_grenadier_squad_mp.rgd,construction item (fortified barbed wire),barbed_wire_fence_cmd__construction__mp,reinforced_barbed_wire_fence_mp
+sbps/races/german/soldiers/officer_squad/jaeger_officer_squad_mp.rgd,construction item (fortified barbed wire),barbed_wire_fence_cmd__construction__mp,reinforced_barbed_wire_fence_mp
+sbps/races/german/soldiers/officer_squad/vplus141_jaeger_officer_squad_mp.rgd,construction item (fortified barbed wire),barbed_wire_fence_cmd__construction__mp,reinforced_barbed_wire_fence_mp
+sbps/races/german/soldiers/ostruppen_squad/ostruppen_squad_mp.rgd,construction item (fortified barbed wire),barbed_wire_fence_cmd__construction__mp,reinforced_barbed_wire_fence_mp
+sbps/races/german/soldiers/ostruppen_squad/vplus141_ostruppen_squad_mp.rgd,construction item (fortified barbed wire),barbed_wire_fence_cmd__construction__mp,reinforced_barbed_wire_fence_mp
+sbps/races/german/soldiers/panzer_grenadier_squad/panzer_grenadier_squad_mp.rgd,construction item (fortified barbed wire),barbed_wire_fence_cmd__construction__mp,reinforced_barbed_wire_fence_mp
+sbps/races/german/soldiers/panzer_grenadier_squad/vplus141_panzer_grenadier_squad_mp.rgd,construction item (fortified barbed wire),barbed_wire_fence_cmd__construction__mp,reinforced_barbed_wire_fence_mp
+sbps/races/german/soldiers/pioneer_squad/pioneer_squad_mp.rgd,construction item (fortified barbed wire),barbed_wire_fence_mp,reinforced_barbed_wire_fence_mp
+sbps/races/soviet/soldiers/combat_engineer_squad/assault_engineer_section_mp.rgd,construction item (fortified barbed wire),barbed_wire_fence_mp,reinforced_barbed_wire_fence_mp
+sbps/races/soviet/soldiers/combat_engineer_squad/combat_engineer_squad_mp.rgd,construction item (fortified barbed wire),barbed_wire_fence_mp,reinforced_barbed_wire_fence_mp
+sbps/races/soviet/soldiers/partisan_commander_squads/partisans_lmg_mp.rgd,construction item (fortified barbed wire),barbed_wire_fence__construction__mp,reinforced_barbed_wire_fence_mp
+sbps/races/soviet/soldiers/partisan_commander_squads/partisans_panzerschreck_mp.rgd,construction item (fortified barbed wire),barbed_wire_fence__construction__mp,reinforced_barbed_wire_fence_mp
+sbps/races/soviet/soldiers/partisan_commander_squads/partisans_ptrs_mp.rgd,construction item (fortified barbed wire),barbed_wire_fence__construction__mp,reinforced_barbed_wire_fence_mp
+sbps/races/soviet/soldiers/partisan_commander_squads/partisans_rifle_mp.rgd,construction item (fortified barbed wire),barbed_wire_fence__construction__mp,reinforced_barbed_wire_fence_mp
+sbps/races/soviet/soldiers/partisan_commander_squads/partisans_smg_mp.rgd,construction item (fortified barbed wire),barbed_wire_fence__construction__mp,reinforced_barbed_wire_fence_mp
+sbps/races/soviet/soldiers/partisan_commander_squads/partisans_squad_mp.rgd,construction item (fortified barbed wire),barbed_wire_fence__construction__mp,reinforced_barbed_wire_fence_mp
+sbps/races/soviet/soldiers/partisan_commander_squads/vplus141_partisans_lmg_mp.rgd,construction item (fortified barbed wire),barbed_wire_fence__construction__mp,reinforced_barbed_wire_fence_mp
+sbps/races/soviet/soldiers/partisan_commander_squads/vplus141_partisans_panzerschreck_mp.rgd,construction item (fortified barbed wire),barbed_wire_fence__construction__mp,reinforced_barbed_wire_fence_mp
+sbps/races/soviet/soldiers/partisan_commander_squads/vplus141_partisans_rifle_mp.rgd,construction item (fortified barbed wire),barbed_wire_fence__construction__mp,reinforced_barbed_wire_fence_mp
+sbps/races/west_german/soldiers/assault_pioneer_squad/assault_pioneer_squad_mp.rgd,construction item (fortified barbed wire),barbed_wire_fence_mp,reinforced_barbed_wire_fence_mp
+sbps/races/west_german/soldiers/assault_pioneer_squad/vplus_sturmpioneer_squad_mp.rgd,construction item (fortified barbed wire),barbed_wire_fence_mp,reinforced_barbed_wire_fence_mp
+sbps/races/west_german/soldiers/volksgrenadier_squad/volksgrenadier_squad_mp.rgd,construction item (fortified barbed wire),barbed_wire_fence_volk__construction__mp,reinforced_barbed_wire_fence_mp
+sbps/races/west_german/soldiers/volksgrenadier_squad/vplus141_volksgrenadier_squad_mp.rgd,construction item (fortified barbed wire),barbed_wire_fence_volk__construction__mp,reinforced_barbed_wire_fence_mp

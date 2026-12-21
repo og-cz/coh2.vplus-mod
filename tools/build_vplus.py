@@ -1128,7 +1128,7 @@ def arty_barrel_raise():
     for rel in all_used_weapons():
         if not re.search(r'/(heavy_artillery|light_artillery)/', rel): continue
         b = os.path.basename(rel)[:-4]
-        if ARTY_SKIP.search(b) or '_direct' in b: continue
+        if ARTY_SKIP.search(b) or '_direct' in b or b.startswith('le_ig_18'): continue   # 1.4.3: support gun left as it was
         vf = os.path.join(VANILLA_ATTR, rel)
         if not os.path.exists(vf): continue
         vt = rgd.load(vf)[1]; t = load(rel)
@@ -1154,6 +1154,67 @@ def bg_hq_medics():
     if not any(e[2] == 'medic_healing_mp' for e in su[2]):
         su[2].append([H('upgrade'), 3, 'medic_healing_mp'])
     log['ai'].append([rel, 'repair_station_ext (base-game medic station) + upgrade medic_healing_mp', 'none', 'added'])
+
+# ---------------- 1.4.3 ----------------
+# barrage weapon prefix -> the gun's own weapon, whose animation variables move the barrel
+ARTY_ANIM_SRC = [('howitzer_105mm_', 'howitzer_105mm_gun_mp'), ('152mm_m-30_', '152mm_m-30_mp'), ('203mm_b-4_', '203mm_b-4_mp'),
+                 ('m7b1_priest_', 'm7b1_priest_m2a1_105mm_mp'), ('sexton_spg_25_pounder_', 'sexton_spg_25_pounder_mp'),
+                 ('pack_howitzer_75mm_', 'pack_howitzer_75mm_he_direct_mp'), ('panzerwerfer_', 'panzerwerfer_rockets_mp')]
+ARTY_ANIM = os.environ.get('VPLUS_ARTY_BARREL_ANIM', '1') == '1'
+def arty_barrel_anim():
+    """Barrage weapons of the artillery pieces had no barrel animation variables (anim_table/track_vertical empty, also in the base
+    game), so the barrel stayed level while the gun turned and jumped up in the firing animation. They get the variables of the gun's
+    own weapon, so the barrel is lifted to the firing angle before the shot, at the gun's own lifting speed. Range, damage, reload,
+    setup and the infantry support gun unchanged."""
+    if not ARTY_ANIM: return
+    found = {}
+    for rel in all_used_weapons():
+        found[os.path.basename(rel)[:-4]] = rel
+    for rel in all_used_weapons():
+        if not re.search(r'/(heavy_artillery|light_artillery)/', rel): continue
+        b = os.path.basename(rel)[:-4]
+        if ARTY_SKIP.search(b) or '_direct' in b or b.startswith('le_ig_18'): continue
+        src = next((m for pre, m in ARTY_ANIM_SRC if b.startswith(pre)), None)
+        if not src or src == b or src not in found: continue
+        t = load(rel); st = load(found[src])
+        for k in ('track_vertical', 'track_vertical_speed', 'track_horizontal', 'track_horizontal_speed'):
+            a = node(t, 'weapon_bag', 'anim_table', k); v = node(st, 'weapon_bag', 'anim_table', k)
+            if a and v and not a[2] and v[2]:
+                log['ai'].append([rel, 'weapon_bag/anim_table/%s (barrel moves before the shot, from %s)' % (k, src), '', v[2]]); a[2] = v[2]
+        a = node(t, 'weapon_bag', 'tracking', 'normal', 'speed_vertical'); v = node(st, 'weapon_bag', 'tracking', 'normal', 'speed_vertical')
+        if a and v and a[2] < v[2] and v[2] < 1000:
+            log['ai'].append([rel, 'weapon_bag/tracking/normal/speed_vertical (gun lifting speed, from %s)' % src, a[2], v[2]]); a[2] = v[2]
+STURMPIO = os.environ.get('VPLUS_STURMPIONEERS', '1') == '1'
+def sturmpioneers_both():
+    """Sturmpioneers in the Field Headquarters for Ostheer and OKW (slot 21, where the V+ squad sat behind the Static War doctrine):
+    a copy of the V+ Sturmpioneer squad with no doctrine or battle-phase lock."""
+    if not STURMPIO: return
+    hq = 'ebps/races/german/buildings/base_building/hq/german_hq_mp.rgd'
+    src = _src_rel('assault_pioneer_squad_mp'); new_rel = os.path.dirname(src) + '/vplus_sturmpioneer_squad_mp.rgd'
+    t = _copy_file(src, new_rel, True); _set_req(t, [])
+    for e in node(load(hq), 'spawner_ext', 'spawn_items')[2]:
+        sq = child(e[2], 'squad')
+        if sq[2] and sq[2].split(':')[-1] == 'assault_pioneer_squad_mp':
+            sq[2] = G + 'vplus_sturmpioneer_squad_mp'
+            log['ai'].append([hq, 'spawn_items: Sturmpioneers for Ostheer and OKW (no doctrine lock)', 'assault_pioneer_squad_mp', 'vplus_sturmpioneer_squad_mp'])
+WIRE_OLD = {'barbed_wire_fence_mp', 'barbed_wire_fence_cmd__construction__mp', 'barbed_wire_fence__construction__mp', 'aef_barbed_wire_fence__construction__mp',
+            'british_barbed_wire_fence_cmd__construction__mp', 'barbed_wire_fence_volk__construction__mp'}
+WIRE_NEW = 'reinforced_barbed_wire_fence_mp'
+FORT_WIRE = os.environ.get('VPLUS_FORTIFIED_WIRE', '1') == '1'
+def fortified_wire():
+    """Every squad that builds barbed wire fences builds the fortified (reinforced) barbed wire fence instead. Wire fields unchanged."""
+    if not FORT_WIRE: return
+    rels = set(r for _, r in races_files('sbps')) | set(r for r in added if r.startswith('sbps/'))
+    for rel in sorted(rels):
+        t = added[rel][1] if rel in added else load(rel)
+        cg = node(t, 'squad_engineer_ext', 'construction_groups')
+        if not cg: continue
+        def walk_(tab):
+            for e in tab:
+                if e[1] in (100, 101): walk_(e[2])
+                elif rgd.name(e[0]) == 'ebp' and isinstance(e[2], str) and e[2].split(':')[-1] in WIRE_OLD:
+                    log['ai'].append([rel, 'construction item (fortified barbed wire)', e[2].split(':')[-1], WIRE_NEW]); e[2] = WIRE_NEW
+        walk_(cg[2])
 MG251_TEST = os.environ.get('VPLUS_251_MG_TEST', '0') == '1'   # test reverted in 1.3.36
 def halftrack_251_front_mg_test():
     """TEST (1.3.35): the sdkfz 251s (Wehrmacht and West German) get their own front MG weapon,
@@ -3070,7 +3131,7 @@ def main():
         except Exception: pass
     ref = json.load(open(os.path.join(REP, 'vanilla_gunfire_reference.json')))
     post_seed(); gunfire(ref); ranges(); pak43_same_and_longer(); pak43_heavy_slow(); infantry_same_range(); barrage_abilities(); additive_range_modifiers(); no_forced_retreat(); ai(); perf(); no_artillery_sandbags(); at_gun_sight(); tank_sight_covers_gun(); no_soldier_camouflage(); remove_camo_prone(); add_bar_suppression(); cover_and_manpower_and_at_los(); pop_cap_125(); m5_halftrack_tougher(); aa_halftrack_tougher(); light_vehicles_vanilla(); defences_vanilla_territory(); expert_ai(); mg_cover_and_priority(); small_arms_cover(); mg_target_infantry_first();  gun_elevation_free(); infantry_no_trace(); lmg_moving_variants_same_range(); mg_pin_shorter(); bar_suppression_swap_ui(); bar_suppression_text_kriegspiel(); mg_squad_abilities_kriegspiel(); flak_infantry_and_camo(); light_vehicle_damage_plus_10()
-    grenades_scratch_tanks(); structures_tougher(); flak_cover_and_light_vehicles(); explosion_decals_off(); human_manpower(); transports_hull_down(); ig_base_game(); ig_vplus_autofire(); okw_pak43_like_vplus(); at_guns_range_plus(); team_weapon_shield_plus(); cover_green_yellow_fix(); cover_defense_plus(); m16_quad_vs_light_vehicles(); german_light_vehicle_health(); flak_vs_m5_family(); elefant_one_shots_m16(); main_gun_vehicle_priority(); at_guns_ignore_shot_blocking(); tank_armour_scale(); ostwind_vs_light_tanks(); cover_pin_protection(); sandbags_resist_small_arms(); trucks_like_opel(); team_weapon_gun_priority(); ai_fewer_team_weapons(); ai_tanks_less_repositioning(); pak_hits(); flak_light_vehicles_and_depression(); tank_guns_ignore_shot_blocking(); suppression_minus_75(); cover_no_pinning(); soldier_pin_criticals(); pak43_crew_kills(); cover_blocks_instant_kills(); autocannon_projectiles(); ostwind_api_vs_light_tanks(); range_damage_rate(); last_crew_withdraw(); ostwind_vs_tanks(); vehicle_mobility(); infantry_ai_no_tanks(); corpses_stay(); ig_no_doctrine(); vehicle_ks_deaths(); camo_no_buff_effect(); artillery_ranges(); arty_barrel_raise(); bg_hq_medics(); post_finalize(); v141_finalize(); halftrack_251_front_mg_test()
+    grenades_scratch_tanks(); structures_tougher(); flak_cover_and_light_vehicles(); explosion_decals_off(); human_manpower(); transports_hull_down(); ig_base_game(); ig_vplus_autofire(); okw_pak43_like_vplus(); at_guns_range_plus(); team_weapon_shield_plus(); cover_green_yellow_fix(); cover_defense_plus(); m16_quad_vs_light_vehicles(); german_light_vehicle_health(); flak_vs_m5_family(); elefant_one_shots_m16(); main_gun_vehicle_priority(); at_guns_ignore_shot_blocking(); tank_armour_scale(); ostwind_vs_light_tanks(); cover_pin_protection(); sandbags_resist_small_arms(); trucks_like_opel(); team_weapon_gun_priority(); ai_fewer_team_weapons(); ai_tanks_less_repositioning(); pak_hits(); flak_light_vehicles_and_depression(); tank_guns_ignore_shot_blocking(); suppression_minus_75(); cover_no_pinning(); soldier_pin_criticals(); pak43_crew_kills(); cover_blocks_instant_kills(); autocannon_projectiles(); ostwind_api_vs_light_tanks(); range_damage_rate(); last_crew_withdraw(); ostwind_vs_tanks(); vehicle_mobility(); infantry_ai_no_tanks(); corpses_stay(); ig_no_doctrine(); vehicle_ks_deaths(); camo_no_buff_effect(); artillery_ranges(); arty_barrel_raise(); bg_hq_medics(); post_finalize(); v141_finalize(); arty_barrel_anim(); sturmpioneers_both(); fortified_wire(); halftrack_251_front_mg_test()
     if not NO_RADIO: radio_man()
     if os.path.isdir(MOD): shutil.rmtree(MOD)
     n_mod = n_add = 0
