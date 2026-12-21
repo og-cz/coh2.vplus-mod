@@ -1045,11 +1045,13 @@ V141_KEEP_IN_POST = {POSTS['british']: {'british_machine_gun_squad_mp', 'british
                                         'brit_3_inch_mortar_team_mp', 'brit_4.2_inch_mortar_team_mp'},
                      POSTS['aef']: {'aef_hero_audiemurphy_mp'}}
 V141_FREE_COST = 200.0   # manpower for trucks that cost nothing in the game files (campaign Opel Blitz)
+V141_POSTS = os.environ.get('VPLUS_141_POSTS', '1') == '1'   # 0: Tech 1 buildings keep their 1.3.46 unit list (construction test)
 def _v141_name(n): return 'vplus141_' + n
 def v141_seed():
     """Registers the base-game squad copies first, so every file they use is pulled into the pack and gets the V+ changes."""
     if not V141: return
     for brel, groups in V141_PLAN.items():
+        if not V141_POSTS and brel in POSTS.values(): continue
         for race, items in groups:
             for slot, n, kind in items:
                 if kind == 'keep': continue
@@ -1072,6 +1074,7 @@ def v141_finalize():
     and every truck / transport of the faction (hidden campaign ones included). Building layout, tech and the other buildings unchanged."""
     if not V141: return
     for brel, groups in V141_PLAN.items():
+        if not V141_POSTS and brel in POSTS.values(): continue
         bt = load(brel); items = node(bt, 'spawner_ext', 'spawn_items')
         tmpl = copy.deepcopy(items[2][0])
         if brel in POSTS.values():

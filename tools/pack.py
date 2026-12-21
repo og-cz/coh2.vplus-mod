@@ -15,11 +15,11 @@ import sga7b, sga7w, rgd
 OLD_GUID = '3f698c4a5048428d9fdb675aa488f596'
 ID = json.load(open(os.path.join(HERE, 'vplus_identity.json')))
 VARIANT = os.environ.get('VPLUS_VARIANT', '')
-NEW_GUID = ID['infantry_guid'] if VARIANT == 'infantry' else ID['guid']; assert len(NEW_GUID) == len(OLD_GUID)
+NEW_GUID = os.environ.get('VPLUS_GUID') or (ID['infantry_guid'] if VARIANT == 'infantry' else ID['guid']); assert len(NEW_GUID) == len(OLD_GUID)
 TPL = os.path.join(ROOT, 'original_backup', 'Kriegspiel_V5_2162940169.sga')
 MOD = os.path.join(ROOT, 'modified')
 MOD_INF = os.path.join(ROOT, 'modified_infantry')   # files that differ in the Infantry build (written by build_vplus.py)
-OUT = os.path.join(ROOT, 'output', 'VanillaPlus_Infantry.sga' if VARIANT == 'infantry' else 'VanillaPlus.sga')
+OUT = os.environ.get('VPLUS_OUT') or os.path.join(ROOT, 'output', 'VanillaPlus_Infantry.sga' if VARIANT == 'infantry' else 'VanillaPlus.sga')
 
 DESCRIPTION = (
     "COH2 V+ Mod v%s - an ambitious overhaul for bigger, more aggressive warfare.\\n\\n"
@@ -68,7 +68,7 @@ def fix_rgd_crc(b):
     return b
 def info_file(b):
     t = b.decode('latin1')
-    s = t.index('name = "') + 8; e = t.index('"', s); t = t[:s] + (ID['infantry_name'] if VARIANT == 'infantry' else ID['name']) + t[e:]
+    s = t.index('name = "') + 8; e = t.index('"', s); t = t[:s] + (os.environ.get('VPLUS_NAME') or (ID['infantry_name'] if VARIANT == 'infantry' else ID['name'])) + t[e:]
     s = t.index('description = "') + 15; e = t.index('"\r\ndependencies'); t = t[:s] + DESCRIPTION + t[e:]
     return t.encode('latin1')
 
