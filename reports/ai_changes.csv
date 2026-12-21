@@ -1,4 +1,5 @@
 file,field,old,new
+ebps/races/german/buildings/base_building/schweres_kriegswerk_mp.rgd,"spawn_items: command_king_tiger_squad_mp (slot 34, Ostheer and OKW)",,added
 weapon/axis/ballistic_weapon/anti_tank_gun/pak43_88mm_atg_ap_mp.rgd,West German Pak 43 AP shell now identical to the pack APCR shell,,pbgid kept
 weapon/axis/ballistic_weapon/anti_tank_gun/pak43_88mm_atg_mp.rgd,weapon_bag/range/max (Pak 43 range +30%),120.0,156.0
 weapon/axis/ballistic_weapon/anti_tank_gun/pak43_88mm_atg_mp.rgd,weapon_bag/range/distance/near (Pak 43 range +30%),40.0,52.0
@@ -13570,6 +13571,14 @@ weapon/soviet/explosive_weapons/heavy_artillery/203mm_b-4_barrage_mp.rgd,weapon_
 weapon/soviet/explosive_weapons/heavy_artillery/203mm_b-4_commander_mp.rgd,weapon_bag/tracking/normal/speed_vertical (barrel lifts before firing),2.5,25.0
 weapon/soviet/explosive_weapons/heavy_artillery/203mm_b-4_commander_precise_mp.rgd,weapon_bag/tracking/normal/speed_vertical (barrel lifts before firing),2.5,25.0
 weapon/soviet/explosive_weapons/heavy_artillery/203mm_b-4_mp.rgd,weapon_bag/tracking/normal/speed_vertical (barrel lifts before firing),2.5,25.0
+weapon/west_german/explosive_weapons/light_artillery/le_ig_18_howitzer_75mm_barrage_mp.rgd,weapon_bag/tracking/fire_cone_angle (barrel lifts before firing),20.0,5.0
+weapon/west_german/explosive_weapons/light_artillery/le_ig_18_howitzer_75mm_barrage_mp.rgd,weapon_bag/tracking/normal/speed_vertical (barrel lifts before firing),7.5,15.0
+weapon/west_german/explosive_weapons/light_artillery/le_ig_18_howitzer_75mm_barrage_smoke_mp.rgd,weapon_bag/tracking/fire_cone_angle (barrel lifts before firing),20.0,5.0
+weapon/west_german/explosive_weapons/light_artillery/le_ig_18_howitzer_75mm_barrage_smoke_mp.rgd,weapon_bag/tracking/normal/speed_vertical (barrel lifts before firing),7.5,35.0
+weapon/west_german/explosive_weapons/light_artillery/le_ig_18_howitzer_75mm_hollow_charge_shot_mp.rgd,weapon_bag/tracking/fire_cone_angle (barrel lifts before firing),20.0,5.0
+weapon/west_german/explosive_weapons/light_artillery/le_ig_18_howitzer_75mm_hollow_charge_shot_mp.rgd,weapon_bag/tracking/normal/speed_vertical (barrel lifts before firing),7.5,15.0
+weapon/west_german/explosive_weapons/light_artillery/le_ig_18_howitzer_75mm_incendiary_mp.rgd,weapon_bag/tracking/fire_cone_angle (barrel lifts before firing),20.0,5.0
+weapon/west_german/explosive_weapons/light_artillery/le_ig_18_howitzer_75mm_incendiary_mp.rgd,weapon_bag/tracking/normal/speed_vertical (barrel lifts before firing),7.5,15.0
 ebps/races/west_german/buildings/base_building/heavy_armor_support_mp.rgd,repair_station_ext (base-game medic station) + upgrade medic_healing_mp,none,added
 ebps/races/german/buildings/base_building/bereich_festung_mp.rgd,spawn_items: ostruppen_squad_rifle_section_mp,V+ squad,removed (1.4.1)
 ebps/races/german/buildings/base_building/bereich_festung_mp.rgd,spawn_items: ostruppen_squad_mg_section_mp,V+ squad,removed (1.4.1)
@@ -13862,3 +13871,70 @@ sbps/races/west_german/soldiers/assault_pioneer_squad/assault_pioneer_squad_mp.r
 sbps/races/west_german/soldiers/assault_pioneer_squad/vplus_sturmpioneer_squad_mp.rgd,construction item (fortified barbed wire),barbed_wire_fence_mp,reinforced_barbed_wire_fence_mp
 sbps/races/west_german/soldiers/volksgrenadier_squad/volksgrenadier_squad_mp.rgd,construction item (fortified barbed wire),barbed_wire_fence_volk__construction__mp,reinforced_barbed_wire_fence_mp
 sbps/races/west_german/soldiers/volksgrenadier_squad/vplus141_volksgrenadier_squad_mp.rgd,construction item (fortified barbed wire),barbed_wire_fence_volk__construction__mp,reinforced_barbed_wire_fence_mp
+ebps/races/aef/team_weapons/field_artillery/m1_75mm_pack_howitzer_mp.rgd,moving_ext/rotation_rate (heavy like the Pak 43),30.0,10.0
+weapon/aef/explosive_weapons/light_artillery/pack_howitzer_75mm_barrage_mp.rgd,weapon_bag/tracking/normal/speed_horizontal (heavy like the Pak 43),7.5,2.5
+weapon/aef/explosive_weapons/light_artillery/pack_howitzer_75mm_barrage_mp.rgd,weapon_bag/tracking/normal/speed_vertical (heavy like the Pak 43),25.0,5.0
+weapon/aef/explosive_weapons/light_artillery/pack_howitzer_75mm_barrage_victor_target_mp.rgd,weapon_bag/tracking/normal/speed_horizontal (heavy like the Pak 43),7.5,2.5
+weapon/aef/explosive_weapons/light_artillery/pack_howitzer_75mm_barrage_victor_target_mp.rgd,weapon_bag/tracking/normal/speed_vertical (heavy like the Pak 43),25.0,5.0
+weapon/aef/explosive_weapons/light_artillery/pack_howitzer_75mm_he_direct_mp.rgd,weapon_bag/tracking/normal/speed_horizontal (heavy like the Pak 43),7.5,2.5
+weapon/aef/explosive_weapons/light_artillery/pack_howitzer_75mm_he_direct_mp.rgd,weapon_bag/tracking/normal/speed_vertical (heavy like the Pak 43),7.5,5.0
+weapon/aef/explosive_weapons/light_artillery/pack_howitzer_75mm_heat_direct_mp.rgd,weapon_bag/tracking/normal/speed_horizontal (heavy like the Pak 43),7.5,2.5
+weapon/aef/explosive_weapons/light_artillery/pack_howitzer_75mm_heat_direct_mp.rgd,weapon_bag/tracking/normal/speed_vertical (heavy like the Pak 43),7.5,5.0
+weapon/aef/explosive_weapons/light_artillery/pack_howitzer_75mm_heat_mp.rgd,weapon_bag/tracking/normal/speed_horizontal (heavy like the Pak 43),7.5,2.5
+weapon/aef/explosive_weapons/light_artillery/pack_howitzer_75mm_heat_mp.rgd,weapon_bag/tracking/normal/speed_vertical (heavy like the Pak 43),25.0,5.0
+weapon/aef/explosive_weapons/light_artillery/pack_howitzer_75mm_white_phosphorous_mp.rgd,weapon_bag/tracking/normal/speed_horizontal (heavy like the Pak 43),7.5,2.5
+weapon/aef/explosive_weapons/light_artillery/pack_howitzer_75mm_white_phosphorous_mp.rgd,weapon_bag/tracking/normal/speed_vertical (heavy like the Pak 43),25.0,5.0
+weapon/british/explosive_weapons/heavy_artillery/qf_25lb_disabled_mp.rgd,weapon_bag/tracking/normal/speed_horizontal (heavy like the Pak 43),25.0,2.5
+weapon/british/explosive_weapons/heavy_artillery/qf_25lb_disabled_mp.rgd,weapon_bag/tracking/normal/speed_vertical (heavy like the Pak 43),25.0,5.0
+weapon/british/explosive_weapons/heavy_artillery/qf_25lb_howitzer_ap_shell_mp.rgd,weapon_bag/tracking/normal/speed_horizontal (heavy like the Pak 43),25.0,2.5
+weapon/british/explosive_weapons/heavy_artillery/qf_25lb_howitzer_ap_shell_mp.rgd,weapon_bag/tracking/normal/speed_vertical (heavy like the Pak 43),25.0,5.0
+weapon/british/explosive_weapons/heavy_artillery/qf_25lb_howitzer_coordinated_fire_he_shell_mp.rgd,weapon_bag/tracking/normal/speed_horizontal (heavy like the Pak 43),25.0,2.5
+weapon/british/explosive_weapons/heavy_artillery/qf_25lb_howitzer_coordinated_fire_he_shell_mp.rgd,weapon_bag/tracking/normal/speed_vertical (heavy like the Pak 43),25.0,5.0
+weapon/british/explosive_weapons/heavy_artillery/qf_25lb_howitzer_counter_battery_he_shell_mp.rgd,weapon_bag/tracking/normal/speed_horizontal (heavy like the Pak 43),25.0,2.5
+weapon/british/explosive_weapons/heavy_artillery/qf_25lb_howitzer_counter_battery_he_shell_mp.rgd,weapon_bag/tracking/normal/speed_vertical (heavy like the Pak 43),25.0,5.0
+weapon/british/explosive_weapons/heavy_artillery/qf_25lb_howitzer_he_shell_mp.rgd,weapon_bag/tracking/normal/speed_horizontal (heavy like the Pak 43),25.0,2.5
+weapon/british/explosive_weapons/heavy_artillery/qf_25lb_howitzer_he_shell_mp.rgd,weapon_bag/tracking/normal/speed_vertical (heavy like the Pak 43),25.0,5.0
+weapon/british/explosive_weapons/heavy_artillery/qf_25lb_howitzer_rapid_response_he_shell_mp.rgd,weapon_bag/tracking/normal/speed_horizontal (heavy like the Pak 43),25.0,2.5
+weapon/british/explosive_weapons/heavy_artillery/qf_25lb_howitzer_rapid_response_he_shell_mp.rgd,weapon_bag/tracking/normal/speed_vertical (heavy like the Pak 43),25.0,5.0
+weapon/british/explosive_weapons/heavy_artillery/qf_25lb_howitzer_smoke_shell_mp.rgd,weapon_bag/tracking/normal/speed_horizontal (heavy like the Pak 43),25.0,2.5
+weapon/british/explosive_weapons/heavy_artillery/qf_25lb_howitzer_smoke_shell_mp.rgd,weapon_bag/tracking/normal/speed_vertical (heavy like the Pak 43),25.0,5.0
+ebps/races/british/team_weapons/howitzer_25_pounder/brit_25_pounder_howitzer_temp_mp.rgd,moving_ext/rotation_rate (heavy like the Pak 43),50.0,10.0
+weapon/british/explosive_weapons/heavy_artillery/25_pounder_temp/brit_25lb_howitzer_disabled_gun_temp.rgd,weapon_bag/tracking/normal/speed_horizontal (heavy like the Pak 43),25.0,2.5
+weapon/british/explosive_weapons/heavy_artillery/25_pounder_temp/brit_25lb_howitzer_disabled_gun_temp.rgd,weapon_bag/tracking/normal/speed_vertical (heavy like the Pak 43),25.0,5.0
+weapon/british/explosive_weapons/heavy_artillery/25_pounder_temp/brit_25lb_howitzer_gun_temp.rgd,weapon_bag/tracking/normal/speed_horizontal (heavy like the Pak 43),25.0,2.5
+weapon/british/explosive_weapons/heavy_artillery/25_pounder_temp/brit_25lb_howitzer_gun_temp.rgd,weapon_bag/tracking/normal/speed_vertical (heavy like the Pak 43),25.0,5.0
+weapon/axis/explosive_weapons/heavy_artillery/howitzer_105mm_airburst_barrage_mp.rgd,weapon_bag/tracking/normal/speed_horizontal (heavy like the Pak 43),5.0,2.5
+weapon/axis/explosive_weapons/heavy_artillery/howitzer_105mm_airburst_barrage_mp.rgd,weapon_bag/tracking/normal/speed_vertical (heavy like the Pak 43),25.0,5.0
+weapon/axis/explosive_weapons/heavy_artillery/howitzer_105mm_disabled_gun_mp.rgd,weapon_bag/tracking/normal/speed_horizontal (heavy like the Pak 43),5.0,2.5
+weapon/axis/explosive_weapons/heavy_artillery/howitzer_105mm_gun_barrage_mp.rgd,weapon_bag/tracking/normal/speed_horizontal (heavy like the Pak 43),5.0,2.5
+weapon/axis/explosive_weapons/heavy_artillery/howitzer_105mm_gun_barrage_mp.rgd,weapon_bag/tracking/normal/speed_vertical (heavy like the Pak 43),25.0,5.0
+weapon/axis/explosive_weapons/heavy_artillery/howitzer_105mm_gun_mp.rgd,weapon_bag/tracking/normal/speed_horizontal (heavy like the Pak 43),5.0,2.5
+weapon/axis/explosive_weapons/heavy_artillery/howitzer_105mm_gun_mp.rgd,weapon_bag/tracking/normal/speed_vertical (heavy like the Pak 43),25.0,5.0
+weapon/axis/explosive_weapons/heavy_artillery/howitzer_105mm_victor_target_gun_mp.rgd,weapon_bag/tracking/normal/speed_horizontal (heavy like the Pak 43),5.0,2.5
+weapon/axis/explosive_weapons/heavy_artillery/howitzer_105mm_victor_target_gun_mp.rgd,weapon_bag/tracking/normal/speed_vertical (heavy like the Pak 43),25.0,5.0
+weapon/soviet/explosive_weapons/heavy_artillery/203mm_b-4_commander_mp.rgd,weapon_bag/tracking/normal/speed_vertical (heavy like the Pak 43),25.0,5.0
+weapon/soviet/explosive_weapons/heavy_artillery/203mm_b-4_commander_precise_mp.rgd,weapon_bag/tracking/normal/speed_vertical (heavy like the Pak 43),25.0,5.0
+weapon/soviet/explosive_weapons/heavy_artillery/203mm_b-4_commander_victortarget_mp.rgd,weapon_bag/tracking/normal/speed_horizontal (heavy like the Pak 43),25.0,2.5
+weapon/soviet/explosive_weapons/heavy_artillery/203mm_b-4_commander_victortarget_mp.rgd,weapon_bag/tracking/normal/speed_vertical (heavy like the Pak 43),25.0,5.0
+weapon/soviet/ballistic_weapon/tank_gun/b4_203_direct_fire.rgd,weapon_bag/tracking/normal/speed_horizontal (heavy like the Pak 43),25.0,2.5
+weapon/soviet/ballistic_weapon/tank_gun/b4_203_direct_fire.rgd,weapon_bag/tracking/normal/speed_vertical (heavy like the Pak 43),25.0,5.0
+weapon/soviet/explosive_weapons/heavy_artillery/203mm_b-4_barrage_mp.rgd,weapon_bag/tracking/normal/speed_vertical (heavy like the Pak 43),25.0,5.0
+weapon/soviet/explosive_weapons/heavy_artillery/203mm_b-4_mp.rgd,weapon_bag/tracking/normal/speed_vertical (heavy like the Pak 43),25.0,5.0
+weapon/soviet/explosive_weapons/heavy_artillery/152mm_m-30_barrage_mp.rgd,weapon_bag/tracking/normal/speed_vertical (heavy like the Pak 43),25.0,5.0
+weapon/soviet/explosive_weapons/heavy_artillery/152mm_m-30_mp.rgd,weapon_bag/tracking/normal/speed_vertical (heavy like the Pak 43),25.0,5.0
+weapon/soviet/explosive_weapons/heavy_artillery/152mm_m-30_precision_mp.rgd,weapon_bag/tracking/normal/speed_vertical (heavy like the Pak 43),25.0,5.0
+ebps/races/west_german/team_weapons/german_field_artillery/okw_howitzer_105mm_le_fh18_mp.rgd,moving_ext/rotation_rate (heavy like the Pak 43),20.0,10.0
+weapon/axis/explosive_weapons/heavy_artillery/howitzer_105mm_gun_airburst_mp.rgd,weapon_bag/tracking/normal/speed_horizontal (heavy like the Pak 43),25.0,2.5
+weapon/axis/explosive_weapons/heavy_artillery/howitzer_105mm_gun_airburst_mp.rgd,weapon_bag/tracking/normal/speed_vertical (heavy like the Pak 43),25.0,5.0
+weapon/west_german/explosive_weapons/heavy_artillery/howitzer_105mm_gun_direct_fire_mp.rgd,weapon_bag/tracking/normal/speed_horizontal (heavy like the Pak 43),25.0,2.5
+weapon/west_german/explosive_weapons/heavy_artillery/howitzer_105mm_gun_direct_fire_mp.rgd,weapon_bag/tracking/normal/speed_vertical (heavy like the Pak 43),25.0,5.0
+weapon/axis/explosive_weapons/heavy_artillery/howitzer_105mm_gun_vet3_mp.rgd,weapon_bag/tracking/normal/speed_horizontal (heavy like the Pak 43),25.0,2.5
+weapon/axis/explosive_weapons/heavy_artillery/howitzer_105mm_gun_vet3_mp.rgd,weapon_bag/tracking/normal/speed_vertical (heavy like the Pak 43),25.0,5.0
+abilities/aef/modal_ability/artillery/artillery_barrage_ability/m7b1_priest_105mm_barrage_ability_victor_target_mp.rgd,artillery_attack/num_salvo (barrage 11 shells),3.0,11.0
+abilities/aef/modal_ability/artillery/artillery_barrage_ability/pack_howitzer_75mm_barrage_ability_heat_mp.rgd,artillery_attack/num_salvo (barrage 11 shells),3.0,11.0
+abilities/aef/modal_ability/artillery/artillery_barrage_ability/pack_howitzer_75mm_barrage_ability_victor_target_mp.rgd,artillery_attack/num_salvo (barrage 11 shells),6.0,11.0
+abilities/british/modal_ability/artillery/artillery_barrage_ability/sexton_spg_25_concentration_barrage_mp.rgd,artillery_attack/num_salvo (barrage 11 shells),3.0,11.0
+abilities/german/modal_ability/artillery/artillery_barrage_ability/howitzer_105mm_victortarget_barrage_ability_mp.rgd,artillery_attack/num_salvo (barrage 11 shells),3.0,11.0
+abilities/soviet/modal_ability/artillery/artillery_barrage_ability/b4_203mm_barrage_commander_precise_mp.rgd,artillery_attack/num_salvo (barrage 11 shells),3.0,11.0
+abilities/soviet/modal_ability/artillery/artillery_barrage_ability/ml_20_152mm_barrage_precison_ability_mp.rgd,artillery_attack/num_salvo (barrage 11 shells),3.0,11.0
+,blood on the ground for half the soldier deaths: 181 soldier types,,added

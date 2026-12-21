@@ -1,3 +1,12 @@
+## 1.4.4
+Built on 1.4.3.
+- Infantry support gun: back to 1.4.2 (barrel lift kept).
+- Blood: half of the soldiers who die leave a blood stain on the ground under the body (the game's own wounded-soldier blood splat, `NM_Stains\wounded`). No blood spray, no change to the ground height. `VPLUS_BLOOD=0` turns it off.
+- Towed artillery (LeFH 18 Ostheer and OKW, ML-20, B-4, pack howitzer, 25-pounder) turns and lifts its barrel as slowly as the Pak 43 88 mm: whole gun at most 10, barrel left/right at most 2.5, barrel up/down at most 5 degrees per second. Range, damage, reload and setup unchanged. `VPLUS_ARTY_HEAVY_TURN=0` turns it off.
+- Artillery barrages fire at least 11 shells: the 3-shell (precise / victor target) barrages of the LeFH, ML-20, B-4, Priest, Sexton and pack howitzer now fire 11; the normal barrages already fire 12 and stay. `VPLUS_ARTY_SALVO` sets the number.
+- Command King Tiger in the Tech 4 building for Ostheer and OKW (slot 34). `VPLUS_COMMAND_KING_TIGER=0` turns it off.
+- Untested in game. Rollback: tag `v1.4.3`.
+
 ## 1.4.3
 Built on 1.4.2.
 - Artillery barrel: the barrage weapons of the LeFH 18, ML-20, B-4, Priest, Sexton, pack howitzer and Panzerwerfer had no barrel animation link (also in the base game), so the barrel stayed level while the gun turned and jumped up in the firing animation. They now use the gun's own barrel animation, so the barrel lifts to the firing angle before the shot, at the gun's own lifting speed. Range, damage, reload and setup unchanged. `VPLUS_ARTY_BARREL_ANIM=0` turns it off.

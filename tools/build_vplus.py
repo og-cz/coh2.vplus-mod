@@ -960,7 +960,7 @@ def _elite(finalize):
             log['ai'].append([POSTS[post], 'upgrade_ext + spawn_items: %s upgrade and %s (slot 34)' % (gname, uname), '', 'added'])
 def post_seed():
     """1.3.48 first step: base-game squad copies are registered so the files they use are pulled into the pack and get every V+ change."""
-    _post_squads(False); _elite(False); v141_seed()
+    _post_squads(False); _elite(False); v141_seed(); command_king_tiger_seed()
 def post_finalize():
     """1.3.48 last step: Squad Command Post sells the base-game squads instead of the Kriegspiel rifle/MG sections (AT sections and
     every other squad stay), and gets one paid upgrade per faction that unlocks one new squad with its own look."""
@@ -1128,7 +1128,7 @@ def arty_barrel_raise():
     for rel in all_used_weapons():
         if not re.search(r'/(heavy_artillery|light_artillery)/', rel): continue
         b = os.path.basename(rel)[:-4]
-        if ARTY_SKIP.search(b) or '_direct' in b or b.startswith('le_ig_18'): continue   # 1.4.3: support gun left as it was
+        if ARTY_SKIP.search(b) or '_direct' in b: continue
         vf = os.path.join(VANILLA_ATTR, rel)
         if not os.path.exists(vf): continue
         vt = rgd.load(vf)[1]; t = load(rel)
@@ -1215,6 +1215,105 @@ def fortified_wire():
                 elif rgd.name(e[0]) == 'ebp' and isinstance(e[2], str) and e[2].split(':')[-1] in WIRE_OLD:
                     log['ai'].append([rel, 'construction item (fortified barbed wire)', e[2].split(':')[-1], WIRE_NEW]); e[2] = WIRE_NEW
         walk_(cg[2])
+
+# ---------------- 1.4.4 ----------------
+ARTY_GUNS = ('german_field_artillery/howitzer_105mm_le_fh18_mp', 'german_field_artillery/okw_howitzer_105mm_le_fh18_mp',
+             'soviet_field_artillery/m1937_152mm_ml_20_artillery_mp', 'soviet_field_artillery/m1931_203mm_b-4_howitzer_artillery_mp',
+             'soviet_field_artillery/m1931_203mm_b-4_howitzer_artillery_commander_mp', 'field_artillery/m1_75mm_pack_howitzer_mp',
+             'emplacements/brit_25_pounder_howitzer_mp', 'howitzer_25_pounder/brit_25_pounder_howitzer_temp_mp')
+PAK43_TURN = (10.0, 2.5, 5.0)   # V+ Pak 43: carriage rotation, barrel traverse, barrel lift (degrees per second)
+ARTY_HEAVY = os.environ.get('VPLUS_ARTY_HEAVY_TURN', '1') == '1'
+def arty_heavy_turn():
+    """Towed artillery (LeFH 18 Ostheer and OKW, ML-20, B-4, pack howitzer, 25-pounder) turns and lifts its barrel as slowly as the
+    V+ Pak 43: carriage rotation at most 10, barrel traverse at most 2.5, barrel lift at most 5 degrees per second. Values that were
+    already slower stay. Range, damage, reload, setup and the infantry support gun unchanged."""
+    if not ARTY_HEAVY: return
+    rot, hor, ver = PAK43_TURN
+    for f, rel in races_files('ebps'):
+        if not any(rel.endswith(g + '.rgd') for g in ARTY_GUNS): continue
+        t = load(rel)
+        r = node(t, 'moving_ext', 'rotation_rate')
+        if r and r[1] == 0 and r[2] > rot: log['ai'].append([rel, 'moving_ext/rotation_rate (heavy like the Pak 43)', r[2], rot]); r[2] = rot
+        hp = node(t, 'combat_ext', 'hardpoints'); ws = set()
+        def wf(tab):
+            for e in tab:
+                if e[1] in (100, 101): wf(e[2])
+                elif rgd.name(e[0]) == 'weapon' and isinstance(e[2], str) and e[2]: ws.add(e[2].split(':')[-1])
+        if hp: wf(hp[2])
+        for w in sorted(ws):
+            if w.startswith('le_ig_18'): continue
+            wrel = None
+            for root in (ATTR, VANILLA_ATTR):
+                h = glob.glob(os.path.join(root, 'weapon', '**', w + '.rgd'), recursive=True)
+                if h: wrel = os.path.relpath(h[0], root).replace('\\', '/'); break
+            if not wrel: continue
+            wt = load(wrel)
+            for k, v in (('speed_horizontal', hor), ('speed_vertical', ver)):
+                e = node(wt, 'weapon_bag', 'tracking', 'normal', k)
+                if e and e[1] == 0 and e[2] > v: log['ai'].append([wrel, 'weapon_bag/tracking/normal/%s (heavy like the Pak 43)' % k, e[2], v]); e[2] = v
+ARTY_SALVO = int(os.environ.get('VPLUS_ARTY_SALVO', '11'))
+ARTY_SALVO_ABIL = ('howitzer_105mm_', 'ml_20_152mm_', 'b4_203mm_', 'm7b1_priest_', 'sexton_spg_25_', 'pack_howitzer_')
+def arty_salvo():
+    """Artillery barrage abilities that fire fewer than 11 shells (the 3-shell precise / victor target barrages) fire 11.
+    Barrages that already fire 12 or more, smoke, rockets, mortars and the infantry support gun unchanged."""
+    if not ARTY_SALVO: return
+    for f in sorted(glob.glob(os.path.join(ATTR, 'abilities', '**', '*.rgd'), recursive=True)):
+        rel = os.path.relpath(f, ATTR).replace('\\', '/'); b = os.path.basename(rel)[:-4]
+        if not b.startswith(ARTY_SALVO_ABIL) or 'smoke' in b: continue
+        aa = node(load(rel), 'ability_bag', 'action_list', 'start_target_actions', 'artillery_attack')
+        ns = child(aa[2], 'num_salvo') if aa else None
+        if ns and ns[2] < ARTY_SALVO: log['ai'].append([rel, 'artillery_attack/num_salvo (barrage 11 shells)', ns[2], float(ARTY_SALVO)]); ns[2] = float(ARTY_SALVO)
+KT_CMD = os.environ.get('VPLUS_COMMAND_KING_TIGER', '1') == '1'
+def command_king_tiger_seed():
+    """Command King Tiger (base-game squad) in the Tech 4 building (schweres Kriegswerk) for Ostheer and OKW, slot 34.
+    Added at the start of the build so the tank gets every V+ tank change."""
+    if not KT_CMD: return
+    rel = 'ebps/races/german/buildings/base_building/schweres_kriegswerk_mp.rgd'
+    items = node(load(rel), 'spawner_ext', 'spawn_items')
+    if any((child(e[2], 'squad')[2] or '').endswith('command_king_tiger_squad_mp') for e in items[2]): return
+    ne = copy.deepcopy(items[2][0]); child(ne[2], 'squad')[2] = 'command_king_tiger_squad_mp'; child(ne[2], 'ui_position')[2] = 34
+    items[2].append(ne); log['ai'].append([rel, 'spawn_items: command_king_tiger_squad_mp (slot 34, Ostheer and OKW)', '', 'added'])
+BLOOD = os.environ.get('VPLUS_BLOOD', '1') == '1'
+BLOOD_SPLAT = 'NM_Stains\\wounded'   # the game's own wounded-soldier blood stain (casualty_ext/splat_filename)
+def blood_on_death():
+    """Half of the soldiers who die leave a blood stain on the ground: a 50/50 random death action that paints the game's own
+    wounded-soldier blood splat under the body. No spray effect, no change to the terrain height."""
+    if not BLOOD: return
+    hmg = glob.glob(os.path.join(VANILLA_ATTR, 'upgrade', '**', 'hmg_dug_in.rgd'), recursive=True)[0]
+    tpl = node(rgd.load(hmg)[1], 'upgrade_bag', 'actions', 'apply_deformation_action')
+    tpl = copy.deepcopy(tpl)
+    dd = child(tpl[2], 'deform_decal')
+    for e in dd[2]:
+        k = rgd.name(e[0])
+        if k == 'splat_list':
+            for en in e[2]:
+                st = child(en[2], 'splat_texture')
+                if st[2]: st[2] = BLOOD_SPLAT
+        elif k == 'vertical_scale': e[2] = 0.0
+        elif k == 'random_rotation': e[2] = True
+    for e in tpl[2]:
+        if rgd.name(e[0]) in ('scale_x', 'scale_y'): e[2] = 2.5
+    part = glob.glob(os.path.join(VANILLA_ATTR, 'sbps', '**', 'm11_partisan_squad_kar98k_rifle.rgd'), recursive=True)[0]
+    found = []
+    def fr(tab):
+        for e in tab:
+            if e[1] in (100, 101):
+                if rgd.name(e[0]) == 'random_action': found.append(e)
+                fr(e[2])
+    fr(rgd.load(part)[1]); rtpl = found[0]
+    used = set(vanilla_used_rels()); n = 0
+    for f, rel in races_files('ebps'):
+        if '/soldiers/' not in rel or not rel.endswith('_mp.rgd'): continue
+        if not (os.path.exists(os.path.join(ATTR, rel)) or rel in used or rel in changed): continue
+        t = load(rel); he = child(t, 'health_ext')
+        if not he or not child(t, 'casualty_ext'): continue
+        da = child(he[2], 'death_actions')
+        if da is None: da = [H('death_actions'), 101, []]; he[2].append(da)
+        ra = copy.deepcopy(rtpl); entries = child(ra[2], 'random_actions')[2]
+        child(entries[0][2], 'actions')[2][:] = [copy.deepcopy(tpl)]
+        child(entries[1][2], 'actions')[2][:] = []
+        _renum(ra[2]); da[2].append(ra); n += 1
+    log['ai'].append(['', 'blood on the ground for half the soldier deaths: %d soldier types' % n, '', 'added'])
 MG251_TEST = os.environ.get('VPLUS_251_MG_TEST', '0') == '1'   # test reverted in 1.3.36
 def halftrack_251_front_mg_test():
     """TEST (1.3.35): the sdkfz 251s (Wehrmacht and West German) get their own front MG weapon,
@@ -3131,7 +3230,7 @@ def main():
         except Exception: pass
     ref = json.load(open(os.path.join(REP, 'vanilla_gunfire_reference.json')))
     post_seed(); gunfire(ref); ranges(); pak43_same_and_longer(); pak43_heavy_slow(); infantry_same_range(); barrage_abilities(); additive_range_modifiers(); no_forced_retreat(); ai(); perf(); no_artillery_sandbags(); at_gun_sight(); tank_sight_covers_gun(); no_soldier_camouflage(); remove_camo_prone(); add_bar_suppression(); cover_and_manpower_and_at_los(); pop_cap_125(); m5_halftrack_tougher(); aa_halftrack_tougher(); light_vehicles_vanilla(); defences_vanilla_territory(); expert_ai(); mg_cover_and_priority(); small_arms_cover(); mg_target_infantry_first();  gun_elevation_free(); infantry_no_trace(); lmg_moving_variants_same_range(); mg_pin_shorter(); bar_suppression_swap_ui(); bar_suppression_text_kriegspiel(); mg_squad_abilities_kriegspiel(); flak_infantry_and_camo(); light_vehicle_damage_plus_10()
-    grenades_scratch_tanks(); structures_tougher(); flak_cover_and_light_vehicles(); explosion_decals_off(); human_manpower(); transports_hull_down(); ig_base_game(); ig_vplus_autofire(); okw_pak43_like_vplus(); at_guns_range_plus(); team_weapon_shield_plus(); cover_green_yellow_fix(); cover_defense_plus(); m16_quad_vs_light_vehicles(); german_light_vehicle_health(); flak_vs_m5_family(); elefant_one_shots_m16(); main_gun_vehicle_priority(); at_guns_ignore_shot_blocking(); tank_armour_scale(); ostwind_vs_light_tanks(); cover_pin_protection(); sandbags_resist_small_arms(); trucks_like_opel(); team_weapon_gun_priority(); ai_fewer_team_weapons(); ai_tanks_less_repositioning(); pak_hits(); flak_light_vehicles_and_depression(); tank_guns_ignore_shot_blocking(); suppression_minus_75(); cover_no_pinning(); soldier_pin_criticals(); pak43_crew_kills(); cover_blocks_instant_kills(); autocannon_projectiles(); ostwind_api_vs_light_tanks(); range_damage_rate(); last_crew_withdraw(); ostwind_vs_tanks(); vehicle_mobility(); infantry_ai_no_tanks(); corpses_stay(); ig_no_doctrine(); vehicle_ks_deaths(); camo_no_buff_effect(); artillery_ranges(); arty_barrel_raise(); bg_hq_medics(); post_finalize(); v141_finalize(); arty_barrel_anim(); sturmpioneers_both(); fortified_wire(); halftrack_251_front_mg_test()
+    grenades_scratch_tanks(); structures_tougher(); flak_cover_and_light_vehicles(); explosion_decals_off(); human_manpower(); transports_hull_down(); ig_base_game(); ig_vplus_autofire(); okw_pak43_like_vplus(); at_guns_range_plus(); team_weapon_shield_plus(); cover_green_yellow_fix(); cover_defense_plus(); m16_quad_vs_light_vehicles(); german_light_vehicle_health(); flak_vs_m5_family(); elefant_one_shots_m16(); main_gun_vehicle_priority(); at_guns_ignore_shot_blocking(); tank_armour_scale(); ostwind_vs_light_tanks(); cover_pin_protection(); sandbags_resist_small_arms(); trucks_like_opel(); team_weapon_gun_priority(); ai_fewer_team_weapons(); ai_tanks_less_repositioning(); pak_hits(); flak_light_vehicles_and_depression(); tank_guns_ignore_shot_blocking(); suppression_minus_75(); cover_no_pinning(); soldier_pin_criticals(); pak43_crew_kills(); cover_blocks_instant_kills(); autocannon_projectiles(); ostwind_api_vs_light_tanks(); range_damage_rate(); last_crew_withdraw(); ostwind_vs_tanks(); vehicle_mobility(); infantry_ai_no_tanks(); corpses_stay(); ig_no_doctrine(); vehicle_ks_deaths(); camo_no_buff_effect(); artillery_ranges(); arty_barrel_raise(); bg_hq_medics(); post_finalize(); v141_finalize(); arty_barrel_anim(); sturmpioneers_both(); fortified_wire(); arty_heavy_turn(); arty_salvo(); blood_on_death(); halftrack_251_front_mg_test()
     if not NO_RADIO: radio_man()
     if os.path.isdir(MOD): shutil.rmtree(MOD)
     n_mod = n_add = 0
