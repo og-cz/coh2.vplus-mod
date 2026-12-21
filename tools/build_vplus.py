@@ -671,6 +671,7 @@ def halftrack_front_mg_tracking():
     for k in ('burst_multiplier', 'cooldown_multiplier'):   # 1.3.33: fires on the move like when standing (base game 1.0)
         e = node(t, 'weapon_bag', 'moving', k)
         if e and e[2] != 1.0: log['ai'].append([d, 'weapon_bag/moving/' + k + ' (front MG fires on the move like standing)', e[2], 1.0]); e[2] = 1.0
+IG_KS_SETUP = os.environ.get('VPLUS_IG_KS_SETUP', '1') == '1'   # 1.3.47: Kriegspiel setup, aim and turret turning kept
 def ig_vplus_autofire():
     """The V+ infantry support gun keeps everything V+ (squad, gun, weapons, shells, animation, impacts, abilities, ranges),
     and its direct-fire shell takes only the auto-fire settings of the base-game gun's auto-fire weapon
@@ -683,11 +684,83 @@ def ig_vplus_autofire():
         rel = LA + n + '.rgd'
         if not os.path.exists(os.path.join(ATTR, rel)): continue
         t = load(rel)
-        for path in (('weapon_bag', 'behaviour'), ('weapon_bag', 'setup'), ('weapon_bag', 'priority'), ('weapon_bag', 'tracking'),
-                     ('weapon_bag', 'aim', 'ready_aim_time'), ('weapon_bag', 'aim', 'aim_time_multiplier')):
+        paths = (('weapon_bag', 'behaviour'), ('weapon_bag', 'priority')) if IG_KS_SETUP else \
+                (('weapon_bag', 'behaviour'), ('weapon_bag', 'setup'), ('weapon_bag', 'priority'), ('weapon_bag', 'tracking'),
+                 ('weapon_bag', 'aim', 'ready_aim_time'), ('weapon_bag', 'aim', 'aim_time_multiplier'))
+        for path in paths:
             a = node(t, *path); b = node(base, *path)
             if a and b and a[2] != b[2]:
                 a[2] = copy.deepcopy(b[2]); log['ai'].append([rel, '/'.join(path) + ' (base-game auto-fire)', 'V+', 'base game'])
+
+# ---------------- 1.3.47 ----------------
+IG_NO_DOCTRINE = os.environ.get('VPLUS_IG_NO_DOCTRINE', '1') == '1'
+def ig_no_doctrine():
+    """Infantry support gun (Company Weapons Command Post, Ostheer and OKW): the Fire Superiority doctrine lock is removed
+    from the squad, so it can always be built. Other artillery keeps the lock."""
+    if not IG_NO_DOCTRINE: return
+    rel = 'sbps/races/west_german/team_weapons/le_ig_18_inf_support_gun_squad/le_ig_18_inf_support_gun_squad_mp.rgd'
+    rt = node(load(rel), 'squad_requirement_ext', 'requirement_table')
+    if not rt: return
+    keep = []
+    for e in rt[2]:
+        if any(x[1] == 3 and isinstance(x[2], str) and x[2].endswith('doctrine_fire_superiority_mp') for x in (e[2] if e[1] in (100, 101) else [])):
+            log['ai'].append([rel, 'squad_requirement_ext (Fire Superiority doctrine lock)', 'locked', 'removed']); continue
+        keep.append(e)
+    rt[2][:] = keep
+VEH_KS_DEATH = os.environ.get('VPLUS_VEHICLE_KS_DEATH', '1') == '1'
+KS_DEATH_TWIN = {   # base-game vehicle file -> Kriegspiel twin whose death table it takes
+    'panzer_iv_sdkfz_ausf_j_mp': 'panzer_iv_sdkfz_161_mp', 'panzer_iv_sdkfz_ausf_j_ostheer_mp': 'panzer_iv_sdkfz_161_mp',
+    'panzer_iv_commander_sdkfz_161_mp': 'panzer_iv_sdkfz_161_mp', 'panzer_iii_mp': 'stug_iii_e_sdkfz_141_1_mp',
+    'stug_iii_e_sdkfz_141_1_commander_mp': 'stug_iii_e_sdkfz_141_1_mp', 'panther_sdkfz_171_ausf_g_mp': 'panther_sdkfz_171_mp',
+    'panther_sdkfz_171_commander_mp': 'panther_sdkfz_171_mp', 'west_german_tiger_sdkfz_181_mp': 'tiger_sdkfz_181_mp',
+    'ostwind_flak_panzer_west_german_mp': 'ostwind_flak_panzer_mp', 'puma_sdkfz_234_mp': 'armored_car_sdkfz_222_mp',
+    'armored_car_sdkfz_221_mp': 'armored_car_sdkfz_222_mp', 'mechanized_250_halftrack_mp': 'infantry_250_halftrack_mp',
+    'mechanized_250_halftrack_grenadier_mp': 'infantry_250_halftrack_mp', 'opel_blitz_supply_truck_west_german_mp': 'opel_blitz_supply_truck_mp',
+    'kv-1_commander_mp': 'kv-1_mp', 'zis_6_supply_truck_mp': 'zis_6_transport_mp', 'us6_truck_mp': 'zis_6_transport_mp',
+    'm4a3_76mm_commander_mp': 'm4a3_76mm_sherman_mp', 'm10_tank_destroyer_british_mp': 'm10_tank_destroyer_mp',
+    'm3_halftrack_assault_mp': 'm3_halftrack_mp', 'm3_halftrack_mechanized_assault_mp': 'm3_halftrack_mp', 'm3_halftrack_resupply_mp': 'm3_halftrack_mp',
+    'm5_halftrack_mp': 'm5_halftrack_usf_mp', 'm5_halftrack_assault_mp': 'm5_halftrack_usf_mp', 'm5_halftrack_british_mp': 'm5_halftrack_usf_mp',
+    'm21_mortar_halftrack_mp': 'm21_halftrack_81mm_mortar_mp', 'm3a1_scout_car_mp': 'm20_utility_car_mp',
+    'dodge_wc51_ambulance_mp': 'dodge_wc51_mp', 'universal_carrier_resupply_mp': 'universal_carrier_mp'}
+def vehicle_ks_deaths():
+    """The vehicles built from base-game files explode the base-game way. Each takes the death table (health_ext/criticals)
+    of its Kriegspiel twin: a burning, repairable wreck instead of the base-game blow-up. Armour, health, guns and speed
+    are not touched; the Kriegspiel vehicles that already have it are not touched."""
+    if not VEH_KS_DEATH: return
+    twins = {}
+    for f in glob.glob(os.path.join(ATTR, 'ebps', 'races', '*', 'vehicles', '**', '*.rgd'), recursive=True):
+        twins[os.path.basename(f)[:-4]] = os.path.relpath(f, ATTR).replace('\\', '/').replace(os.sep, '/')
+    cands = set(vanilla_used_rels()) | set(changed)
+    done = 0
+    for rel in sorted(cands):
+        b = os.path.basename(rel)[:-4]
+        if b not in KS_DEATH_TWIN or os.path.exists(os.path.join(ATTR, rel)) or '/vehicles/' not in rel: continue
+        tw = twins.get(KS_DEATH_TWIN[b])
+        if not tw: log['ai'].append([rel, 'death table: Kriegspiel twin missing', KS_DEATH_TWIN[b], 'skipped']); continue
+        src = node(load(tw), 'health_ext', 'criticals'); dst = node(load(rel), 'health_ext', 'criticals')
+        if not src or not dst: continue
+        dst[2] = copy.deepcopy(src[2]); done += 1
+        log['ai'].append([rel, 'health_ext/criticals (death table of Kriegspiel ' + KS_DEATH_TWIN[b] + ')', 'base game', 'Kriegspiel'])
+    log['ai'].append(['', 'vehicle deaths: %d base-game vehicles take the Kriegspiel death table' % done, '', ''])
+CAMO_NO_BUFF = os.environ.get('VPLUS_CAMO_NO_BUFF_EFFECT', '1') == '1'
+def camo_no_buff_effect():
+    """TEST: the summer/winter vehicle camouflage abilities start an on-unit effect state (animator ability_defensive_buff_state).
+    That one action is removed; the bushes, the hiding and every other part of the ability stay."""
+    if not CAMO_NO_BUFF: return
+    for n in ('vehicle_camo_summer_mp', 'vehicle_camo_winter_mp'):
+        rel = 'abilities/soviet/toggle_ability/' + n + '.rgd'
+        if not os.path.exists(os.path.join(ATTR, rel)): continue
+        t = load(rel)
+        def strip(tab):
+            out = []
+            for e in tab:
+                if e[1] in (100, 101):
+                    if any(x[1] == 3 and x[2] == 'ability_defensive_buff_state' for x in e[2] if x[0] == H('state_machine_name')):
+                        log['ai'].append([rel, 'animator_set_state ability_defensive_buff_state (camo effect)', 'on', 'removed']); continue
+                    strip(e[2])
+                out.append(e)
+            tab[:] = out
+        strip(t)
 MG251_TEST = os.environ.get('VPLUS_251_MG_TEST', '0') == '1'   # test reverted in 1.3.36
 def halftrack_251_front_mg_test():
     """TEST (1.3.35): the sdkfz 251s (Wehrmacht and West German) get their own front MG weapon,
@@ -873,7 +946,7 @@ def main_gun_vehicle_priority():
         for k, v in MAINGUN_PRIORITY.items():
             e = node(t, 'weapon_bag', 'priority', *k.split('/'))
             if e and e[2] != v: log['ai'].append([rel, 'weapon_bag/priority/%s (main gun: vehicles first)' % k, e[2], v]); e[2] = v
-AT_IGNORE_BLOCK = os.environ.get('VPLUS_AT_IGNORE_BLOCK', '1') == '1'
+AT_IGNORE_BLOCK = os.environ.get('VPLUS_AT_IGNORE_BLOCK', '0') == '1'   # 1.3.47: off (smoke test)
 def at_guns_ignore_shot_blocking():
     """TEST: anti-tank gun teams (all factions, the AP/APCR shells of each gun) skip the engine's pre-shot blocking check
     (behaviour/ignore_shot_blocking). Their shells are real projectiles, so a low railing or rubble the shell clears no longer
@@ -1224,7 +1297,7 @@ def corpses_stay():
     for rel in sorted(set(rels)):
         t = load(rel); e = node(t, 'health_ext', 'death_seconds')
         if e and e[1] == 0 and e[2] != -1.0: log['ai'].append([rel, 'health_ext/death_seconds (bodies stay)', e[2], -1.0]); e[2] = -1.0
-TANK_IGNORE_BLOCK = os.environ.get('VPLUS_TANK_IGNORE_BLOCK', '1') == '1'
+TANK_IGNORE_BLOCK = os.environ.get('VPLUS_TANK_IGNORE_BLOCK', '0') == '1'   # 1.3.47: off (smoke test)
 def tank_guns_ignore_shot_blocking():
     """Same as the AT-gun test (1.3.39) for tank and tank-destroyer main guns (AP / APCR shells, same weapon selection as the
     main-gun priority fix): low obstacles the shell clears no longer stop the gun firing; the shell is a real projectile, so a real
@@ -2601,7 +2674,7 @@ def main():
         except Exception: pass
     ref = json.load(open(os.path.join(REP, 'vanilla_gunfire_reference.json')))
     gunfire(ref); ranges(); pak43_same_and_longer(); pak43_heavy_slow(); infantry_same_range(); barrage_abilities(); additive_range_modifiers(); no_forced_retreat(); ai(); perf(); no_artillery_sandbags(); at_gun_sight(); tank_sight_covers_gun(); no_soldier_camouflage(); remove_camo_prone(); add_bar_suppression(); cover_and_manpower_and_at_los(); pop_cap_125(); m5_halftrack_tougher(); aa_halftrack_tougher(); light_vehicles_vanilla(); defences_vanilla_territory(); expert_ai(); mg_cover_and_priority(); small_arms_cover(); mg_target_infantry_first();  gun_elevation_free(); infantry_no_trace(); lmg_moving_variants_same_range(); mg_pin_shorter(); bar_suppression_swap_ui(); bar_suppression_text_kriegspiel(); mg_squad_abilities_kriegspiel(); flak_infantry_and_camo(); light_vehicle_damage_plus_10()
-    grenades_scratch_tanks(); structures_tougher(); flak_cover_and_light_vehicles(); explosion_decals_off(); human_manpower(); transports_hull_down(); ig_base_game(); ig_vplus_autofire(); okw_pak43_like_vplus(); at_guns_range_plus(); team_weapon_shield_plus(); cover_green_yellow_fix(); cover_defense_plus(); m16_quad_vs_light_vehicles(); german_light_vehicle_health(); flak_vs_m5_family(); elefant_one_shots_m16(); main_gun_vehicle_priority(); at_guns_ignore_shot_blocking(); tank_armour_scale(); ostwind_vs_light_tanks(); cover_pin_protection(); sandbags_resist_small_arms(); trucks_like_opel(); team_weapon_gun_priority(); ai_fewer_team_weapons(); ai_tanks_less_repositioning(); pak_hits(); flak_light_vehicles_and_depression(); tank_guns_ignore_shot_blocking(); suppression_minus_75(); cover_no_pinning(); soldier_pin_criticals(); pak43_crew_kills(); cover_blocks_instant_kills(); autocannon_projectiles(); ostwind_api_vs_light_tanks(); range_damage_rate(); last_crew_withdraw(); ostwind_vs_tanks(); vehicle_mobility(); infantry_ai_no_tanks(); corpses_stay(); halftrack_251_front_mg_test()
+    grenades_scratch_tanks(); structures_tougher(); flak_cover_and_light_vehicles(); explosion_decals_off(); human_manpower(); transports_hull_down(); ig_base_game(); ig_vplus_autofire(); okw_pak43_like_vplus(); at_guns_range_plus(); team_weapon_shield_plus(); cover_green_yellow_fix(); cover_defense_plus(); m16_quad_vs_light_vehicles(); german_light_vehicle_health(); flak_vs_m5_family(); elefant_one_shots_m16(); main_gun_vehicle_priority(); at_guns_ignore_shot_blocking(); tank_armour_scale(); ostwind_vs_light_tanks(); cover_pin_protection(); sandbags_resist_small_arms(); trucks_like_opel(); team_weapon_gun_priority(); ai_fewer_team_weapons(); ai_tanks_less_repositioning(); pak_hits(); flak_light_vehicles_and_depression(); tank_guns_ignore_shot_blocking(); suppression_minus_75(); cover_no_pinning(); soldier_pin_criticals(); pak43_crew_kills(); cover_blocks_instant_kills(); autocannon_projectiles(); ostwind_api_vs_light_tanks(); range_damage_rate(); last_crew_withdraw(); ostwind_vs_tanks(); vehicle_mobility(); infantry_ai_no_tanks(); corpses_stay(); ig_no_doctrine(); vehicle_ks_deaths(); camo_no_buff_effect(); halftrack_251_front_mg_test()
     if not NO_RADIO: radio_man()
     if os.path.isdir(MOD): shutil.rmtree(MOD)
     n_mod = n_add = 0
