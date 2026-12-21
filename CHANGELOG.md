@@ -1,3 +1,10 @@
+## 1.3.54
+Built on 1.3.53. Each change has a switch.
+- Close range: infantry small arms (rifles, SMGs, LMGs, pistols; snipers excluded) and every machine gun (team MGs and MGs on tanks, light tanks and light vehicles) do 1.5x damage per second at close range (was 1.2x). The game has no per-bullet damage by distance, so this works through fire rate at close range: each bullet still has to hit. Mid range unchanged, long range unchanged (0.85x as before). `VPLUS_CLOSE_DAMAGE=1.2` gives the old value.
+- Artillery: weapon range and barrage range x5 for howitzers, field-gun barrages, rocket artillery and artillery SPGs (LeFH 105, ML-20, B-4, 25-pounder, pack howitzer barrage, Priest, Sexton, Katyusha, Panzerwerfer, Walking Stuka, Land Mattress, Z battery, Calliope). Mortars, off-map strikes, aircraft, direct fire and minimum ranges unchanged. `VPLUS_ARTY_RANGE=1` turns it off.
+- Infantry support gun: barrage range x1.5 (weapons and barrage abilities); direct fire unchanged. `VPLUS_IG_BARRAGE_RANGE=1` turns it off.
+- Untested in game. Rollback: tag `v1.3.53`.
+
 ## 1.3.53
 Built on 1.3.46 (the approved build); 1.3.47-1.3.52 were reverted. Adds four things, each with its own switch (set to 0 and rebuild to turn it off):
 - Infantry support gun (Weapons Command Post, Ostheer and OKW): the Fire Superiority doctrine lock is removed, so it can always be built. Same V+ gun and damage. `VPLUS_IG_NO_DOCTRINE`.

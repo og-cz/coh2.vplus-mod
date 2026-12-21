@@ -13,7 +13,7 @@ Sections
   4. Performance           - per-bullet / per-fragment terrain deformation off
   5. Radio Man upgrade     - optional per-unit upgrade for mortars, infantry guns, howitzers
 """
-import os, sys, shutil, json, csv, glob, copy, struct, collections, statistics
+import re, os, sys, shutil, json, csv, glob, copy, struct, collections, statistics
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import rgd
@@ -965,6 +965,34 @@ def post_finalize():
     """1.3.48 last step: Squad Command Post sells the base-game squads instead of the Kriegspiel rifle/MG sections (AT sections and
     every other squad stay), and gets one paid upgrade per faction that unlocks one new squad with its own look."""
     _post_squads(True); _elite(True)
+
+# ---------------- 1.3.54: artillery range x5, infantry support gun barrage range x1.5 ----------------
+ARTY_RANGE = float(os.environ.get('VPLUS_ARTY_RANGE', '5'))
+IG_RANGE = float(os.environ.get('VPLUS_IG_BARRAGE_RANGE', '1.5'))
+ARTY_SKIP = re.compile(r'offmap|stuka_(250|50|plane)|il2|il_2|hawker|typhoon|p47|plane|crew_grenades|_direct|disabled|dummy|no_?fire|sturmtiger|officer_smoke|_dot_')
+def artillery_ranges():
+    """Artillery (howitzers, field guns firing barrages, rocket artillery, artillery SPGs): weapon max range and barrage-ability range x5.
+    Infantry support gun: its barrage weapons and barrage abilities x1.5 (direct fire unchanged). Mortars, off-map strikes, aircraft and
+    minimum ranges unchanged. Damage, scatter and reload unchanged."""
+    for rel in all_used_weapons():
+        if not re.search(r'/(heavy_artillery|light_artillery)/', rel): continue
+        b = os.path.basename(rel)[:-4]
+        ig = b.startswith('le_ig_18')
+        if ARTY_SKIP.search(b) or (ig and '_direct' in b): continue
+        f = IG_RANGE if ig else ARTY_RANGE
+        if f == 1.0: continue
+        mx = node(load(rel), 'weapon_bag', 'range', 'max')
+        if not mx or mx[1] != 0 or mx[2] <= 15.0: continue
+        old = mx[2]; mx[2] = r4(old * f); log['ai'].append([rel, 'weapon_bag/range/max (%s x%g)' % ('infantry support gun barrage' if ig else 'artillery', f), old, mx[2]])
+    for rel0 in sorted(glob.glob(os.path.join(ATTR, 'abilities', '**', '*.rgd'), recursive=True)):
+        rel = os.path.relpath(rel0, ATTR).replace('\\', '/'); b = os.path.basename(rel)[:-4]
+        ig = b.startswith('le_ig_18')
+        if not (ig or '/artillery_barrage_ability/' in rel): continue
+        f = IG_RANGE if ig else ARTY_RANGE
+        if f == 1.0: continue
+        rg = node(load(rel), 'ability_bag', 'range')
+        if not rg or rg[1] != 0 or rg[2] <= 0: continue
+        old = rg[2]; rg[2] = r4(old * f); log['ai'].append([rel, 'ability_bag/range (%s x%g)' % ('infantry support gun barrage' if ig else 'artillery barrage', f), old, rg[2]])
 MG251_TEST = os.environ.get('VPLUS_251_MG_TEST', '0') == '1'   # test reverted in 1.3.36
 def halftrack_251_front_mg_test():
     """TEST (1.3.35): the sdkfz 251s (Wehrmacht and West German) get their own front MG weapon,
@@ -1676,7 +1704,7 @@ def ostwind_api_vs_light_tanks():
                 e = child(mt, 'penetration_multiplier')
                 if e and e[2] < 1.0: log['ai'].append([rel, 'target panzer_ii_luchs penetration_multiplier (AP vs light tanks)', e[2], 1.0]); e[2] = 1.0
 RANGE_DPS = os.environ.get('VPLUS_RANGE_DPS', '1') == '1'
-RANGE_DPS_NEAR, RANGE_DPS_FAR = 1.2, 0.85
+RANGE_DPS_NEAR, RANGE_DPS_FAR = float(os.environ.get('VPLUS_CLOSE_DAMAGE', '1.5')), 0.85   # 1.3.54: close range 1.5 (was 1.2)
 def range_damage_rate():
     """The engine has no per-hit damage falloff by target distance for direct fire (official weapon fields: area-effect damage is by
     distance from the impact point; accuracy, penetration, aim, burst, cooldown and reload have near/mid/far). The closest supported
@@ -2881,7 +2909,7 @@ def main():
         except Exception: pass
     ref = json.load(open(os.path.join(REP, 'vanilla_gunfire_reference.json')))
     post_seed(); gunfire(ref); ranges(); pak43_same_and_longer(); pak43_heavy_slow(); infantry_same_range(); barrage_abilities(); additive_range_modifiers(); no_forced_retreat(); ai(); perf(); no_artillery_sandbags(); at_gun_sight(); tank_sight_covers_gun(); no_soldier_camouflage(); remove_camo_prone(); add_bar_suppression(); cover_and_manpower_and_at_los(); pop_cap_125(); m5_halftrack_tougher(); aa_halftrack_tougher(); light_vehicles_vanilla(); defences_vanilla_territory(); expert_ai(); mg_cover_and_priority(); small_arms_cover(); mg_target_infantry_first();  gun_elevation_free(); infantry_no_trace(); lmg_moving_variants_same_range(); mg_pin_shorter(); bar_suppression_swap_ui(); bar_suppression_text_kriegspiel(); mg_squad_abilities_kriegspiel(); flak_infantry_and_camo(); light_vehicle_damage_plus_10()
-    grenades_scratch_tanks(); structures_tougher(); flak_cover_and_light_vehicles(); explosion_decals_off(); human_manpower(); transports_hull_down(); ig_base_game(); ig_vplus_autofire(); okw_pak43_like_vplus(); at_guns_range_plus(); team_weapon_shield_plus(); cover_green_yellow_fix(); cover_defense_plus(); m16_quad_vs_light_vehicles(); german_light_vehicle_health(); flak_vs_m5_family(); elefant_one_shots_m16(); main_gun_vehicle_priority(); at_guns_ignore_shot_blocking(); tank_armour_scale(); ostwind_vs_light_tanks(); cover_pin_protection(); sandbags_resist_small_arms(); trucks_like_opel(); team_weapon_gun_priority(); ai_fewer_team_weapons(); ai_tanks_less_repositioning(); pak_hits(); flak_light_vehicles_and_depression(); tank_guns_ignore_shot_blocking(); suppression_minus_75(); cover_no_pinning(); soldier_pin_criticals(); pak43_crew_kills(); cover_blocks_instant_kills(); autocannon_projectiles(); ostwind_api_vs_light_tanks(); range_damage_rate(); last_crew_withdraw(); ostwind_vs_tanks(); vehicle_mobility(); infantry_ai_no_tanks(); corpses_stay(); ig_no_doctrine(); vehicle_ks_deaths(); camo_no_buff_effect(); post_finalize(); halftrack_251_front_mg_test()
+    grenades_scratch_tanks(); structures_tougher(); flak_cover_and_light_vehicles(); explosion_decals_off(); human_manpower(); transports_hull_down(); ig_base_game(); ig_vplus_autofire(); okw_pak43_like_vplus(); at_guns_range_plus(); team_weapon_shield_plus(); cover_green_yellow_fix(); cover_defense_plus(); m16_quad_vs_light_vehicles(); german_light_vehicle_health(); flak_vs_m5_family(); elefant_one_shots_m16(); main_gun_vehicle_priority(); at_guns_ignore_shot_blocking(); tank_armour_scale(); ostwind_vs_light_tanks(); cover_pin_protection(); sandbags_resist_small_arms(); trucks_like_opel(); team_weapon_gun_priority(); ai_fewer_team_weapons(); ai_tanks_less_repositioning(); pak_hits(); flak_light_vehicles_and_depression(); tank_guns_ignore_shot_blocking(); suppression_minus_75(); cover_no_pinning(); soldier_pin_criticals(); pak43_crew_kills(); cover_blocks_instant_kills(); autocannon_projectiles(); ostwind_api_vs_light_tanks(); range_damage_rate(); last_crew_withdraw(); ostwind_vs_tanks(); vehicle_mobility(); infantry_ai_no_tanks(); corpses_stay(); ig_no_doctrine(); vehicle_ks_deaths(); camo_no_buff_effect(); artillery_ranges(); post_finalize(); halftrack_251_front_mg_test()
     if not NO_RADIO: radio_man()
     if os.path.isdir(MOD): shutil.rmtree(MOD)
     n_mod = n_add = 0
