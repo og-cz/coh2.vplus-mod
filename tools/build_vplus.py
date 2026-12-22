@@ -730,12 +730,16 @@ KS_DEATH_MIX = [
     (G + 'vehicle_destroy_no_abandon', 70.0, LIGHT_W),            # small arms, flame, grenades: burning wreck 70%
     ('vehicle_abandon', 20.0, LIGHT_W),                           #   crew bails out 20%
     ('vehicle_out_of_control_fast', 10.0, LIGHT_W),               #   out of control 10%, never an explosion
-    (G + 'vehicle_destroy_brewup_no_abandon', 8.0, ('ballistic',)),   # AT / tank gun AP: explosion 8% (1.4.7; 1.4.6 15)
-    (G + 'vehicle_destroy_no_abandon', 83.0, ('ballistic',)),          #   wreck 83% (1.4.7: wreck +50% over 1.4.5's 55)
-    ('vehicle_abandon', 9.0, ('ballistic',)),                          #   crew bails out 9%
-    (G + 'vehicle_destroy_brewup_no_abandon', 25.0, ('big_explosive',)),   # HE shells, artillery, satchels, mines: explosion 25% (1.4.7)
-    (G + 'vehicle_destroy_no_abandon', 75.0, ('big_explosive',)),          #   wreck 75% (1.4.7: +50% over 1.4.5's 50)
+    (G + 'vehicle_destroy_brewup_no_abandon', 20.0, ('ballistic', 'big_explosive')),   # 1.4.8: tank / AT guns, HE, artillery, mines: explosion 20%
+    (G + 'vehicle_destroy_no_abandon', 70.0, ('ballistic', 'big_explosive')),          #   no explosion 80% = wreck 70% +
+    ('vehicle_abandon', 10.0, ('ballistic', 'big_explosive')),                         #   crew bails out 10%
 ]
+KS_DEATH_HEAVY = KS_DEATH_MIX[:3] + [   # 1.4.8: heavy tanks: explosion 40%, no explosion 60% (wreck 50%, crew bails out 10%)
+    (G + 'vehicle_destroy_brewup_no_abandon', 40.0, ('ballistic', 'big_explosive')),
+    (G + 'vehicle_destroy_no_abandon', 50.0, ('ballistic', 'big_explosive')),
+    ('vehicle_abandon', 10.0, ('ballistic', 'big_explosive')),
+]
+def _is_heavy(n): return any(x in n for x in HEAVY_TANK_NAMES + ('kv-', 'churchill'))
 ALL_W = LIGHT_W + ('ballistic', 'big_explosive')
 VEH_DEATH_ALL_VANILLA = os.environ.get('VPLUS_147', '1') == '1'   # 1.4.7: base-game vehicle files in use (ZiS-6 supply, US6) too
 def vehicle_ks_deaths():
@@ -747,7 +751,7 @@ def vehicle_ks_deaths():
               if r.startswith('ebps/') and '/vehicles/' in r and (os.path.basename(r)[:-4] in KS_DEATH_TWIN or VEH_DEATH_ALL_VANILLA))
     done = 0
     for rel in sorted(rels):
-        if not (rel.endswith('_mp.rgd') or os.path.basename(rel) == 'us6_truck.rgd') or '/planes/' in rel or 'mark_vehicle' in rel: continue
+        if not (rel.endswith('_mp.rgd') or os.path.basename(rel) in ('us6_truck.rgd', 'opel_blitz_truck.rgd', 'puma_east_german.rgd')) or '/planes/' in rel or 'mark_vehicle' in rel: continue
         tabs = [load(rel)] + ([INFANTRY_OVERLAY[rel][1]] if rel in INFANTRY_OVERLAY else [])   # Infantry build's own copy too
         for ti, crit in enumerate(node(t, 'health_ext', 'criticals') for t in tabs):
           if not crit: continue
@@ -756,9 +760,9 @@ def vehicle_ks_deaths():
             if not mh or mh[2] != 0.0 or not ci or not ci[2]: continue
             old = [child(e[2], 'critical')[2] for e in ci[2]]
             if not (all(isinstance(o, str) and 'vehicle_destroy' in o for o in old) or (VEH_DEATH_ALL_VANILLA and any(isinstance(o, str) and 'vehicle_destroy' in o for o in old)
-                    and all(isinstance(o, str) and re.search(r'vehicle_(destroy|light_destroy|out_of_control|abandon)', o) for o in old))): continue   # 1.4.7: base-game killing-blow groups too
+                    and all(isinstance(o, str) and re.search(r'vehicle_(destroy|light_destroy|out_of_control|abandon|flame)|flame', o) for o in old))): continue   # 1.4.7: base-game killing-blow groups too
             tpl = ci[2][0]; new = []
-            for name, w, cls in KS_DEATH_MIX:
+            for name, w, cls in (KS_DEATH_HEAVY if _is_heavy(os.path.basename(rel)) else KS_DEATH_MIX):
                 e = copy.deepcopy(tpl); child(e[2], 'critical')[2] = name; child(e[2], 'weight')[2] = w
                 aw = child(e[2], 'applicable_weapons')
                 for x in aw[2]:
@@ -1030,7 +1034,10 @@ V141_PLAN = {
         ('aef', [(11, 'rear_echelon_squad_mp', 'inf'), (12, 'opel_blitz_supply_squad', 'keep'), (13, 'lieutenant_squad_mp', 'inf'),
                  (14, 'captain_squad_mp', 'inf'), (21, 'major_squad_mp', 'inf'), (22, 'riflemen_squad_mp', 'inf'), (23, 'paratrooper_squad_mp', 'inf'),
                  (24, 'ranger_squad_mp', 'inf'), (31, 'pathfinder_squad_mp', 'inf'), (32, 'riflemen_cavalry_squad_mp', 'inf'),
-                 (34, 'dodge_wc51_squad_mp', 'truck')])],
+                 (34, 'dodge_wc51_squad_mp', 'truck'), (23, 'dodge_wc51_ambulance_squad_mp', 'truck'),   # 1.4.8: ambulance
+                 # 1.4.8: more infantry for the Infantry Command (slots are set in rally_infantry_146)
+                 (24, 'pathfinder_squad_recon_mp', 'inf'), (24, 'assault_engineer_squad_mp', 'inf'), (24, 'usf_medic_squad_mp', 'inf'),
+                 (24, 'paratrooper_squad_support_mp', 'inf'), (24, 'vehicle_crew_squad_mp', 'inf'), (24, 'm20_assault_engy_antitank_squad_mp', 'inf')])],
     POSTS['british']: [
         ('british', [(11, 'tommy_squad_mp', 'inf'), (12, 'tommy_squad_assault_mp', 'inf'), (13, 'tommy_squad_tank_hunter_mp', 'inf'),
                      (14, 'tommy_squad_raid_mp', 'inf'), (21, 'commando_squad_mp', 'inf'), (33, 'sniper_british_squad_mp', 'inf'),
@@ -1339,7 +1346,8 @@ def garrison_green():
                 if g and h and g[2] > h[2]:
                     log['ai'].append([rel, 'cover_table/tp_garrison_cover/%s (= green cover, 1.4.6)' % m, g[2], h[2]]); g[2] = h[2]
 RALLY_REL = 'ebps/races/aef/buildings/defensive_structures/rally_point_mp.rgd'   # 1.4.7: the Rally Point engineers build (antenna mast with crates)
-USF_INF = ('riflemen_squad_mp', 'paratrooper_squad_mp', 'ranger_squad_mp', 'pathfinder_squad_mp', 'riflemen_cavalry_squad_mp')
+USF_INF = ('riflemen_squad_mp', 'paratrooper_squad_mp', 'ranger_squad_mp', 'pathfinder_squad_mp', 'riflemen_cavalry_squad_mp',
+           'pathfinder_squad_recon_mp', 'assault_engineer_squad_mp', 'usf_medic_squad_mp', 'paratrooper_squad_support_mp', 'vehicle_crew_squad_mp', 'm20_assault_engy_antitank_squad_mp')
 USF_INF_BLD = 'vplus_infantry_command_mp'
 def _rally_look(t, rel):
     """Model, bones/markers and portrait of the base-game Rally Point; what the building does is unchanged."""
@@ -1372,7 +1380,7 @@ def rally_infantry_146():
     trucks and the hero, and gets the ZiS-6 4-Ton truck back from the vehicle building. Soviet / British: Tech 1 infantry building gets
     the Rally Point look (same soldiers, cost, rules). Soviet HQ no longer sells Penal Battalion (it is in Soviet Tech 1)."""
     if not V146: return
-    for race in ('soviet', 'british'): _rally_look(load(POSTS[race]), POSTS[race])
+    # 1.4.8: Tech 1 of every faction keeps its own building look; the antenna is the Rally Point only
     _strip_spawn(SH, lambda n: n != 'penal_battalion_mp')
     base = POSTS['aef']; new_rel = os.path.dirname(base) + '/' + USF_INF_BLD + '.rgd'
     t = _copy_file(base, new_rel, True)
@@ -1381,15 +1389,14 @@ def rally_infantry_146():
     ab = child(t, 'ability_ext')
     if ab: t.remove(ab)
     sn = node(t, 'requirement_ext', 'requirement_table', 'required_not', 'requirement_table', 'required_structure', 'structure_name'); sn[2] = G + USF_INF_BLD
-    _rally_look(t, new_rel)
     ui = child(t, 'ui_ext')
     for k, txt in (('screen_name', 'Infantry Command'), ('help_text', 'Trains the US Forces infantry squads. One per player.')):
         e = child(ui[2], k); e[1] = 4 if e[1] not in (1, 4) else e[1]; e[2] = _loc(txt)
-    child(ui[2], 'icon_name')[2] = 'Icons_commander_rally_point'; child(ui[2], 'hotkey_name')[2] = 'I'
+    child(ui[2], 'hotkey_name')[2] = 'I'
     items = node(t, 'spawner_ext', 'spawn_items')
     items[2][:] = [e for e in items[2] if (child(e[2], 'squad')[2] or '').split(':')[-1].replace('vplus141_', '') in USF_INF]
-    for i, e in enumerate(items[2]): child(e[2], 'ui_position')[2] = (11, 12, 13, 14, 21, 22, 23, 24)[i]
-    log['ai'].append([new_rel, 'new USF infantry building (copy of the USF base, Rally Point look, no battle-phase upgrades): ' + ', '.join(USF_INF), '', 'added (1.4.6)'])
+    for i, e in enumerate(items[2]): child(e[2], 'ui_position')[2] = (11, 12, 13, 14, 21, 22, 23, 24, 31, 32, 33)[i]
+    log['ai'].append([new_rel, 'new USF infantry building (copy of the USF base, USF Tech 1 look, no battle-phase upgrades): ' + ', '.join(USF_INF), '', 'added (1.4.6)'])
     _strip_spawn(base, lambda n: n.replace('vplus141_', '') not in USF_INF)
     # ZiS-6 4-Ton truck back into the USF base (slot 22, free now)
     arc = 'ebps/races/aef/buildings/base_building/armored_rifle_command_mp.rgd'
@@ -1481,6 +1488,156 @@ def plain_wreck():
     rel = os.path.relpath(h[0], ATTR).replace('\\', '/'); acts = node(load(rel), 'critical_bag', 'actions')
     before = len(acts[2]); acts[2][:] = [e for e in acts[2] if rgd.name(e[0]) != 'timed_action']
     log['ai'].append([rel, 'actions: burning splash (timed_action) removed, plain wreck (1.4.7)', before, len(acts[2])])
+# ---------------- 1.4.8 ----------------
+SPEED_148 = {  "m26_pershing_mp": 4.9,  "m4a3e2_sherman_jumbo_mp": 3.74,  "m5a1_stuart_mp": 5.85,  "m8a1_hmc_mp": 6.21,  "t34_calliope_mp": 5.67,  "m7b1_priest_mp": 5.67,  "m10_tank_destroyer_mp": 5.67,  "m36_tank_destroyer_mp": 5.67,  "m4a3_76mm_sherman_mp": 5.67,  "m4a3_sherman_bulldozer_mp": 5.67,  "m4a3_sherman_mp": 5.67,  "dodge_wc51_ambulance_mp": 5.95,  "dodge_wc51_50cal_mp": 11.0,  "dodge_wc51_mp": 11.0,  "m20_utility_car_mp": 11.0,  "m21_mortar_halftrack_mp": 8.69,  "m3_halftrack_assault_mp": 9.65,  "churchill_avre_mp": 3.74,  "churchill_crocodile_mp": 3.74,  "churchill_default_mp": 3.74,  "sexton_spg_mp": 5.67,  "comet_mp": 7.02,  "centaur_aa_mk2_mp": 5.8,  "cromwell_mk4_75mm_mp": 6.05,  "sherman_firefly_m4a2_mp": 4.72,  "m3_halftrack_resupply_mp": 8.69,  "universal_carrier_resupply_mp": 9.35,  "universal_carrier_mp": 9.35,  "is-2_heavy_tank_mp": 4.1,  "isu_152_spg_mp": 3.56,  "kv-1_mp": 3.74,  "kv-2_mp": 3.74,  "kv-8_mp": 3.74,  "t_70m_mp": 5.77,  "katyusha_bm-13n_mp": 8.69,  "su_76m_mp": 5.4,  "su_85_mp": 6.05,  "t_34_76_mp": 6.05,  "t_34_85_mp": 6.05,  "panzer_iv_sdkfz_ausf_j_mp": 5.26 }
+_HT = ('halftrack_sdkfz_251_mp', 'halftrack_sdkfz_251_17_flak_mp', 'halftrack_sdkfz_251_20_ir_searchlight_mp', 'm3_halftrack_mp', 'm5_halftrack_usf_mp',
+       'm15a1_aa_halftrack_mp', 'm21_mortar_halftrack_mp', 'm3_halftrack_assault_mp', 'm3_halftrack_resupply_mp')
+_CAR = ('armored_car_sdkfz_222_mp', 'm20_utility_car_mp', 'puma_sdkfz_234_mp', 'puma_east_german', 'm8_greyhound_mp', 'aec_armoured_car_mp')
+_SMALL = ('infantry_250_halftrack_mp', 'mortar_light_halftrack_250_7_mp', 'universal_carrier_mp', 'universal_carrier_resupply_mp')
+_TRUCK = ('sws_halftrack_mp', 'opel_blitz_truck', 'vplus141_cost_opel_blitz_truck', 'opel_blitz_supply_truck_mp', 'opel_blitz_supply_truck_west_german_mp',
+          'us6_truck', 'zis_6_supply_truck_mp', 'zis_6_transport_mp', 'dodge_wc51_ambulance_mp')
+_JEEP = ('kubelwagen_type_82_mp', 'dodge_wc51_mp', 'dodge_wc51_50cal_mp')
+HEALTH_148 = [   # class, health, lowest armour: the same number for the German and the Allied vehicle of a class (Panzer IV = 235)
+    (_HT, 200.0, 100.0), (_CAR, 200.0, 100.0), (_SMALL, 160.0, 100.0), (_TRUCK, 160.0, 35.0), (_JEEP, 100.0, 35.0), (('katyusha_bm-13n_mp',), 144.0, 35.0)]
+PASSENGERS_OUT = 0.75   # share of the soldiers riding in a vehicle who get out alive when it is destroyed (most were 0.5)
+def _spawn_set(brel, plan):
+    """plan: {squad name: slot, or None to take it off the list}; new names are added."""
+    infantry_keep(brel); items = node(load(brel), 'spawner_ext', 'spawn_items'); tmpl = copy.deepcopy(items[2][0]); seen = set(); out = []
+    for e in items[2]:
+        n = (child(e[2], 'squad')[2] or '').split(':')[-1]
+        if n in plan:
+            seen.add(n)
+            if plan[n] is None: log['ai'].append([brel, 'spawn_items: ' + n, 'listed', 'moved / removed (1.4.8)']); continue
+            up = child(e[2], 'ui_position')
+            if up[2] != plan[n]: log['ai'].append([brel, 'spawn_items: %s slot (1.4.8)' % n, up[2], plan[n]]); up[2] = plan[n]
+        out.append(e)
+    for n, slot in plan.items():
+        if n in seen or slot is None: continue
+        ne = copy.deepcopy(tmpl); child(ne[2], 'squad')[2] = (G if any(r.endswith('/' + n + '.rgd') for r in added) else '') + n
+        child(ne[2], 'ui_position')[2] = slot; out.append(ne); log['ai'].append([brel, 'spawn_items: %s (slot %d)' % (n, slot), '', 'added (1.4.8)'])
+    items[2][:] = out
+def _unlock_doctrine(brel):
+    for e in node(load(brel), 'spawner_ext', 'spawn_items')[2]:
+        n = (child(e[2], 'squad')[2] or '').split(':')[-1]; rel = next((r for r in added if r.endswith('/' + n + '.rgd')), None) or _src_rel(n)
+        if '/vehicles/' not in rel: continue
+        t = added[rel][1] if rel in added else load(rel); rt = node(t, 'squad_requirement_ext', 'requirement_table')
+        if not rt: continue
+        for r in list(rt[2]):
+            if r[1] in (100, 101) and any(x[1] == 3 and isinstance(x[2], str) and x[2].split(':')[-1].startswith('doctrine_') for x in r[2]):
+                rt[2].remove(r); log['ai'].append([rel, 'squad_requirement_ext: commander doctrine lock (1.4.8)', 'locked', 'removed'])
+def _race_lock(name, race):
+    rel = _src_rel(name); t = load(rel); rt = node(t, 'squad_requirement_ext', 'requirement_table')
+    rt[2].append(_req_race(race)); log['ai'].append([rel, 'required_race (shares its button with the other German army, 1.4.8)', '', race])
+def update_148():
+    BB = 'ebps/races/%s/buildings/base_building/%s.rgd'
+    dep, b1, b2, t4 = BB % ('soviet', 'tank_depot_mp'), BB % ('british', 'british_building_1_mp'), BB % ('british', 'british_building_2_mp'), BB % ('german', 'schweres_kriegswerk_mp')
+    pla, arm, mot = BB % ('aef', 'armored_rifle_command_mp'), BB % ('aef', 'armor_command_mp'), BB % ('soviet', 'motorpool_mp')
+    # --- vehicle numbers
+    for n, v in SPEED_148.items():
+        rel, tabs = _veh_tabs(n)
+        for t in tabs:
+            old = _mv(t, 'speed_max')[2]; f = v / old
+            for k in ('speed_max', 'acceleration', 'deceleration'):
+                e = _mv(t, k)
+                if e and e[1] == 0: nv = v if k == 'speed_max' else r4(e[2] * f); log['ai'].append([rel, 'moving_ext/%s (own class speed, 1.4.8)' % k, e[2], nv]); e[2] = nv
+    for names, hp, ar in HEALTH_148:
+        for n in names:
+            rel, tabs = _veh_tabs(n)
+            for t in tabs:
+                e = node(t, 'health_ext', 'hitpoints')
+                if e[2] != hp: log['ai'].append([rel, 'health_ext/hitpoints (same for both sides, 1.4.8)', e[2], hp]); e[2] = hp
+                for k in ('armor', 'rear_armor'):
+                    e = node(t, 'health_ext', k)
+                    if e and e[1] == 0 and e[2] < ar: log['ai'].append([rel, 'health_ext/%s (V+ light vehicle armour, 1.4.8)' % k, e[2], ar]); e[2] = ar
+    for n in _HT + _CAR + _SMALL:   # same target class, so guns treat both sides alike
+        rel, tabs = _veh_tabs(n)
+        for t in tabs:
+            ul = node(t, 'type_ext', 'unit_type_list'); vals = [e[2] for e in ul[2] if e[1] == 3]
+            if 'm5_halftrack' in vals or 'panzer_ii_luchs' in vals: continue
+            slot = next((e for e in ul[2] if e[1] == 3 and e[2] == '' and rgd.name(e[0]).startswith('unit_type')), None)
+            if slot is None: raise SystemExit('1.4.8: no free unit type slot: ' + n)
+            slot[2] = 'm5_halftrack'; log['ai'].append([rel, 'type_ext/unit_type_list (V+ light armoured class, 1.4.8)', '', 'm5_halftrack'])
+    for rel in sorted(set(r for _, r in races_files('ebps')) | set(changed) | set(added)):
+        if not rel.startswith('ebps/') or '/vehicles/' not in rel: continue
+        for t in ([added[rel][1]] if rel in added else [load(rel)] + ([INFANTRY_OVERLAY[rel][1]] if rel in INFANTRY_OVERLAY else [])):
+            p, ns = node(t, 'hold_ext', 'percent_unload_on_death'), node(t, 'hold_ext', 'num_slots')
+            if p and ns and ns[2] > 0 and 0 < p[2] != PASSENGERS_OUT: log['ai'].append([rel, 'hold_ext/percent_unload_on_death (1.4.8)', p[2], PASSENGERS_OUT]); p[2] = PASSENGERS_OUT
+    rel, tabs = _veh_tabs('zis_6_supply_truck_mp')
+    for t in tabs: e = node(t, 'health_ext', 'wreck_entity'); log['ai'].append([rel, 'health_ext/wreck_entity (ZiS-6 wreck, not the Opel, 1.4.8)', e[2], 'wrecked_katyusha_bm-13n']); e[2] = 'wrecked_katyusha_bm-13n'
+    # --- Panzerwerfer: the launcher truck turns to the target before it fires (same settings as the Katyusha)
+    for n in ('panzerwerfer_rocket_barrage_mp', 'panzerwerfer_rocket_victortarget_barrage_mp'):
+        rel = next(os.path.relpath(h, r).replace('\\', '/') for r in (ATTR, VANILLA_ATTR) for h in glob.glob(os.path.join(r, 'abilities', '**', n + '.rgd'), recursive=True)); t = load(rel); hit = 0
+        def w(tab):
+            nonlocal hit
+            for e in tab:
+                if e[1] in (100, 101): w(e[2])
+                elif rgd.name(e[0]) in ('face_to_target', 'facing_ignore', 'facing_ignore_during_active'):
+                    v = rgd.name(e[0]) == 'face_to_target'; hit += 1; log['ai'].append([rel, rgd.name(e[0]) + ' (turns to the target first, 1.4.8)', e[2], v]); e[2] = v
+        w(t)
+        if hit < 3: raise SystemExit('1.4.8: Panzerwerfer facing fields not found')
+    # --- M21 mortar half-track: own copies of the mortar weapons that aim 15 degrees left / right like in the base game (the foot mortar keeps its own)
+    rel, tabs = _veh_tabs('m21_mortar_halftrack_mp'); names = set()
+    def ww(tab, fn):
+        for e in tab:
+            if e[1] in (100, 101): ww(e[2], fn)
+            elif rgd.name(e[0]) == 'weapon' and isinstance(e[2], str) and 'm1_81mm_mortar' in e[2]: fn(e)
+    ww(tabs[0], lambda e: names.add(e[2].split(':')[-1]))
+    for n in sorted(names):
+        src = next(os.path.relpath(h, r).replace('\\', '/') for r in (ATTR, VANILLA_ATTR) for h in glob.glob(os.path.join(r, 'weapon', '**', n + '.rgd'), recursive=True))
+        t = _copy_file(src, os.path.dirname(src) + '/vplus_m21_' + n + '.rgd', True)
+        node(t, 'weapon_bag', 'tracking', 'normal', 'max_left')[2] = -15.0; node(t, 'weapon_bag', 'tracking', 'normal', 'max_right')[2] = 15.0
+    def sw(e): e[2] = G + 'vplus_m21_' + e[2].split(':')[-1]
+    for t in tabs: ww(t, sw)
+    log['ai'].append([rel, 'mortar weapons: own copies with a 15 degree arc (1.4.8)', '360 degrees', 'set'])
+    # --- new squads
+    r, t = _vanilla_copy('m3_halftrack_squad_assault_mp', 'sbps', 'vplus148_m3_halftrack_assault_squad_mp'); _set_req(t, [])
+    src = _src_rel('m4a3_sherman_squad_mp'); t = _copy_file(src, os.path.dirname(src) + '/vplus148_m4a3_sherman_dozer_squad_mp.rgd', True)
+    acts = node(t, 'squad_action_apply_ext', 'actions')
+    acts[2].append([H('upgrade_add'), 100, [[H('$REF'), 3, 'action\\upgrade_add.lua'], [0x3251a3ee, 1, new_action_id()], [H('apply_to_entities_in_squad'), 2, True],
+                    [H('upgrade'), 3, G + 'sherman_dozer_blade_mp'], [H('trigger_publish_event'), 2, False]]])
+    nm = _loc('M4A3 Sherman Medium Tank (Dozer Blade)')
+    for rl in node(t, 'squad_ui_ext', 'race_list')[2]:
+        e = node(rl[2], 'info', 'screen_name')
+        if e: e[1] = 4; e[2] = nm
+    # Soviet M4C: the V+ 76 mm Sherman (same tank model) with the Soviet names, crew voice and wreck
+    us, so = _ebps_rel('m4a3_76mm_sherman_mp'), rgd.load(os.path.join(VANILLA_ATTR, _ebps_rel('sherman_soviet')))[1]
+    et = _copy_file(us, 'ebps/races/soviet/vehicles/sherman_soviet/vplus148_sherman_m4c_mp.rgd', True)
+    child(et, 'ui_ext')[2] = copy.deepcopy(child(so, 'ui_ext')[2]); node(et, 'health_ext', 'wreck_entity')[2] = node(so, 'health_ext', 'wreck_entity')[2]
+    for e in node(et, 'type_ext', 'unit_type_list')[2]:
+        if e[2] == 'aef_vehicle': e[2] = 'soviet_vehicles'
+    r, t = _vanilla_copy('soviet_76mm_sherman_mp', 'sbps', 'vplus148_soviet_sherman_squad_mp')
+    _set_req(t, [copy.deepcopy(e) for e in node(load(_src_rel('m4a3_76mm_sherman_squad_mp')), 'squad_requirement_ext', 'requirement_table')[2] if not any(x[1] == 3 and 'doctrine_' in str(x[2]) for x in e[2])])
+    for ue in node(t, 'squad_loadout_ext', 'unit_list')[2]:
+        ty = child(ue[2], 'type')
+        if ty and ty[2] == 'sherman_soviet': ty[2] = G + 'vplus148_sherman_m4c_mp'
+    log['ai'].append([r, 'M4C Sherman: V+ 76 mm Sherman stats and guns, Soviet names and wreck (1.4.8)', '', 'added'])
+    # --- building lists (Infantry build keeps its own)
+    _spawn_set(arm, {'t34_calliope_squad_mp': 32, 'vplus148_m4a3_sherman_dozer_squad_mp': 33})
+    _spawn_set(pla, {'m21_mortar_halftrack_squad_mp': 31, 'vplus148_m3_halftrack_assault_squad_mp': 32})
+    _spawn_set(dep, {'t-70m_mp': 32, 'vplus148_soviet_sherman_squad_mp': 33})
+    _spawn_set(b1, {'aec_armoured_car_squad_mp': 32, 'm5a1_stuart_squad_mp': 33})
+    _spawn_set(b2, {'aec_armoured_car_squad_mp': None, 'm5a1_stuart_squad_mp': None, 'sexton_spg_squad_mp': 12, 'm4a3_sherman_squad_mp': 13})
+    # German Tech 4 has 13 tanks for 11 buttons: two buttons show the Ostheer tank to Ostheer and the OKW tank to OKW
+    _spawn_set(t4, {'hetzer_squad_mp': 12, 'jagdtiger_td_squad_mp': 22, 'sturmtiger_squad_mp': 32, 'command_king_tiger_squad_mp': 33})
+    for b in (arm, pla, dep, b1, b2, t4, mot): _unlock_doctrine(b)
+    for n, race in (('stug_iii_squad_mp', 'german'), ('hetzer_squad_mp', 'west_german'), ('elefant_tank_destroyer_squad_mp', 'german'), ('jagdtiger_td_squad_mp', 'west_german')): _race_lock(n, race)
+def barrages_148():
+    """Precision barrages could not be ordered into the fog of war (the base game allows it), so they never fired. Allowed again for every
+    howitzer, artillery vehicle and mortar; the infantry support gun is not touched."""
+    fog = 0
+    for f in sorted(glob.glob(os.path.join(ATTR, 'abilities', '**', '*.rgd'), recursive=True)):
+        rel = os.path.relpath(f, ATTR).replace('\\', '/'); b = os.path.basename(rel)[:-4]
+        if 'barrage' not in b or b.startswith('le_ig_18'): continue
+        vf = os.path.join(VANILLA_ATTR, rel)
+        t = load(rel); e = node(t, 'ability_bag', 'can_target_in_fow')
+        if not e or e[2] or not re.search(r'howitzer|priest|sexton|b4_203|ml_20|m-30|mortar', b): continue
+        log['ai'].append([rel, 'ability_bag/can_target_in_fow (barrage into the fog, 1.4.8)', False, True]); e[2] = True; fog += 1
+    log['ai'].append(['', 'barrages that work into the fog again: %d' % fog, '', ''])
+    # walking / creeping barrages kept the old range circle when V+ cut gun ranges by 30 percent, so an order near the edge never fired
+    for n, rng in (('pack_howitzer_75mm_walking_barrage_mp', 1750.0), ('m7b1_priest_105mm_creeping_barrage_mp', 2625.0), ('ml_20_152mm_walking_barrage_mp', 3500.0),
+                   ('sexton_spg_25_pdr_artillery_creeping_barrage_mp', 2625.0), ('howitzer_105mm_walking_barrage_mp', 2625.0)):
+        h = glob.glob(os.path.join(ATTR, 'abilities', '**', n + '.rgd'), recursive=True)[0]; rel = os.path.relpath(h, ATTR).replace('\\', '/')
+        e = node(load(rel), 'ability_bag', 'range'); log['ai'].append([rel, 'ability_bag/range (= what the gun can reach, 1.4.8)', e[2], rng]); e[2] = rng
 BLOOD = os.environ.get('VPLUS_BLOOD', '1') == '1'
 BLOOD_SPLAT = 'NM_Stains\\wounded'   # the game's own wounded-soldier blood stain (casualty_ext/splat_filename)
 def blood_on_death():
@@ -3443,7 +3600,7 @@ def main():
         except Exception: pass
     ref = json.load(open(os.path.join(REP, 'vanilla_gunfire_reference.json')))
     post_seed(); gunfire(ref); ranges(); pak43_same_and_longer(); pak43_heavy_slow(); infantry_same_range(); barrage_abilities(); additive_range_modifiers(); no_forced_retreat(); ai(); perf(); no_artillery_sandbags(); at_gun_sight(); tank_sight_covers_gun(); no_soldier_camouflage(); remove_camo_prone(); add_bar_suppression(); cover_and_manpower_and_at_los(); pop_cap_125(); m5_halftrack_tougher(); aa_halftrack_tougher(); light_vehicles_vanilla(); defences_vanilla_territory(); expert_ai(); mg_cover_and_priority(); small_arms_cover(); mg_target_infantry_first();  gun_elevation_free(); infantry_no_trace(); lmg_moving_variants_same_range(); mg_pin_shorter(); bar_suppression_swap_ui(); bar_suppression_text_kriegspiel(); mg_squad_abilities_kriegspiel(); flak_infantry_and_camo(); light_vehicle_damage_plus_10()
-    grenades_scratch_tanks(); structures_tougher(); flak_cover_and_light_vehicles(); explosion_decals_off(); human_manpower(); transports_hull_down(); ig_base_game(); ig_vplus_autofire(); okw_pak43_like_vplus(); at_guns_range_plus(); team_weapon_shield_plus(); cover_green_yellow_fix(); cover_defense_plus(); m16_quad_vs_light_vehicles(); german_light_vehicle_health(); flak_vs_m5_family(); elefant_one_shots_m16(); main_gun_vehicle_priority(); at_guns_ignore_shot_blocking(); tank_armour_scale(); ostwind_vs_light_tanks(); cover_pin_protection(); sandbags_resist_small_arms(); trucks_like_opel(); team_weapon_gun_priority(); ai_fewer_team_weapons(); ai_tanks_less_repositioning(); pak_hits(); flak_light_vehicles_and_depression(); tank_guns_ignore_shot_blocking(); suppression_minus_75(); cover_no_pinning(); soldier_pin_criticals(); pak43_crew_kills(); cover_blocks_instant_kills(); autocannon_projectiles(); ostwind_api_vs_light_tanks(); range_damage_rate(); last_crew_withdraw(); ostwind_vs_tanks(); vehicle_mobility(); infantry_ai_no_tanks(); corpses_stay(); ig_no_doctrine(); vehicle_ks_deaths(); camo_no_buff_effect(); artillery_ranges(); arty_barrel_raise(); bg_hq_medics(); post_finalize(); v141_finalize(); allied_zis_trucks(); rally_infantry_146(); trucks_146(); garrison_green(); vehicles_147(); panzerwerfer_cone(); plain_wreck(); arty_barrel_anim(); sturmpioneers_both(); fortified_wire(); arty_heavy_turn(); arty_salvo(); blood_on_death(); halftrack_251_front_mg_test()
+    grenades_scratch_tanks(); structures_tougher(); flak_cover_and_light_vehicles(); explosion_decals_off(); human_manpower(); transports_hull_down(); ig_base_game(); ig_vplus_autofire(); okw_pak43_like_vplus(); at_guns_range_plus(); team_weapon_shield_plus(); cover_green_yellow_fix(); cover_defense_plus(); m16_quad_vs_light_vehicles(); german_light_vehicle_health(); flak_vs_m5_family(); elefant_one_shots_m16(); main_gun_vehicle_priority(); at_guns_ignore_shot_blocking(); tank_armour_scale(); ostwind_vs_light_tanks(); cover_pin_protection(); sandbags_resist_small_arms(); trucks_like_opel(); team_weapon_gun_priority(); ai_fewer_team_weapons(); ai_tanks_less_repositioning(); pak_hits(); flak_light_vehicles_and_depression(); tank_guns_ignore_shot_blocking(); suppression_minus_75(); cover_no_pinning(); soldier_pin_criticals(); pak43_crew_kills(); cover_blocks_instant_kills(); autocannon_projectiles(); ostwind_api_vs_light_tanks(); range_damage_rate(); last_crew_withdraw(); ostwind_vs_tanks(); vehicle_mobility(); infantry_ai_no_tanks(); corpses_stay(); ig_no_doctrine(); vehicle_ks_deaths(); camo_no_buff_effect(); artillery_ranges(); arty_barrel_raise(); bg_hq_medics(); post_finalize(); v141_finalize(); allied_zis_trucks(); rally_infantry_146(); trucks_146(); garrison_green(); vehicles_147(); panzerwerfer_cone(); plain_wreck(); update_148(); arty_barrel_anim(); sturmpioneers_both(); fortified_wire(); arty_heavy_turn(); arty_salvo(); barrages_148(); blood_on_death(); halftrack_251_front_mg_test()
     if not NO_RADIO: radio_man()
     if os.path.isdir(MOD): shutil.rmtree(MOD)
     n_mod = n_add = 0

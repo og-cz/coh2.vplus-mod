@@ -1,3 +1,18 @@
+## 1.4.8
+Built on 1.4.7.
+- Buildings: Tech 1 of every faction has its own look again, and the USF Infantry Command uses the USF Tech 1 look. The antenna model is the Rally Point only, the same for all factions.
+- Tanks and vehicles no longer need a commander doctrine; the battle-phase unlocks stay.
+- USF Battalion Armor: Calliope has its own button, M4A3 Sherman (Dozer Blade) added. Platoon Support: M21 mortar half-track and M3 assault half-track added. Squad Command Post: WC54 ambulance. Infantry Command: I&R Pathfinders, Assault Engineers, Medics, support Paratroopers, Vehicle Crew, M20 crew.
+- Soviet tank depot: T-70 and M4C Sherman (V+ 76 mm Sherman stats) added. British: AEC and Stuart move to Company Weapons, M4A3 Sherman added, Sexton has its own button.
+- German Tech 4: StuG (Ostheer) / Hetzer (OKW) and Elefant (Ostheer) / Jagdtiger (OKW) share a button, so all 13 tanks fit.
+- Artillery: precision barrages can be ordered into the fog of war again. Walking barrages show the range the gun can really reach.
+- Panzerwerfer 42: the vehicle turns to the target before it fires.
+- Speeds: Allied vehicles keep their own class character within 15 percent of the German counterpart.
+- Light vehicles, same health for both sides: half-tracks and armoured cars 200, SdKfz 250 and Universal Carrier 160, trucks 160, jeeps 100, Katyusha 144.
+- Vehicle deaths: tank guns, HE, artillery and mines 20% explosion / 70% wreck / 10% crew bails out; heavy tanks 40 / 50 / 10. Now on every vehicle, including the Opel cargo truck, Carrier supply truck and Ostheer Puma. 75% of the soldiers riding inside get out.
+- ZiS-6 supply truck leaves a ZiS-6 wreck.
+- Untested in game.
+
 ## 1.4.7
 Built on 1.4.6.
 - Infantry buildings (Soviet and British Tech 1, USF Infantry Command) use the Rally Point model engineers build (antenna mast with crates), not the tent.
