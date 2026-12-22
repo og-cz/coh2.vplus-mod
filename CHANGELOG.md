@@ -1,3 +1,13 @@
+## 1.4.7
+Built on 1.4.6.
+- Infantry buildings (Soviet and British Tech 1, USF Infantry Command) use the Rally Point model engineers build (antenna mast with crates), not the tent.
+- Speed overhaul: every Allied vehicle takes the top speed, acceleration and braking of its German counterpart of the same type. Cargo trucks (ZiS-6 4-Ton, US6) = Opel Blitz cargo 7.0; ZiS-6 supply truck = sWS 4.2; jeeps = Kübelwagen; M20 = SdKfz 222; M8, AEC = Puma; Universal Carriers = SdKfz 250; half-tracks = SdKfz 251; light tanks = Luchs; Shermans, T-34s, Cromwell, Centaur, Firefly = Panzer IV 5.3; Comet, Easy 8 = Panther 6.2; M10, M36, SU-85 = Jagdpanzer IV; SU-76 = Hetzer; KV, IS-2, Pershing, Jumbo, Churchill = Tiger 4.4; ISU-152 = Elefant 3.1; Priest, Sexton, Calliope = Brummbär; Katyusha = Panzerwerfer.
+- Panzer II Luchs fixed: health 360 to 147, speed 2.8 to 5.6. Stuart and T-70 health 147.
+- Panzerwerfer 42: rocket rack and MG turn at most 35 degrees left and right, like the SdKfz 251 MG (they turned 360 and fired backwards).
+- Vehicle deaths: a wreck is a plain wreck (no burning splash, so it no longer looks like an explosion). Wrecks +50%: tank guns 8% explosion / 83% wreck / 9% crew bails; HE and artillery 25% explosion / 75% wreck. Now also on base-game truck files (ZiS-6 supply truck, US6).
+- Switch: `VPLUS_147=0` turns all of this off.
+- Untested in game.
+
 ## 1.4.6
 Built on 1.4.5.
 - Fair start: USF infantry (Riflemen, Paratroopers, Rangers, Pathfinders, Cavalry Riflemen) moved out of the starting base into a new **Infantry Command** building with the Rally Point look, built by Rear Echelons. The base keeps Rear Echelons, officers, hero and trucks; the ZiS-6 4-Ton truck moved into the base (slot 22). Rear Echelons trained in the base get the full building menu.

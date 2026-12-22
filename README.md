@@ -6,7 +6,7 @@
 
 A large-scale realism overhaul for Company of Heroes 2: real bullets, cover that saves lives, armour that matters and an enemy that attacks.
 
-Version 1.4.6 · Skirmish and Custom Games · All 5 factions · Singleplayer and Multiplayer (tuning pack) · Two builds: **COH2 V+ Mod** and **COH2 V+ Infantry Mod**
+Version 1.4.7 · Skirmish and Custom Games · All 5 factions · Singleplayer and Multiplayer (tuning pack) · Two builds: **COH2 V+ Mod** and **COH2 V+ Infantry Mod**
 
 <picture>![COH2 V+ Mod](workshop/preview_banner.jpg)</picture>
 <sub>In-game screenshots coming soon.</sub>
@@ -241,7 +241,7 @@ See `TESTING_REPORT.md` for the test plan.
 
 ## Changelog
 
-See [`CHANGELOG.md`](CHANGELOG.md). Current version: **1.4.6**.
+See [`CHANGELOG.md`](CHANGELOG.md). Current version: **1.4.7**.
 
 ---
 

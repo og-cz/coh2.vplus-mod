@@ -89,6 +89,7 @@ FEEL_KEY = re.compile(r'^/weapon_bag/(aim|tracking|behaviour|priority|moving|set
 RALLY_FILES = ('base_building/barracks_mp', 'brit_forward_hq_mp')   # 1.4.6 Rally Point look
 RALLY_KEYS = ('/entity_blueprint_ext/', '/marker_ext/', '/ui_ext/portrait_icon', '/action_apply_ext/')
 ALLOWED = [re.compile(x) for x in [
+    r'^/weapon_bag/tracking/normal/max_(left|right)$',   # 1.4.7 Panzerwerfer cone
     r'^/weapon_bag/cover_table/tp_garrison_cover/accuracy_multiplier$',   # 1.4.6 garrison = green cover
     r'^/explosion_ext/on_detonate_actions/target/subactions/random_action(#\d+)?/random_actions/0x07c4b0c2#2/weight$', r'^.*/required_in_cover/cover_type_table/cover_type_02$',   # 1.3.42 pin criticals
     r'^/weapon_bag/cooldown/duration_multiplier/(near|far)$', r'^/team_weapon_ext/on_abandon_action/retreat_action/0x3251a3ee$',   # 1.3.44 range damage rate, last crew withdraw
@@ -132,6 +133,7 @@ for p, a in OF.items():
             if rel.startswith('ebps/') and '/vehicles/' in rel and k.startswith('/health_ext/criticals/'): continue   # 1.3.53 vehicle deaths
             if (k in ('/weapon_bag/tracking/normal/speed_vertical', '/weapon_bag/tracking/normal/speed_horizontal', '/weapon_bag/tracking/fire_cone_angle') and 'artillery' in rel) or k == '/ability_bag/action_list/start_target_actions/artillery_attack/num_salvo' or (k == '/moving_ext/rotation_rate' and 'field_artillery' in rel) or (rel.startswith('ebps/') and '/soldiers/' in rel and k.startswith('/health_ext/death_actions/')) or (k.startswith('/weapon_bag/anim_table/track_') and 'artillery' in rel) or (rel.startswith('sbps/') and k.startswith('/squad_engineer_ext/construction_groups/') and k.endswith('/ebp')) or ('heavy_armor_support_mp' in rel and k.startswith(('/repair_station_ext/', '/upgrade_ext/standard_upgrades/'))): continue   # 1.4.2
             if any(x in rel for x in RALLY_FILES) and k.startswith(RALLY_KEYS): continue   # 1.4.6 Rally Point look
+            if rel.endswith('vehicle_destroy_no_abandon.rgd') and k.startswith('/critical_bag/actions/timed_action'): continue   # 1.4.7 plain wreck
             unexpected['<removed key> ' + k] += 1; continue
         if a[k] == b[k]: continue
         if (k in ('/weapon_bag/tracking/normal/speed_vertical', '/weapon_bag/tracking/normal/speed_horizontal', '/weapon_bag/tracking/fire_cone_angle') and 'artillery' in rel) or k == '/ability_bag/action_list/start_target_actions/artillery_attack/num_salvo' or (k == '/moving_ext/rotation_rate' and 'field_artillery' in rel) or (rel.startswith('ebps/') and '/soldiers/' in rel and k.startswith('/health_ext/death_actions/')) or (k.startswith('/weapon_bag/anim_table/track_') and 'artillery' in rel) or (rel.startswith('sbps/') and k.startswith('/squad_engineer_ext/construction_groups/') and k.endswith('/ebp')) or ('heavy_armor_support_mp' in rel and k.startswith(('/repair_station_ext/', '/upgrade_ext/standard_upgrades/'))): continue   # 1.4.2
