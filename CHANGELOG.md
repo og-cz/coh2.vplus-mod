@@ -1,3 +1,11 @@
+## 1.4.9
+Built on 1.4.8.
+- OKW units have OKW soldiers, Ostheer units have Ostheer soldiers. Every team weapon from the weapons building has an OKW version with an OKW crew on the same button (same stats). The soldiers seen in and on vehicles, the crews that bail out and captured German guns follow the army that owns them.
+- Raketenwerfer 43: full damage (88 to 174) against jeeps, half-tracks, armoured cars and light tanks. Only 20% of it counted before. Medium and heavy tanks unchanged.
+- Infantry Mod: the German anti-tank gun teams are the V+ ones.
+- Not covered: guns built by Pioneers (leFH 18, Pak 43, flak) and the Pioneers themselves keep the Ostheer look.
+- Untested in game.
+
 ## 1.4.8
 Built on 1.4.7.
 - Buildings: Tech 1 of every faction has its own look again, and the USF Infantry Command uses the USF Tech 1 look. The antenna model is the Rally Point only, the same for all factions.

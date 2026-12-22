@@ -1638,6 +1638,97 @@ def barrages_148():
                    ('sexton_spg_25_pdr_artillery_creeping_barrage_mp', 2625.0), ('howitzer_105mm_walking_barrage_mp', 2625.0)):
         h = glob.glob(os.path.join(ATTR, 'abilities', '**', n + '.rgd'), recursive=True)[0]; rel = os.path.relpath(h, ATTR).replace('\\', '/')
         e = node(load(rel), 'ability_bag', 'range'); log['ai'].append([rel, 'ability_bag/range (= what the gun can reach, 1.4.8)', e[2], rng]); e[2] = rng
+# ---------------- 1.4.9 ----------------
+OKW_LOOK = {   # Ostheer soldier model -> OKW model (all soldiers share one skeleton file, only the animator differs)
+    'armies\\german\\soldiers\\at_gun\\at_gun': 'armies\\west_german\\soldiers\\volksgrenadier\\volksgrenadier',
+    'armies\\german\\soldiers\\hmg\\hmg': 'armies\\west_german\\soldiers\\volksgrenadier\\volksgrenadier',
+    'armies\\german\\soldiers\\mortar\\mortar': 'armies\\west_german\\soldiers\\volksgrenadier\\volksgrenadier',
+    'armies\\german\\soldiers\\vehicle_crew\\vehicle_crew': 'armies\\west_german\\soldiers\\vehicle_crew\\vehicle_crew'}
+def _okw_entity(name):
+    """Copy of a gun / vehicle crew soldier with the OKW model; every stat and weapon is the original's."""
+    rel = _ebps_rel(name); new = 'vplus149_okw_' + name; nrel = os.path.dirname(rel) + '/' + new + '.rgd'
+    if nrel not in added:
+        t = _copy_file(rel, nrel, True); a = node(t, 'entity_blueprint_ext', 'animator')
+        if a[2] not in OKW_LOOK: raise SystemExit('1.4.9: no OKW model for %s (%s)' % (name, a[2]))
+        log['ai'].append([nrel, 'entity_blueprint_ext/animator (OKW look, 1.4.9)', a[2], OKW_LOOK[a[2]]]); a[2] = OKW_LOOK[a[2]]
+    return new
+def _okw_squad(name):
+    """Copy of a squad whose crew soldiers use the OKW model."""
+    rel = _src_rel(name); new = 'vplus149_okw_' + name; nrel = os.path.dirname(rel) + '/' + new + '.rgd'
+    if nrel in added: return new
+    t = _copy_file(rel, nrel, True); n = 0
+    for ue in node(t, 'squad_loadout_ext', 'unit_list')[2]:
+        ty = child(ue[2], 'type') if ue[1] in (100, 101) else None
+        if ty and ty[2] and '_crew' in ty[2]: ty[2] = G + _okw_entity(ty[2].split(':')[-1]); n += 1
+    if not n: raise SystemExit('1.4.9: no crew found in ' + name)
+    return new
+def _races(t, ext):
+    """(race name, info table) of an extension's race_list."""
+    rl = node(t, ext, 'race_list')
+    for e in (rl[2] if rl else []):
+        k = child(e[2], 'ext_key'); i = child(e[2], 'info')
+        if k and i: yield k[2], i[2]
+def german_crews_149():
+    """OKW units have OKW soldiers, Ostheer units Ostheer soldiers. Team weapons: OKW gets its own copy of each squad with the OKW crew, on the
+    same button (race requirement, as in Tech 1). Vehicles: the soldiers seen in / on a vehicle and the crew that bails out follow the owner."""
+    pair = {}
+    wp = 'ebps/races/german/buildings/base_building/dolch_aktionen_mp.rgd'; items = node(load(wp), 'spawner_ext', 'spawn_items')
+    for e in list(items[2]):
+        n = (child(e[2], 'squad')[2] or '').split(':')[-1]
+        if not n: continue
+        pair[n] = _okw_squad(n)
+        ne = copy.deepcopy(e); child(ne[2], 'squad')[2] = G + pair[n]; items[2].append(ne)
+        log['ai'].append([wp, 'spawn_items: %s for OKW (same button)' % n, '', pair[n]])
+        for rel, tab, race in ((_src_rel(n), load(_src_rel(n)), 'german'), (None, next(added[r][1] for r in added if r.endswith('/' + pair[n] + '.rgd')), 'west_german')):
+            rt = node(tab, 'squad_requirement_ext', 'requirement_table')
+            if rt: rt[2].append(_req_race(race))
+            else: _set_req(tab, [_req_race(race)])
+    hq = _ebps_rel('west_german_hq_mp')
+    for e in node(load(hq), 'spawner_ext', 'spawn_items')[2]:
+        q = child(e[2], 'squad'); n = (q[2] or '').split(':')[-1]
+        if n in pair: log['ai'].append([hq, 'spawn_items (OKW crew, 1.4.9)', q[2], pair[n]]); q[2] = G + pair[n]
+    pair['pak43_88mm_at_gun_squad_westgerman_mp'] = _okw_squad('pak43_88mm_at_gun_squad_westgerman_mp')
+    # the skirmish AI's economy list knows the squads by name: same entry for the OKW copy
+    ae = 'ai_economy/complete/default.rgd'
+    for t in [load(ae)] + ([INFANTRY_OVERLAY[ae][1]] if ae in INFANTRY_OVERLAY else []):
+        sq = node(t, 'ai_economy_bag', 'squads')
+        for e in list(sq[2]):
+            for x in e[2]:
+                if x[1] == 3 and x[2].split(':')[-1] in pair:
+                    ne = copy.deepcopy(e)
+                    for y in ne[2]:
+                        if y[1] == 3 and y[2].split(':')[-1] in pair: y[2] = G + pair[y[2].split(':')[-1]]
+                    sq[2].append(ne); break
+    seats = bail = guns = 0
+    for rel in sorted(set(r for _, r in races_files('ebps')) | set(changed) | set(added)):
+        if not rel.startswith('ebps/') or 'vplus149_okw' in rel: continue
+        for t in ([added[rel][1]] if rel in added else [load(rel)] + ([INFANTRY_OVERLAY[rel][1]] if rel in INFANTRY_OVERLAY else [])):
+            if '/vehicles/' in rel:
+                for race, info in _races(t, 'crew_ext'):
+                    if race != 'west_german': continue
+                    for r in (child(info, 'role_list') or [0, 0, []])[2]:
+                        a = child(r[2], 'animator_bp')
+                        if a and a[2] in OKW_LOOK: a[2] = OKW_LOOK[a[2]]; seats += 1
+            for race, info in _races(t, 'recrewable_ext'):
+                if race != 'west_german': continue
+                for e in info:
+                    if e[1] != 3 or not isinstance(e[2], str): continue
+                    n = e[2].split(':')[-1]
+                    if n in pair: e[2] = G + pair[n]; guns += 1
+                    elif re.match(r'ger_(light_)?vehicle_crew_\d_man_mp$', n): e[2] = G + _okw_squad(n); bail += 1
+            c = node(t, 'construction_ext', 'on_construction_squad')
+            if c and isinstance(c[2], str) and c[2].split(':')[-1] == 'pak43_88mm_at_gun_squad_westgerman_mp': c[2] = G + pair['pak43_88mm_at_gun_squad_westgerman_mp']
+    log['ai'].append(['', 'OKW crews: %d vehicle seats, %d bail-out crews, %d captured guns (1.4.9)' % (seats, bail, guns), '', 'OKW models'])
+    print('OKW crews: seats %d, bail-out %d, guns %d' % (seats, bail, guns))
+RAK = 'raketenwerfer43_88mm_wg_mp'
+def raketenwerfer_149():
+    """Raketenwerfer 43: only 20 percent of its damage counted against jeeps, half-tracks, armoured cars and light tanks (made for the old pack's
+    tiny light-vehicle health). Full damage now (88 to 174 per hit). Medium and heavy tanks, range, reload and penetration unchanged."""
+    h = glob.glob(os.path.join(ATTR, 'weapon', '**', RAK + '.rgd'), recursive=True)[0]; rel = os.path.relpath(h, ATTR).replace('\\', '/'); n = 0
+    for ut, mt in tt_entries(load(rel)):
+        if ut in ('aef_wc51', 'm5_halftrack', 'panzer_ii_luchs'):
+            e = child(mt, 'damage_multiplier'); log['ai'].append([rel, 'target %s damage_multiplier (1.4.9)' % ut, e[2], 1.0]); e[2] = 1.0; n += 1
+    if n != 3: raise SystemExit('1.4.9: Raketenwerfer target entries: %d' % n)
 BLOOD = os.environ.get('VPLUS_BLOOD', '1') == '1'
 BLOOD_SPLAT = 'NM_Stains\\wounded'   # the game's own wounded-soldier blood stain (casualty_ext/splat_filename)
 def blood_on_death():
@@ -3600,7 +3691,7 @@ def main():
         except Exception: pass
     ref = json.load(open(os.path.join(REP, 'vanilla_gunfire_reference.json')))
     post_seed(); gunfire(ref); ranges(); pak43_same_and_longer(); pak43_heavy_slow(); infantry_same_range(); barrage_abilities(); additive_range_modifiers(); no_forced_retreat(); ai(); perf(); no_artillery_sandbags(); at_gun_sight(); tank_sight_covers_gun(); no_soldier_camouflage(); remove_camo_prone(); add_bar_suppression(); cover_and_manpower_and_at_los(); pop_cap_125(); m5_halftrack_tougher(); aa_halftrack_tougher(); light_vehicles_vanilla(); defences_vanilla_territory(); expert_ai(); mg_cover_and_priority(); small_arms_cover(); mg_target_infantry_first();  gun_elevation_free(); infantry_no_trace(); lmg_moving_variants_same_range(); mg_pin_shorter(); bar_suppression_swap_ui(); bar_suppression_text_kriegspiel(); mg_squad_abilities_kriegspiel(); flak_infantry_and_camo(); light_vehicle_damage_plus_10()
-    grenades_scratch_tanks(); structures_tougher(); flak_cover_and_light_vehicles(); explosion_decals_off(); human_manpower(); transports_hull_down(); ig_base_game(); ig_vplus_autofire(); okw_pak43_like_vplus(); at_guns_range_plus(); team_weapon_shield_plus(); cover_green_yellow_fix(); cover_defense_plus(); m16_quad_vs_light_vehicles(); german_light_vehicle_health(); flak_vs_m5_family(); elefant_one_shots_m16(); main_gun_vehicle_priority(); at_guns_ignore_shot_blocking(); tank_armour_scale(); ostwind_vs_light_tanks(); cover_pin_protection(); sandbags_resist_small_arms(); trucks_like_opel(); team_weapon_gun_priority(); ai_fewer_team_weapons(); ai_tanks_less_repositioning(); pak_hits(); flak_light_vehicles_and_depression(); tank_guns_ignore_shot_blocking(); suppression_minus_75(); cover_no_pinning(); soldier_pin_criticals(); pak43_crew_kills(); cover_blocks_instant_kills(); autocannon_projectiles(); ostwind_api_vs_light_tanks(); range_damage_rate(); last_crew_withdraw(); ostwind_vs_tanks(); vehicle_mobility(); infantry_ai_no_tanks(); corpses_stay(); ig_no_doctrine(); vehicle_ks_deaths(); camo_no_buff_effect(); artillery_ranges(); arty_barrel_raise(); bg_hq_medics(); post_finalize(); v141_finalize(); allied_zis_trucks(); rally_infantry_146(); trucks_146(); garrison_green(); vehicles_147(); panzerwerfer_cone(); plain_wreck(); update_148(); arty_barrel_anim(); sturmpioneers_both(); fortified_wire(); arty_heavy_turn(); arty_salvo(); barrages_148(); blood_on_death(); halftrack_251_front_mg_test()
+    grenades_scratch_tanks(); structures_tougher(); flak_cover_and_light_vehicles(); explosion_decals_off(); human_manpower(); transports_hull_down(); ig_base_game(); ig_vplus_autofire(); okw_pak43_like_vplus(); at_guns_range_plus(); team_weapon_shield_plus(); cover_green_yellow_fix(); cover_defense_plus(); m16_quad_vs_light_vehicles(); german_light_vehicle_health(); flak_vs_m5_family(); elefant_one_shots_m16(); main_gun_vehicle_priority(); at_guns_ignore_shot_blocking(); tank_armour_scale(); ostwind_vs_light_tanks(); cover_pin_protection(); sandbags_resist_small_arms(); trucks_like_opel(); team_weapon_gun_priority(); ai_fewer_team_weapons(); ai_tanks_less_repositioning(); pak_hits(); flak_light_vehicles_and_depression(); tank_guns_ignore_shot_blocking(); suppression_minus_75(); cover_no_pinning(); soldier_pin_criticals(); pak43_crew_kills(); cover_blocks_instant_kills(); autocannon_projectiles(); ostwind_api_vs_light_tanks(); range_damage_rate(); last_crew_withdraw(); ostwind_vs_tanks(); vehicle_mobility(); infantry_ai_no_tanks(); corpses_stay(); ig_no_doctrine(); vehicle_ks_deaths(); camo_no_buff_effect(); artillery_ranges(); arty_barrel_raise(); bg_hq_medics(); post_finalize(); v141_finalize(); allied_zis_trucks(); rally_infantry_146(); trucks_146(); garrison_green(); vehicles_147(); panzerwerfer_cone(); plain_wreck(); update_148(); arty_barrel_anim(); sturmpioneers_both(); fortified_wire(); arty_heavy_turn(); arty_salvo(); barrages_148(); blood_on_death(); german_crews_149(); raketenwerfer_149(); halftrack_251_front_mg_test()
     if not NO_RADIO: radio_man()
     if os.path.isdir(MOD): shutil.rmtree(MOD)
     n_mod = n_add = 0

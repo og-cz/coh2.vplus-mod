@@ -49,6 +49,7 @@ VEH = re.compile(r'^attrib/attrib/(?:ebps|sbps)/races/[^/]+/vehicles/([^/]+)/')
 def drop_path(path):
     if VARIANT != 'infantry': return False
     m = VEH.match(path)
+    if m and re.match(r'attrib/attrib/sbps/races/(west_)?german/vehicles/at_gun_squad/', path): return False   # 1.4.9: German AT gun teams are team weapons (Ostheer / OKW versions)
     if m: return m.group(1) not in KEEP_VEHICLES
     # (1.3.30) leIG 18 now built the same in both builds
     #     if '/le_ig_18_' in path and path.startswith(('attrib/attrib/sbps/', 'attrib/attrib/ebps/', 'attrib/attrib/weapon/')): return True   # Infantry build: the infantry support gun is the plain base-game one
