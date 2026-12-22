@@ -26,8 +26,12 @@ for k, v in known.items():
     for d in v:
         for kk, t in d.items(): types[k][kk].add(t)
 problems = []
-for f in sorted(glob.glob(os.path.join(ROOT, 'modified', '**', '*.rgd'), recursive=True)):
-    acc = collections.defaultdict(list); walk(rgd.load(f)[1], acc)
+def order(tab, named=True):
+    ks = [x[0] for x in tab]
+    return (1 if named and ks != sorted(ks) else 0) + sum(order(v, t == 100) for h, t, v in tab if t in (100, 101))
+for f in sorted(glob.glob(os.path.join(ROOT, 'modified*', '**', '*.rgd'), recursive=True)):
+    acc = collections.defaultdict(list); _t = rgd.load(f)[1]; walk(_t, acc)
+    if order(_t): problems.append((f, '', 'named table not sorted: the game would ignore part of it'))   # 1.5.1
     for ref, tabs in acc.items():
         if ref not in keysets: problems.append((f, ref, 'unknown $REF')); continue
         allk = set().union(*keysets[ref])

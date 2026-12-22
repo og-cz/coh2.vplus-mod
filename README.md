@@ -6,7 +6,7 @@
 
 A large-scale realism overhaul for Company of Heroes 2: real bullets, cover that saves lives, armour that matters and an enemy that attacks.
 
-Version 1.4.9 · Skirmish and Custom Games · All 5 factions · Singleplayer and Multiplayer (tuning pack) · Two builds: **COH2 V+ Mod** and **COH2 V+ Infantry Mod**
+Version 1.5.1 · Skirmish and Custom Games · All 5 factions · Singleplayer and Multiplayer (tuning pack) · Two builds: **COH2 V+ Mod** and **COH2 V+ Infantry Mod**
 
 <picture>![COH2 V+ Mod](workshop/preview_banner.jpg)</picture>
 <sub>In-game screenshots coming soon.</sub>
@@ -86,10 +86,11 @@ Put images in docs/screenshots/ and add them here, for example:
 | | |
 |---|---|
 | **One armour scale** | Every tank uses the same armour scale, so penetration works the same against all of them. |
-| **Pak 40 (75 mm)** | About 2.5 shots for light vehicles, 1-2 for trucks. AT guns reach 144 m. |
-| **Pak 43 (88 mm)** | About 2.6-3.8 shots for heavy tanks, 2-2.7 for medium tanks, 1-2 for light vehicles. It rarely kills tank crews outright (about 13% of penetrating hits). |
+| **Pak 40 (75 mm)** | Damage depends on the vehicle class: light vehicles fall fastest, heavy tanks take many hits. AT guns reach 144 m. |
+| **Pak 43 (88 mm)** | The strongest gun against tanks. The Elefant carries the same gun and hits as hard. |
 | **Flak** | M16, Ostwind, 251/17 and other flak guns shred infantry but do 2.5x less damage to light vehicles, and can aim down at nearby infantry. |
-| **Ostwind** | Damages tanks properly: about 31 hits to kill a Panzer IV from the front, about 10 from behind. |
+| **Ostwind** | Dangerous to half-tracks and armoured cars, hardly gets through medium tanks and not through heavy ones. |
+| **Heavy tanks** | King Tiger, Command King Tiger, Jagdtiger and IS-2 are weak at the rear. The special armour-piercing shell (APCR, HVAP, APDS) gets through them more often than the normal one. |
 | **Tank targeting** | Tank main guns prefer enemy vehicles over infantry, and can fire over low obstacles. |
 | **Trucks** | The WC54 ambulance and OKW Opel take MG fire like the Ostheer Opel truck. |
 
@@ -108,14 +109,14 @@ Put images in docs/screenshots/ and add them here, for example:
 
 ### Vehicles
 
-- Vehicles are 35-40% faster than before (light cars capped at 11 m/s), with the same acceleration time and turning, so they still feel heavy.
+- Vehicles have the original pack's speed, acceleration and turning. Vehicles the original does not have use the matching one.
 - In the Infantry Mod the AI does not build tanks.
 
 ### Battlefield
 
-- Infantry bodies stay on the battlefield.
+- Infantry bodies and the blood under them stay on the battlefield.
 - No scorch or crater decals from bullets and shells (better performance in big battles).
-- Population cap 150 for every faction.
+- Population cap 80 for every faction.
 
 ### Engagement ranges
 
@@ -241,7 +242,7 @@ See `TESTING_REPORT.md` for the test plan.
 
 ## Changelog
 
-See [`CHANGELOG.md`](CHANGELOG.md). Current version: **1.4.9**.
+See [`CHANGELOG.md`](CHANGELOG.md). Current version: **1.5.1**.
 
 ---
 

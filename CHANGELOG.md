@@ -1,3 +1,33 @@
+## 1.5.1
+Built on 1.4.9. (1.5.0 was only a test build; it is included here.)
+- **Four tech phases, the same for all five factions.** HQ: starting units and trucks. Tech 1: infantry. Tech 2: MGs, mortars, AT guns, support guns and launchers. Tech 3: light vehicles and light tanks. Tech 4: medium and heavy tanks and self-propelled guns.
+  - German: Panzer IV (short 75) and StuG III E move to Tech 4 (15 tanks on 2 pages). Soviet: T-70 moves to Tech 3. USF: M8A1 to Tech 3, Priest to Tech 4.
+  - British: new Tech 3 building, the Platoon Support Command Post (WC51, Universal Carrier, M3, M5, M15A1, AEC, Stuart, Valentine). MGs and mortars move from Tech 1 to Tech 2.
+- **No doctrines any more.** Units need their building and battle phase only. The Communications Tower has normal research instead, and nothing excludes anything else: air support and heavy artillery (own names per faction), Signals Intelligence, Logistics, Specialization, War Bonds.
+- **Engineers build their own defences**, unlocked by the tech buildings. Ostheer: MG bunker, concrete MG bunker, repair bunker, Pak 41 pit, Pak 43, leFH 18. OKW: field bunker, MG bunker, mortar pit, flak, Pak 43, leFH 18. Soviet: DShK nest, garrison nest, flak, ML-20, B-4. USF: .50 nest, fighting position, Bofors. British: Vickers bunker, mortar pit, Bofors, 17-pounder pit.
+- Every faction has a second engineer squad with the full build menu: Sturmpioneers (both German armies), Assault Engineers (Soviet, USF), Demolition Sappers (British). Their demolition charge covered the menu button; it has its own slot now.
+- **OKW crews are Volksgrenadiers** in every vehicle, on every gun and when they bail out. Since 1.4.9 OKW vehicles named a soldier model that is not in the game: empty seats (222, Ostwind) and blue cubes. The checks now compare every model with the game's own list.
+- Raketenwerfer, le.IG 18 and the other OKW guns have an OKW crew under their own name too (CheatCommands, captured guns).
+- Tech buildings finish themselves once started, like the base game's OKW trucks, so they do not depend on the engineers for the last step (they hung at 100%).
+- sWS half-track: all three headquarters can be deployed at any time (one of each).
+- Howitzers aim the base-game way again: the gun stays on the target during a barrage. The leFH 18 barrage went on cooldown without a shot before.
+- Two pages with arrow buttons where a building has more than 11 units (Soviet and USF Tech 1, German Tech 4). The V+ / STD roster button is gone; upgraded rosters are planned for 1.6.1.
+- Fixed: parts added at the end of a unit or building file were ignored by the game.
+- **Guns against vehicles, by calibre and vehicle class.** Health is unchanged. A half-track no longer dies to one 75 mm HE shell, tanks take several penetrating hits, heavy tanks most of all.
+- **A knocked-out vehicle is most often abandoned** and can be repaired and manned again. Burning wrecks and explosions depend on the gun and the vehicle; big guns explode more. The original wreck, smoke and fire effects are back.
+- **Flak guns.** 37 and 40 mm shells hardly get through medium tanks and not through heavy ones. Their armour-piercing rounds no longer set a tank on fire without a penetration. 20 mm guns are weak against a Puma and dangerous to half-tracks and the 222. Every flak and autocannon hit has a visible effect.
+- **Heavy tanks have a weakness.** King Tiger, Command King Tiger, Jagdtiger and IS-2 have a thin rear (120, were 443, 431 and 567). Most guns had no chance against them from any side before.
+- **Two kinds of armour-piercing shell.** The normal one is best against light and medium tanks. The special one (APCR, HVAP, APDS) now does 90% of the normal shell's damage to heavy tanks and gets through more often.
+- **Elefant** hits as hard as the Pak 43: it is the same gun.
+- **Speeds are the original pack's again** on every vehicle, and the Full Speed button too. Vehicles the original does not have use the matching one. Only the Luchs differs (T-70 speed), because the original's 2.0 m/s is a mistake.
+- **Hold Fire** on every squad, gun and vehicle with a weapon, **Exit Vehicle** on every ground vehicle. Added where they were missing.
+- Default army markings and the built-in vehicle decals are blank. Decals from separate Workshop packs are not affected.
+- **Bodies and blood stay** after soldiers die, the way the Workshop mod "Dead Bodies Stay" does it: the body is no longer removed, so the game lays its own blood pool under it.
+- **Population cap 80** for all five armies (was 150).
+- **Unit prices are the original pack's.** leFH 18, ML-20 and B-4 are back to their original price. Units the original pack does not change keep the base game's price, as in a match with the original pack.
+- Machine guns, infantry health, infantry damage, accuracy and suppression: unchanged since 1.4.9.
+- Untested in game: rear hits on heavy tanks, the special shells, the Elefant, the original speeds, the new Hold Fire and Exit Vehicle buttons except on Riflemen and the OKW Puma, the blood under bodies, the population cap.
+
 ## 1.4.9
 Built on 1.4.8.
 - OKW units have OKW soldiers, Ostheer units have Ostheer soldiers. Every team weapon from the weapons building has an OKW version with an OKW crew on the same button (same stats). The soldiers seen in and on vehicles, the crews that bail out and captured German guns follow the army that owns them.
