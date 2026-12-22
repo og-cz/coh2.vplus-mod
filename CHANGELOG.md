@@ -1,3 +1,14 @@
+## 1.4.6
+Built on 1.4.5.
+- Fair start: USF infantry (Riflemen, Paratroopers, Rangers, Pathfinders, Cavalry Riflemen) moved out of the starting base into a new **Infantry Command** building with the Rally Point look, built by Rear Echelons. The base keeps Rear Echelons, officers, hero and trucks; the ZiS-6 4-Ton truck moved into the base (slot 22). Rear Echelons trained in the base get the full building menu.
+- Soviet and British Tech 1 infantry buildings use the Rally Point look (same soldiers, cost and rules). Soviet HQ no longer sells Penal Battalion (still in Soviet Tech 1).
+- Trucks: ZiS-6 supply truck top speed 7.7 (same as the ZiS-6 4-Ton truck); ZiS-6 4-Ton truck 25% slower (5.8). Both 160 health (the 4-Ton had 46).
+- Houses: for rifles, MGs, tank guns and artillery, soldiers in a garrison take damage and accuracy no worse than in green cover. Flamethrowers, grenades and satchels still clear houses.
+- Heavy tanks no longer get the speed boost: King Tiger / Command King Tiger and Jagdtiger 4.1, Tiger 4.4, Pershing 4.9, Elefant, Sturmtiger, Jumbo, ISU-152, IS-2 back to their original speed. Medium tanks unchanged.
+- Vehicle deaths, more wrecks: tank guns 15% explosion / 74% wreck / 11% crew bails; HE and artillery 33% explosion / 67% wreck.
+- Switches: `VPLUS_146=0` (all of the above except tanks and wrecks), `VPLUS_HEAVY_NO_BOOST=0`.
+- Untested in game.
+
 ## 1.4.5
 Built on 1.4.4.
 - USF and British no longer build the GMC 2.5 Ton truck (a German Opel Blitz with an Allied name). In its slot they now build the Soviet ZiS-6 supply truck.

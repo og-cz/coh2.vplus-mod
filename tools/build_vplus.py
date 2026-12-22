@@ -730,11 +730,11 @@ KS_DEATH_MIX = [
     (G + 'vehicle_destroy_no_abandon', 70.0, LIGHT_W),            # small arms, flame, grenades: burning wreck 70%
     ('vehicle_abandon', 20.0, LIGHT_W),                           #   crew bails out 20%
     ('vehicle_out_of_control_fast', 10.0, LIGHT_W),               #   out of control 10%, never an explosion
-    (G + 'vehicle_destroy_brewup_no_abandon', 30.0, ('ballistic',)),   # AT / tank gun AP: explosion 30%
-    (G + 'vehicle_destroy_no_abandon', 55.0, ('ballistic',)),          #   burning wreck 55%
-    ('vehicle_abandon', 15.0, ('ballistic',)),                         #   crew bails out 15%
-    (G + 'vehicle_destroy_brewup_no_abandon', 50.0, ('big_explosive',)),   # HE shells, artillery, satchels, mines: explosion 50%
-    (G + 'vehicle_destroy_no_abandon', 50.0, ('big_explosive',)),          #   burning wreck 50%
+    (G + 'vehicle_destroy_brewup_no_abandon', 15.0, ('ballistic',)),   # AT / tank gun AP: explosion 15% (1.4.6, was 30)
+    (G + 'vehicle_destroy_no_abandon', 74.0, ('ballistic',)),          #   burning wreck 74% (1.4.6: wreck +35%, was 55)
+    ('vehicle_abandon', 11.0, ('ballistic',)),                         #   crew bails out 11% (was 15)
+    (G + 'vehicle_destroy_brewup_no_abandon', 33.0, ('big_explosive',)),   # HE shells, artillery, satchels, mines: explosion 33% (was 50)
+    (G + 'vehicle_destroy_no_abandon', 67.0, ('big_explosive',)),          #   burning wreck 67% (1.4.6: wreck +35%, was 50)
 ]
 ALL_W = LIGHT_W + ('ballistic', 'big_explosive')
 def vehicle_ks_deaths():
@@ -1300,6 +1300,109 @@ def allied_zis_trucks():
         if any(child(e[2], 'ui_position')[2] == slot for e in titems[2]): raise SystemExit('allied ZiS: slot %d taken in %s' % (slot, trel))
         ne = copy.deepcopy(titems[2][0]); child(ne[2], 'squad')[2] = 'zis_6_transport_truck_mp'; child(ne[2], 'ui_position')[2] = slot
         titems[2].append(ne); log['ai'].append([trel, 'spawn_items: ZiS-6 4-Ton truck (slot %d)' % slot, '', 'added'])
+# ---------------- 1.4.6 ----------------
+V146 = os.environ.get('VPLUS_146', '1') == '1'
+def _ebps_rel(name):
+    for root in (ATTR, VANILLA_ATTR):
+        h = glob.glob(os.path.join(root, 'ebps', '**', name + '.rgd'), recursive=True)
+        if h: return os.path.relpath(h[0], root).replace('\\', '/')
+    raise SystemExit('1.4.6: entity not found: ' + name)
+TRUCK_HP = 160.0
+def trucks_146():
+    """ZiS-6 supply truck: top speed = the ZiS-6 4-Ton truck's (7.7). ZiS-6 4-Ton truck: 25% slower. Both 160 health (the 4-Ton had 46).
+    Acceleration and braking follow the speed change. Both builds."""
+    if not V146: return
+    tr = _ebps_rel('zis_6_transport_mp'); su = _ebps_rel('zis_6_supply_truck_mp')
+    target = {su: node(load(tr), 'moving_ext', 'speed_max')[2], tr: node(load(tr), 'moving_ext', 'speed_max')[2] * 0.75}
+    for rel, spd in target.items():
+        for t in [load(rel)] + ([INFANTRY_OVERLAY[rel][1]] if rel in INFANTRY_OVERLAY else []):
+            sp = node(t, 'moving_ext', 'speed_max'); f = spd / sp[2]
+            for k in ('speed_max', 'acceleration', 'deceleration'):
+                e = node(t, 'moving_ext', k)
+                if e and e[1] == 0 and e[2] > 0: nv = r4(e[2] * f); log['ai'].append([rel, 'moving_ext/%s (1.4.6 truck speed)' % k, e[2], nv]); e[2] = nv
+            hp = node(t, 'health_ext', 'hitpoints'); log['ai'].append([rel, 'health_ext/hitpoints (1.4.6)', hp[2], TRUCK_HP]); hp[2] = TRUCK_HP
+GARRISON_CLEAR = re.compile(r'grenade|satchel|demolition|molotov|flame|incendiary|bundled|cocktail|explosive_charge')
+def garrison_green():
+    """Soldiers in a house: for every weapon, damage and accuracy against garrisoned soldiers are no worse than the same weapon
+    against green cover, so a house is green cover on all sides. Flamethrowers, grenades, satchels and other house-clearing weapons
+    (more than 1x against garrisons) keep their bonus. Suppression unchanged."""
+    if not V146: return
+    for rel in all_used_weapons():
+        if '/flame_throwers/' in rel or GARRISON_CLEAR.search(os.path.basename(rel)): continue
+        for t in [load(rel)] + ([INFANTRY_OVERLAY[rel][1]] if rel in INFANTRY_OVERLAY else []):
+            gd = node(t, 'weapon_bag', 'cover_table', 'tp_garrison_cover', 'damage_multiplier')
+            if not gd or gd[2] > 1.0: continue
+            for m in ('damage_multiplier', 'accuracy_multiplier'):
+                g = node(t, 'weapon_bag', 'cover_table', 'tp_garrison_cover', m); h = node(t, 'weapon_bag', 'cover_table', 'tp_heavy', m)
+                if g and h and g[2] > h[2]:
+                    log['ai'].append([rel, 'cover_table/tp_garrison_cover/%s (= green cover, 1.4.6)' % m, g[2], h[2]]); g[2] = h[2]
+RALLY_REL = 'ebps/races/soviet/buildings/defensive_structures/soviet_rally_point_airbourne_mp.rgd'
+USF_INF = ('riflemen_squad_mp', 'paratrooper_squad_mp', 'ranger_squad_mp', 'pathfinder_squad_mp', 'riflemen_cavalry_squad_mp')
+USF_INF_BLD = 'vplus_infantry_command_mp'
+def _rally_look(t, rel):
+    """Model, bones/markers and portrait of the base-game Rally Point; what the building does is unchanged."""
+    rp = rgd.load(os.path.join(VANILLA_ATTR, RALLY_REL))[1]
+    for ext in ('entity_blueprint_ext', 'marker_ext'):
+        new = copy.deepcopy(child(rp, ext)); _renum(new[2]); cur = child(t, ext)
+        if cur: cur[2] = new[2]
+        else: t.append(new)
+    ui = child(t, 'ui_ext'); rui = child(rp, 'ui_ext')
+    for k in ('portrait_icon_summer', 'portrait_icon_winter'):
+        a = child(ui[2], k); b = child(rui[2], k)
+        if a and b: a[2] = b[2]
+    acts = node(t, 'action_apply_ext', 'actions')
+    if acts: acts[2][:] = [e for e in acts[2] if rgd.name(e[0]) != 'apply_deformation_action']   # old building's ground print
+    log['ai'].append([rel, 'look: base-game Rally Point model (radio_post_sp), markers and portrait (1.4.6)', '', 'set'])
+def _strip_spawn(rel, keep_fn):
+    items = node(load(rel), 'spawner_ext', 'spawn_items'); out = []
+    for e in items[2]:
+        n = (child(e[2], 'squad')[2] or '').split(':')[-1]
+        if keep_fn(n): out.append(e)
+        else: log['ai'].append([rel, 'spawn_items: ' + n, n, 'removed (1.4.6)'])
+    items[2][:] = out
+def rally_infantry_146():
+    """Fair start: no faction trains infantry from minute one.
+    USF: new building (Rally Point look) built by Rear Echelons sells the USF infantry; the starting base keeps Rear Echelons, officers,
+    trucks and the hero, and gets the ZiS-6 4-Ton truck back from the vehicle building. Soviet / British: Tech 1 infantry building gets
+    the Rally Point look (same soldiers, cost, rules). Soviet HQ no longer sells Penal Battalion (it is in Soviet Tech 1)."""
+    if not V146: return
+    for race in ('soviet', 'british'): _rally_look(load(POSTS[race]), POSTS[race])
+    _strip_spawn(SH, lambda n: n != 'penal_battalion_mp')
+    base = POSTS['aef']; new_rel = os.path.dirname(base) + '/' + USF_INF_BLD + '.rgd'
+    t = _copy_file(base, new_rel, True)
+    su = child(child(t, 'upgrade_ext')[2], 'standard_upgrades')
+    if su: su[2][:] = []   # no battle-phase upgrades
+    ab = child(t, 'ability_ext')
+    if ab: t.remove(ab)
+    sn = node(t, 'requirement_ext', 'requirement_table', 'required_not', 'requirement_table', 'required_structure', 'structure_name'); sn[2] = G + USF_INF_BLD
+    _rally_look(t, new_rel)
+    ui = child(t, 'ui_ext')
+    for k, txt in (('screen_name', 'Infantry Command'), ('help_text', 'Trains the US Forces infantry squads. One per player.')):
+        e = child(ui[2], k); e[1] = 4 if e[1] not in (1, 4) else e[1]; e[2] = _loc(txt)
+    child(ui[2], 'icon_name')[2] = 'Icons_commander_rally_point'; child(ui[2], 'hotkey_name')[2] = 'I'
+    items = node(t, 'spawner_ext', 'spawn_items')
+    items[2][:] = [e for e in items[2] if (child(e[2], 'squad')[2] or '').split(':')[-1].replace('vplus141_', '') in USF_INF]
+    for i, e in enumerate(items[2]): child(e[2], 'ui_position')[2] = (11, 12, 13, 14, 21, 22, 23, 24)[i]
+    log['ai'].append([new_rel, 'new USF infantry building (copy of the USF base, Rally Point look, no battle-phase upgrades): ' + ', '.join(USF_INF), '', 'added (1.4.6)'])
+    _strip_spawn(base, lambda n: n.replace('vplus141_', '') not in USF_INF)
+    # ZiS-6 4-Ton truck back into the USF base (slot 22, free now)
+    arc = 'ebps/races/aef/buildings/base_building/armored_rifle_command_mp.rgd'
+    ai = node(load(arc), 'spawner_ext', 'spawn_items'); zs = [e for e in ai[2] if (child(e[2], 'squad')[2] or '').split(':')[-1] == 'zis_6_transport_truck_mp']
+    if zs:
+        ai[2][:] = [e for e in ai[2] if e not in zs]
+        bi = node(load(base), 'spawner_ext', 'spawn_items'); ne = copy.deepcopy(zs[0]); child(ne[2], 'ui_position')[2] = 22; bi[2].append(ne)
+        log['ai'].append([base, 'spawn_items: ZiS-6 4-Ton truck moved here from the vehicle building (slot 22)', '', 'moved (1.4.6)'])
+    # Rear Echelons build it (pack squad and the base-game copy sold in the base, which also gets the pack's build menu)
+    ks = 'sbps/races/aef/soldiers/rear_echelon_squad/rear_echelon_squad_mp.rgd'
+    kt = load(ks); grp = node(kt, 'squad_engineer_ext', 'construction_groups')
+    g0 = grp[2][0]; its = child(g0[2], 'construction_items')
+    tmpl = next(e for e in its[2] if (child(e[2], 'ebp')[2] or '').split(':')[-1] == 'rifle_command_mp')
+    ne = copy.deepcopy(tmpl); child(ne[2], 'ebp')[2] = G + USF_INF_BLD; its[2].append(ne)
+    log['ai'].append([ks, 'construction: ' + USF_INF_BLD, '', 'added (1.4.6)'])
+    vrel = next(r for r in added if r.endswith('/vplus141_rear_echelon_squad_mp.rgd'))
+    vre = node(added[vrel][1], 'squad_engineer_ext', 'construction_groups')
+    vre[2][:] = copy.deepcopy(grp[2])
+    log['ai'].append([vrel, 'construction menu = pack Rear Echelons (tech buildings + infantry building)', '', 'set (1.4.6)'])
 BLOOD = os.environ.get('VPLUS_BLOOD', '1') == '1'
 BLOOD_SPLAT = 'NM_Stains\\wounded'   # the game's own wounded-soldier blood stain (casualty_ext/splat_filename)
 def blood_on_death():
@@ -2136,6 +2239,9 @@ VEH_SPEED = os.environ.get('VPLUS_VEHICLE_SPEED', '1') == '1'
 VEH_LIGHT, VEH_LIGHT_TANK, VEH_TRACKED = 1.40, 1.40, 1.35
 VEH_SPEED_CAP = 11.0   # m/s: the already-fast wheeled cars (M8, M20, AEC, 250) stop here instead of reaching 12-13
 LIGHT_TANK_NAMES = ('m5a1_stuart', 't_70m', 't_60', 'panzer_ii_luchs')
+# 1.4.6: heavy tanks that the boost made faster than in the base game keep their original pack speed (Command King Tiger uses king_tiger)
+HEAVY_NO_BOOST = os.environ.get('VPLUS_HEAVY_NO_BOOST', '1') == '1'
+HEAVY_TANK_NAMES = ('king_tiger', 'jagdtiger', 'tiger_sdkfz_181', 'tiger_ace', 'elefant', 'sturmtiger', 'm26_pershing', 'jumbo', 'isu_152', 'is-2', 'is_2')
 def vehicle_mobility():
     """MAIN BUILD ONLY. Vehicles faster: top speed x1.45 for light vehicles, armoured cars, half-tracks and trucks, x1.40 for light
     tanks, x1.35 for medium and heavy tanks, tank destroyers, assault guns and SPGs. Acceleration and braking are scaled by the same
@@ -2149,6 +2255,8 @@ def vehicle_mobility():
     rels += [r for r in list(changed) if r.startswith('ebps/races/') and '/vehicles/' in r and r.endswith('_mp.rgd') and vanilla_safe(r)]   # base-game vehicles earlier steps already changed (Puma and others)
     for rel in sorted(set(rels)):
         if rel in TANK_COUNTERPART or 'goliath' in rel: continue
+        if HEAVY_NO_BOOST and any(n in os.path.basename(rel) for n in HEAVY_TANK_NAMES):
+            log['ai'].append([rel, 'speed boost skipped (heavy tank, 1.4.6)', '', '']); continue
         t = load(rel); sp = node(t, 'moving_ext', 'speed_max'); rot = node(t, 'moving_ext', 'rotation_rate')
         if not sp or sp[1] != 0 or sp[2] <= 0 or (rot and rot[2] >= 1000): continue
         tl = node(t, 'type_ext', 'unit_type_list'); tags = {e[2] for e in tl[2] if e[1] == 3} if tl else set()
@@ -3257,7 +3365,7 @@ def main():
         except Exception: pass
     ref = json.load(open(os.path.join(REP, 'vanilla_gunfire_reference.json')))
     post_seed(); gunfire(ref); ranges(); pak43_same_and_longer(); pak43_heavy_slow(); infantry_same_range(); barrage_abilities(); additive_range_modifiers(); no_forced_retreat(); ai(); perf(); no_artillery_sandbags(); at_gun_sight(); tank_sight_covers_gun(); no_soldier_camouflage(); remove_camo_prone(); add_bar_suppression(); cover_and_manpower_and_at_los(); pop_cap_125(); m5_halftrack_tougher(); aa_halftrack_tougher(); light_vehicles_vanilla(); defences_vanilla_territory(); expert_ai(); mg_cover_and_priority(); small_arms_cover(); mg_target_infantry_first();  gun_elevation_free(); infantry_no_trace(); lmg_moving_variants_same_range(); mg_pin_shorter(); bar_suppression_swap_ui(); bar_suppression_text_kriegspiel(); mg_squad_abilities_kriegspiel(); flak_infantry_and_camo(); light_vehicle_damage_plus_10()
-    grenades_scratch_tanks(); structures_tougher(); flak_cover_and_light_vehicles(); explosion_decals_off(); human_manpower(); transports_hull_down(); ig_base_game(); ig_vplus_autofire(); okw_pak43_like_vplus(); at_guns_range_plus(); team_weapon_shield_plus(); cover_green_yellow_fix(); cover_defense_plus(); m16_quad_vs_light_vehicles(); german_light_vehicle_health(); flak_vs_m5_family(); elefant_one_shots_m16(); main_gun_vehicle_priority(); at_guns_ignore_shot_blocking(); tank_armour_scale(); ostwind_vs_light_tanks(); cover_pin_protection(); sandbags_resist_small_arms(); trucks_like_opel(); team_weapon_gun_priority(); ai_fewer_team_weapons(); ai_tanks_less_repositioning(); pak_hits(); flak_light_vehicles_and_depression(); tank_guns_ignore_shot_blocking(); suppression_minus_75(); cover_no_pinning(); soldier_pin_criticals(); pak43_crew_kills(); cover_blocks_instant_kills(); autocannon_projectiles(); ostwind_api_vs_light_tanks(); range_damage_rate(); last_crew_withdraw(); ostwind_vs_tanks(); vehicle_mobility(); infantry_ai_no_tanks(); corpses_stay(); ig_no_doctrine(); vehicle_ks_deaths(); camo_no_buff_effect(); artillery_ranges(); arty_barrel_raise(); bg_hq_medics(); post_finalize(); v141_finalize(); allied_zis_trucks(); arty_barrel_anim(); sturmpioneers_both(); fortified_wire(); arty_heavy_turn(); arty_salvo(); blood_on_death(); halftrack_251_front_mg_test()
+    grenades_scratch_tanks(); structures_tougher(); flak_cover_and_light_vehicles(); explosion_decals_off(); human_manpower(); transports_hull_down(); ig_base_game(); ig_vplus_autofire(); okw_pak43_like_vplus(); at_guns_range_plus(); team_weapon_shield_plus(); cover_green_yellow_fix(); cover_defense_plus(); m16_quad_vs_light_vehicles(); german_light_vehicle_health(); flak_vs_m5_family(); elefant_one_shots_m16(); main_gun_vehicle_priority(); at_guns_ignore_shot_blocking(); tank_armour_scale(); ostwind_vs_light_tanks(); cover_pin_protection(); sandbags_resist_small_arms(); trucks_like_opel(); team_weapon_gun_priority(); ai_fewer_team_weapons(); ai_tanks_less_repositioning(); pak_hits(); flak_light_vehicles_and_depression(); tank_guns_ignore_shot_blocking(); suppression_minus_75(); cover_no_pinning(); soldier_pin_criticals(); pak43_crew_kills(); cover_blocks_instant_kills(); autocannon_projectiles(); ostwind_api_vs_light_tanks(); range_damage_rate(); last_crew_withdraw(); ostwind_vs_tanks(); vehicle_mobility(); infantry_ai_no_tanks(); corpses_stay(); ig_no_doctrine(); vehicle_ks_deaths(); camo_no_buff_effect(); artillery_ranges(); arty_barrel_raise(); bg_hq_medics(); post_finalize(); v141_finalize(); allied_zis_trucks(); rally_infantry_146(); trucks_146(); garrison_green(); arty_barrel_anim(); sturmpioneers_both(); fortified_wire(); arty_heavy_turn(); arty_salvo(); blood_on_death(); halftrack_251_front_mg_test()
     if not NO_RADIO: radio_man()
     if os.path.isdir(MOD): shutil.rmtree(MOD)
     n_mod = n_add = 0
