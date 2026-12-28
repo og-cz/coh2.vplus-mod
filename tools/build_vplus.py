@@ -4295,6 +4295,53 @@ def _all45(t):
     for e in t:
         yield e
         if e[1] in (100, 101) and isinstance(e[2], list): yield from _all45(e[2])
+def run_1847():
+    """1.8.47, Volksgrenadiers only: somebody drops back 2-4 steps and then sprints until he has caught up; who it is and when is left to chance. Every man but the front one draws lots several times during a run
+    (random_action), waits a random time (delay with randomize, as in the conscripts' Oorah), runs slower for a moment and then faster than the rest. Never in a retreat; it ends when he stops. The timetables of 1.8.39
+    were fixed and tried to make men overtake; here a man leaves his place backwards, which the game allows. Pace, formation and fight plan stay. The move order of the player lets a man behind close up faster."""
+    def walk(X):
+        for x in X:
+            yield x
+            if isinstance(x[2], list): yield from walk(x[2])
+    vf = lambda *p: rgd.load(glob.glob(os.path.join(VANILLA_ATTR, *p), recursive=True)[0])[1]
+    ran = vf('sbps', 'races', 'aef', 'soldiers', 'ranger_squad', 'ranger_squad_mp.rgd'); tpl = next(e for e in node(ran, 'squad_action_apply_ext', 'actions')[2] if e[0] == 0xdf65ff16)
+    d, t = rgd.load(os.path.join(VANILLA_ATTR, 'move_type', 'user_control_move_type.rgd')); child(t, 'pbgid')[2] = new_id(); rel = 'attrib/attrib/move_type/vplus_volks_run.rgd'
+    e = node(t, 'move_type_bag', 'speed_cap_to_catchup'); log['ai'].append([rel, 'move_type_bag/speed_cap_to_catchup', e[2], 7.0]); e[2] = 7.0
+    def fresh(e):
+        for x in e[2]:
+            if x[1] == 1 and x[0] == 0x3251a3ee: x[2] = new_action_id()
+            if isinstance(x[2], list): fresh(x)
+        return e
+    fresh([0, 100, t]); _keep35(rel, d, t); k = 0
+    for rel, f in _both('sbps').items():
+        if os.path.basename(rel)[:-4] not in ('vplus141_volksgrenadier_squad_mp', 'volksgrenadier_squad_mp'): continue
+        d, t = rgd.load(f); a = node(t, 'squad_action_apply_ext', 'actions'); e = copy.deepcopy(tpl); child(e[2], 'move_type')[2] = G + 'vplus_volks_run'; next(x for x in e[2] if x[0] == 0x3251a3ee)[2] = new_action_id(); a[2].append(e)
+        log['ai'].append([rel, 'squad_action_apply_ext/actions/override_move_type_action', '', 'vplus_volks_run']); _keep35(rel, d, t); k += 1
+    p = vf('ebps', 'races', 'west_german', 'vehicles', 'panther_sdkfz_171_ausf_g', 'panther_sdkfz_171_ausf_g_mp.rgd')
+    SP = next(copy.deepcopy(x) for x in walk(child(p, 'action_apply_ext')[2]) if rgd.name(x[0]) == 'apply_modifiers_action' and node(x[2], 'modifiers', 'speed_maximum_modifier'))
+    MOV = next(copy.deepcopy(x) for x in walk(ran) if rgd.name(x[0]) == 'requirement_action' and node(x[2], 'requirement_table', 'required_not', 'requirement_table', 'required_in_state', 'not_moving'))
+    q = vf('ebps', 'projectile', 'artillery_propaganda_airburst_projectile_mp.rgd'); RND = next(copy.deepcopy(x) for x in walk(q) if rgd.name(x[0]) == 'random_action'); alts = node(RND[2], 'random_actions')
+    NONE = next(copy.deepcopy(x) for x in alts[2] if node(x[2], 'actions', 'no_action')); DL = next(copy.deepcopy(x) for x in walk(q) if rgd.name(x[0]) == 'delay' and isinstance(x[2], list))
+    st = node(MOV[2], 'requirement_table', 'required_not', 'requirement_table', 'required_in_state', 'not_moving'); assert st[2] is True and len(node(MOV[2], 'requirement_table')[2]) == 1
+    para = vf('sbps', 'races', '**', 'paratrooper_squad_mp.rgd'); RET = next(copy.deepcopy(x) for x in walk(para) if rgd.name(x[0]) == 'required_in_state' and isinstance(x[2], list) and [rgd.name(z[0]) for z in x[2] if z[2] is True] == ['not_retreating'] and child(x[2], 'in_combat_since')[2] < 0)
+    node(MOV[2], 'requirement_table')[2].append(RET); print('  moving and not in a retreat:', [rgd.name(z[0]) for z in node(MOV[2], 'requirement_table')[2]], [(rgd.name(z[0]), z[2]) for z in MOV[2] if isinstance(z[2], bool)])
+    def pace(length, fac, name):
+        e = copy.deepcopy(SP); child(e[2], 'duration')[2] = length; g = node(e[2], 'modifiers', 'speed_maximum_modifier'); assert child(g[2], 'application_type')[2] == 'apply_to_entity' and child(g[2], 'usage_type')[2] == 'multiplication'
+        node(e[2], 'modifiers')[2] = [g]; child(g[2], 'value')[2] = r4(fac); child(g[2], 'exclusive')[2] = True; child(g[2], 'modifier_id')[2] = name; return e
+    def wait(lo, hi, acts):
+        e = copy.deepcopy(DL); child(e[2], 'delay_min')[2] = float(lo); child(e[2], 'delay')[2] = float(hi); child(e[2], 'randomize')[2] = hi > lo; node(e[2], 'delayed_actions')[2] = acts; return e
+    # round begins at (s), earliest and latest start in it, chance in %: the first soon after the start of a run, then one about every 8 s
+    ROUNDS = ((0.4, 1.8, 50), (8.0, 11.0, 45), (16.5, 19.5, 45), (25.0, 28.0, 45), (33.5, 36.5, 45), (42.0, 45.0, 45)); LAG = .92; RUN = 1.80; m = 0
+    for rel, f in _both('ebps/races/west_german/soldiers').items():
+        b = os.path.basename(rel)[:-4]; q = re.fullmatch(r'vplus(?:161|183_m95)_(110dl2|108al5|69a|109bl6)_volksgrenadier_mp_\d', b)
+        if not q: continue
+        d, t = rgd.load(f); v = node(t, 'moving_ext', 'speed_max')[2]; assert 1.0 < v < 1.5, (b, v); a = node(t, 'action_apply_ext', 'actions'); assert a, b; T = []
+        for lo, hi, ch in ROUNDS:
+            r = copy.deepcopy(RND); L = node(r[2], 'random_actions'); go = copy.deepcopy(NONE); no = copy.deepcopy(NONE); w = child(go[2], 'weight'); w[2] = type(w[2])(ch); child(no[2], 'weight')[2] = type(w[2])(100 - ch)
+            node(go[2], 'actions')[2] = [wait(lo, hi, [pace(2.0, LAG / v, 'vplus_drop_back'), wait(2.0, 2.0, [pace(3.0, RUN / v, 'vplus_sprint')])])]; L[2] = [no, go]; T.append(r)
+        log['ai'].append([rel, 'action_apply_ext/while running, not in a retreat: by chance slower for 2 s, then faster for 3 s', '', '%.2f, then %.2f (own pace %.2f)' % (LAG, RUN, v)])
+        x = copy.deepcopy(MOV); node(x[2], 'action_table')[2] = T; a[2].append(fresh(x)); _keep35(rel, d, t); m += 1
+    print('run 1.8.47: squads', k, 'men', m); assert k == 2 and m == 5
 def hold_fire_1835():
     """Hold Fire of crewed guns changed the gun itself, and that stayed on the gun when its crew died: the next crew had a very short firing arc. Now the button only puts a mark on gun and crew;
     gun and crew change themselves while they carry the mark (the way the game's own camouflage button works), and the mark is taken off when the crew is gone."""
@@ -8063,7 +8110,7 @@ def main():
         open(out, 'wb').write(rgd.save(tpl, _order(tab))); n_add += 1
     if not NO_RADIO or NEW_TEXT: locale()
     icons_150()
-    if UNIFORMS: models_169(); [f() for f in IRON_LATER]; energy_1824(); eyes_1829(); volks_behaviour_1833(); look_1835(); look_1837(); men_1837(); look_1838(); look_1840(); all_volks_1843(); no_trace_1844(); fixes_1845(); hold_fire_1835()
+    if UNIFORMS: models_169(); [f() for f in IRON_LATER]; energy_1824(); eyes_1829(); volks_behaviour_1833(); look_1835(); look_1837(); men_1837(); look_1838(); look_1840(); all_volks_1843(); no_trace_1844(); fixes_1845(); run_1847(); hold_fire_1835()
     json.dump(sorted(set(added) | {r for r in changed if not os.path.exists(os.path.join(ATTR, r)) and os.path.exists(os.path.join(MOD, 'attrib', 'attrib', r))}), open(os.path.join(REP, 'added_files.json'), 'w'), indent=1)   # new files + vanilla weapons the pack never had
     hdr = {'gunfire': ['file', 'class', 'fx_tracer_name', 'old_projectile', 'new_projectile', 'old_tracer_speed', 'new_tracer_speed', 'old_munition', 'new_munition'],
            'gunfire_new_blueprints': ['file', 'source', 'change'],

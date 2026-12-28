@@ -27701,6 +27701,14 @@ attrib/attrib/weapon/axis/flame_throwers/vplus183_fmw46_mp.rgd,weapon_bag/anim_t
 attrib/attrib/weapon/aef/flame_throwers/vplus182_lifebuoy_mp.rgd,weapon_bag/anim_table (the game's own flamethrower),,assault_engineer_flamethrower
 attrib/attrib/sbps/races/german/soldiers/officer_squad/officer_squad_mp.rgd,squad_upgrade_ext (same upgrades as the squad in the building),,vplus141_officer_squad_mp
 attrib/attrib/sbps/races/german/soldiers/officer_squad/assault_officer_squad_luftwaffe_variant_mp.rgd,squad_upgrade_ext (same upgrades as the squad in the building),,vplus141_assault_officer_squad_luftwaffe_variant_mp
+attrib/attrib/move_type/vplus_volks_run.rgd,move_type_bag/speed_cap_to_catchup,4.900000095367432,7.0
+attrib/attrib/sbps/races/west_german/soldiers/volksgrenadier_squad/vplus141_volksgrenadier_squad_mp.rgd,squad_action_apply_ext/actions/override_move_type_action,,vplus_volks_run
+attrib/attrib/sbps/races/west_german/soldiers/volksgrenadier_squad/volksgrenadier_squad_mp.rgd,squad_action_apply_ext/actions/override_move_type_action,,vplus_volks_run
+attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus161_108al5_volksgrenadier_mp_1.rgd,"action_apply_ext/while running, not in a retreat: by chance slower for 2 s, then faster for 3 s",,"0.92, then 1.80 (own pace 1.25)"
+attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus183_m95_109bl6_volksgrenadier_mp_2.rgd,"action_apply_ext/while running, not in a retreat: by chance slower for 2 s, then faster for 3 s",,"0.92, then 1.80 (own pace 1.13)"
+attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus161_110dl2_volksgrenadier_mp_3.rgd,"action_apply_ext/while running, not in a retreat: by chance slower for 2 s, then faster for 3 s",,"0.92, then 1.80 (own pace 1.40)"
+attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus161_109bl6_volksgrenadier_mp_2.rgd,"action_apply_ext/while running, not in a retreat: by chance slower for 2 s, then faster for 3 s",,"0.92, then 1.80 (own pace 1.13)"
+attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus161_69a_volksgrenadier_mp_4.rgd,"action_apply_ext/while running, not in a retreat: by chance slower for 2 s, then faster for 3 s",,"0.92, then 1.80 (own pace 1.25)"
 attrib/attrib/sbps/races/aef/team_weapons/m2_107mm_mortar_squad_mp.rgd,squad_ability_ext/abilities (Hold Fire that ends with the crew),british_mortar_hold_fire_mp,3f698c4a5048428d9fdb675aa488f596:british_mortar_hold_fire_gun_vplus1835
 attrib/attrib/sbps/races/aef/team_weapons/m5_76mm_at_gun_squad_mp.rgd,squad_ability_ext/abilities (Hold Fire that ends with the crew),british_mortar_hold_fire_mp,3f698c4a5048428d9fdb675aa488f596:british_mortar_hold_fire_gun_vplus1835
 attrib/attrib/sbps/races/aef/team_weapons/bofors/aef_bofors_autocannon_squad_mp.rgd,squad_ability_ext/abilities (Hold Fire that ends with the crew),british_mortar_hold_fire_mp,3f698c4a5048428d9fdb675aa488f596:british_mortar_hold_fire_gun_vplus1835

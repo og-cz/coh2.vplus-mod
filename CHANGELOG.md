@@ -1,3 +1,7 @@
+## 1.8.47 (29 Dec 2026, test build)
+Volksgrenadiers only, a trial. No damage, accuracy, range, health or suppression value changed. Not tested in the game yet.
+- **Drop back and catch up:** during a run somebody falls 2-4 steps behind and then sprints until he has caught up. Who it is and when is left to chance, and it repeats on a long run. The front man never does it, and nobody does it in a retreat.
+
 ## 1.8.46 (29 Dec 2026, test build)
 No damage, accuracy, range, health, suppression or speed value changed. Not tested in the game yet.
 - **Double Luger:** the right hand has its Luger again. The game never showed it.
