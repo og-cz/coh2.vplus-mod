@@ -4127,6 +4127,64 @@ def look_1841():
         if g[2] not in T: left.append((os.path.basename(rel)[:-4], g[2])); continue
         c[2] = T[g[2]]; log['ai'].append([rel, 'weapon_bag/fx_tracer_name (trace on every bullet of a burst, look only)', 'vplus_tracer', c[2]]); _keep35(rel, d, t); n[c[2]] = n.get(c[2], 0) + 1
     print('look 1.8.41: traces per bullet', n, 'left', left); assert n.get('mp44_default_tracer') and n.get('mp40_tracer')
+def all_volks_1843():
+    """1.8.43. (1) Every infantry squad of all five armies behaves like the Volksgrenadiers: their pace, start and brake, their places in the squad, their way to fight (dash, cover, hold). Crews and drivers have the pace and the movement,
+    their squads keep the plan for their gun. (2) US, Soviet and British soldiers have the bodies of the game again instead of the imported ones; their guns stay. The special officers (lieutenant, major, commissars, air officer) stay.
+    (3) StG 44 with flying bullets aim the trace at the name that the original mod used. No combat value changes."""
+    K = {'speed': 0, 'squads': 0, 'plans': 0, 'bodies': 0, 'stg': 0}; sb = _both('sbps'); src = next(f for r, f in sb.items() if os.path.basename(r) == 'volksgrenadier_squad_mp.rgd'); vt = rgd.load(src)[1]
+    TAB = node(vt, 'squad_formation_ext', 'cover_formation_table'); AI = [node(vt, 'squad_combat_behaviour_ext', z)[2] for z in ('squad_ai_file', 'squad_ai_retaliation_file')]; assert AI == ['vplus-aggressive-plan', 'vplus-hold-plan']
+    PL = {'riflemen-infantry-plan', 'conscript-infantry-plan', 'paratrooper-infantry-plan', 'guards-infantry-plan', 'shock-infantry-plan', 'infantry-plan', 'engineer-attack-plan', 'combat-engineer-attack-plan', 'penal_infantry-plan'}
+    V = (1.12, 1.0, .90, 1.12, 1.0, 1.0); pace = {}
+    for rel, f in sorted(sb.items()):
+        if os.path.getsize(f) < 72: continue
+        d, t = rgd.load(f); a = node(t, 'squad_combat_behaviour_ext', 'squad_ai_file'); team = '/team_weapons/' in rel or not a or str(a[2]).lower() in ('weapon-team-plan', 'empty-plan'); ul = node(t, 'squad_loadout_ext', 'unit_list')
+        for i, e in enumerate(ul[2] if ul and isinstance(ul[2], list) else []):
+            y = child(e[2], 'type') if isinstance(e[2], list) else None
+            if y and y[2]: b = re.split(r'[:/\\]', str(y[2]))[-1]; pace[b] = 1.0 if team else pace.get(b, V[i % 6])
+        if '/soldiers/' not in rel or team or 'volksgrenadier_squad_mp' in rel: continue
+        c = node(t, 'squad_formation_ext', 'cover_formation_table')
+        if not c: continue
+        c[2] = copy.deepcopy(TAB[2]); K['squads'] += 1; log['ai'].append([rel, 'squad_formation_ext/cover_formation_table', '', 'as the Volksgrenadiers'])
+        if str(a[2]).lower() in PL:
+            r = node(t, 'squad_combat_behaviour_ext', 'squad_ai_retaliation_file'); log['ai'].append([rel, 'squad_combat_behaviour_ext/squad_ai_file', a[2], AI[0]]); a[2] = AI[0]; K['plans'] += 1
+            if r: r[2] = AI[1]
+        _keep35(rel, d, t)
+    IB = re.compile(r'/(us_(rifle|ranger|para|rear|engr|medic|crew)|br_(rifle|cdo|para|eng|medic)|sov_\w+)$'); FALL = {'us_rifle': 'rifleman_soldier_mp', 'us_ranger': 'ranger_mp', 'us_para': 'paratrooper_mp', 'us_rear': 'rear_echelon_troop_mp', 'us_engr': 'assault_engineer_mp', 'us_crew': 'vehicle_crew_troop_mp', 'us_medic': 'usf_medic_mp', 'br_rifle': 'tommy_mp', 'br_medic': 'tommy_mp',
+          'br_cdo': 'commando_mp', 'br_para': 'commando_mp', 'br_eng': 'sapper_mp', 'sov_scout': 'conscript_soldier_mp', 'sov_rifle': 'conscript_soldier_mp', 'sov_front': 'conscript_soldier_mp', 'sov_guard': 'guard_troops_mp', 'sov_nkvd': 'guard_troops_mp', 'sov_shock': 'shock_troops_mp', 'sov_sapper': 'combat_engineer_mp', 'sov_penal': 'penal_battalion_troops_mp'}
+    def paths_(an):
+        s, dr = _men_text(an); P = []
+        if s is None: MISS_183[:] = []; return None, None
+        for l in s.replace('\r', '').split('\n'):
+            m = re.match(r'\s*"([^"]+)"', l)
+            if m and not l.strip().startswith('--'): P.append(os.path.normpath(os.path.join(dr, m.group(1).replace('\\\\', '/').replace('\\', '/'))).replace('\\', '/'))
+        return P, s
+    eb = {r: f for r, f in _both('ebps').items() if '/soldiers/' in r and os.path.getsize(f) > 72}; van = {}
+    for f in glob.glob(os.path.join(VANILLA_ATTR, 'ebps', 'races', '*', 'soldiers', '**', '*.rgd'), recursive=True):
+        if os.path.getsize(f) > 72: van[os.path.basename(f)[:-4]] = node(rgd.load(f)[1], 'entity_blueprint_ext', 'animator')
+    made = {}; who = {}; none = []
+    for rel, f in sorted(eb.items()):
+        d, t = rgd.load(f); b = os.path.basename(rel)[:-4]; tp = node(t, 'moving_ext', 'turn_plan'); ch = 0
+        if not tp or tp[2] != 'human': continue
+        s = node(t, 'moving_ext', 'speed_max')
+        if s and s[1] == 0 and .55 < s[2] < 1.0:
+            q = r4(.75 * 1.45 * 1.15 * pace.get(b, 1.0) * min(1., s[2] / .75)); 
+            for key, v in (('speed_max', q), ('acceleration', 3.2), ('deceleration', 5.0)): e = node(t, 'moving_ext', key); log['ai'].append([rel, 'moving_ext/%s (as the Volksgrenadiers 1.8.43)' % key, e[2], v]); e[2] = v
+            K['speed'] += 1; ch = 1
+        an = node(t, 'entity_blueprint_ext', 'animator'); P, s_ = paths_(an[2]) if an and an[2] and 'armies' in an[2] else (None, None); hit = [p for p in P or [] if IB.search(p.lower())]
+        if hit:
+            mdl = hit[0].split('/')[-1].lower(); c = sorted((z for z in van if b.endswith(z) and van[z] and van[z][2]), key=len); base = c[-1] if c else FALL[mdl]; BP, _ = paths_(van[base][2]); assert BP, (b, base, van[base][2])
+            add = [p for p in BP if p not in P and (('/soldiers/' in '/' + p and 'giblet' not in p) or 'commongear' in p.lower())]; assert any('/soldiers/' in '/' + p for p in add), (b, base, BP)
+            i = P.index(hit[0]); Q = [p for p in P if p not in hit]; Q[i:i] = add; key = tuple(Q)
+            if key not in made:
+                made[key] = 'vplus1843_' + format(zlib.crc32(repr(key).encode()), '08x'); tail = s_[s_.index('simvis_attributes'):] if 'simvis_attributes' in s_ else ''; g_ = os.path.join(MOD, 'data', 'art', 'armies', 'soviet', 'soldiers', 'at_gun', made[key] + '.abp')
+                open(g_, 'wb').write(('model =\r\n{\r\n' + ''.join('\t"..\\\\..\\\\..\\\\%s",\r\n' % p.replace('/', '\\\\') for p in Q) + '}\r\n' + tail).encode('latin1'))
+            log['ai'].append([rel, 'entity_blueprint_ext/animator (body of the game again: %s)' % base, an[2], made[key]]); an[2] = 'armies\\soviet\\soldiers\\at_gun\\' + made[key]; K['bodies'] += 1; who[b] = (mdl, base, add); ch = 1
+        if ch: _keep35(rel, d, t)
+    for rel, f in _both('weapon').items():
+        if '/small_arms/' not in rel or not re.search('stg44|mp44|mkb42', os.path.basename(rel)) or os.path.getsize(f) < 72: continue
+        d, t = rgd.load(f); p = node(t, 'weapon_bag', 'projectile', 'projectile'); g = node(t, 'weapon_bag', 'fx_action_target_name')
+        if p and p[2] and g and g[2] == 'mp44_default_target': g[2] = 'mp40_target'; _keep35(rel, d, t); K['stg'] += 1
+    print('all as Volksgrenadiers 1.8.43:', K); [print('   body', b, w) for b, w in who.items()]; assert all(K.values())
 def hold_fire_1835():
     """Hold Fire of crewed guns changed the gun itself, and that stayed on the gun when its crew died: the next crew had a very short firing arc. Now the button only puts a mark on gun and crew;
     gun and crew change themselves while they carry the mark (the way the game's own camouflage button works), and the mark is taken off when the crew is gone."""
@@ -4208,14 +4266,15 @@ def energy_1824():
         """army, one of two ways to fight (stands / kneels), role"""
         q = squads.get(b, set()); a = ARM.get(rel.replace('\\', '/').split('/races/')[1].split('/')[0], 'g')
         if a == 'g' and (HARD.search(b) or any(HARD.search(z) for z in q)): a = 'w'
-        if a == 'w' and squads.get(b) and squads[b] <= {'vplus141_volksgrenadier_squad_mp', 'volksgrenadier_squad_mp'} and 'volksgrenadier' in b: a = 'k'; volk.append(b)   # 1.8.28: the first unit with the new run
+        if a == 'w' and squads.get(b) and squads[b] <= {'vplus141_volksgrenadier_squad_mp', 'volksgrenadier_squad_mp'} and 'volksgrenadier' in b: volk.append(b)   # 1.8.28: the first unit with the new run
+        a = 'k'   # 1.8.43: every soldier, crewman and driver moves like the Volksgrenadiers
         v = '12'[foot.get(b, x in 'knsl')]
         return a + v + ('f' if LEAD.search(b) else 'e' if any(TOP.search(z) for z in q) else '')
     def line(p, x):
         b = p.lower().replace('\\\\', '/').replace('\\', '/')
         while b.startswith('../'): b = b[3:]
         g = lambda n: '%s/soldiers/%s/%s' % (ART_GUID, n, n); a, v, ro = x[0], x[1], x[2:]
-        if b.endswith('base/basemotion/basemotion'): return g('v_bf' if ro == 'f' else 'v_b%s%s' % (a if a in 'wk' else '', v))
+        if b.endswith('base/basemotion/basemotion'): return g('v_bkf' if ro == 'f' else 'v_b%s%s' % (a if a in 'wk' else '', v))
         if b.endswith('german/weapons/rifle_kar98/rifle_kar98'): return g('p_kar98_v')
         if b in GUN35: return g(GUN35[b])   # the same rifle, with the thin trace
         if re.search(r'/soldiers/v_smg_d/', '/' + b): return g('v_smg_d' + v)
@@ -4242,7 +4301,7 @@ def energy_1824():
     for rel in sorted(rels):
         f = os.path.join(MOD, rel); f = f if os.path.exists(f) else os.path.join(SRC, rel); d, t = rgd.load(f); an = node(t, 'entity_blueprint_ext', 'animator'); mv = node(t, 'moving_ext', 'turn_plan'); b = os.path.basename(rel)[:-4]
         if not an or not an[2] or 'armies' not in str(an[2]) or not mv or mv[2] != 'human': continue
-        if re.search(r'(?<!vehicle_)crew|(?<!vplus1820_)gunner|surrender|casualty|civilian|heavy_weapon', b): skip['crew'] = skip.get('crew', 0) + 1; continue
+        if re.search(r'surrender|casualty|civilian|heavy_weapon', b): skip['crew'] = skip.get('crew', 0) + 1; continue
         MISS_183[:] = []; s, dr = _men_text(an[2])
         if s is None: skip.setdefault('no list', []).append(b); MISS_183[:] = []; continue
         x = 'a'; P = []
@@ -4268,7 +4327,7 @@ def energy_1824():
             open(g_, 'wb').write(('model =\r\n{\r\n' + ''.join('\t"..\\\\..\\\\..\\\\%s",\r\n' % p.replace('/', '\\\\') for p in q) + '}\r\n' + tail).encode('latin1'))
         an[2] = 'armies\\soviet\\soldiers\\at_gun\\' + new[key]; n[0] += 1
         for k, T_ in (('speed_max', SP), ('acceleration', {}), ('deceleration', {})):
-            e = node(t, 'moving_ext', k); v = r4(e[2] * T_.get(x, 1) * (W_[k] if w[0] == 'w' else {'speed_max': 1.45, 'acceleration': 1.25, 'deceleration': 1.5}[k] if w[0] == 'k' else 1)) if e and e[1] == 0 and e[2] > 0 else None
+            e = node(t, 'moving_ext', k); v = r4(e[2] * T_.get(x, 1) * (W_[k] if w[0] == 'w' else {'speed_max': 1.45, 'acceleration': 1.25, 'deceleration': 1.5}[k] if b in volk else 1)) if e and e[1] == 0 and e[2] > 0 else None
             if v and v != e[2]: log['ai'].append([rel, 'moving_ext/%s (own pace, 1.8.27)' % k, e[2], v]); e[2] = v; n[1] += 1
         o = os.path.join(MOD, rel); os.makedirs(os.path.dirname(o), exist_ok=True); open(o, 'wb').write(rgd.save(d, t))
     rel = _w_rel('kar98k_rifle_regular_mp'); rel = rel if rel.startswith('attrib') else 'attrib/attrib/' + rel; f = os.path.join(MOD, rel); d, t = rgd.load(f); e = node(t, 'weapon_bag', 'fx_tracer_name'); assert e[2] == '', e[2]; e[2] = 'vplus_tracer'; e = node(t, 'weapon_bag', 'fx_tracer_speed'); assert e[2] == 850.0; e[2] = 120.0; open(f, 'wb').write(rgd.save(d, t)); log['ai'].append([rel, 'weapon_bag/fx_tracer_name (thin trace, only the Volksgrenadiers have the rifle that shows it)', '', 'vplus_tracer'])
@@ -7891,7 +7950,7 @@ def main():
         open(out, 'wb').write(rgd.save(tpl, _order(tab))); n_add += 1
     if not NO_RADIO or NEW_TEXT: locale()
     icons_150()
-    if UNIFORMS: models_169(); [f() for f in IRON_LATER]; energy_1824(); eyes_1829(); volks_behaviour_1833(); look_1835(); look_1837(); men_1837(); look_1838(); look_1840(); look_1841(); hold_fire_1835()
+    if UNIFORMS: models_169(); [f() for f in IRON_LATER]; energy_1824(); eyes_1829(); volks_behaviour_1833(); look_1835(); look_1837(); men_1837(); look_1838(); look_1840(); all_volks_1843(); hold_fire_1835()
     json.dump(sorted(set(added) | {r for r in changed if not os.path.exists(os.path.join(ATTR, r)) and os.path.exists(os.path.join(MOD, 'attrib', 'attrib', r))}), open(os.path.join(REP, 'added_files.json'), 'w'), indent=1)   # new files + vanilla weapons the pack never had
     hdr = {'gunfire': ['file', 'class', 'fx_tracer_name', 'old_projectile', 'new_projectile', 'old_tracer_speed', 'new_tracer_speed', 'old_munition', 'new_munition'],
            'gunfire_new_blueprints': ['file', 'source', 'change'],

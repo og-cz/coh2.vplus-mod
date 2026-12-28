@@ -79,12 +79,12 @@ for q in sorted(use):
         if tr: B=arg(tr[0][1],b'self_marker'); T_=arg(tr[0][1],b'other')
         else:
             i=fire[0][1].find(b'fx_weapons\\muzzles'); k=S(b'self_marker'); j=fire[0][1].find(k,i)+len(k); z=struct.unpack_from('<I',fire[0][1],j)[0]; B=fire[0][1][j+4:j+4+z].decode(); t=re.findall(rb'[\w]+_target',d); T_=t[0].decode() if t else None
-        if n=='p_stg_l': T_='mp44_default_target'   # the name its weapon uses
+        if re.search('mp44|stg|mkb42',n) and 'vg15' not in n: T_='mp40_target'   # 1.8.43: the original weapon files name the MP 40's target for the StG 44 too
         if not B or not T_ or B in('marker',''): skip[q]=('markers',B,T_); continue
         eff=W+('vplus_thin_atr_1' if re.search('pzb|ptr|boys',n) else 'vplus_thin_smg_1' if re.search('pistol|luger',n) else 'vplus_mg_'+NAT(q) if re.search('smg|mp40|stg|grease',n) else 'vplus_thin_tracer_1')
-        x=fx(b'fx_orphan',eff,orientation='toward_other',length='distance',self_marker=B,other=T_); names={a for a,_ in fire}; names={sorted(names)[0]} if len(names)>1 and not n.startswith(('lmg','old')) else names; c=[0]
+        x=fx(b'fx_orphan',eff,orientation='toward_other',length='distance',self_marker=B,other=T_); X9=[fx(b'fx_orphan',eff,round(.1*i_,2),orientation='toward_other',length='distance',self_marker=B,other=T_) for i_ in range(10 if 'vplus_mg_' in eff else 1)]; names={a for a,_ in fire}; names={sorted(names)[0]} if len(names)>1 and not n.startswith(('lmg','old')) else names; c=[0]
         def fn(ty,nm_,b):
-            if ty==b'DATAACTN' and nm_ in names: c[0]+=1; return struct.pack('<I',struct.unpack_from('<I',b)[0]+1)+b[4:]+x
+            if ty==b'DATAACTN' and nm_ in names: c[0]+=1; return struct.pack('<I',struct.unpack_from('<I',b)[0]+len(X9))+b[4:]+b''.join(X9)
             if ty==b'DATAACTN' and re.search('pistol|luger',n):   # pistols without a flying bullet: the rifle's thin trace, not the one of the SMGs
                 m=re.search(rb'fx_weapons\\tracer_beams\\smg_tracer\\smg_tracer_beam_\w+',b)
                 if m: b=b.replace(S(m[0]),S((W+'vplus_thin_smg_1').encode()))

@@ -1,3 +1,11 @@
+## 1.8.43 (29 Dec 2026, test build)
+No damage, accuracy, range, health or suppression value changed. Machine guns untouched. Not tested in the game yet.
+- **All infantry moves like the Volksgrenadiers:** 609 soldiers of all five armies, with crews and drivers. Same running, start, brake and pace. This makes them about 65% faster than before, also in retreat.
+- **All infantry squads fight like them:** same places in the squad, short dashes, cover, then hold. Gun crews and snipers keep their own plan.
+- **Officers** run with the legs of their men and stay upright, so they fit in with the squad.
+- **US, British and Soviet soldiers** wear the original game uniforms again (97 soldiers). Their guns and the special officers stay.
+- **SMGs and the StG 44:** the trace repeats every 0.1 s through a burst instead of once. The trace names of 1.8.41 are taken back, they did not help.
+
 ## 1.8.42 (29 Dec 2026, test build)
 Look only.
 - **Flak position, OKW and Ostheer:** only the gun is painted. Sandbags, crates, boxes and cans have their original colours again. The mounting has the colour of the gun.

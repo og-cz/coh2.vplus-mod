@@ -11,7 +11,7 @@ A large-scale realism overhaul for Company of Heroes 2: real bullets, cover that
 | | Version | Where |
 |---|---|---|
 | **Released** | 1.5.1 | [Releases](https://github.com/og-cz/coh2.vplus-mod/releases/latest) |
-| **In development** | 1.8.42 test build | this repo. It becomes 1.5.2 when testing is done |
+| **In development** | 1.8.43 test build | this repo. It becomes 1.5.2 when testing is done |
 
 Skirmish and custom games, all 5 factions, singleplayer and multiplayer (tuning pack).
 
@@ -71,7 +71,7 @@ These things are in the test build and still being tested.
 | **New squads and orders** | Officer and elite squads for both German armies. Orders help infantry nearby for two minutes. |
 | **New weapons and tanks** | SU-100, SU-152, Black Prince, Pak 38, 8.8 cm Flak, sFH 18, ZiS-2, OB-25, movable 17-pounder, big howitzers and many hand weapons. |
 | **Every man moves on his own** | Own pace, own start and stop, a calm and a fighting look, own way of holding the gun for every army. |
-| **Men who run ahead** | In a Volksgrenadier squad some men run ahead and others follow a little behind, with quick starts and stops. |
+| **Men who run ahead** | In every infantry squad of all five armies some men run ahead and others follow a little behind, with quick starts and stops. |
 | **Real falls** | Men fall in many different ways, to the front, back or side, with a small blood puff. |
 | **Clean gunfire look** | Thin traces on rifles and pistols, machine gun traces on machine guns, SMGs and the StG 44, smaller hit effects for shells. |
 | **Prone and camouflage** | Prone for all armed infantry, camouflage for all movable team weapons. |
@@ -95,11 +95,12 @@ Volksgrenadiers on the move
 
 ## How the squads run
 
-![Preview of the running order](docs/images/volks_run_preview.gif)
+Every infantry squad of all five armies moves and fights the way the Volksgrenadiers do since 1.8.43. Gun crews and drivers have the same running, start and brake.
 
-Left: before. Right: the new running order. The orange ring marks the man who sprints. This is a drawn preview of the idea, not the game ([as a video](docs/images/volks_run_preview.mp4)).
-
-One man sprints ahead, the others catch up, then the next man goes. The Volksgrenadiers are the test squad for this. If it works well, all other infantry follows.
+- Front men run ahead, the others follow a little behind, and every man has his own pace.
+- They start quickly, brake hard, and crouch or kneel to aim in about 0.4 seconds.
+- In a fight they move in short dashes from cover to cover.
+- Officers run with their squad at the same pace, but stand upright when the others crouch.
 
 ---
 
@@ -274,10 +275,10 @@ coh2.vplus-mod/
 
 ## Roadmap
 
-- [ ] Test the new running order of the Volksgrenadiers, then the same for all other infantry and the crews
+- [ ] Test the running of the Volksgrenadiers on all infantry and crews (in since 1.8.43)
 - [ ] Release the test build as 1.5.2 and put the packs on the Workshop
 - [ ] New tanks and wonder weapons (own test builds for now)
-- [ ] Better uniforms for US, British and Soviet squads
+- [ ] Better uniforms for US, British and Soviet squads (they wear the original game uniforms again since 1.8.43)
 - [ ] Weak points on vehicles
 
 Ideas and feedback are welcome. Open an issue.
