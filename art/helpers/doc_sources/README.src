@@ -11,7 +11,7 @@ A large-scale realism overhaul for Company of Heroes 2: real bullets, cover that
 | | Version | Where |
 |---|---|---|
 | **Released** | 1.5.1 | [Releases](https://github.com/og-cz/coh2.vplus-mod/releases/latest) |
-| **In development** | 1.8.37 test build | this repo. It becomes 1.5.2 when testing is done |
+| **In development** | 1.8.38 test build | this repo. It becomes 1.5.2 when testing is done |
 
 Skirmish and custom games, all 5 factions, singleplayer and multiplayer (tuning pack).
 
@@ -26,15 +26,19 @@ Skirmish and custom games, all 5 factions, singleplayer and multiplayer (tuning 
 1. [What is in the released version](#what-is-in-the-released-version)
 2. [What is new since 1.5.1](#what-is-new-since-151)
 3. [Screenshots](#screenshots)
-4. [Army colours](#army-colours)
-5. [Installation](#installation)
-6. [How to play](#how-to-play)
-7. [Building from source](#building-from-source)
-8. [Project structure](#project-structure)
-9. [FAQ](#faq)
-10. [Known limits](#known-limits)
-11. [Roadmap](#roadmap)
-12. [Credits](#credits)
+4. [How the squads run](#how-the-squads-run)
+5. [New units and uniforms](#new-units-and-uniforms)
+6. [New guns and tanks](#new-guns-and-tanks)
+7. [Army colours](#army-colours)
+8. [Wear: five conditions](#wear-five-conditions)
+9. [Installation](#installation)
+10. [How to play](#how-to-play)
+11. [Building from source](#building-from-source)
+12. [Project structure](#project-structure)
+13. [FAQ](#faq)
+14. [Known limits](#known-limits)
+15. [Roadmap](#roadmap)
+16. [Credits](#credits)
 
 ---
 
@@ -67,7 +71,8 @@ These things are in the test build and still being tested.
 | **New squads and orders** | Officer and elite squads for both German armies. Orders help infantry nearby for two minutes. |
 | **New weapons and tanks** | SU-100, SU-152, Black Prince, Pak 38, 8.8 cm Flak, sFH 18, ZiS-2, OB-25, movable 17-pounder, big howitzers and many hand weapons. |
 | **Every man moves on his own** | Own pace, own start and stop, a calm and a fighting look, own way of holding the gun for every army. |
-| **Real falls** | A man falls the way he is hit, sometimes as a ragdoll, with a small blood puff. |
+| **Squads that take turns** | Volksgrenadiers run like in Company of Heroes 1: one man sprints ahead, the others catch up, then the next one goes. |
+| **Real falls** | A man falls the way he is hit, to the front, back or side, with a small blood puff. |
 | **Clean gunfire look** | Thin bullet traces on all hand weapons, thinner machine gun traces, smaller hit effects for every gun size. |
 | **Prone and camouflage** | Prone for all armed infantry, camouflage for all movable team weapons. |
 | **Special engineers** | A second engineer squad builds all guns, bunkers and pits. |
@@ -88,6 +93,44 @@ Volksgrenadiers on the move
 
 ---
 
+## How the squads run
+
+![Preview of the running order](docs/images/volks_run_preview.gif)
+
+Left: before. Right: the new running order. The orange ring marks the man who sprints. This is a drawn preview of the idea, not the game ([as a video](docs/images/volks_run_preview.mp4)).
+
+One man sprints ahead, the others catch up, then the next man goes. The Volksgrenadiers are the test squad for this. If it works well, all other infantry follows.
+
+---
+
+## New units and uniforms
+
+Every Ostheer and OKW squad has its own look, and the men of a squad are not copies of each other. New squads for OKW: Ritterkreuzträger, SS-Sturmtrupp, SS-Ehrenoffiziere, SS-Wache, SS-Kommandostab and SA-Hilfspolizei. New for Ostheer: Heeresgeneralstab.
+
+**OKW**
+
+![OKW squads](docs/images/units_okw.jpg)
+
+**Ostheer**
+
+![Ostheer squads](docs/images/units_ost.jpg)
+
+**Officers of the US, British and Soviet armies**
+
+![Allied officers](docs/images/units_allied_officers.jpg)
+
+These are the design sheets of 26 December. Small details changed after that, and squads whose uniforms carry armbands are not shown here. What each squad can do is in [DOCS.md](DOCS.md#3-uniforms-and-soldiers).
+
+---
+
+## New guns and tanks
+
+![New guns and tanks](docs/images/new_guns_and_tanks.jpg)
+
+A part of the new equipment. The German guns come in yellow for Ostheer and in medium gray for OKW. Also new: SU-100, Black Prince, GAZ-67B, M3A1 scout car, a movable 17-pounder, the BL 5.5-inch and M114 howitzers, and many hand weapons. Models by Italicstorm (Ironside).
+
+---
+
 ## Army colours
 
 ![Colour chart](docs/images/colours.png)
@@ -103,6 +146,29 @@ Volksgrenadiers on the move
 ![Ostheer paint](docs/images/paint_ost.jpg)
 
 Which vehicle has which colour and condition is listed in [DOCS.md](DOCS.md#2-vehicle-paint).
+
+---
+
+## Wear: five conditions
+
+The same paint, from nearly new to worn by months at the front. The colour stays the same, only the wear grows.
+
+| Condition | Look |
+|---|---|
+| **1** Fresh | nearly new paint, hardly any scratches |
+| **2** Used | light scratches and a little dust |
+| **3** Worn | clear scratches, chipped edges, streaks |
+| **4** Heavily worn | more chips, dark specks and first rust runs |
+| **5** Front line | dirt clouds, rust runs, rubbed paint and many chips |
+
+![OKW conditions](docs/images/conditions_okw.jpg)
+![Ostheer conditions](docs/images/conditions_ost.jpg)
+
+Conditions 3, 4 and 5 from close up:
+
+![Conditions 3, 4 and 5](docs/images/wear_3_4_5.jpg)
+
+In the current test build all vehicles are in condition **5** and all guns in condition **4**.
 
 ---
 
@@ -208,7 +274,7 @@ coh2.vplus-mod/
 
 ## Roadmap
 
-- [ ] Finish the Volksgrenadier movements, then the same for all other infantry and the crews
+- [ ] Test the new running order of the Volksgrenadiers, then the same for all other infantry and the crews
 - [ ] Release the test build as 1.5.2 and put the packs on the Workshop
 - [ ] New tanks and wonder weapons (own test builds for now)
 - [ ] Better uniforms for US, British and Soviet squads

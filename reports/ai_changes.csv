@@ -24195,40 +24195,6 @@ attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus161_69a_volksg
 attrib/attrib/weapon/aef/ballistic_weapon/anti_tank_gun/m1_57mm_at_gun__mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",shell_medium,shell_75mm
 attrib/attrib/weapon/aef/ballistic_weapon/tank_gun/m5a1_stuart_m6_37mm_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",shell_medium,antitank_light
 attrib/attrib/weapon/aef/ballistic_weapon/tank_gun/m8_greyhound_m6_37mm_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",shell_medium,antitank_light
-attrib/attrib/weapon/aef/small_arms/machine_gun/heavy_machine_gun/aef_base_m2hb_50_cal_api_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/aef/small_arms/machine_gun/heavy_machine_gun/aef_base_m2hb_50cal_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/aef/small_arms/machine_gun/heavy_machine_gun/dodge_wc51_m1917_30cal_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/aef/small_arms/machine_gun/heavy_machine_gun/dodge_wc51_m2hb_50cal_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/aef/small_arms/machine_gun/heavy_machine_gun/fighting_position_mg_dummy_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/aef/small_arms/machine_gun/heavy_machine_gun/m15a1_aa_half_track_50cal_left_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/aef/small_arms/machine_gun/heavy_machine_gun/m15a1_aa_half_track_50cal_right_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/aef/small_arms/machine_gun/heavy_machine_gun/m1919a4_30cal_api_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/aef/small_arms/machine_gun/heavy_machine_gun/m1919a4_30cal_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/aef/small_arms/machine_gun/heavy_machine_gun/m20_utility_car_m2hb_50cal_mounted_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/aef/small_arms/machine_gun/heavy_machine_gun/m2hb_50cal_api_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/aef/small_arms/machine_gun/heavy_machine_gun/m2hb_50cal_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/aef/small_arms/machine_gun/heavy_machine_gun/m3_halftrack_m2hb_50cal_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/aef/small_arms/machine_gun/heavy_machine_gun/m7b1_priest_m2hb_50cal_mounted_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/aef/small_arms/machine_gun/heavy_machine_gun/m8_greyhound_m2hb_50cal_mounted_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/aef/small_arms/machine_gun/heavy_machine_gun/p47_50cal_machineguns.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/aef/small_arms/machine_gun/heavy_machine_gun/sherman_m10_m36_m2hb_50cal_mounted_tank_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/aef/small_arms/machine_gun/heavy_machine_gun/vplus183_m3a1_50cal_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/aef/small_arms/machine_gun/light_machine_gun/m5a1_stuart_m1919a4_30_cal_coaxial_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/aef/small_arms/machine_gun/light_machine_gun/m5a1_stuart_m1919a4_30_cal_hull_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/aef/small_arms/machine_gun/light_machine_gun/m8_greyhound_coaxial_vehicle_turret_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/aef/small_arms/machine_gun/light_machine_gun/m8_greyhound_m1919a4_30cal_coaxial_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/aef/small_arms/machine_gun/light_machine_gun/paratrooper_m1919a6_lmg_moving_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/aef/small_arms/machine_gun/light_machine_gun/paratrooper_m1919a6_lmg_moving_no_prone_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/aef/small_arms/machine_gun/light_machine_gun/pershing_coaxial_vehicle_turret_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/aef/small_arms/machine_gun/light_machine_gun/pershing_vehicle_hull_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/aef/small_arms/machine_gun/light_machine_gun/rifleman_m2stinger_lmg_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/aef/small_arms/machine_gun/light_machine_gun/riflemen_30cal_lmg_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/aef/small_arms/machine_gun/light_machine_gun/riflemen_bar_30_06_light_machine_gun_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/aef/small_arms/machine_gun/light_machine_gun/sherman_m4a3_coaxial_vehicle_turret105_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/aef/small_arms/machine_gun/light_machine_gun/sherman_m4a3_coaxial_vehicle_turret_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/aef/small_arms/machine_gun/light_machine_gun/sherman_m4a3_vehicle_hull_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/aef/small_arms/machine_gun/light_machine_gun/vplus182_johnson_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/aef/small_arms/machine_gun/light_machine_gun/vplus183_charlton_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
 attrib/attrib/weapon/aef/small_arms/machine_gun/sub_machine_gun/m1_thompson_smg_crew_mp.rgd,"weapon_bag/fx_tracer_speed (trace slow enough to be seen, look only)",285.0,120.0
 attrib/attrib/weapon/aef/small_arms/machine_gun/sub_machine_gun/m1_thompson_smg_elite_mp.rgd,"weapon_bag/fx_tracer_speed (trace slow enough to be seen, look only)",285.0,120.0
 attrib/attrib/weapon/aef/small_arms/machine_gun/sub_machine_gun/m1_thompson_smg_regular_mp.rgd,"weapon_bag/fx_tracer_speed (trace slow enough to be seen, look only)",285.0,120.0
@@ -24259,40 +24225,6 @@ attrib/attrib/weapon/axis/ballistic_weapon/tank_gun/stug_75mm.rgd,"weapon_bag/fx
 attrib/attrib/weapon/axis/ballistic_weapon/tank_gun/stug_75mm_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",shell_medium,shell_75mm
 attrib/attrib/weapon/axis/ballistic_weapon/tank_gun/stug_75mm_short.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",shell_medium,shell_75mm
 attrib/attrib/weapon/axis/ballistic_weapon/tank_gun/stug_75mm_short_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",shell_medium,shell_75mm
-attrib/attrib/weapon/axis/small_arms/machine_gun/heavy_machine_gun/base_building_dummy_weapon_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/axis/small_arms/machine_gun/heavy_machine_gun/bunker_mg42_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/axis/small_arms/machine_gun/heavy_machine_gun/bunker_mg_42_api_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/axis/small_arms/machine_gun/heavy_machine_gun/hmg_team_mg42_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/axis/small_arms/machine_gun/heavy_machine_gun/hmg_team_mg_42_api_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/axis/small_arms/machine_gun/heavy_machine_gun/mgnest_mg42t_dummy_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/axis/small_arms/machine_gun/heavy_machine_gun/stuka_mg_17.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/axis/small_arms/machine_gun/heavy_machine_gun/stuka_mg_17_strafe_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/axis/small_arms/machine_gun/heavy_machine_gun/stuka_mg_81_turret_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/axis/small_arms/machine_gun/heavy_machine_gun/trench_dummy_weapon_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/axis/small_arms/machine_gun/light_machine_gun/_halftrack_mg42_vehicle_rear_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/axis/small_arms/machine_gun/light_machine_gun/grenadier_mg42lmg.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/axis/small_arms/machine_gun/light_machine_gun/grenadier_mg42lmg_moving_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/axis/small_arms/machine_gun/light_machine_gun/grenadier_mg42lmg_moving_no_prone_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/axis/small_arms/machine_gun/light_machine_gun/grenadier_mg42lmg_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/axis/small_arms/machine_gun/light_machine_gun/halftrack_250_mg42_vehicle_lockdown_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/axis/small_arms/machine_gun/light_machine_gun/halftrack_250_mg42_vehicle_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/axis/small_arms/machine_gun/light_machine_gun/halftrack_mg42_vehicle_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/axis/small_arms/machine_gun/light_machine_gun/mg34_coaxial_generic_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/axis/small_arms/machine_gun/light_machine_gun/mg34_coaxial_generic_tigerace_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/axis/small_arms/machine_gun/light_machine_gun/mg34_hull_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/axis/small_arms/machine_gun/light_machine_gun/mg42_turret_mounted_brummbar_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/axis/small_arms/machine_gun/light_machine_gun/mg42_turret_mounted_panther_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/axis/small_arms/machine_gun/light_machine_gun/mg42_turret_mounted_panzerwerfer_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/axis/small_arms/machine_gun/light_machine_gun/mg42_turret_mounted_pziv_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/axis/small_arms/machine_gun/light_machine_gun/mg42_turret_mounted_stugiv_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/axis/small_arms/machine_gun/light_machine_gun/ostwind_mg34_hull_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/axis/small_arms/machine_gun/light_machine_gun/puma_mg42_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/axis/small_arms/machine_gun/light_machine_gun/scout_car_mg34_coaxial_generic_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/axis/small_arms/machine_gun/light_machine_gun/scout_car_mg34_pintle_generic_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/axis/small_arms/machine_gun/light_machine_gun/vplus1820_vickers_k_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/axis/small_arms/machine_gun/light_machine_gun/vplus183_mg15_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/axis/small_arms/machine_gun/light_machine_gun/vplus183_mg30_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/axis/small_arms/machine_gun/light_machine_gun/vplus183_zb30_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
 attrib/attrib/weapon/axis/small_arms/machine_gun/sub_machine_gun/mp40_smg_civilian_mp.rgd,"weapon_bag/fx_tracer_speed (trace slow enough to be seen, look only)",400.0,120.0
 attrib/attrib/weapon/axis/small_arms/machine_gun/sub_machine_gun/mp40_smg_crew_mp.rgd,"weapon_bag/fx_tracer_speed (trace slow enough to be seen, look only)",400.0,120.0
 attrib/attrib/weapon/axis/small_arms/machine_gun/sub_machine_gun/mp40_smg_elite_mp.rgd,"weapon_bag/fx_tracer_speed (trace slow enough to be seen, look only)",400.0,120.0
@@ -24323,38 +24255,6 @@ attrib/attrib/weapon/axis/small_arms/single_fire/rifle/vplus183_m95_mp.rgd,"weap
 attrib/attrib/weapon/british/ballistic_weapon/anti_tank_gun/brit_6_pounder_at_gun_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",shell_medium,shell_75mm
 attrib/attrib/weapon/british/ballistic_weapon/infantry_anti_tank_weapon/8mm_model_35_atr_mp.rgd,"weapon_bag/fx_tracer_speed (trace slow enough to be seen, look only)",1210.0,120.0
 attrib/attrib/weapon/british/ballistic_weapon/infantry_anti_tank_weapon/boys_at_rifle_mp.rgd,"weapon_bag/fx_tracer_speed (trace slow enough to be seen, look only)",880.0,120.0
-attrib/attrib/weapon/british/small_arms/machine_gun/heavy_machine_gun/bunker_vickers_hmg_api_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/british/small_arms/machine_gun/heavy_machine_gun/bunker_vickers_hmg_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/british/small_arms/machine_gun/heavy_machine_gun/sexton_mounted_machinegun_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/british/small_arms/machine_gun/heavy_machine_gun/universal_carrier_bren_lmg_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/british/small_arms/machine_gun/heavy_machine_gun/universal_carrier_vickers_mmg_mounted_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/british/small_arms/machine_gun/heavy_machine_gun/vickers_hmg_api_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/british/small_arms/machine_gun/heavy_machine_gun/vickers_hmg_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/british/small_arms/machine_gun/heavy_machine_gun/vplus182_m1919a4_api_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/british/small_arms/machine_gun/heavy_machine_gun/vplus182_m1919a4_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/british/small_arms/machine_gun/heavy_machine_gun/vplus183_m1917a1_1_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/british/small_arms/machine_gun/heavy_machine_gun/vplus183_m1917a1_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/british/small_arms/machine_gun/light_machine_gun/aec_coaxial_vehicle_turret_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/british/small_arms/machine_gun/light_machine_gun/aec_vickers_pintle_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/british/small_arms/machine_gun/light_machine_gun/churchill_mk7_coaxial_vehicle_turret_avre_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/british/small_arms/machine_gun/light_machine_gun/churchill_mk7_coaxial_vehicle_turret_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/british/small_arms/machine_gun/light_machine_gun/churchill_mk7_vehicle_hull_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/british/small_arms/machine_gun/light_machine_gun/churchill_vickers_pintle_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/british/small_arms/machine_gun/light_machine_gun/comet_coaxial_vehicle_turret_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/british/small_arms/machine_gun/light_machine_gun/comet_vehicle_hull_gun_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/british/small_arms/machine_gun/light_machine_gun/commando_bren_lmg_moving_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/british/small_arms/machine_gun/light_machine_gun/commando_vickers_k_light_machine_gun_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/british/small_arms/machine_gun/light_machine_gun/cromwell_coaxial_vehicle_turret_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/british/small_arms/machine_gun/light_machine_gun/cromwell_vehicle_hull_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/british/small_arms/machine_gun/light_machine_gun/infantry_vickers_k_machine_gun_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/british/small_arms/machine_gun/light_machine_gun/sapper_bren_light_machine_gun_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/british/small_arms/machine_gun/light_machine_gun/sapper_vickers_k_machine_gun_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/british/small_arms/machine_gun/light_machine_gun/sherman_firefly_coaxial_vehicle_turret_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/british/small_arms/machine_gun/light_machine_gun/tommy_bren_light_machine_gun_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/british/small_arms/machine_gun/light_machine_gun/tommy_lewis_light_machine_gun_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/british/small_arms/machine_gun/light_machine_gun/vplus183_bren_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/british/small_arms/machine_gun/light_machine_gun/vplus183_lewis_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/british/small_arms/machine_gun/light_machine_gun/vplus183_vb_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
 attrib/attrib/weapon/british/small_arms/machine_gun/sub_machine_gun/churchill_hull_defense_gun_left_mp.rgd,"weapon_bag/fx_tracer_speed (trace slow enough to be seen, look only)",400.0,120.0
 attrib/attrib/weapon/british/small_arms/machine_gun/sub_machine_gun/churchill_hull_defense_gun_right_mp.rgd,"weapon_bag/fx_tracer_speed (trace slow enough to be seen, look only)",400.0,120.0
 attrib/attrib/weapon/british/small_arms/machine_gun/sub_machine_gun/sten_smg_crew_mp.rgd,"weapon_bag/fx_tracer_speed (trace slow enough to be seen, look only)",400.0,120.0
@@ -24381,37 +24281,6 @@ attrib/attrib/weapon/soviet/ballistic_weapon/tank_gun/su76_76mm_zis-3sh_gun.rgd,
 attrib/attrib/weapon/soviet/ballistic_weapon/tank_gun/t34_kv1_m1940_f-34_76mm_.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",shell_medium,shell_75mm
 attrib/attrib/weapon/soviet/ballistic_weapon/tank_gun/t34_kv1_m1940_f-34_76mm__mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",shell_medium,shell_75mm
 attrib/attrib/weapon/soviet/ballistic_weapon/tank_gun/t70_m1938_45mm_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",shell_medium,antitank_light
-attrib/attrib/weapon/soviet/small_arms/machine_gun/heavy_machine_gun/bunker_starting_position_dshk_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/soviet/small_arms/machine_gun/heavy_machine_gun/bunker_starting_postion_dshk_api_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/soviet/small_arms/machine_gun/heavy_machine_gun/dshk_38_pintle_mounted_tank_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/soviet/small_arms/machine_gun/heavy_machine_gun/dshk_38_sokolov_api_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/soviet/small_arms/machine_gun/heavy_machine_gun/dshk_38_sokolov_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/soviet/small_arms/machine_gun/heavy_machine_gun/il2_12mm_berezin_turret_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/soviet/small_arms/machine_gun/heavy_machine_gun/m3a1_scout_car_m2hb_hmg_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/soviet/small_arms/machine_gun/heavy_machine_gun/m5_halftrack_m2hb_hmg_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/soviet/small_arms/machine_gun/heavy_machine_gun/m5_halftrack_quad_50cal_m2hb_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/soviet/small_arms/machine_gun/heavy_machine_gun/maxim_m1910_hmg_api_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/soviet/small_arms/machine_gun/heavy_machine_gun/maxim_m1910_hmg_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/soviet/small_arms/machine_gun/heavy_machine_gun/sg43_goryunov_hmg_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/soviet/small_arms/machine_gun/light_machine_gun/coaxial_vehicle_hull_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/soviet/small_arms/machine_gun/light_machine_gun/coaxial_vehicle_turret_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/soviet/small_arms/machine_gun/light_machine_gun/coaxial_vehicle_turret_rear_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/soviet/small_arms/machine_gun/light_machine_gun/guard_troop_dp-28_light_machine_gun.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/soviet/small_arms/machine_gun/light_machine_gun/guard_troop_dp-28_light_machine_gun_moving_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/soviet/small_arms/machine_gun/light_machine_gun/guard_troop_dp-28_light_machine_gun_moving_no_prone_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/soviet/small_arms/machine_gun/light_machine_gun/guard_troop_dp-28_light_machine_gun_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/soviet/small_arms/machine_gun/light_machine_gun/il2_7mm_shkas_machine_gun_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/soviet/small_arms/machine_gun/light_machine_gun/kv_coaxial_vehicle_hull_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/soviet/small_arms/machine_gun/light_machine_gun/kv_coaxial_vehicle_turret_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/soviet/small_arms/machine_gun/light_machine_gun/partisan_dp-28_light_machine_gun_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/soviet/small_arms/machine_gun/light_machine_gun/partisan_mg42lmg_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/soviet/small_arms/machine_gun/light_machine_gun/sherman_coaxil_turret_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/soviet/small_arms/machine_gun/light_machine_gun/sherman_hull_gun_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/soviet/small_arms/machine_gun/light_machine_gun/t-70m_coaxial_vehicle_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/soviet/small_arms/machine_gun/light_machine_gun/t34_76_85_coaxial_vehicle_hull_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/soviet/small_arms/machine_gun/light_machine_gun/t34_76_85_coaxial_vehicle_turret_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/soviet/small_arms/machine_gun/light_machine_gun/vplus182_rpd_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/soviet/small_arms/machine_gun/light_machine_gun/vplus183_maxtok_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
 attrib/attrib/weapon/soviet/small_arms/machine_gun/sub_machine_gun/ppsh_smg_civilian_mp.rgd,"weapon_bag/fx_tracer_speed (trace slow enough to be seen, look only)",400.0,120.0
 attrib/attrib/weapon/soviet/small_arms/machine_gun/sub_machine_gun/ppsh_smg_crew_mp.rgd,"weapon_bag/fx_tracer_speed (trace slow enough to be seen, look only)",400.0,120.0
 attrib/attrib/weapon/soviet/small_arms/machine_gun/sub_machine_gun/ppsh_smg_elite_mp.rgd,"weapon_bag/fx_tracer_speed (trace slow enough to be seen, look only)",400.0,120.0
@@ -24436,36 +24305,9 @@ attrib/attrib/weapon/west_german/ballistic_weapon/tank_gun/panther_kwk42_75mm_mp
 attrib/attrib/weapon/west_german/ballistic_weapon/tank_gun/panzer_iv_kwk40_75mm_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",shell_medium,shell_75mm
 attrib/attrib/weapon/west_german/ballistic_weapon/tank_gun/sdkfz_234_puma_kwk39_5cm_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",shell_medium,shell_75mm
 attrib/attrib/weapon/west_german/ballistic_weapon/tank_gun/wg_panther_75mm_commander_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",shell_medium,shell_75mm
-attrib/attrib/weapon/west_german/small_arms/machine_gun/heavy_machine_gun/hmg_team_mg34_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/west_german/small_arms/machine_gun/heavy_machine_gun/hmg_team_mg42_wg_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/west_german/small_arms/machine_gun/heavy_machine_gun/vplus183_mg08_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/west_german/small_arms/machine_gun/light_machine_gun/fallschirmjager_gewehr_42_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/west_german/small_arms/machine_gun/light_machine_gun/generic_mg34_coaxial_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/west_german/small_arms/machine_gun/light_machine_gun/generic_mg34_hull_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/west_german/small_arms/machine_gun/light_machine_gun/hetzer_mg34_pintle_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/west_german/small_arms/machine_gun/light_machine_gun/jagdtiger_mg34_hull_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/west_german/small_arms/machine_gun/light_machine_gun/jagdtiger_mg42_rear_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/west_german/small_arms/machine_gun/light_machine_gun/jagdtiger_mg42_rear_upgrade_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/west_german/small_arms/machine_gun/light_machine_gun/kubelwagen_mg34_pintle_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/west_german/small_arms/machine_gun/light_machine_gun/lmg_setup_mg42_wg_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/west_german/small_arms/machine_gun/light_machine_gun/luchs_mg34_mounted_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/west_german/small_arms/machine_gun/light_machine_gun/mg34_coaxial_panzer2_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/west_german/small_arms/machine_gun/light_machine_gun/mg42_hull_mounted_sturmtiger_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/west_german/small_arms/machine_gun/light_machine_gun/mg42_turret_mounted_jagdpanzer_iv_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/west_german/small_arms/machine_gun/light_machine_gun/mg42_turret_mounted_king_tiger_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/west_german/small_arms/machine_gun/light_machine_gun/mg42_turret_mounted_panther_wg_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/west_german/small_arms/machine_gun/light_machine_gun/obersoldaten_mg34_lmg_generic_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/west_german/small_arms/machine_gun/light_machine_gun/obersoldaten_mg34_lmg_moving_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/west_german/small_arms/machine_gun/light_machine_gun/obersoldaten_mg34_lmg_moving_no_prone_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/west_german/small_arms/machine_gun/light_machine_gun/scout_car_221_mg34_pintle_generic_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/west_german/small_arms/machine_gun/light_machine_gun/sdkfz_234_mg42_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/west_german/small_arms/machine_gun/light_machine_gun/sdkfz_250_mg34_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/west_german/small_arms/machine_gun/light_machine_gun/sdkfz_251_mg42_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
-attrib/attrib/weapon/west_german/small_arms/machine_gun/light_machine_gun/sdkfz_251_mg42_rear_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",smg,bullet
 attrib/attrib/critical/soldier_killed.rgd,make_dead/death_reaction (how he falls),sniped_death,normal
 attrib/attrib/critical/soldier_killed.rgd,actions/animator_set_action (small blood puff),,single_player\blood_squirt_rapid
 attrib/attrib/critical/soldier_sniped.rgd,make_dead/death_reaction (how he falls),sniped_death,normal
-attrib/attrib/critical/soldier_sniped.rgd,make_dead/death_intensity (falls as a ragdoll),death_intensity_low,death_intensity_ragdoll
 attrib/attrib/critical/soldier_sniped.rgd,actions/animator_set_action (small blood puff),,single_player\blood_squirt_rapid
 attrib/attrib/critical/make_casualty.rgd,actions/animator_set_action (small blood puff),,single_player\blood_squirt_rapid
 attrib/attrib/squad_formations/vplus_volks_dash.rgd,new formation for the Volksgrenadiers,squad_formations/guard_skirmish_line,squad_formations/vplus_volks_dash
@@ -24509,6 +24351,180 @@ attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus161_109bl6_vol
 attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus161_69a_volksgrenadier_mp_4.rgd,moving_ext/speed_max (Volksgrenadiers 1.8.37),1.250599980354309,1.2506
 attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus161_69a_volksgrenadier_mp_4.rgd,moving_ext/acceleration (Volksgrenadiers 1.8.37),2.4000000953674316,3.2
 attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus161_69a_volksgrenadier_mp_4.rgd,moving_ext/deceleration (Volksgrenadiers 1.8.37),3.9000000953674316,5.0
+attrib/attrib/weapon/aef/pm/small_arms/machine_gun/sub_machine_gun/cavalry_m1_thompson_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,smg_thompson_tracer
+attrib/attrib/weapon/aef/pm/small_arms/single_fire/rifle/m1a1_carbine_snipe_pathfinder_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,fx_g34_sniperfire_tracer
+attrib/attrib/weapon/aef/small_arms/machine_gun/light_machine_gun/rifleman_m2stinger_lmg_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,fx_lmg_1919a6_tracer
+attrib/attrib/weapon/aef/small_arms/machine_gun/light_machine_gun/vplus182_johnson_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,fx_fg42_rifle_tracer
+attrib/attrib/weapon/aef/small_arms/machine_gun/light_machine_gun/vplus183_charlton_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,fx_bar_rifle_tracer
+attrib/attrib/weapon/aef/small_arms/machine_gun/sub_machine_gun/captain_m1_thompson_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,smg_thompson_tracer
+attrib/attrib/weapon/aef/small_arms/machine_gun/sub_machine_gun/engineer_m3_grease_gun_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,smg_m3_greasegun_tracer
+attrib/attrib/weapon/aef/small_arms/machine_gun/sub_machine_gun/m3_grease_gun_vehicle_crew_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,smg_m3_greasegun_tracer
+attrib/attrib/weapon/aef/small_arms/machine_gun/sub_machine_gun/paratrooper_m1_thompson_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,smg_thompson_tracer
+attrib/attrib/weapon/aef/small_arms/machine_gun/sub_machine_gun/ranger_m1_thompson_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,smg_thompson_tracer
+attrib/attrib/weapon/aef/small_arms/machine_gun/sub_machine_gun/tommy_9mm_sten_gun_bodyguard_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,fx_sten_tracer
+attrib/attrib/weapon/aef/small_arms/machine_gun/sub_machine_gun/tommy_9mm_sten_gun_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,fx_sten_tracer
+attrib/attrib/weapon/aef/small_arms/machine_gun/sub_machine_gun/vplus183_sten5_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,fx_sten_tracer
+attrib/attrib/weapon/aef/small_arms/single_fire/pistol/m1911_45cal_pistol_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,fx_1911_pistol_tracer
+attrib/attrib/weapon/aef/small_arms/single_fire/pistol/medic_m1911_45cal_pistol_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,fx_1911_pistol_tracer
+attrib/attrib/weapon/aef/small_arms/single_fire/rifle/m1_carbine_rear_echelon_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,m1_carbine_tracer
+attrib/attrib/weapon/aef/small_arms/single_fire/rifle/m1_carbine_rear_echelon_volley_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,m1_carbine_tracer
+attrib/attrib/weapon/aef/small_arms/single_fire/rifle/m1_garand_ranger_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,fx_garand_rifle_tracer
+attrib/attrib/weapon/aef/small_arms/single_fire/rifle/m1_garand_rifle_mortar_crew_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,fx_garand_rifle_tracer
+attrib/attrib/weapon/aef/small_arms/single_fire/rifle/m1_garand_rifle_rear_echelon_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,fx_garand_rifle_tracer
+attrib/attrib/weapon/aef/small_arms/single_fire/rifle/m1_garand_rifle_rifleman_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,fx_garand_rifle_tracer
+attrib/attrib/weapon/aef/small_arms/single_fire/rifle/m1a1_carbine_paratrooper_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,m1_carbine_tracer
+attrib/attrib/weapon/aef/small_arms/single_fire/rifle/m1a1_carbine_pathfinder_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,m1_carbine_tracer
+attrib/attrib/weapon/aef/small_arms/single_fire/rifle/m1a1_carbine_ranger_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,m1_carbine_tracer
+attrib/attrib/weapon/aef/small_arms/single_fire/rifle/m1a1_carbine_rifleman_spec_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,m1_carbine_tracer
+attrib/attrib/weapon/aef/small_arms/single_fire/rifle/pathfinder_m1garand_scope_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,fx_garand_rifle_tracer
+attrib/attrib/weapon/aef/small_arms/single_fire/rifle/springfield_sniper_rifle_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,fx_mosin_nagant_sniper_tracer
+attrib/attrib/weapon/aef/small_arms/single_fire/rifle/vplus183_m1903_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,kar98_tracer
+attrib/attrib/weapon/axis/small_arms/machine_gun/light_machine_gun/vplus1820_vickers_k_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,lmg_vickers_tracer
+attrib/attrib/weapon/axis/small_arms/machine_gun/sub_machine_gun/assault_grenadier_mp40.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,mp40_tracer
+attrib/attrib/weapon/axis/small_arms/machine_gun/sub_machine_gun/eg_pioneer_mp40_smg_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,mp40_tracer
+attrib/attrib/weapon/axis/small_arms/machine_gun/sub_machine_gun/panzer_grenadier_mp40_smg.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,mp40_tracer
+attrib/attrib/weapon/axis/small_arms/machine_gun/sub_machine_gun/panzer_grenadier_mp40_smg_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,mp40_tracer
+attrib/attrib/weapon/axis/small_arms/machine_gun/sub_machine_gun/panzer_grenadier_mp40_smg_sp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,mp40_tracer
+attrib/attrib/weapon/axis/small_arms/machine_gun/sub_machine_gun/panzer_grenadier_mp44_smg.rgd,"weapon_bag/fx_action_target_name (trace aims at the right name, look only)",mp40_target,mp44_default_target
+attrib/attrib/weapon/axis/small_arms/machine_gun/sub_machine_gun/panzer_grenadier_mp44_smg.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,mp44_default_tracer
+attrib/attrib/weapon/axis/small_arms/machine_gun/sub_machine_gun/panzer_grenadier_mp44_smg_mp.rgd,"weapon_bag/fx_action_target_name (trace aims at the right name, look only)",mp40_target,mp44_default_target
+attrib/attrib/weapon/axis/small_arms/machine_gun/sub_machine_gun/panzer_grenadier_mp44_smg_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,mp44_default_tracer
+attrib/attrib/weapon/axis/small_arms/machine_gun/sub_machine_gun/stg44_civilian_carbine_mp.rgd,"weapon_bag/fx_action_target_name (trace aims at the right name, look only)",mp40_target,mp44_default_target
+attrib/attrib/weapon/axis/small_arms/machine_gun/sub_machine_gun/stg44_elite_carbine_mp.rgd,"weapon_bag/fx_action_target_name (trace aims at the right name, look only)",mp40_target,mp44_default_target
+attrib/attrib/weapon/axis/small_arms/machine_gun/sub_machine_gun/stg44_regular_carbine_mp.rgd,"weapon_bag/fx_action_target_name (trace aims at the right name, look only)",mp40_target,mp44_default_target
+attrib/attrib/weapon/axis/small_arms/machine_gun/sub_machine_gun/stg44_veteran_carbine_mp.rgd,"weapon_bag/fx_action_target_name (trace aims at the right name, look only)",mp40_target,mp44_default_target
+attrib/attrib/weapon/axis/small_arms/machine_gun/sub_machine_gun/stormtrooper_mp40_smg_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,mp40_tracer
+attrib/attrib/weapon/axis/small_arms/machine_gun/sub_machine_gun/sturm_pioneer_mp44_smg_mp.rgd,"weapon_bag/fx_action_target_name (trace aims at the right name, look only)",mp40_target,mp44_default_target
+attrib/attrib/weapon/axis/small_arms/machine_gun/sub_machine_gun/sturm_pioneer_mp44_smg_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,mp44_default_tracer
+attrib/attrib/weapon/axis/small_arms/machine_gun/sub_machine_gun/urban_panzer_grenadier_mp40_smg_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,mp40_tracer
+attrib/attrib/weapon/axis/small_arms/machine_gun/sub_machine_gun/vplus182_mkb42_mp.rgd,"weapon_bag/fx_action_target_name (trace aims at the right name, look only)",mp40_target,mp44_default_target
+attrib/attrib/weapon/axis/small_arms/machine_gun/sub_machine_gun/vplus183_mab38_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,smg_ppsh41_tracer
+attrib/attrib/weapon/axis/small_arms/machine_gun/sub_machine_gun/vplus183_mp34_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,fx_sten_tracer
+attrib/attrib/weapon/axis/small_arms/machine_gun/sub_machine_gun/vplus183_zk383_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,fx_sten_tracer
+attrib/attrib/weapon/axis/small_arms/machine_gun/sub_machine_gun/weapon_crew_&_pioneer_mp40_smg.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,mp40_tracer
+attrib/attrib/weapon/axis/small_arms/machine_gun/sub_machine_gun/weapon_crew_&_pioneer_mp40_smg_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,mp40_tracer
+attrib/attrib/weapon/axis/small_arms/single_fire/pistol/luger_p08_9mm_pistol.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,pistol_tracer
+attrib/attrib/weapon/axis/small_arms/single_fire/pistol/luger_p08_9mm_pistol_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,pistol_tracer
+attrib/attrib/weapon/axis/small_arms/single_fire/rifle/g43_sniper_incendiary_explosive_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,fx_g34_sniperfire_tracer
+attrib/attrib/weapon/axis/small_arms/single_fire/rifle/g43_sniper_sniper.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,fx_g34_sniperfire_tracer
+attrib/attrib/weapon/axis/small_arms/single_fire/rifle/g43_sniper_sniper_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,fx_g34_sniperfire_tracer
+attrib/attrib/weapon/axis/small_arms/single_fire/rifle/grenadier_kar_98k_rifle.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,kar98_tracer
+attrib/attrib/weapon/axis/small_arms/single_fire/rifle/grenadier_kar_98k_rifle_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,kar98_tracer
+attrib/attrib/weapon/axis/small_arms/single_fire/rifle/jaeger_g43_rifle.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,fx_g34_sniperfire_tracer
+attrib/attrib/weapon/axis/small_arms/single_fire/rifle/jaeger_g43_rifle_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,fx_g34_sniperfire_tracer
+attrib/attrib/weapon/axis/small_arms/single_fire/rifle/jaeger_panzergren_g43_rifle_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,fx_g34_sniperfire_tracer
+attrib/attrib/weapon/axis/small_arms/single_fire/rifle/ostruppen_kar_98k_rifle.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,kar98_tracer
+attrib/attrib/weapon/axis/small_arms/single_fire/rifle/ostruppen_kar_98k_rifle_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,kar98_tracer
+attrib/attrib/weapon/axis/small_arms/single_fire/rifle/panzer_grenadier_kar_98k_rifle_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,kar98_tracer
+attrib/attrib/weapon/axis/small_arms/single_fire/rifle/repair_pioneer_kar_98k_rifle_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,kar98_tracer
+attrib/attrib/weapon/axis/small_arms/single_fire/rifle/stormtrooper_g43.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,fx_g34_sniperfire_tracer
+attrib/attrib/weapon/axis/small_arms/single_fire/rifle/vplus183_g3340_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,kar98_tracer
+attrib/attrib/weapon/axis/small_arms/single_fire/rifle/vplus183_m95_mp.rgd,"weapon_bag/fx_action_target_name (trace aims at the right name, look only)",kar98_target,nagant_rifle_target
+attrib/attrib/weapon/british/small_arms/machine_gun/light_machine_gun/commando_vickers_k_light_machine_gun_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,lmg_vickers_tracer
+attrib/attrib/weapon/british/small_arms/machine_gun/light_machine_gun/tommy_lewis_light_machine_gun_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,fx_lmg_bren_tracer
+attrib/attrib/weapon/british/small_arms/machine_gun/light_machine_gun/vplus183_bren_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,fx_lmg_bren_tracer
+attrib/attrib/weapon/british/small_arms/machine_gun/light_machine_gun/vplus183_lewis_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,lmg_dp28_tracer
+attrib/attrib/weapon/british/small_arms/machine_gun/light_machine_gun/vplus183_vb_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,fx_lmg_bren_tracer
+attrib/attrib/weapon/british/small_arms/machine_gun/sub_machine_gun/avre_crew_sten_9mm_smg_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,mp40_tracer
+attrib/attrib/weapon/british/small_arms/machine_gun/sub_machine_gun/commando_m1_thompson_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,smg_thompson_tracer
+attrib/attrib/weapon/british/small_arms/machine_gun/sub_machine_gun/engineer_sten_9mm_smg_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,fx_sten_tracer
+attrib/attrib/weapon/british/small_arms/single_fire/pistol/brit_medic_pistol_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,fx_1911_pistol_tracer
+attrib/attrib/weapon/british/small_arms/single_fire/pistol/brit_officer_pistol_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,fx_1911_pistol_tracer
+attrib/attrib/weapon/british/small_arms/single_fire/rifle/commando_de_lisle_carbine_assassinate_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,fx_g34_sniperfire_tracer
+attrib/attrib/weapon/british/small_arms/single_fire/rifle/commando_de_lisle_carbine_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,fx_g34_sniperfire_tracer
+attrib/attrib/weapon/british/small_arms/single_fire/rifle/commando_lee_enfield_rifle_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,fx_garand_rifle_tracer
+attrib/attrib/weapon/british/small_arms/single_fire/rifle/medic_lee_enfield_rifle_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,fx_lee_enfield_tracer
+attrib/attrib/weapon/british/small_arms/single_fire/rifle/raid_section_lee_enfield_rifle_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,fx_lee_enfield_tracer
+attrib/attrib/weapon/british/small_arms/single_fire/rifle/sniper_lee_enfield_rifle_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,fx_lee_enfield_tracer
+attrib/attrib/weapon/british/small_arms/single_fire/rifle/tommy_lee_enfield_rifle_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,fx_lee_enfield_tracer
+attrib/attrib/weapon/british/small_arms/single_fire/rifle/tommy_scoped_lee_enfield_rifle_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,fx_lee_enfield_tracer
+attrib/attrib/weapon/british/small_arms/single_fire/rifle/tommy_scoped_lee_enfield_rifle_sniper_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,fx_lee_enfield_tracer
+attrib/attrib/weapon/british/small_arms/single_fire/rifle/weapon_crew_lee_enfield_rifle_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,fx_lee_enfield_tracer
+attrib/attrib/weapon/german/small_arms/machine_gun/sub_machine_gun/grenadier_mp44_smg_mp.rgd,"weapon_bag/fx_action_target_name (trace aims at the right name, look only)",mp40_target,mp44_default_target
+attrib/attrib/weapon/german/small_arms/machine_gun/sub_machine_gun/grenadier_mp44_smg_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,mp44_default_tracer
+attrib/attrib/weapon/soviet/flame_throwers/grenade/vplus151_flak_fire_dotdamage_mp.rgd,"weapon_bag/fx_munition_name (no big fire on flak hits, look only)",mortarincendiary,
+attrib/attrib/weapon/soviet/small_arms/machine_gun/light_machine_gun/vplus182_rpd_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,fx_bar_rifle_tracer
+attrib/attrib/weapon/soviet/small_arms/machine_gun/light_machine_gun/vplus183_maxtok_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,fx_lmg_1919a6_tracer
+attrib/attrib/weapon/soviet/small_arms/machine_gun/sub_machine_gun/conscript_ppsh-41_sub_machine_gun_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,smg_ppsh41_tracer
+attrib/attrib/weapon/soviet/small_arms/machine_gun/sub_machine_gun/guard_troops_ppsh-41_sub_machine_gun_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,smg_ppsh41_tracer
+attrib/attrib/weapon/soviet/small_arms/machine_gun/sub_machine_gun/partisan_ppsh-41_sub_machine_gun_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,smg_ppsh41_tracer
+attrib/attrib/weapon/soviet/small_arms/machine_gun/sub_machine_gun/partisian_mp44_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,mp44_default_tracer
+attrib/attrib/weapon/soviet/small_arms/machine_gun/sub_machine_gun/shock troops_ppsh-41_sub_machine_gun.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,smg_ppsh41_tracer
+attrib/attrib/weapon/soviet/small_arms/machine_gun/sub_machine_gun/shock troops_ppsh-41_sub_machine_gun_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,smg_ppsh41_tracer
+attrib/attrib/weapon/soviet/small_arms/single_fire/pistol/isakovich_colt_m1911_45_pistol.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,colt45_tracer
+attrib/attrib/weapon/soviet/small_arms/single_fire/pistol/isakovich_colt_m1911_45_pistol_l.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,pistol_l_tracer
+attrib/attrib/weapon/soviet/small_arms/single_fire/pistol/isakovich_colt_m1911_45_pistol_l_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,pistol_l_tracer
+attrib/attrib/weapon/soviet/small_arms/single_fire/pistol/isakovich_colt_m1911_45_pistol_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,colt45_tracer
+attrib/attrib/weapon/soviet/small_arms/single_fire/pistol/isakovich_colt_m1911_45_pistol_r.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,pistol_r_tracer
+attrib/attrib/weapon/soviet/small_arms/single_fire/pistol/isakovich_colt_m1911_45_pistol_r_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,pistol_r_tracer
+attrib/attrib/weapon/soviet/small_arms/single_fire/pistol/nagant_m1895_revolver.rgd,"weapon_bag/fx_action_target_name (trace aims at the right name, look only)",fx_nagant_pistol_tracer,nagant_pistol_target
+attrib/attrib/weapon/soviet/small_arms/single_fire/pistol/nagant_m1895_revolver.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,fx_nagant_pistol_tracer
+attrib/attrib/weapon/soviet/small_arms/single_fire/pistol/nagant_m1895_revolver_227.rgd,"weapon_bag/fx_action_target_name (trace aims at the right name, look only)",fx_nagant_pistol_tracer,nagant_pistol_target
+attrib/attrib/weapon/soviet/small_arms/single_fire/pistol/nagant_m1895_revolver_227.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,fx_nagant_pistol_tracer
+attrib/attrib/weapon/soviet/small_arms/single_fire/pistol/nagant_m1895_revolver_227_enemy.rgd,"weapon_bag/fx_action_target_name (trace aims at the right name, look only)",fx_nagant_pistol_tracer,nagant_pistol_target
+attrib/attrib/weapon/soviet/small_arms/single_fire/pistol/nagant_m1895_revolver_227_enemy.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,fx_nagant_pistol_tracer
+attrib/attrib/weapon/soviet/small_arms/single_fire/pistol/nagant_m1895_revolver_mp.rgd,"weapon_bag/fx_action_target_name (trace aims at the right name, look only)",fx_nagant_pistol_tracer,nagant_pistol_target
+attrib/attrib/weapon/soviet/small_arms/single_fire/pistol/weapon_crew_colt_m1911_45_pistol.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,colt45_tracer
+attrib/attrib/weapon/soviet/small_arms/single_fire/pistol/weapon_crew_colt_m1911_45_pistol_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,colt45_tracer
+attrib/attrib/weapon/soviet/small_arms/single_fire/rifle/conscript_svt_rifle_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,svt40_tracer
+attrib/attrib/weapon/soviet/small_arms/single_fire/rifle/guards_troops_mosin_nagant_rifle.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,fx_mosin_nagant_rifle_tracer
+attrib/attrib/weapon/soviet/small_arms/single_fire/rifle/guards_troops_mosin_nagant_rifle_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,fx_mosin_nagant_rifle_tracer
+attrib/attrib/weapon/soviet/small_arms/single_fire/rifle/mosin_nagant_rifle_combat_engineer_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,fx_mosin_nagant_rifle_tracer
+attrib/attrib/weapon/soviet/small_arms/single_fire/rifle/mosin_nagant_rifle_conscript.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,fx_mosin_nagant_rifle_tracer
+attrib/attrib/weapon/soviet/small_arms/single_fire/rifle/mosin_nagant_rifle_conscript_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,fx_mosin_nagant_rifle_tracer
+attrib/attrib/weapon/soviet/small_arms/single_fire/rifle/mosin_nagant_rifle_sniper.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,fx_mosin_nagant_rifle_tracer
+attrib/attrib/weapon/soviet/small_arms/single_fire/rifle/mosin_nagant_rifle_sniper_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,fx_mosin_nagant_sniper_tracer
+attrib/attrib/weapon/soviet/small_arms/single_fire/rifle/mosin_nagant_rifle_weapon_crew.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,fx_mosin_nagant_rifle_tracer
+attrib/attrib/weapon/soviet/small_arms/single_fire/rifle/mosin_nagant_rifle_weapon_crew_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,fx_mosin_nagant_rifle_tracer
+attrib/attrib/weapon/soviet/small_arms/single_fire/rifle/mosin_nagant_sniper_rifle.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,fx_mosin_nagant_sniper_tracer
+attrib/attrib/weapon/soviet/small_arms/single_fire/rifle/mosin_nagant_sniper_rifle_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,fx_mosin_nagant_sniper_tracer
+attrib/attrib/weapon/soviet/small_arms/single_fire/rifle/partisan_kar_98k_rifle_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,kar98_tracer
+attrib/attrib/weapon/soviet/small_arms/single_fire/rifle/partisan_squad_kar_98k_rifle_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,kar98_tracer
+attrib/attrib/weapon/soviet/small_arms/single_fire/rifle/partisan_svt_rifle_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,svt40_tracer
+attrib/attrib/weapon/soviet/small_arms/single_fire/rifle/partisan_troops_mosin_nagant_rifle_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,fx_mosin_nagant_rifle_tracer
+attrib/attrib/weapon/soviet/small_arms/single_fire/rifle/penal_troops_svt_rifle.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,svt40_tracer
+attrib/attrib/weapon/soviet/small_arms/single_fire/rifle/penal_troops_svt_rifle_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,svt40_tracer
+attrib/attrib/weapon/soviet/small_arms/single_fire/rifle/shock_troops_mosin_nagant_rifle_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,fx_mosin_nagant_rifle_tracer
+attrib/attrib/weapon/soviet/small_arms/single_fire/rifle/vplus183_avs36_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,svt40_tracer
+attrib/attrib/weapon/soviet/small_arms/single_fire/rifle/vplus183_fedorov_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,svt40_tracer
+attrib/attrib/weapon/soviet/small_arms/single_fire/rifle/vplus183_sks45_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,svt40_tracer
+attrib/attrib/weapon/sp/small_arms/single_fire/rifle/g43_sniper_sniper_ground_attack.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,fx_g34_sniperfire_tracer
+attrib/attrib/weapon/sp/small_arms/single_fire/rifle/m11_ania_mosin_nagant_sniper_rifle.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,fx_mosin_nagant_sniper_tracer
+attrib/attrib/weapon/sp/small_arms/single_fire/rifle/mosin_nagant_rifle_conscript_harmless.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,fx_mosin_nagant_rifle_tracer
+attrib/attrib/weapon/west_german/small_arms/machine_gun/sub_machine_gun/assault_pioneer_mp44_smg_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,mp44_default_tracer
+attrib/attrib/weapon/west_german/small_arms/machine_gun/sub_machine_gun/panzerfusilier_mp44.rgd,"weapon_bag/fx_action_target_name (trace aims at the right name, look only)",mp40_target,mp44_default_target
+attrib/attrib/weapon/west_german/small_arms/machine_gun/sub_machine_gun/panzerfusilier_mp44.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,mp44_default_tracer
+attrib/attrib/weapon/west_german/small_arms/machine_gun/sub_machine_gun/pioneer_mp40_smg_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,mp40_tracer
+attrib/attrib/weapon/west_german/small_arms/machine_gun/sub_machine_gun/volksgrenadier_mp44_smg_mp.rgd,"weapon_bag/fx_action_target_name (trace aims at the right name, look only)",mp40_target,mp44_default_target
+attrib/attrib/weapon/west_german/small_arms/machine_gun/sub_machine_gun/volksgrenadier_mp44_smg_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,mp44_default_tracer
+attrib/attrib/weapon/west_german/small_arms/machine_gun/sub_machine_gun/vplus183_vg15_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,mp44_default_tracer
+attrib/attrib/weapon/west_german/small_arms/machine_gun/sub_machine_gun/waffen_elite_grenadier_mp44_smg_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,mp44_infrared_tracer
+attrib/attrib/weapon/west_german/small_arms/machine_gun/sub_machine_gun/waffen_elite_grenadier_mp44_vampir_smg_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,mp44_infrared_tracer
+attrib/attrib/weapon/west_german/small_arms/machine_gun/sub_machine_gun/waffen_mp44_infrared.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,mp44_infrared_tracer
+attrib/attrib/weapon/west_german/small_arms/machine_gun/sub_machine_gun/weapon_crew_mp40_smg_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,mp40_tracer
+attrib/attrib/weapon/west_german/small_arms/single_fire/pistol/officer_luger_p08_9mm_pistol_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,pistol_tracer
+attrib/attrib/weapon/west_german/small_arms/single_fire/rifle/jaeger_light_recon_g43.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,fx_g34_sniperfire_tracer
+attrib/attrib/weapon/west_german/small_arms/single_fire/rifle/mg34_kar_98k_rifle_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,kar98_tracer
+attrib/attrib/weapon/west_german/small_arms/single_fire/rifle/panzerfusilier_g43.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,fx_g34_sniperfire_tracer
+attrib/attrib/weapon/west_german/small_arms/single_fire/rifle/panzerfusilier_kar_98k_rifle_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,kar98_tracer
+attrib/attrib/weapon/west_german/small_arms/single_fire/rifle/volksgrenadier_kar_98k_rifle_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,kar98_tracer
+attrib/attrib/weapon/west_german/small_arms/single_fire/rifle/vplus183_k98t_elite_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,kar98_tracer
+attrib/attrib/weapon/west_german/small_arms/single_fire/rifle/waffen_wlite_kar_98k_rifle_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,kar98_tracer
+attrib/attrib/weapon/west_german/small_arms/single_fire/rifle/weapon_crew_kar_98k_rifle_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,kar98_tracer
+attrib/attrib/move_type/vplus_volks_run.rgd,move_type_bag/pace_to_leapfrog,medium,veryfast
+attrib/attrib/move_type/vplus_volks_run.rgd,move_type_bag/chance_to_leapfrog,1.0,1.0
+attrib/attrib/move_type/vplus_volks_run.rgd,move_type_bag/max_elements_leapfrogging_simultaneously,1.0,1.0
+attrib/attrib/move_type/vplus_volks_run.rgd,move_type_bag/secs_to_delay_leapfrog_start_min,0.25,0.2
+attrib/attrib/move_type/vplus_volks_run.rgd,move_type_bag/secs_to_delay_leapfrog_start_max,0.5,0.5
+attrib/attrib/move_type/vplus_volks_run.rgd,move_type_bag/secs_between_leapfrogs_min,0.5,0.3
+attrib/attrib/move_type/vplus_volks_run.rgd,move_type_bag/secs_between_leapfrogs_max,1.0,0.8
+attrib/attrib/move_type/vplus_volks_run.rgd,move_type_bag/min_threshold_to_leapfrog_distance,3.5,2.5
+attrib/attrib/move_type/vplus_volks_run.rgd,move_type_bag/no_leapfrog_within_radius_of_target,8.0,6.0
+attrib/attrib/move_type/vplus_volks_run.rgd,move_type_bag/secs_to_hold_on_cover_spot_min,2.0,0.0
+attrib/attrib/move_type/vplus_volks_run.rgd,move_type_bag/secs_to_hold_on_cover_spot_max,4.0,0.0
+attrib/attrib/move_type/vplus_volks_run.rgd,move_type_bag/speed_cap_to_catchup,4.900000095367432,6.0
+attrib/attrib/sbps/races/west_german/soldiers/volksgrenadier_squad/vplus141_volksgrenadier_squad_mp.rgd,squad_action_apply_ext/actions/override_move_type_action,,vplus_volks_run
+attrib/attrib/sbps/races/west_german/soldiers/volksgrenadier_squad/volksgrenadier_squad_mp.rgd,squad_action_apply_ext/actions/override_move_type_action,,vplus_volks_run
 attrib/attrib/sbps/races/aef/team_weapons/m2_107mm_mortar_squad_mp.rgd,squad_ability_ext/abilities (Hold Fire that ends with the crew),british_mortar_hold_fire_mp,3f698c4a5048428d9fdb675aa488f596:british_mortar_hold_fire_gun_vplus1835
 attrib/attrib/sbps/races/aef/team_weapons/m5_76mm_at_gun_squad_mp.rgd,squad_ability_ext/abilities (Hold Fire that ends with the crew),british_mortar_hold_fire_mp,3f698c4a5048428d9fdb675aa488f596:british_mortar_hold_fire_gun_vplus1835
 attrib/attrib/sbps/races/aef/team_weapons/bofors/aef_bofors_autocannon_squad_mp.rgd,squad_ability_ext/abilities (Hold Fire that ends with the crew),british_mortar_hold_fire_mp,3f698c4a5048428d9fdb675aa488f596:british_mortar_hold_fire_gun_vplus1835

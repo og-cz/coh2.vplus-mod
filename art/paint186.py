@@ -8,9 +8,9 @@ C={'fresh':(.42,   .0,   .012, .0,    .06,  .08,  .04, .00,  .22,  .0,   .10),
    'worn': (.50,   .0,   .030, 1.45,   .85,  .75,  .65, .16,  .85,  .25,  .07),
    'gear': (.56,   .0,   .040, .80,   .45,  .44,  .34, .03,  .40,  .18,  .07)}
 # levels 4 and 5 (28 Dec): level 3 ('worn') with soft layers of its own on top; 1 to 3 are untouched, running gear and tracks are the same on all five
-C['w4']=(.50,.0,.031,1.50,.88,.78,.66,.16,.88,.25,.065); C['w5']=(.50,.0,.032,1.55,.90,.84,.70,.17,.90,.25,.06)   # calmer: level 3 with a few extra marks
+C['w4']=(.50,.0,.031,1.50,.88,.78,.66,.16,.88,.25,.065); C['w5']=(.52,.0,.036,1.80,1.10,1.00,.86,.24,1.0,.45,.05)   # calmer: level 3 with a few extra marks
 #      specks grime  rubbed chips steel  runs  stains
-WX={'w4':(.10,.17,.12,.12,.10,.20,.0),'w5':(.26,.27,.17,.26,.20,.30,.0)}
+WX={'w4':(.10,.17,.12,.12,.10,.20,.0),'w5':(.42,.40,.30,.52,.34,.50,.34)}   # 1.8.38: level 5 is the strongest look (was hardly more than 4)
 def vol(X,sc,seed):
     """noise laid in space: a patch runs on from plate to plate"""
     from scipy.ndimage import map_coordinates

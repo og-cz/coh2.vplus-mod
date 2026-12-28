@@ -1,6 +1,6 @@
 # COH2 V+ Mod: complete documentation
 
-State of this file: **test build 1.8.37, 29 December 2026**. The released version is 1.5.1. Things marked *test build* are not released yet.
+State of this file: **test build 1.8.38, 29 December 2026**. The released version is 1.5.1. Things marked *test build* are not released yet.
 
 1. [Overview](#1-overview)
 2. [Vehicle paint](#2-vehicle-paint)
@@ -26,7 +26,7 @@ V+ is a realism overhaul for all five armies. It is a **tuning pack** (the rules
 |---|---|---|
 | Released mod | `VanillaPlus.sga` | 1.5.1 |
 | Infantry build, no tank changes | `VanillaPlus_Infantry.sga` | 1.5.1 |
-| Test build | `VPlus_Test.sga` | 1.8.37 |
+| Test build | `VPlus_Test.sga` | 1.8.38 |
 | German uniforms | `VPlus_Uniforms.sga` | with the test build |
 | Paint, movements, effects, Allied officers, guns | `VPlus_Allies.sga` | with the test build |
 | New Tanks | `VPlus_Test_NewTanks.sga` + `VPlus_NewTanks.sga` | own test build |
@@ -79,9 +79,9 @@ A condition says how used the paint looks. The base colour never changes. **Trac
 |---|---|---|
 | **1** | `fresh` | nearly new paint, hardly any scratches |
 | **2** | `used` | light scratches and a little dust |
-| **3** | `worn` | still fresh but clearly used: scratches, chipped edges, streaks. **The standard of most vehicles** |
-| **4** | `w4` | condition 3 with more chips and small rust spots |
-| **5** | `w5` | a little more than 4. Made and ready, not used on any vehicle now |
+| **3** | `worn` | clearly used: scratches, chipped edges, streaks. Standard of most vehicles until 1.8.37 |
+| **4** | `w4` | condition 3 with more chips, dark specks and first rust runs. **All guns since 1.8.38** |
+| **5** | `w5` | the strongest: dirt clouds, rust runs, rubbed paint, many chips. Made stronger in 1.8.38. **All vehicles since 1.8.38, as a test** |
 
 ![OKW conditions](docs/images/conditions_okw.jpg)
 ![Ostheer conditions](docs/images/conditions_ost.jpg)
@@ -90,49 +90,49 @@ A condition says how used the paint looks. The base colour never changes. **Trac
 
 | Vehicle or gun | OKW colour | Cond. | Ostheer colour | Cond. |
 |---|---|---|---|---|
-| Panzer IV | medium gray | 3 | dunkelgelb | 3 |
-| Panther | light gray | 3 | earth yellow + olive green camouflage | 3 |
-| Brummbär | light gray | 3 | dusty yellow | 3 |
-| Sturmtiger | light gray | 3 | earth yellow | 3 |
-| Jagdtiger | medium gray | 3 | ochre + olive green camouflage | 3 |
-| Hetzer | light gray | 3 | dunkelgelb + olive green and red-brown camouflage | 3 |
-| Elefant | light gray | 4 | dunkelgelb | 4 |
-| StuG III | light gray | 4 | earth yellow | 4 |
-| Ostwind | light gray | 3 | dunkelgelb | 3 |
-| Luchs | light cool gray | 3 | dusty yellow | 3 |
-| Jagdpanzer IV | dark cool gray | 3 | earth yellow + red-brown camouflage | 3 |
-| Tiger | dark gray | 4 | dunkelgelb | 4 |
-| King Tiger | light gray | 3 | dunkelgelb + olive green and red-brown camouflage | 3 |
-| Sd.Kfz. 222 | light cool gray | 3 | dusty yellow | 3 |
-| Puma | light cool gray | 3 | dunkelgelb | 3 |
-| Sd.Kfz. 250 | medium gray | 3 | dunkelgelb | 3 |
-| Half-track with canvas | medium gray | 3 | dunkelgelb | 3 |
-| Sd.Kfz. 251 | medium gray | 3 | dunkelgelb | 3 |
-| Sd.Kfz. 251/17 Flak | medium gray | 3 | dunkelgelb | 3 |
-| Sd.Kfz. 251/20 infrared | medium gray | 3 | dusty yellow | 3 |
-| Panzerwerfer 42 | medium gray | 3 | earth yellow | 3 |
-| Opel Blitz | Kübelwagen gray | 3 | beige | 3 |
-| sWS | Kübelwagen gray | 3 | beige | 3 |
-| Goliath | Kübelwagen gray | 3 | dunkelgelb | 3 |
-| Kübelwagen | Kübelwagen gray | 2 | Kübelwagen gray | 2 |
-| Pak 40 | medium gray | 2 | dunkelgelb | 3 |
-| Pak 43 | medium gray | 2 | dunkelgelb | 2 |
-| leFH 18 | medium gray | 2 | dusty yellow | 2 |
-| GrW 34 mortar | medium gray | 2 | earth yellow | 2 |
-| Pak 36 | medium gray | 2 | dunkelgelb | 1 |
-| 12 cm mortar | medium gray | 2 | dusty yellow | 2 |
-| 5 cm mortar | medium gray | 2 | dunkelgelb | 2 |
-| leIG 18 | medium gray | 2 | dusty yellow | 1 |
-| Raketenwerfer 43 | medium gray | 2 | earth yellow | 2 |
-| Flak 38 | medium gray | 2 | dunkelgelb | 2 |
-| Pak 38 | medium gray | 2 | dunkelgelb | 2 |
-| sFH 18 | medium gray | 2 | earth yellow | 2 |
-| 8.8 cm Flak | medium gray | 2 | dunkelgelb | 2 |
-| MG 08 | dark gray | 2 | earth yellow | 2 |
+| Panzer IV | medium gray | 5 | dunkelgelb | 5 |
+| Panther | light gray | 5 | earth yellow + olive green camouflage | 5 |
+| Brummbär | light gray | 5 | dusty yellow | 5 |
+| Sturmtiger | light gray | 5 | earth yellow | 5 |
+| Jagdtiger | medium gray | 5 | ochre + olive green camouflage | 5 |
+| Hetzer | light gray | 5 | dunkelgelb + olive green and red-brown camouflage | 5 |
+| Elefant | light gray | 5 | dunkelgelb | 5 |
+| StuG III | light gray | 5 | earth yellow | 5 |
+| Ostwind | light gray | 5 | dunkelgelb | 5 |
+| Luchs | light cool gray | 5 | dusty yellow | 5 |
+| Jagdpanzer IV | dark cool gray | 5 | earth yellow + red-brown camouflage | 5 |
+| Tiger | dark gray | 5 | dunkelgelb | 5 |
+| King Tiger | light gray | 5 | dunkelgelb + olive green and red-brown camouflage | 5 |
+| Sd.Kfz. 222 | light cool gray | 5 | dusty yellow | 5 |
+| Puma | light cool gray | 5 | dunkelgelb | 5 |
+| Sd.Kfz. 250 | medium gray | 5 | dunkelgelb | 5 |
+| Half-track with canvas | medium gray | 5 | dunkelgelb | 5 |
+| Sd.Kfz. 251 | medium gray | 5 | dunkelgelb | 5 |
+| Sd.Kfz. 251/17 Flak | medium gray | 5 | dunkelgelb | 5 |
+| Sd.Kfz. 251/20 infrared | medium gray | 5 | dusty yellow | 5 |
+| Panzerwerfer 42 | medium gray | 5 | earth yellow | 5 |
+| Opel Blitz | Kübelwagen gray | 5 | beige | 5 |
+| sWS | Kübelwagen gray | 5 | beige | 5 |
+| Goliath | Kübelwagen gray | 5 | dunkelgelb | 5 |
+| Kübelwagen | Kübelwagen gray | 5 | Kübelwagen gray | 5 |
+| Pak 40 | medium gray | 4 | dunkelgelb | 4 |
+| Pak 43 | medium gray | 4 | dunkelgelb | 4 |
+| leFH 18 | medium gray | 4 | dusty yellow | 4 |
+| GrW 34 mortar | medium gray | 4 | earth yellow | 4 |
+| Pak 36 | medium gray | 4 | dunkelgelb | 4 |
+| 12 cm mortar | medium gray | 4 | dusty yellow | 4 |
+| 5 cm mortar | medium gray | 4 | dunkelgelb | 4 |
+| leIG 18 | medium gray | 4 | dusty yellow | 4 |
+| Raketenwerfer 43 | medium gray | 4 | earth yellow | 4 |
+| Flak 38 | medium gray | 4 | dunkelgelb | 4 |
+| Pak 38 | medium gray | 4 | dunkelgelb | 4 |
+| sFH 18 | medium gray | 4 | earth yellow | 4 |
+| 8.8 cm Flak | medium gray | 4 | dunkelgelb | 4 |
+| MG 08 | dark gray | 4 | earth yellow | 4 |
 
 Soviet guns have their own greens: 4BO `#5E6746`, olive `#6D714F`, faded green `#818361`, dark green `#4D563C`.
 
-**To change a colour or condition:** edit the table `T` and the lists `_C`, `_W`, `_4` in `art/skin185.py`, run `art/army184.py`, then pack.
+**To change a colour or condition:** edit the table `T` and the lists `_C` (colour), `_W` and `_O` (condition of OKW and Ostheer) in `art/skin185.py`; how strong a condition is stands in `C` and `WX` in `art/paint186.py`, run `art/army184.py`, then pack.
 
 ### Markings
 
@@ -154,6 +154,12 @@ Soviet guns have their own greens: 4BO `#5E6746`, olive `#6D714F`, faded green `
 - **Machine gunners** wear a hood, a long coat and ammunition belts.
 - **Heads:** real hair, mostly blond and light brown, some dark.
 - **Allies:** Patton and MacArthur style generals and officers for the US, own officers for the British, field uniforms for the Soviet commissars. Normal Allied squads have one to three different men.
+
+![OKW squads](docs/images/units_okw.jpg)
+![Ostheer squads](docs/images/units_ost.jpg)
+![Allied officers](docs/images/units_allied_officers.jpg)
+
+Design sheets of 26 December; small details changed after that.
 
 ### Special squads
 
@@ -199,6 +205,8 @@ The complete lists with prices are in [docs/TABLES.md](docs/TABLES.md).
 | Hand weapons | MP 34, MP 38, G33/40, MKb 42(H), FG 42, RPD, Johnson, Charlton and more |
 
 The full list of imported models is `reports/ironside_assets.csv`.
+
+![New guns and tanks](docs/images/new_guns_and_tanks.jpg)
 
 ### Buttons
 
@@ -254,33 +262,33 @@ Examples for one average hit: Pak 40 does 112 to a half-track, 77 to a medium ta
 
 ### Bullet traces
 
-| Weapon | Width against the base game's own |
+| Weapon | Width |
 |---|---|
-| Rifles, snipers | 0.099 (the game's German rifle has 0.15) |
-| SMGs, pistols, StG 44 | 0.077 |
-| Anti-tank rifles | 0.143 |
-| All machine guns | 77% |
-| Soviet quad .50 | 42% |
+| Rifles, snipers | 0.124 (+25% in 1.8.38; the game's German rifle has 0.15) |
+| SMGs, pistols, StG 44 | 0.089 (+15% in 1.8.38) |
+| Anti-tank rifles | 0.179 (+25%) |
+| All machine guns | 69% of the game's own (-10% in 1.8.38) |
+| Soviet quad .50 | 0.39, as thick as the Soviet machine gun was in 1.8.37 |
 | Autocannons, flak | no added trace, the firing smoke is enough |
 
-All hand weapons draw their trace at speed 120. The real bullets fly at 350 to 750 m/s, much too fast to be seen.
+**Two ways to draw a trace.** Guns with a real flying bullet: the game draws nothing, so V+ adds the trace to the gun's muzzle effect. It aims at the name in the weapon's `fx_action_target_name`; if gun model and weapon use different names, there is no trace (that was the StG 44 bug). Guns without a flying bullet: the game draws its own trace when the weapon names it in `fx_tracer_name` (that name was missing on the Luftwaffe officer's Luger and 142 other weapons). The asset pack replaces the game's trace files with thin ones.
 
 ### Hit effects
 
 | Gun | Size now |
 |---|---|
-| Rifles, SMGs, pistols | about 0.37 |
-| Machine guns | 0.55 |
-| Flak and autocannons (222, Luchs, Ostwind, Bofors, Flak 38) | 0.35 |
+| Rifles, SMGs, pistols | about 0.36 |
+| Machine guns | 0.45 (the effect of 1.8.36, 10% smaller) |
+| Flak and autocannons (222, Luchs, 251/17, Ostwind, Bofors, Flak 38) | 0.20, the glow, ring and flash 0.12 |
 | 37 and 45 mm | about half |
 | 50 and 57 mm | 0.60 |
 | 75 and 76 mm | 0.60 (-25%) |
 | 85 mm and up | 0.90 (-10%) |
 | High explosive, 75 and 76 mm | -15% |
 | High explosive, 85 mm and up | unchanged, howitzers use the same effect |
-| Bounces, all guns | -20%, all guns share one effect |
+| Bounces of shells | -20%, all guns share one effect |
 
-Sizes are set in `art/impact37.py`, trace widths in `art/trace37.py`.
+Sizes are set in `art/impact37.py`, trace widths in `art/trace37.py`, names in `look_1838` of `tools/build_vplus.py`.
 
 ---
 
@@ -292,7 +300,11 @@ Sizes are set in `art/impact37.py`, trace widths in `art/trace37.py`.
 - **Calm and fight are two looks.** Calm men slow down and stand. Fighting men brake hard, crouch or kneel.
 - **Every army holds its guns its own way.** Officers, elites, flamethrowers, rocket launchers, machine gunners and snipers have their own movements.
 - **Volksgrenadiers are the test squad** for a feel like Company of Heroes 1. Front men run about 5 m ahead, the last man 4 m behind. Two leaders are 12% faster, the last man 10% slower. They stop and aim in about 0.4 s and move in short dashes during a fight.
-- **Deaths:** a man falls the way the bullet pushes him, in eight directions, standing or running. Some fall as a ragdoll. A small blood puff marks the killing bullet. The chance to die is the same as before.
+- **Taking turns (1.8.38, Volksgrenadiers):** one part of the squad sprints ahead, the others catch up, then the next one goes. This is the game's own leapfrog setting in a move type of its own, `vplus_volks_run` (function `run_1838`). In the base game the leapfrogging man goes at medium pace and waits 2 to 4 s in cover; here he goes at the fastest pace and nobody waits. The speed values of the men are unchanged. To switch it off, remove `run_1838()` from the end of the build.
+
+![Preview](docs/images/volks_run_preview.gif)
+
+- **Deaths:** a man falls the way the bullet pushes him, in eight directions, standing or running. The ragdoll of 1.8.37 is gone, because some men froze in their last pose. Bodies stay on the ground. A small blood puff marks the killing bullet. The chance to die is the same as before.
 
 All movements are the game's own, combined in new ways by `art/energy1835.py` and `art/energy1837.py`.
 
@@ -332,8 +344,8 @@ Files taken from the game or from other mods never go to GitHub.
 
 1. Change the script.
 2. Tuning pack: `art/helpers/bldtest.sh` (build, checks, pack).
-3. Asset pack, if art changed: the art script, then `art/helpers/pack1837.py`.
-4. `art/helpers/df37.py` shows every value that differs from the last build. Only what was planned may be in the list.
+3. Asset pack, if art changed: the art script, then `art/helpers/pack1838.py`.
+4. `art/helpers/df38.py` shows every value that differs from the last build. Only what was planned may be in the list.
 5. Save the installed files as a restore point, then install.
 6. `python tools/make_tables.py <unpacked pack> vanilla/attribdata/attrib` writes new tables. Update this file and the changelog.
 
@@ -366,9 +378,10 @@ The art scripts were written step by step in a Linux work folder and still name 
 | 28 Dec | 1.8.5 to 1.8.10 | Final colours, five conditions, new markings, engineer pages |
 | 28 Dec | 1.8.20 to 1.8.32 | Own movement for every man, better eyesight |
 | 28 Dec | 1.8.33 to 1.8.36 | Bullet traces, smaller hits, Volksgrenadier behaviour |
-| 29 Dec | **1.8.37** | Deaths by direction, blood puff, exact hit sizes, medium gray guns |
+| 29 Dec | 1.8.37 | Deaths by direction, blood puff, exact hit sizes, medium gray guns |
+| 29 Dec | **1.8.38** | Squads take turns running, traces on all hand guns, small flak hits, condition 5 on vehicles and 4 on guns |
 
-Tried and dropped: Radio Man upgrade, hull down and lockdown on combat vehicles, separate uniform squads for each look, black guns for OKW, long sprint strides, double MP 40 and double StG 44.
+Tried and dropped: ragdoll deaths, Radio Man upgrade, hull down and lockdown on combat vehicles, separate uniform squads for each look, black guns for OKW, long sprint strides, double MP 40 and double StG 44.
 
 Every change is in [CHANGELOG.md](CHANGELOG.md).
 
@@ -380,6 +393,7 @@ On the PC in `Documents\My Games\Company of Heroes 2\_vplus_saves\`. Each folder
 
 | Folder | Go back to |
 |---|---|
+| `1.8.37 (29 Dec, before taking turns, condition 5 and small flak)` | the build before 1.8.38 |
 | `1.8.36 (29 Dec, before impacts, deaths and gray guns)` | the build before 1.8.37 |
 | `1.8.34 (28 Dec, before smaller impacts and quicker legs)` | big hit effects, slower Volksgrenadiers |
 | `1.8.32 (28 Dec, before the aggressive behaviour)` | normal squad behaviour |
@@ -423,9 +437,8 @@ Older versions up to 1.4.7 are in `original_backup\` in this project's folder.
 
 ## 13. Open work
 
-- Test 1.8.37 in the game: trace of SMGs and snipers, flak hit size, falls to the side, blood puff.
-- Volksgrenadier movements for all other infantry, then crews. About 117 crew members have no trace yet.
-- Panther, King Tiger and Jagdtiger in condition 4 (idea).
+- Test 1.8.38 in the game: running order of the Volksgrenadiers, trace of StG 44, MP 40 and Luger, flak hits, falls without freezing, condition 5.
+- Then the running order for all other infantry. Crews whose gun fires a real bullet still have no trace.
+- Choose the final conditions (idea: 4 on tanks, 3 on guns).
 - US, British and Soviet uniforms.
-- Typing mistake in the game: the British building is called "Squad Command Posst".
 - Release as 1.5.2: Workshop asset packs first, Ironside as a required item with credit.

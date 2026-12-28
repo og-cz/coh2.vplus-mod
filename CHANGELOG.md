@@ -1,3 +1,14 @@
+## 1.8.38 (29 Dec 2026, test build)
+Look and movement only. No damage, accuracy, range, health or suppression value changed.
+- **Volksgrenadiers take turns running:** one man sprints ahead, the others catch up, then the next one goes. The speed values of the men are unchanged.
+- **Deaths:** the ragdoll is gone, some men froze standing or kneeling. Men fall to the front, back or side, bodies stay.
+- **Bullet trace:** the StG 44, MKb 42 and M95 show their trace. 143 hand weapons without a flying bullet show a trace again, for example the Luger of the Luftwaffe officer and many MP 40s.
+- **Trace widths:** rifles and snipers 25% wider, SMGs and pistols 15% wider, machine guns 10% thinner, the Soviet quad as thick as the Soviet machine gun was before.
+- **Machine gun hits:** back to the effect of 1.8.36, 10% smaller.
+- **Flak and autocannon hits** at 20% of the full size (was 35%), glow and shock ring smaller still, no big fire from incendiary shells.
+- **Wear:** condition 5 is stronger (dirt, rust runs, rubbed paint, more chips). All Ostheer and OKW vehicles are in condition 5, all their guns in condition 4.
+- **Fixed:** the British building is called "Squad Command Post" (was "Posst").
+
 ## 1.8.37 (29 Dec 2026, test build)
 Look and movement only. No damage, accuracy, range, health or suppression value changed.
 - **Bullet trace:** every rifle, SMG, pistol and sniper with a flying bullet now shows its trace at the speed of the Kar98k's trace (120). Before, 85 guns drew it 2 to 7 times too fast to be seen. Rifle, SMG and sniper traces 10% wider. Machine guns at 77% of the game's width (were 70%), the Soviet quad .50 at 42% (40% thinner than before).

@@ -318,7 +318,7 @@ Prices are manpower / fuel. Population is per squad. Ostheer and OKW use the sam
 
 ### British Forces
 
-**Squad Command Posst** (`brit_forward_hq_mp`)
+**Squad Command Post** (`brit_forward_hq_mp`)
 
 | Unit | Men | Price | Pop. |
 |---|---|---|---|

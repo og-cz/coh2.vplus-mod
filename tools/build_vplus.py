@@ -3985,8 +3985,8 @@ def look_1837():
         if pr.startswith('bullet_') and s and s[2] > 120.0: log['ai'].append([rel, 'weapon_bag/fx_tracer_speed (trace slow enough to be seen, look only)', s[2], 120.0]); s[2] = 120.0; n['trace speed'] += 1; ch = 1
         new = None
         if m and m[2]:
-            if m[2] == 'smg' and '/sub_machine_gun/' not in rel and ('/machine_gun/' in rel or '/light_machine_gun/' in rel or '/heavy_machine_gun/' in rel) and 'canister' not in b: new, w = 'bullet', 'mg'
-            elif m[2] == 'shell_medium' and ('/tank_gun/' in rel or '/anti_tank_gun/' in rel): new, w = ('antitank_light', 'light gun') if LIGHT.match(b) else ('shell_75mm', 'medium gun')
+            # machine guns keep the hit effect 'smg' of 1.8.36 again (1.8.38), its size is in the asset pack
+            if m[2] == 'shell_medium' and ('/tank_gun/' in rel or '/anti_tank_gun/' in rel): new, w = ('antitank_light', 'light gun') if LIGHT.match(b) else ('shell_75mm', 'medium gun')
         if new: log['ai'].append([rel, 'weapon_bag/fx_munition_name (hit effect size, look only)', m[2], new]); m[2] = new; n[w] += 1; ch = 1
         if ch: _keep35(rel, d, t)
     print('look 1.8.37:', n)
@@ -3995,7 +3995,7 @@ def men_1837():
     (2) a small blood puff from the bullet that takes him down. (3) Volksgrenadiers: own staggered formation (front men about 5 m ahead, last man 4 m behind, looser hold), quicker start and brake, shorter waits between the dashes."""
     fn = lambda *q: next(f for f in (os.path.join(r, 'attrib', 'attrib', *q) for r in (MOD, SRC)) if os.path.exists(f)); n = 0
     d0, t0 = rgd.load(next(f for r, f in _both('ebps/races/west_german/soldiers').items() if 'vplus161_79g_volksgrenadier_mp' in r)); tpl = next(e for e in node(t0, 'cover_ext', 'tp_open', 'actions')[2] if rgd.name(e[0]) == 'animator_set_action')
-    for c, ragdoll in (('soldier_killed', 0), ('soldier_sniped', 1), ('make_casualty', None)):
+    for c, ragdoll in (('soldier_killed', 0), ('soldier_sniped', 0), ('make_casualty', None)):   # 1.8.38: no ragdoll any more, men froze in their last pose
         f = fn('critical', c + '.rgd'); rel = 'attrib/attrib/critical/' + c + '.rgd'; d, t = rgd.load(f); A = node(t, 'critical_bag', 'actions')
         if ragdoll is not None:
             e = node(t, 'critical_bag', 'actions', 'make_dead', 'death_reaction_table', 'death_reaction', 'death_reaction'); assert e[2] == 'sniped_death', e; log['ai'].append([rel, 'make_dead/death_reaction (how he falls)', e[2], 'normal']); e[2] = 'normal'
@@ -4026,6 +4026,48 @@ def men_1837():
         for key, v in (('speed_max', r4(.75 * 1.45 * 1.15 * V[q[1]])), ('acceleration', 3.2), ('deceleration', 5.0)): e = node(t, 'moving_ext', key); log['ai'].append([rel, 'moving_ext/%s (Volksgrenadiers 1.8.37)' % key, e[2], v]); e[2] = v
         _keep35(rel, d, t); m += 1
     assert n == 3 and k and m; print('men 1.8.37: falls', n, 'places', k, 'men', m)
+def look_1838():
+    """1.8.38, only what is seen. (1) StG 44, MKb 42 and M95 aim their trace at the name their gun model knows (they named the MP 40's or Kar98k's). (2) Hand guns without a flying bullet get the trace that the
+    game draws itself back (the pack had taken the name out); the asset pack brings those traces in the thin widths. (3) The burning of flak hits shows no big fire any more. Damage, accuracy and range stay."""
+    TR = {'1911_pistol_target': 'fx_1911_pistol_tracer', 'colt45_target': 'colt45_tracer', 'nagant_pistol_target': 'fx_nagant_pistol_tracer', 'luger_target': 'pistol_tracer', 'pistol_l_target': 'pistol_l_tracer', 'pistol_r_target': 'pistol_r_tracer',
+          'fx_g34_sniperfire_target': 'fx_g34_sniperfire_tracer', 'garand_rifle_target': 'fx_garand_rifle_tracer', 'kar98_target': 'kar98_tracer', 'lee_enfield_target': 'fx_lee_enfield_tracer', 'm1_carbine_target': 'm1_carbine_tracer',
+          'mosin_nagant_sniper_target': 'fx_mosin_nagant_sniper_tracer', 'nagant_rifle_target': 'fx_mosin_nagant_rifle_tracer', 'svt40_target': 'svt40_tracer', 'mp40_target': 'mp40_tracer', 'mp44_default_target': 'mp44_default_tracer',
+          'mp44_infrared_target': 'mp44_infrared_tracer', 'smg_greasegun_target': 'smg_m3_greasegun_tracer', 'smg_ppsh41_target': 'smg_ppsh41_tracer', 'smg_sten_target': 'fx_sten_tracer', 'smg_thompson_target': 'smg_thompson_tracer',
+          'lmg_bar_target': 'fx_lmg_1919a6_tracer', 'lmg_bren_target': 'fx_lmg_bren_tracer', 'lmg_dp28_target': 'lmg_dp28_tracer', 'lmg_vickers_target': 'lmg_vickers_tracer', 'rifle_bar_target': 'fx_bar_rifle_tracer', 'rifle_fg42_target': 'fx_fg42_rifle_tracer'}
+    n = {'aim': 0, 'trace': 0, 'fire': 0}
+    for rel, f in sorted(_both('weapon').items()):
+        if os.path.getsize(f) < 72: continue
+        b = os.path.basename(rel)[:-4]; d, t = rgd.load(f); ch = 0
+        if b == 'vplus151_flak_fire_dotdamage_mp': m = node(t, 'weapon_bag', 'fx_munition_name'); log['ai'].append([rel, 'weapon_bag/fx_munition_name (no big fire on flak hits, look only)', m[2], '']); m[2] = ''; _keep35(rel, d, t); n['fire'] += 1; continue
+        if '/small_arms/' not in rel or not re.search('/(single_fire|sub_machine_gun|light_machine_gun)/', rel): continue
+        g = node(t, 'weapon_bag', 'fx_action_target_name'); c = node(t, 'weapon_bag', 'fx_tracer_name'); p = node(t, 'weapon_bag', 'projectile', 'projectile')
+        if not g or not c or not g[2] or 'silence' in b or 'suppress' in b or 'flare' in b: continue
+        w = None
+        if g[2] == 'mp40_target' and re.search('stg44|mp44|mkb42', b): w = 'mp44_default_target'
+        elif g[2] == 'kar98_target' and '_m95_' in b: w = 'nagant_rifle_target'
+        elif g[2] == 'fx_nagant_pistol_tracer': w = 'nagant_pistol_target'
+        if w: log['ai'].append([rel, 'weapon_bag/fx_action_target_name (trace aims at the right name, look only)', g[2], w]); g[2] = w; n['aim'] += 1; ch = 1
+        if not (p and p[2]) and c[2] in ('', 'nagant_pistol_target') and g[2] in TR: log['ai'].append([rel, 'weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)', c[2], TR[g[2]]]); c[2] = TR[g[2]]; n['trace'] += 1; ch = 1
+        if ch: _keep35(rel, d, t)
+    print('look 1.8.38:', n); assert all(n.values())
+def run_1838():
+    """1.8.38: Volksgrenadiers run like in CoH1: one part of the squad sprints ahead, the others catch up, then the next one. It is the game's own leapfrog of the player's move order (there one man goes at medium pace and
+    waits 2-4 s in cover); here in a move type of its own: he goes at the fastest pace, nobody waits, and whoever is behind may close up as fast. The speed values of the men stay."""
+    d, t = rgd.load(os.path.join(VANILLA_ATTR, 'move_type', 'user_control_move_type.rgd')); child(t, 'pbgid')[2] = new_id(); rel = 'attrib/attrib/move_type/vplus_volks_run.rgd'
+    for k, v in {'pace_to_leapfrog': 'veryfast', 'chance_to_leapfrog': 1.0, 'max_elements_leapfrogging_simultaneously': 1.0, 'secs_to_delay_leapfrog_start_min': .2, 'secs_to_delay_leapfrog_start_max': .5, 'secs_between_leapfrogs_min': .3, 'secs_between_leapfrogs_max': .8,
+                 'min_threshold_to_leapfrog_distance': 2.5, 'no_leapfrog_within_radius_of_target': 6.0, 'secs_to_hold_on_cover_spot_min': 0.0, 'secs_to_hold_on_cover_spot_max': 0.0, 'speed_cap_to_catchup': 6.0}.items():
+        e = node(t, 'move_type_bag', k); assert e and type(e[2]) == type(v), (k, e); log['ai'].append([rel, 'move_type_bag/' + k, e[2], v]); e[2] = v
+    def fresh(e):
+        for x in e[2]:
+            if x[1] == 1 and x[0] == 0x3251a3ee: x[2] = new_action_id()
+            if isinstance(x[2], list): fresh(x)
+    fresh([0, 100, t]); _keep35(rel, d, t)
+    s = rgd.load(os.path.join(VANILLA_ATTR, 'sbps', 'races', 'aef', 'soldiers', 'ranger_squad', 'ranger_squad_mp.rgd'))[1]; tpl = next(e for e in node(s, 'squad_action_apply_ext', 'actions')[2] if e[0] == 0xdf65ff16); k = 0
+    for rel, f in _both('sbps').items():
+        if os.path.basename(rel)[:-4] not in ('vplus141_volksgrenadier_squad_mp', 'volksgrenadier_squad_mp'): continue
+        d, t = rgd.load(f); a = node(t, 'squad_action_apply_ext', 'actions'); assert a, rel; e = copy.deepcopy(tpl); child(e[2], 'move_type')[2] = G + 'vplus_volks_run'; next(x for x in e[2] if x[0] == 0x3251a3ee)[2] = new_action_id(); a[2].append(e)
+        log['ai'].append([rel, 'squad_action_apply_ext/actions/override_move_type_action', '', 'vplus_volks_run']); _keep35(rel, d, t); k += 1
+    print('run 1.8.38: squads', k); assert k
 def hold_fire_1835():
     """Hold Fire of crewed guns changed the gun itself, and that stayed on the gun when its crew died: the next crew had a very short firing arc. Now the button only puts a mark on gun and crew;
     gun and crew change themselves while they carry the mark (the way the game's own camouflage button works), and the mark is taken off when the crew is gone."""
@@ -7634,7 +7676,7 @@ def no_artillery_sandbags():
 def locale():
     p = os.path.join(SRC, 'locale', 'english', 'english.ucs')
     txt = open(p, 'rb').read().decode('utf-16')
-    lines = txt.rstrip('\r\n').split('\r\n')
+    lines = [l.replace('Squad Command Posst', 'Squad Command Post') for l in txt.rstrip('\r\n').split('\r\n')]
     have = {l.split('\t', 1)[0] for l in lines}
     # suppression toggle: the second button state ("Cease Suppressing Fire") is renamed Targeted Fire
     for i, text in sorted(NEW_TEXT.items()):   # 1.3.48 texts
@@ -7790,7 +7832,7 @@ def main():
         open(out, 'wb').write(rgd.save(tpl, _order(tab))); n_add += 1
     if not NO_RADIO or NEW_TEXT: locale()
     icons_150()
-    if UNIFORMS: models_169(); [f() for f in IRON_LATER]; energy_1824(); eyes_1829(); volks_behaviour_1833(); look_1835(); look_1837(); men_1837(); hold_fire_1835()
+    if UNIFORMS: models_169(); [f() for f in IRON_LATER]; energy_1824(); eyes_1829(); volks_behaviour_1833(); look_1835(); look_1837(); men_1837(); look_1838(); run_1838(); hold_fire_1835()
     json.dump(sorted(set(added) | {r for r in changed if not os.path.exists(os.path.join(ATTR, r)) and os.path.exists(os.path.join(MOD, 'attrib', 'attrib', r))}), open(os.path.join(REP, 'added_files.json'), 'w'), indent=1)   # new files + vanilla weapons the pack never had
     hdr = {'gunfire': ['file', 'class', 'fx_tracer_name', 'old_projectile', 'new_projectile', 'old_tracer_speed', 'new_tracer_speed', 'old_munition', 'new_munition'],
            'gunfire_new_blueprints': ['file', 'source', 'change'],

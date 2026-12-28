@@ -1,7 +1,7 @@
 exec(open('/tmp/q.py').read())
 from collections import Counter,defaultdict
 import filecmp
-C=Counter(); ex=defaultdict(list); A='/tmp/y36/'; B='/tmp/y_t/'
+C=Counter(); ex=defaultdict(list); A='/tmp/y37/'; B='/tmp/y_t/'
 fa={os.path.relpath(f,A) for f in glob.glob(A+'**/*',recursive=True) if os.path.isfile(f)}; fb={os.path.relpath(f,B) for f in glob.glob(B+'**/*',recursive=True) if os.path.isfile(f)}
 print('gone',sorted(fa-fb)[:5],'new',sorted(fb-fa)[:9])
 for r in sorted(fa&fb):
