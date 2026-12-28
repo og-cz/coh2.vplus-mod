@@ -20,8 +20,7 @@ for x in glob.glob(R+'**/*_shell_75mm_hit.bfx',recursive=True): K[x[len(R):-4]]=
 for x in glob.glob(R+'**/*_shell_[89][80]mm_hit.bfx',recursive=True): K[x[len(R):-4]]=.9
 for x in glob.glob(R+'**/*light_artillery_hit.bfx',recursive=True): K[x[len(R):-4]]=.85                     # high explosive shells of 75-76 mm: less, the area that hurts stays the same
 K['metal/heavy_weapons/metal_shell_medium_hit']=.72                                                          # light guns on armour .7 -> .5
-for x in 'dirt/dirt_bullet_hit dirt/dirt_bullet_deflect metal/metal_bullet_hit grass/grass_bullet_hit snow/snow_bullet_hit stone/stone_bullet_hit wood/wood_bullet_hit sand/sand_bullet_hit ice/ice_bullet_hit leaf/leaf_bullet_hit plants/foliage_bullet_hit'.split(): K[x]=.81   # 1.8.38: machine guns back to the effect of 1.8.36, .81 = twice 10 % smaller (1.8.39)
-K['metal/metal_deflect_bullet']=K['stone/stone_bullet_deflect']=K['mud/mud_bullet_hit']=.81
+# 1.8.40: bullet hits are the game's own again
 F={}
 for x,k in sorted(K.items()):
     d=open(R+x+'.bfx','rb').read(); e,n=scale(d,k,9. if 'flak' in x else None); assert n and len(e)==len(d) and e!=d,x; q=[c for c in re.findall(rb'[a-z0-9_]{6,}',d) if any(os.path.exists(p) for p in glob.glob(R+'**/'+c.decode()+'.bfx',recursive=True))] if len(d)<4000 else []

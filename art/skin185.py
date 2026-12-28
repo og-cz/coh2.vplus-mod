@@ -15,8 +15,8 @@ T={'panzer_iv_sdkfz_ausf_i':('medium','dg',0,'fresh','worn'),'panther_ausf_g':('
 # 1.8.9: his set of 28 Dec 09:24; levels of wear 1 fresh, 2 used, 3 worn, 4 w4, 5 w5
 _C={'medium':'panzer_iv_sdkfz_ausf_i jagdtiger halftrack halftrack_sdkfz_251 halftrack_sdkfz_251_flak halftrack_sdkfz_251_infrared sdkfz_250 panzerwerfer pak40 pak43 lefh18 grw34 pak36 m120 grw36 leig18 rak43 flak38 pak38 sfh18 88','faded':'panther_ausf_g stug_iii hetzer brummbar ostwind_flak_panzer sturmtiger elefant king_tiger_sdkfz_182','cool15':'puma_sdkfz_234 sdkfz_222 panzer_ii_luchs_sdkfz_123','coold':'jagdpanzer_iv_sdkfz_162','wgrey':'tiger mg08','kub':'opel_blitz sws_halftrack kubelwagen goliath'}
 _G='pak40 pak43 lefh18 grw34 pak36 m120 grw36 leig18 rak43 flak38 pak38 sfh18 88 mg08 kubelwagen'.split(); _4='tiger elefant stug_iii'.split(); _V=[n for n in T if n not in _G]
-_W={'w4':' '.join(T)}   # 1.8.39: every vehicle and every gun 4 (1.8.38: vehicles 5, too dirty)
-_O={n:'w4' for n in T}   # both armies the same
+_W={'worn':' '.join(T)}   # 1.8.40: every vehicle and every gun 3, only tracks and running gear dirtier
+_O={n:'worn' for n in T}   # both armies the same
 for _k,_v in _C.items():
     for _n in _v.split(): T[_n]=(_k,)+T[_n][1:]
 for _k,_v in _W.items():

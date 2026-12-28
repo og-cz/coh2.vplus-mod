@@ -3,7 +3,10 @@ game's own trace action with a thinned effect; MG trace effects of the base game
 import sys,glob,os,re,json,pickle,struct; sys.path.insert(0,'/home/claude/asset'); from trace31 import *
 AG='7e3d90b4c15a4f86a2d85b0f9c61e7d3'; O='art/armies/%s/soldiers/'%AG; TB='art/fx/fx_weapons/tracer_beams/'; W='fx_weapons\\tracer_beams\\rifle_tracer\\'
 F=pickle.load(open('/tmp/energy1835t0.pkl','rb')); D=TB+'rifle_tracer/'
-F[D+'vplus_thin_tracer_1.bfx']=beam(.136,length=8); F[D+'vplus_thin_smg_1.bfx']=beam(.124,length=8); F[D+'vplus_thin_atr_1.bfx']=beam(.179,length=10)   # 1.8.39: rifles another 10 %, SMGs and pistols as the rifle of 1.8.38
+F[D+'vplus_thin_tracer_1.bfx']=beam(.136,length=8); F[D+'vplus_thin_smg_1.bfx']=beam(.124,length=8)   # pistols
+GT='/tmp/gn/fxt/Data/art/fx/fx_weapons/tracer_beams/mg_tracer/mg_tracer_beam_%s.bfx'; NAT=lambda q:'soviet' if 'soviet' in q else 'aef' if re.search('aef|british',q) else 'german'
+for a in('german','aef','soviet'): F[D+'vplus_mg_%s.bfx'%a]=open(GT%a,'rb').read()   # 1.8.40: SMGs and the StG 44 have the trace of the machine guns
+F[D+'vplus_thin_smg_1.bfx']=beam(.124,length=8); F[D+'vplus_thin_atr_1.bfx']=beam(.179,length=10)   # 1.8.39: rifles another 10 %, SMGs and pistols as the rifle of 1.8.38
 def widths(d,k):
     """scale the width keys of a beam effect; returns data, list of (old,new)"""
     b=bytearray(d); L=[]
@@ -15,12 +18,12 @@ mg={}
 for p in sorted(glob.glob('/tmp/gn/fxt/Data/art/fx/fx_weapons/tracer_beams/mg_tracer/*.bfx')):
     n=os.path.basename(p)
     if 'aircraft' in n or '20mm' in n: continue
-    d,L=widths(open(p,'rb').read(),.485 if 'halftrack' in n else .693); assert L,n;   # 1.8.38: all machine guns 10 % thinner; the quad .50 as thick as the Soviet machine gun was in 1.8.37 (.39)
+    d=open(p,'rb').read(); L=widths(d,1.)[1]; assert L,n;   # 1.8.38: all machine guns 10 % thinner; the quad .50 as thick as the Soviet machine gun was in 1.8.37 (.39)
     F[TB+'mg_tracer/'+n]=d; F[TB+'mg_tracer/vplus70_'+n]=d; mg[n[:-4]]=L
 print('MG traces',mg)
 for p in sorted(glob.glob('/tmp/gn/fxt/Data/art/fx/fx_weapons/tracer_beams/*/*.bfx')):   # 1.8.38: the game's own traces of hand guns in the same thin widths, for guns that have no flying bullet
     n=os.path.basename(p)[:-4]; g=os.path.basename(os.path.dirname(p))
-    if g in('rifle_tracer','smg_tracer') and 'silencer' not in n: F[TB+g+'/'+n+'.bfx']=F[D+('vplus_thin_atr_1' if 'antitank' in n else 'vplus_thin_smg_1' if g=='smg_tracer' else 'vplus_thin_tracer_1')+'.bfx']; print('thin',g,n)
+    if g in('rifle_tracer','smg_tracer') and 'silencer' not in n: F[TB+g+'/'+n+'.bfx']=F[D+('vplus_thin_atr_1' if 'antitank' in n else 'vplus_mg_'+NAT(n.replace('brit','british')) if g=='smg_tracer' else 'vplus_thin_tracer_1')+'.bfx']; print('thin',g,n)
 IR='/home/claude/iron/mdl/data/art/armies/'; 
 def src(q):
     for r in sorted(glob.glob('/tmp/gn/gn/*/art/armies/'))+['/tmp/an/q/art/armies/','/tmp/up184/data/art/armies/',IR]:
@@ -78,10 +81,13 @@ for q in sorted(use):
             i=fire[0][1].find(b'fx_weapons\\muzzles'); k=S(b'self_marker'); j=fire[0][1].find(k,i)+len(k); z=struct.unpack_from('<I',fire[0][1],j)[0]; B=fire[0][1][j+4:j+4+z].decode(); t=re.findall(rb'[\w]+_target',d); T_=t[0].decode() if t else None
         if n=='p_stg_l': T_='mp44_default_target'   # the name its weapon uses
         if not B or not T_ or B in('marker',''): skip[q]=('markers',B,T_); continue
-        eff=W+('vplus_thin_atr_1' if re.search('pzb|ptr|boys',n) else 'vplus_thin_smg_1' if re.search('smg|pistol|luger|mp40|stg|grease',n) else 'vplus_thin_tracer_1')
+        eff=W+('vplus_thin_atr_1' if re.search('pzb|ptr|boys',n) else 'vplus_thin_smg_1' if re.search('pistol|luger',n) else 'vplus_mg_'+NAT(q) if re.search('smg|mp40|stg|grease',n) else 'vplus_thin_tracer_1')
         x=fx(b'fx_orphan',eff,orientation='toward_other',length='distance',self_marker=B,other=T_); names={a for a,_ in fire}; names={sorted(names)[0]} if len(names)>1 and not n.startswith(('lmg','old')) else names; c=[0]
         def fn(ty,nm_,b):
             if ty==b'DATAACTN' and nm_ in names: c[0]+=1; return struct.pack('<I',struct.unpack_from('<I',b)[0]+1)+b[4:]+x
+            if ty==b'DATAACTN' and re.search('pistol|luger',n):   # pistols without a flying bullet: the rifle's thin trace, not the one of the SMGs
+                m=re.search(rb'fx_weapons\\tracer_beams\\smg_tracer\\smg_tracer_beam_\w+',b)
+                if m: b=b.replace(S(m[0]),S((W+'vplus_thin_smg_1').encode()))
             return b
         e=d[:36]+edit(d,36,len(d),fn); assert c[0]>=1,n; how=(eff.split('\\')[-1],B,T_,[a.decode() for a in names],len(fire))
     assert new not in {v for v in M.values()},new

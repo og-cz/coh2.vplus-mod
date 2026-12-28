@@ -27,7 +27,7 @@ for n,(a,u) in {'v_bk1':(.36,.24),'v_bk2':(.40,.26),'v_rifle_k1':(.38,.24),'v_ri
             global s
             for e in X:
                 if e[1]==b'ANIM' and e[5] and isinstance(e[5],list) and e[5][0][1]==b'CMPS':
-                    w=nm(e).lower().split('\\')[-1]; z=u if U.search(w) else None   # 1.8.39: run to crouch and kneel have their full length again (momentum)
+                    w=nm(e).lower().split('\\')[-1]; z=a if Q.search(w) else u if U.search(w) else None   # 1.8.39: run to crouch and kneel have their full length again (momentum)
                     if z and 'prone' not in nm(e).lower():
                         i=next(y for y in e[5][0][5] if y[1]==b'INFO'); o=struct.unpack_from('<f',i[5])[0]; assert .2<o<1.5,(w,o); i[5]=struct.pack('<f',min(z,o))+i[5][4:]; c.append((w,round(o,2),z))
                 elif e[0]==b'FOLD' and isinstance(e[5],list): go(e[5])

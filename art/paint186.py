@@ -1,12 +1,12 @@
 """1.8.5 second style: applied paint. The paint film is laid new; the shape (joints, edges, bolts) comes from the game's own normal map, not from the dirt drawn into the sheet.
 Chips, scratches, dust, soot and rust are separate layers, each with its own strength per condition."""
-import sys,re,cv2,numpy as np; sys.path[:0]=['/work','/work/asset']
+import sys,re,cv2,numpy as np; sys.path[:0]=['/home/claude','/home/claude/asset']
 import paint185 as P,rgt; ss,noise,Yc=P.ss,P.noise,P.Yc
 #          groove  sheet  cloud chips scratch dust  mud  fade  soot  rust  shine
 C={'fresh':(.42,   .0,   .012, .0,    .06,  .08,  .04, .00,  .22,  .0,   .10),
    'used': (.46,   .0,   .018, .22,   .28,  .42,  .30, .05,  .45,  .05,  .08),
    'worn': (.50,   .0,   .030, 1.45,   .85,  .75,  .65, .16,  .85,  .25,  .07),
-   'gear': (.56,   .0,   .040, .80,   .45,  .44,  .34, .03,  .40,  .18,  .07)}
+   'gear': (.60,   .0,   .040, .80,   .45,  .66,  .70, .03,  .50,  .30,  .05)}
 # levels 4 and 5 (28 Dec): level 3 ('worn') with soft layers of its own on top; 1 to 3 are untouched, running gear and tracks are the same on all five
 C['w4']=(.50,.0,.031,1.50,.88,.78,.66,.16,.88,.25,.065); C['w5']=(.52,.0,.036,1.80,1.10,1.00,.86,.24,1.0,.45,.05)   # calmer: level 3 with a few extra marks
 #      specks grime  rubbed chips steel  runs  stains
@@ -121,5 +121,5 @@ def tread(im,cond,army,seed=1):
     """tracks: the sheet's own links, dark worn steel, earth between them; the same on every vehicle whatever its armour looks like"""
     f=im[...,:3].astype(np.float32)[...,::-1]; H,W=f.shape[:2]; u=max(W,H)/1024; Y=f@Yc; Y=Y/(cv2.GaussianBlur(Y,(0,0),40*u)+8); t=np.clip(Y/np.percentile(Y,60),.15,2.)
     O=np.float32([33,32,31])*(t**1.2)[...,None]; n=noise(H,W,30*u+1,seed)+.6*noise(H,W,7*u+.6,seed+1); e=ss(t,1.15,1.65)*.40; O=O*(1-e[...,None])+np.float32([84,83,81])*e[...,None]
-    d=np.clip(.26*(1.35-t)*(1+.5*n),0,.5)[...,None]; ru=(ss(n,.9,2.)*.08)[...,None]; O=O*(1-d)+np.float32(P.MUD[army])*d; O=O*(1-ru)+np.float32([58,42,31])*t[...,None]*ru
+    d=np.clip(.52*(1.45-t)*(1+.7*n),0,.80)[...,None]; ru=(ss(n,.5,1.8)*.20)[...,None]; O=O*(1-d)+np.float32(P.MUD[army])*d; O=O*(1-ru)+np.float32([58,42,31])*t[...,None]*ru
     return np.clip(O*.9,0,255).astype(np.uint8)[...,::-1]

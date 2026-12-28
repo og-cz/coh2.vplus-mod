@@ -11,7 +11,7 @@ A large-scale realism overhaul for Company of Heroes 2: real bullets, cover that
 | | Version | Where |
 |---|---|---|
 | **Released** | 1.5.1 | [Releases](https://github.com/og-cz/coh2.vplus-mod/releases/latest) |
-| **In development** | 1.8.39 test build | this repo. It becomes 1.5.2 when testing is done |
+| **In development** | 1.8.40 test build | this repo. It becomes 1.5.2 when testing is done |
 
 Skirmish and custom games, all 5 factions, singleplayer and multiplayer (tuning pack).
 
@@ -71,9 +71,9 @@ These things are in the test build and still being tested.
 | **New squads and orders** | Officer and elite squads for both German armies. Orders help infantry nearby for two minutes. |
 | **New weapons and tanks** | SU-100, SU-152, Black Prince, Pak 38, 8.8 cm Flak, sFH 18, ZiS-2, OB-25, movable 17-pounder, big howitzers and many hand weapons. |
 | **Every man moves on his own** | Own pace, own start and stop, a calm and a fighting look, own way of holding the gun for every army. |
-| **Sprint and catch up** | Volksgrenadiers run like in Company of Heroes 1: one man sprints ahead, the others run faster to catch up, then the next one takes the front. Nobody stops to wait, in a fight or on a quiet march. |
+| **Men who run ahead** | In a Volksgrenadier squad some men run ahead and others follow a little behind, with quick starts and stops. |
 | **Real falls** | Men fall in many different ways, to the front, back or side, with a small blood puff. |
-| **Clean gunfire look** | Thin bullet traces on all hand weapons, thinner machine gun traces, smaller hit effects for every gun size. |
+| **Clean gunfire look** | Thin traces on rifles and pistols, machine gun traces on machine guns, SMGs and the StG 44, smaller hit effects for shells. |
 | **Prone and camouflage** | Prone for all armed infantry, camouflage for all movable team weapons. |
 | **Special engineers** | A second engineer squad builds all guns, bunkers and pits. |
 
@@ -168,7 +168,7 @@ Conditions 3, 4 and 5 from close up:
 
 ![Conditions 3, 4 and 5](docs/images/wear_3_4_5.jpg)
 
-In the current test build all vehicles and all guns are in condition **4**.
+In the current test build all vehicles and all guns are in condition **3**, with dirtier tracks and wheels.
 
 ---
 

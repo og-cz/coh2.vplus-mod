@@ -1,3 +1,12 @@
+## 1.8.40 (29 Dec 2026, test build)
+Look and movement only. No damage, accuracy, range, health or suppression value changed. Not tested in the game yet.
+- **Bullet trace on every hand gun:** 78 more rifles, SMGs and pistols name their trace. Until now only the Volksgrenadiers' Kar98k did, so only that one showed.
+- **SMGs and the StG 44** have the trace of the machine guns. Pistols have the thin one.
+- **Machine guns:** original trace and original hit effect again, on 157 weapons.
+- **Volksgrenadiers:** the running of 1.8.37 is back. The timed sprints of 1.8.39 are gone.
+- **US captain:** the game's own body again, his custom one did not load and showed a blue cube.
+- **Wear:** every Ostheer and OKW vehicle and gun is in condition 3, tracks, wheels and running gear are much dirtier.
+
 ## 1.8.39 (29 Dec 2026, test build)
 Look and movement only. No damage, accuracy, range, health or suppression value changed. Not tested in the game yet.
 - **Volksgrenadiers sprint and catch up:** one man runs ahead, the others run 30-40% faster to reach him, then the next one takes the front. Nobody waits or kneels on the way. The same in a fight and on a quiet march. Replaces the taking turns of 1.8.38.

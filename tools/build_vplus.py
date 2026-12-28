@@ -3955,10 +3955,10 @@ def look_1835():
         if not m or not m[2] or '/shrapnel/' in rel: continue
         pr = str(p[2]).split(':')[-1] if p and p[2] else ''; at_rifle = bool(re.search(r'ptrs|ptrd|panzerbusche|boys|solothurn|model_35_atr', b))
         if pr.startswith(('flak_shell_', 'flak_37mm')) and not at_rifle: pre, w = 'flak_dense_small', 'auto'
-        elif '/sub_machine_gun/' not in rel and ('/machine_gun/' in rel or (m[2] in ('hmg', 'hmg_large') and '/small_arms/' in rel)): pre, w = 'smg', 'mg'
+        elif '/sub_machine_gun/' not in rel and ('/machine_gun/' in rel or (m[2] in ('hmg', 'hmg_large') and '/small_arms/' in rel)): pre, w = None, 'mg'   # 1.8.40: machine guns keep the hit effect they always had
         elif not at_rifle and ('/small_arms/' in rel and m[2].lower() in SETS['pistol'] and not re.search('mortar|smoke|flare|grenade', b)): pre, w = 'pistol', 'infantry'
         else: continue
-        if m[2].lower() in SETS[pre]: log['ai'].append([rel, 'weapon_bag/fx_munition_name (smaller hit effect, look only)', m[2], pre]); m[2] = pre; n[w] += 1; ch = 1
+        if pre and m[2].lower() in SETS[pre]: log['ai'].append([rel, 'weapon_bag/fx_munition_name (smaller hit effect, look only)', m[2], pre]); m[2] = pre; n[w] += 1; ch = 1
         e = node(t, 'weapon_bag', 'fx_tracer_name')
         if '/light_machine_gun/' in rel and e and not e[2] and not pr and b in VT:
             sp = node(t, 'weapon_bag', 'fx_tracer_speed'); log['ai'].append([rel, 'weapon_bag/fx_tracer_name (carried machine gun, thin trace)', '', VT[b][0]]); e[2] = VT[b][0]; sp[2] = VT[b][1]; n['lmg trace'] += 1; ch = 1
@@ -4100,6 +4100,22 @@ def run_1839():
                 T[2].append(x); log['ai'].append([rel, 'action_apply_ext/while moving: sprint after %.1f s for %.1f s' % (st, ln), '', fac])
         fresh([0, 100, [r]]); node(t, 'action_apply_ext', 'actions')[2].append(r); _keep35(rel, d, t); m += 1
     print('run 1.8.39: squads', k, 'men', m); assert m == 6
+CAPTAIN = b'\t"..\\\\..\\\\..\\\\aef\\\\soldiers\\\\captain\\\\captain",'
+def look_1840():
+    """1.8.40. (1) Every hand gun with a flying bullet names a trace: without a name the game never sets the point the trace flies to, so only the Kar98k of the Volksgrenadiers (named since 1.8.28) showed one. The name itself is
+    of no action in the gun model, the trace is part of the muzzle action. (2) The US captain has the body of the game again (his own one could not be loaded: blue cube). The running is the one of 1.8.37 (run_1838 and run_1839 are not called)."""
+    n = 0
+    for rel, f in sorted(_both('weapon').items()):
+        if os.path.getsize(f) < 72 or '/small_arms/' not in rel or not re.search('/(single_fire|sub_machine_gun|light_machine_gun)/', rel): continue
+        d, t = rgd.load(f); p = node(t, 'weapon_bag', 'projectile', 'projectile'); c = node(t, 'weapon_bag', 'fx_tracer_name')
+        if not (p and p[2] and str(p[2]).split(':')[-1].startswith('bullet_')) or not c or c[2] or 'silence' in rel or 'suppress' in rel: continue
+        c[2] = 'vplus_tracer'; log['ai'].append([rel, 'weapon_bag/fx_tracer_name (its trace shows, look only)', '', 'vplus_tracer']); _keep35(rel, d, t); n += 1
+    k = 0
+    for f in glob.glob(os.path.join(MOD, 'data', 'art', 'armies', 'soviet', 'soldiers', 'at_gun', '*.abp')):
+        b = open(f, 'rb').read()
+        if b'v_us_captain' not in b: continue
+        L = [x for x in b.split(b'\r\n') if not re.search(rb'v_us_captain|p_us_cap_field|p_us_shades', x)]; i = next(i for i, x in enumerate(L) if b'mine' in x); L[i + 1:i + 1] = [CAPTAIN]; open(f, 'wb').write(b'\r\n'.join(L)); k += 1
+    print('look 1.8.40: traces named', n, 'captain lists', k); assert n > 60 and k
 def hold_fire_1835():
     """Hold Fire of crewed guns changed the gun itself, and that stayed on the gun when its crew died: the next crew had a very short firing arc. Now the button only puts a mark on gun and crew;
     gun and crew change themselves while they carry the mark (the way the game's own camouflage button works), and the mark is taken off when the crew is gone."""
@@ -7864,7 +7880,7 @@ def main():
         open(out, 'wb').write(rgd.save(tpl, _order(tab))); n_add += 1
     if not NO_RADIO or NEW_TEXT: locale()
     icons_150()
-    if UNIFORMS: models_169(); [f() for f in IRON_LATER]; energy_1824(); eyes_1829(); volks_behaviour_1833(); look_1835(); look_1837(); men_1837(); look_1838(); run_1839(); hold_fire_1835()
+    if UNIFORMS: models_169(); [f() for f in IRON_LATER]; energy_1824(); eyes_1829(); volks_behaviour_1833(); look_1835(); look_1837(); men_1837(); look_1838(); look_1840(); hold_fire_1835()
     json.dump(sorted(set(added) | {r for r in changed if not os.path.exists(os.path.join(ATTR, r)) and os.path.exists(os.path.join(MOD, 'attrib', 'attrib', r))}), open(os.path.join(REP, 'added_files.json'), 'w'), indent=1)   # new files + vanilla weapons the pack never had
     hdr = {'gunfire': ['file', 'class', 'fx_tracer_name', 'old_projectile', 'new_projectile', 'old_tracer_speed', 'new_tracer_speed', 'old_munition', 'new_munition'],
            'gunfire_new_blueprints': ['file', 'source', 'change'],
