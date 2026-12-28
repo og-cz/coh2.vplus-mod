@@ -66,12 +66,11 @@ def make(k):
     S=sheet(k); o=MS.Sheet; MS.Sheet=lambda:S; c,a=MS.make('none'); MS.Sheet=o
     if k=='okw':   # 1.8.8: number plates and Deutschland without chips, so they stay clean from far away
         y0,y1,x0,x1=1024-500,1024,512,1024; m=cv2.resize(S.a,(1024,1024),interpolation=cv2.INTER_AREA)[y0:y1,x0:x1]; m=np.clip(cv2.GaussianBlur(m,(0,0),.6)*1.25,0,1); a[y0:y1,x0:x1]=(m*255).astype(np.uint8); c[y0:y1,x0:x1]=np.uint8(W)
-    return soft(c,a,*((.75,) if k=='okw' else (.84,(190,203,210))))
-def soft(c,a,op=.75,col=(182,195,202)):
-    """1.8.45: the white is a softer, warmer white at 75 %, a little uneven like old paint; black stays solid"""
-    f=c.astype(np.float32); lum=f.max(2); w=np.clip((lum-40)/110,0,1)[...,None]; r=np.random.default_rng(45); n=cv2.GaussianBlur(r.normal(0,1,(1024,1024)).astype(np.float32),(0,0),9); n/=n.std(); m=cv2.GaussianBlur(r.normal(0,1,(1024,1024)).astype(np.float32),(0,0),1.6); m/=m.std()
-    k=np.clip(op+.05*n+.03*m,op-.15,op+.09)[...,None]; o=f*(1-w)+np.array(col,np.float32)*w; al=a.astype(np.float32)[...,None]*(1-w+w*k)
-    return o.clip(0,255).astype(np.uint8),al[...,0].clip(0,255).astype(np.uint8)
+    return c,a
+def mix(c,a,paint,op=.40,red=.75):
+    """1.8.46: the game only cuts a marking out, it never blends it, so see-through is painted in: 40 % white + 60 % of the vehicle's own paint (RGB); red keeps 75 %, black stays solid"""
+    f=c.astype(np.float32); hi=f.max(2); lo=f.min(2); p=np.array(paint[::-1],np.float32); w=np.clip((hi-40)/110,0,1); r=((f[...,2]-f[...,:2].max(2))>45); k=np.where(r,red,op)[...,None]; w=np.where(r,1.,w)[...,None]
+    return (f*(1-w)+(f*k+p*(1-k))*w).clip(0,255).astype(np.uint8),a
 if __name__=='__main__':
     T_=[]
     for k,n,bg in(('okw','OKW',(0x5E,0x67,0x69)),('ost','Ostheer',(152,138,99))):

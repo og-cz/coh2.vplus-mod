@@ -11,7 +11,7 @@ A large-scale realism overhaul for Company of Heroes 2: real bullets, cover that
 | | Version | Where |
 |---|---|---|
 | **Released** | 1.5.1 | [Releases](https://github.com/og-cz/coh2.vplus-mod/releases/latest) |
-| **In development** | 1.8.45 test build | this repo. It becomes 1.5.2 when testing is done |
+| **In development** | 1.8.46 test build | this repo. It becomes 1.5.2 when testing is done |
 
 Skirmish and custom games, all 5 factions, singleplayer and multiplayer (tuning pack).
 

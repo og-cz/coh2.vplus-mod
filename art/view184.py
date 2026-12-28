@@ -1,14 +1,14 @@
-import sys,os,ctypes,pickle,re,numpy as np,cv2; sys.path[:0]=['/work','/work/asset']; import anym,rgt
-R=ctypes.CDLL('/work/asset/ras.so'); ME='art/armies/7e3d90b4c15a4f86a2d85b0f9c61e7d3/'; A='/tmp/m184/art/armies/'; TC={}
+import sys,os,ctypes,pickle,re,numpy as np,cv2; sys.path[:0]=['/home/claude','/home/claude/asset']; import anym,rgt
+R=ctypes.CDLL('/home/claude/asset/ras.so'); ME='art/armies/7e3d90b4c15a4f86a2d85b0f9c61e7d3/'; A='/tmp/m184/art/armies/'; TC={}
 SK=('wreck','wrk','crush','dmg','destroy','orphan','shadow','damage','_dam')
 def texture(m,F):
     if m not in TC:
         if m.lower().endswith('leaf_dif'): TC[m]=cv2.imread('/tmp/p184/leaf.png',-1); return TC[m]
-        if re.search(r'marks.(okw|ost)_dif$',m.lower()): TC[m]=cv2.imread('/tmp/p184/m_%s.png'%m[-7:-4],-1); return TC[m]
+        if re.search(r'marks.(okw|ost|[ks]\d\d)_dif$',m.lower()): TC[m]=cv2.imread('/tmp/p184/m_%s.png'%m.lower().split('marks')[1][1:-4],-1); return TC[m]
         p=m.lower().replace('\\','/'); hit=next((k for k in F if k.lower()==p+'.rgt' or k.lower().endswith('/'+p.split('/')[-1]+'.rgt')),None)
         if hit: open('/tmp/_v%d.rgt'%os.getpid(),'wb').write(F[hit]); f='/tmp/_v%d.rgt'%os.getpid()
         else:
-            b=p.split('/')[-1]+'.rgt'; f=next((os.path.join(d,x) for r in(A,'/work/iron/mdl/data/art/armies') for d,_,X in os.walk(r) for x in X if x.lower()==b),None)
+            b=p.split('/')[-1]+'.rgt'; f=next((os.path.join(d,x) for r in(A,'/home/claude/iron/mdl/data/art/armies') for d,_,X in os.walk(r) for x in X if x.lower()==b),None)
         if f is None: TC[m]=None
         else: i=rgt.decode(*max(rgt.mips(f)[0],key=lambda x:x[0]))[0]; TC[m]=np.dstack([i[...,:3],i[...,3] if i.shape[2]==4 and 'marks' in str(hit) else np.full(i.shape[:2],255,np.uint8)]).astype(np.uint8)
     return TC[m]

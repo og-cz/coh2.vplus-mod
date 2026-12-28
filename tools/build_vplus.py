@@ -3676,7 +3676,7 @@ def two_guns_173():
     shock = next(e for e in node(van('ebps', 'shock_troops_mp'), 'action_apply_ext', 'actions')[2] if rgd.name(e[0]) == 'requirement_action'); addw, chg = child(node(shock[2], 'action_table')[2], 'add_weapon'), child(node(shock[2], 'action_table')[2], 'change_weapon')
     remw = child(node(shock[2], 'action_table')[2], 'remove_weapon'); donor = next(e for e in node(load(_ebps_rel('assault_officer_mp')), 'combat_ext', 'hardpoints')[2] if e[1] in (100, 101))
     luger = lambda: _gun_copy_173(LUGER, 'vplus172_left_luger_mp', 'Lugel_Visible', 'Pistol_Statl', False)
-    rluger = lambda: _gun_copy_173(LUGER, 'vplus173_right_luger_mp', 'M3_GreaseGun_Visible', 'SubMachineGun_State', True)
+    rluger = lambda: _gun_copy_173(LUGER, 'vplus173_right_luger_mp', 'Lugar_Visible', 'SubMachineGun_State', True)
     M40, S44 = 'mp40_smg_veteran_mp', 'stg44_veteran_carbine_mp'
     X = 'SubMachineGux'   # 1.7.8: right gun of men with two guns: same values, movements of its own set
     r40 = lambda g: _gun_copy_173(g, 'vplus178_right_%s' % g, 'MP4Q_Visible', X + '_State', X)

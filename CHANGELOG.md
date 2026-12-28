@@ -1,3 +1,9 @@
+## 1.8.46 (29 Dec 2026, test build)
+No damage, accuracy, range, health, suppression or speed value changed. Not tested in the game yet.
+- **Double Luger:** the right hand has its Luger again. The game never showed it.
+- **Vehicle markings at a real 40%,** all five armies. The game cannot draw a see-through marking, so the softer white of 1.8.45 had no effect. The paint colour of each vehicle is mixed into its markings now. Black stays solid.
+- **Soviet markings:** new white lettering and numbers and plain red stars. No hammer and sickle, no yellow, no red lettering.
+
 ## 1.8.45 (29 Dec 2026, test build)
 No damage, accuracy, range, health or suppression value changed. Not tested in the game yet.
 - **One pace for all infantry:** a hidden sprint (+50%) that 197 squads had is gone, and every soldier is slowed by ground, water and mud like the Volksgrenadiers. The commissar and the artillery field officer are no longer faster.

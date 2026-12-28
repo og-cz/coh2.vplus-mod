@@ -1,6 +1,6 @@
 # COH2 V+ Mod: complete documentation
 
-State of this file: **test build 1.8.45, 29 December 2026**. The released version is 1.5.1. Things marked *test build* are not released yet.
+State of this file: **test build 1.8.46, 29 December 2026**. The released version is 1.5.1. Things marked *test build* are not released yet.
 
 1. [Overview](#1-overview)
 2. [Vehicle paint](#2-vehicle-paint)
@@ -26,7 +26,7 @@ V+ is a realism overhaul for all five armies. It is a **tuning pack** (the rules
 |---|---|---|
 | Released mod | `VanillaPlus.sga` | 1.5.1 |
 | Infantry build, no tank changes | `VanillaPlus_Infantry.sga` | 1.5.1 |
-| Test build | `VPlus_Test.sga` | 1.8.45 |
+| Test build | `VPlus_Test.sga` | 1.8.46 |
 | German uniforms | `VPlus_Uniforms.sga` | with the test build |
 | Paint, movements, effects, Allied officers, guns | `VPlus_Allies.sga` | with the test build |
 | New Tanks | `VPlus_Test_NewTanks.sga` + `VPlus_NewTanks.sga` | own test build |
@@ -138,7 +138,8 @@ Soviet guns have their own greens: 4BO `#5E6746`, olive `#6D714F`, faded green `
 
 - Ostheer: white open cross, white numbers, white signs.
 - OKW: thin black cross, blackletter plate numbers and "Deutschland", small varied signs.
-- Since 1.8.45 the white is a softer, warmer white at 75% (OKW) and 84% (Ostheer), black stays solid (`soft` in `art/decals186.py`, `art/decal45.py` puts the sheets in without a repaint).
+- Since 1.8.46 the white is 40% white and 60% paint of the vehicle, red keeps 75%, black stays solid. The marking material only cuts out and never blends, so the mix is painted into the sheets (`mix` in `art/decals186.py`, `art/decal46.py`). OKW has 10 sheets (`k00` to `k09`) and Ostheer 12 (`s00` to `s11`), one for each paint colour. The Soviet, US and British sheets are in `VPlus_Uniforms.sga`.
+- The Soviet sheet has white lettering (Уфа, Бей фашистов, За Родину!, Сталинец 106, А. Невский), white numbers (434, 187, 24, Б-26, Б-18, Д-44) and plain red stars. The source pictures of the lettering are not in the repo.
 - The markings have fixed colours. The player colour and the equipped decal do not change them.
 - Movable anti-tank guns can carry leaves (Camouflage button).
 
@@ -392,6 +393,7 @@ The art scripts were written step by step in a Linux work folder and still name 
 | 29 Dec | 1.8.38 | Squads take turns running, traces on all hand guns, small flak hits, condition 5 on vehicles and 4 on guns |
 | 29 Dec | 1.8.39 | Sprint and catch up without waiting, falls that play again, small flak hits on armour, condition 4 on everything |
 | 29 Dec | **1.8.45** | One pace, slower heavy weapons, original machine gun and flamethrower handling, officers finished, officer upgrades, computer never retreats, softer markings |
+| 29 Dec | **1.8.46** | Double Luger fixed, markings at a real 40%, new Soviet markings |
 | 29 Dec | 1.8.44 | No trace on hand guns, one man ahead and full pace for every squad, officers upright at every speed |
 | 29 Dec | 1.8.43 | All infantry, crews and drivers move like the Volksgrenadiers, officers blend in, original Allied uniforms, traces for a whole SMG burst |
 | 29 Dec | 1.8.42 | Flak position: only the gun is painted (`art/flak42.py`, runs after `army184.py`) |
@@ -411,6 +413,7 @@ On the PC in `Documents\My Games\Company of Heroes 2\_vplus_saves\`. Each folder
 | Folder | Go back to |
 |---|---|
 | `1.8.44 (29 Dec, before one pace and officers)` | the build before 1.8.45 |
+| `1.8.45 (29 Dec, before new markings)` | the build before 1.8.46 (all three files) |
 | `1.8.43 (29 Dec, before no trace and full pace)` | the build before 1.8.44 |
 | `1.8.42 (29 Dec, before all infantry like Volksgrenadiers)` | the build before 1.8.43 |
 | `1.8.41 (29 Dec, before flak sandbags)` | the asset pack before 1.8.42 |
@@ -461,7 +464,7 @@ Older versions up to 1.4.7 are in `original_backup\` in this project's folder.
 
 ## 13. Open work
 
-- Test 1.8.45 in the game: one pace, slower heavy weapons, computer without retreat, officer upgrades and second guns, no trace on hand guns, officers upright in a fight, pace and movement of all infantry and crews, balance of the faster infantry, Allied uniforms, US captain without blue cube, machine gun hits, falls without freezing, condition 3.
+- Test 1.8.46 in the game: double Luger, markings at 40% on all vehicles, Soviet markings, one pace, slower heavy weapons, computer without retreat, officer upgrades and second guns, no trace on hand guns, officers upright in a fight, pace and movement of all infantry and crews, balance of the faster infantry, Allied uniforms, US captain without blue cube, machine gun hits, falls without freezing, condition 3.
 - Flak hits on vehicles are still big. The game does not load changed hit effect files from a mod, so only another effect name in the weapon file (`fx_munition_name`) can change them.
 - Then the running order for all other infantry. Crews whose gun fires a real bullet still have no trace.
 - US, British and Soviet uniforms.
