@@ -4331,17 +4331,35 @@ def run_1847():
     def wait(lo, hi, acts):
         e = copy.deepcopy(DL); child(e[2], 'delay_min')[2] = float(lo); child(e[2], 'delay')[2] = float(hi); child(e[2], 'randomize')[2] = hi > lo; node(e[2], 'delayed_actions')[2] = acts; return e
     # round begins at (s), earliest and latest start in it, chance in %: the first soon after the start of a run, then one about every 8 s
-    ROUNDS = ((0.4, 1.8, 50), (8.0, 11.0, 45), (16.5, 19.5, 45), (25.0, 28.0, 45), (33.5, 36.5, 45), (42.0, 45.0, 45)); LAG = .92; RUN = 1.80; m = 0
+    ROUNDS = tuple((.2 + 4.5 * z, 1.2 + 4.5 * z, 55 if not z else 48) for z in range(10)); LAG = .80; RUN = 1.85; m = 0   # 1.8.48: smaller, quicker, more often; all five men
     for rel, f in _both('ebps/races/west_german/soldiers').items():
-        b = os.path.basename(rel)[:-4]; q = re.fullmatch(r'vplus(?:161|183_m95)_(110dl2|108al5|69a|109bl6)_volksgrenadier_mp_\d', b)
+        b = os.path.basename(rel)[:-4]; q = re.fullmatch(r'vplus(?:161|183_m95)_(79g|110dl2|108al5|69a|109bl6)_volksgrenadier_mp(?:_\d)?', b)
         if not q: continue
         d, t = rgd.load(f); v = node(t, 'moving_ext', 'speed_max')[2]; assert 1.0 < v < 1.5, (b, v); a = node(t, 'action_apply_ext', 'actions'); assert a, b; T = []
         for lo, hi, ch in ROUNDS:
             r = copy.deepcopy(RND); L = node(r[2], 'random_actions'); go = copy.deepcopy(NONE); no = copy.deepcopy(NONE); w = child(go[2], 'weight'); w[2] = type(w[2])(ch); child(no[2], 'weight')[2] = type(w[2])(100 - ch)
-            node(go[2], 'actions')[2] = [wait(lo, hi, [pace(2.0, LAG / v, 'vplus_drop_back'), wait(2.0, 2.0, [pace(3.0, RUN / v, 'vplus_sprint')])])]; L[2] = [no, go]; T.append(r)
-        log['ai'].append([rel, 'action_apply_ext/while running, not in a retreat: by chance slower for 2 s, then faster for 3 s', '', '%.2f, then %.2f (own pace %.2f)' % (LAG, RUN, v)])
+            node(go[2], 'actions')[2] = [wait(lo, hi, [pace(1.4, LAG / v, 'vplus_drop_back'), wait(1.4, 1.4, [pace(1.8, RUN / v, 'vplus_sprint')])])]; L[2] = [no, go]; T.append(r)
+        log['ai'].append([rel, 'action_apply_ext/while running, not in a retreat: by chance slower for 1.4 s, then faster for 1.8 s', '', '%.2f, then %.2f (own pace %.2f)' % (LAG, RUN, v)])
         x = copy.deepcopy(MOV); node(x[2], 'action_table')[2] = T; a[2].append(fresh(x)); _keep35(rel, d, t); m += 1
-    print('run 1.8.47: squads', k, 'men', m); assert k == 2 and m == 5
+    print('run 1.8.47: squads', k, 'men', m); assert k == 2 and m == 6
+    # 1.8.48: places of their own: as wide as before, 4 m deep instead of 9, so that the man in front changes
+    PL = {'squad_formations/vplus_volks_dash': 'vplus_volks_loose', 'formations/vplus_volks_squad': 'vplus_volks_loose_squad', 'formations/vplus_volks_core': 'vplus_volks_loose_core'}; got = 0
+    for fo in ('squad_formations', 'formations'):
+        for rel, f in list(_both(fo).items()):
+            key = fo + '/' + os.path.basename(rel)[:-4]
+            if key not in PL: continue
+            d, t = rgd.load(f); child(t, 'pbgid')[2] = new_id(); new = os.path.dirname(rel) + '/' + PL[key] + '.rgd'
+            if fo == 'squad_formations': node(t, 'squad_formation_bag', 'squad_formation')[2] = G + 'vplus_volks_loose_squad'; node(t, 'squad_formation_bag', 'element_core_formation')[2] = G + 'vplus_volks_loose_core'
+            for sp, (x, y) in ({'spot_02': (2.0, 2.0), 'spot_03': (-4.4, -1.2), 'spot_04': (4.4, .7)} if key.endswith('_squad') else {'spot_02': (-1.6, -1.7)} if key.endswith('_core') else {}).items():
+                for ax, v in (('pos_x', x), ('pos_y', y)): e = node(t, 'formation_bag', 'spots', sp, ax); log['ai'].append([new, 'spots/%s/%s' % (sp, ax), e[2], v]); e[2] = float(v)
+            _keep35(new, d, t); got += 1
+    assert got == 3, got
+    for rel, f in _both('sbps').items():
+        if os.path.basename(rel)[:-4] not in ('vplus141_volksgrenadier_squad_mp', 'volksgrenadier_squad_mp'): continue
+        d, t = rgd.load(f); c = 0
+        for x in node(t, 'squad_formation_ext', 'cover_formation_table')[2]:
+            if x[2] == G + 'vplus_volks_dash': x[2] = G + 'vplus_volks_loose'; c += 1
+        assert c; log['ai'].append([rel, 'squad_formation_ext/cover_formation_table', 'vplus_volks_dash', 'vplus_volks_loose']); _keep35(rel, d, t)
 def hold_fire_1835():
     """Hold Fire of crewed guns changed the gun itself, and that stayed on the gun when its crew died: the next crew had a very short firing arc. Now the button only puts a mark on gun and crew;
     gun and crew change themselves while they carry the mark (the way the game's own camouflage button works), and the mark is taken off when the crew is gone."""

@@ -27704,11 +27704,22 @@ attrib/attrib/sbps/races/german/soldiers/officer_squad/assault_officer_squad_luf
 attrib/attrib/move_type/vplus_volks_run.rgd,move_type_bag/speed_cap_to_catchup,4.900000095367432,7.0
 attrib/attrib/sbps/races/west_german/soldiers/volksgrenadier_squad/vplus141_volksgrenadier_squad_mp.rgd,squad_action_apply_ext/actions/override_move_type_action,,vplus_volks_run
 attrib/attrib/sbps/races/west_german/soldiers/volksgrenadier_squad/volksgrenadier_squad_mp.rgd,squad_action_apply_ext/actions/override_move_type_action,,vplus_volks_run
-attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus161_108al5_volksgrenadier_mp_1.rgd,"action_apply_ext/while running, not in a retreat: by chance slower for 2 s, then faster for 3 s",,"0.92, then 1.80 (own pace 1.25)"
-attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus183_m95_109bl6_volksgrenadier_mp_2.rgd,"action_apply_ext/while running, not in a retreat: by chance slower for 2 s, then faster for 3 s",,"0.92, then 1.80 (own pace 1.13)"
-attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus161_110dl2_volksgrenadier_mp_3.rgd,"action_apply_ext/while running, not in a retreat: by chance slower for 2 s, then faster for 3 s",,"0.92, then 1.80 (own pace 1.40)"
-attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus161_109bl6_volksgrenadier_mp_2.rgd,"action_apply_ext/while running, not in a retreat: by chance slower for 2 s, then faster for 3 s",,"0.92, then 1.80 (own pace 1.13)"
-attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus161_69a_volksgrenadier_mp_4.rgd,"action_apply_ext/while running, not in a retreat: by chance slower for 2 s, then faster for 3 s",,"0.92, then 1.80 (own pace 1.25)"
+attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus161_79g_volksgrenadier_mp.rgd,"action_apply_ext/while running, not in a retreat: by chance slower for 1.4 s, then faster for 1.8 s",,"0.80, then 1.85 (own pace 1.40)"
+attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus161_108al5_volksgrenadier_mp_1.rgd,"action_apply_ext/while running, not in a retreat: by chance slower for 1.4 s, then faster for 1.8 s",,"0.80, then 1.85 (own pace 1.25)"
+attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus183_m95_109bl6_volksgrenadier_mp_2.rgd,"action_apply_ext/while running, not in a retreat: by chance slower for 1.4 s, then faster for 1.8 s",,"0.80, then 1.85 (own pace 1.13)"
+attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus161_110dl2_volksgrenadier_mp_3.rgd,"action_apply_ext/while running, not in a retreat: by chance slower for 1.4 s, then faster for 1.8 s",,"0.80, then 1.85 (own pace 1.40)"
+attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus161_109bl6_volksgrenadier_mp_2.rgd,"action_apply_ext/while running, not in a retreat: by chance slower for 1.4 s, then faster for 1.8 s",,"0.80, then 1.85 (own pace 1.13)"
+attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus161_69a_volksgrenadier_mp_4.rgd,"action_apply_ext/while running, not in a retreat: by chance slower for 1.4 s, then faster for 1.8 s",,"0.80, then 1.85 (own pace 1.25)"
+attrib/attrib/formations/vplus_volks_loose_core.rgd,spots/spot_02/pos_x,-2.5999999046325684,-1.6
+attrib/attrib/formations/vplus_volks_loose_core.rgd,spots/spot_02/pos_y,-2.4000000953674316,-1.7
+attrib/attrib/formations/vplus_volks_loose_squad.rgd,spots/spot_02/pos_x,0.800000011920929,2.0
+attrib/attrib/formations/vplus_volks_loose_squad.rgd,spots/spot_02/pos_y,5.0,2.0
+attrib/attrib/formations/vplus_volks_loose_squad.rgd,spots/spot_03/pos_x,-4.400000095367432,-4.4
+attrib/attrib/formations/vplus_volks_loose_squad.rgd,spots/spot_03/pos_y,-4.0,-1.2
+attrib/attrib/formations/vplus_volks_loose_squad.rgd,spots/spot_04/pos_x,4.199999809265137,4.4
+attrib/attrib/formations/vplus_volks_loose_squad.rgd,spots/spot_04/pos_y,1.600000023841858,0.7
+attrib/attrib/sbps/races/west_german/soldiers/volksgrenadier_squad/vplus141_volksgrenadier_squad_mp.rgd,squad_formation_ext/cover_formation_table,vplus_volks_dash,vplus_volks_loose
+attrib/attrib/sbps/races/west_german/soldiers/volksgrenadier_squad/volksgrenadier_squad_mp.rgd,squad_formation_ext/cover_formation_table,vplus_volks_dash,vplus_volks_loose
 attrib/attrib/sbps/races/aef/team_weapons/m2_107mm_mortar_squad_mp.rgd,squad_ability_ext/abilities (Hold Fire that ends with the crew),british_mortar_hold_fire_mp,3f698c4a5048428d9fdb675aa488f596:british_mortar_hold_fire_gun_vplus1835
 attrib/attrib/sbps/races/aef/team_weapons/m5_76mm_at_gun_squad_mp.rgd,squad_ability_ext/abilities (Hold Fire that ends with the crew),british_mortar_hold_fire_mp,3f698c4a5048428d9fdb675aa488f596:british_mortar_hold_fire_gun_vplus1835
 attrib/attrib/sbps/races/aef/team_weapons/bofors/aef_bofors_autocannon_squad_mp.rgd,squad_ability_ext/abilities (Hold Fire that ends with the crew),british_mortar_hold_fire_mp,3f698c4a5048428d9fdb675aa488f596:british_mortar_hold_fire_gun_vplus1835

@@ -1,3 +1,8 @@
+## 1.8.48 (29 Dec 2026, test build)
+Volksgrenadiers only, a trial. No damage, accuracy, range, health or suppression value changed. Not tested in the game yet.
+- **No fixed front man:** the squad is as wide as before but about 4 m deep instead of 9, and the man in front is drawn by lot like the others, so the front changes.
+- **Smaller and quicker:** a drawn man is slower for 1.4 s and then sprints for 1.8 s, with a new draw every 4.5 s.
+
 ## 1.8.47 (29 Dec 2026, test build)
 Volksgrenadiers only, a trial. No damage, accuracy, range, health or suppression value changed. Not tested in the game yet.
 - **Drop back and catch up:** during a run somebody falls 2-4 steps behind and then sprints until he has caught up. Who it is and when is left to chance, and it repeats on a long run. The front man never does it, and nobody does it in a retreat.
