@@ -1,0 +1,56 @@
+
+-- command macros
+import("squadai-util")
+
+------------------------------------------------------------------------------
+-- sound options
+
+sound = 
+{
+	soundDirectory	= "Battle_Chatter",
+	soundPercentage	= 30.0,
+}
+
+------------------------------------------------------------------------------
+-- plan while holding a place in a fight: one part of the squad after the other changes its place by a few metres, the rest shoots
+
+plan = 
+{
+	{
+		type = DATA_PHASE,
+		name = "FRONT MOVES",
+		{
+			apply_to = {ET_Scout},
+			actions = 
+			{
+				ACTION_WAIT_RANDOM( 0.5, 1.2 ),
+				ACTION_MOVE_POSTURE_EXT( DT_MIN_ELEM_RANGE_COVER, 0.98, 5.0, 180.0, "guard_skirmish_line", PACE_VERYFAST, PACE_VERYFAST, POSTURE_CROUCH, POSTURE_CROUCH, 0.0, false, false, true ),
+			}
+		},
+	},
+	{
+		type = DATA_PHASE,
+		name = "RIGHT MOVES",
+		{
+			apply_to = {ET_RFlank},
+			actions = 
+			{
+				ACTION_WAIT_RANDOM( 0.7, 1.8 ),
+				ACTION_MOVE_POSTURE_EXT( DT_MIN_ELEM_RANGE_COVER, 0.98, 5.0, 180.0, "new_reinforced_wedge", PACE_VERYFAST, PACE_VERYFAST, POSTURE_CROUCH, POSTURE_CROUCH, 0.0, false, false, true ),
+			}
+		},
+	},
+	{
+		type = DATA_PHASE,
+		name = "LEFT MOVES",
+		{
+			apply_to = {ET_LFlank},
+			actions = 
+			{
+				ACTION_WAIT_RANDOM( 0.7, 1.8 ),
+				ACTION_MOVE_POSTURE_EXT( DT_MIN_ELEM_RANGE_COVER, 0.98, 5.0, 180.0, "guard_skirmish_line", PACE_VERYFAST, PACE_VERYFAST, POSTURE_CROUCH, POSTURE_CROUCH, 0.0, false, false, true ),
+			}
+		},
+	},
+	PHASE_GOTO( "AGAIN", "RIGHT MOVES" ),
+}

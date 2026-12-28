@@ -29,14 +29,14 @@ DESCRIPTION = (
     "- Aggressive AI that keeps attacking fortified lines, flanks, smokes MGs and calls artillery\\n"
     "- Performance pass for huge battles\\n\\n"
     "Coming: more units, more detailed soldiers and real historical tank variants.\\n\\n"
-    "Credits: RebelSoldier (original realism overhaul). Company of Heroes 2 (c) Relic Entertainment / SEGA."
+    "Credits: RebelSoldier (original realism overhaul), Italicstorm (Ironside weapon and vehicle models). Company of Heroes 2 (c) Relic Entertainment / SEGA."
 ) % ID['version']
 if VARIANT == 'infantry':
     DESCRIPTION = (
         "COH2 V+ Infantry Mod v%s - the V+ infantry, support-weapon and transport changes only.\\n\\n"
         "Infantry, machine guns, mortars, infantry guns, howitzers, and every transport (trucks, halftracks, jeeps, carriers) "
         "come from V+. Tanks, armoured cars, tank destroyers, self-propelled guns and aircraft stay exactly as in vanilla.\\n\\n"
-        "Credits: RebelSoldier (original realism overhaul). Company of Heroes 2 (c) Relic Entertainment / SEGA."
+        "Credits: RebelSoldier (original realism overhaul), Italicstorm (Ironside weapon and vehicle models). Company of Heroes 2 (c) Relic Entertainment / SEGA."
     ) % ID['version']
 
 import re
@@ -71,6 +71,8 @@ def info_file(b):
     t = b.decode('latin1')
     s = t.index('name = "') + 8; e = t.index('"', s); t = t[:s] + (os.environ.get('VPLUS_NAME') or (ID['infantry_name'] if VARIANT == 'infantry' else ID['name'])) + t[e:]
     s = t.index('description = "') + 15; e = t.index('"\r\ndependencies'); t = t[:s] + DESCRIPTION + t[e:]
+    if os.environ.get('VPLUS_UNIFORMS') == '1':   # own uniforms: the asset pack this build needs
+        i = t.rindex('{'); assert t[i:].split() == ['{', '}']; x = os.environ.get('VPLUS_EXTRA_ASSET', ''); t = t[:i] + '{' + ('\r\n\t{ type = "AssetPack", id = "%s", published_file_id="" },' % x if x else '') + '\r\n\t{ type = "AssetPack", id = "7e3d90b4c15a4f86a2d85b0f9c61e7d3", published_file_id="" },\r\n\t{ type = "AssetPack", id = "c4a1f7de92b84f0d8e6b35a07c1d2f94", published_file_id="%s" },\r\n\t{ type = "AssetPack", id = "7af1b8de406c4148acf2d83ba9781ffa", published_file_id="3861249410" },\r\n}\r\n' % os.environ.get('VPLUS_UNIFORMS_WORKSHOP', '')
     return t.encode('latin1')
 
 A = sga7w.read(TPL); tpl_paths = set(A['paths'])

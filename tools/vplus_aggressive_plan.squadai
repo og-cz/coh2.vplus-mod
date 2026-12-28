@@ -1,0 +1,79 @@
+
+-- command macros
+import("squadai-util")
+
+------------------------------------------------------------------------------
+-- sound options
+
+sound = 
+{
+	soundDirectory	= "Battle_Chatter",
+	soundPercentage	= 30.0,
+}
+
+------------------------------------------------------------------------------
+-- plan: some men cover and shoot while one part dashes a few metres to a new place, then the next part
+
+plan = 
+{
+	{
+		type = DATA_PHASE,
+		name = "FIRST DASH",
+		{
+			apply_to = {ET_Core, ET_Scout},
+			actions = 
+			{
+				ACTION_MOVE_POSTURE_EXT( DT_MIN_SQUAD_RANGE, 0.9, 6.0, 180.0, nil, PACE_VERYFAST, PACE_VERYFAST, POSTURE_CROUCH, POSTURE_CROUCH, 0.4, false, false, true ),
+			}
+		},
+	},
+	{
+		type = DATA_PHASE,
+		name = "RIGHT DASHES",
+		{
+			apply_to = {ET_RFlank},
+			actions = 
+			{
+				ACTION_WAIT_RANDOM( 0.4, 1.0 ),
+				ACTION_MOVE_POSTURE_EXT( DT_MIN_SQUAD_RANGE, 0.9, 6.0, 270.0, "new_reinforced_wedge", PACE_VERYFAST, PACE_VERYFAST, POSTURE_CROUCH, POSTURE_CROUCH, 0.0, true, false, true ),
+			}
+		},
+	},
+	{
+		type = DATA_PHASE,
+		name = "LEFT DASHES",
+		{
+			apply_to = {ET_LFlank},
+			actions = 
+			{
+				ACTION_WAIT_RANDOM( 0.6, 1.5 ),
+				ACTION_MOVE_POSTURE_EXT( DT_MIN_SQUAD_RANGE, 0.9, 6.0, 270.0, "assault_stance_test", PACE_VERYFAST, PACE_VERYFAST, POSTURE_CROUCH, POSTURE_CROUCH, 0.0, true, false, true ),
+			}
+		},
+	},
+	{
+		type = DATA_PHASE,
+		name = "FRONT DASHES",
+		{
+			apply_to = {ET_Scout},
+			actions = 
+			{
+				ACTION_WAIT_RANDOM( 0.6, 1.5 ),
+				ACTION_MOVE_POSTURE_EXT( DT_MIN_SQUAD_RANGE, 0.9, 6.0, 270.0, "new_wedge_elite", PACE_VERYFAST, PACE_VERYFAST, POSTURE_CROUCH, POSTURE_CROUCH, 0.0, true, false, true ),
+			}
+		},
+	},
+	{
+		type = DATA_PHASE,
+		name = "MIDDLE DASHES",
+		{
+			apply_to = {ET_Core},
+			actions = 
+			{
+				ACTION_WAIT_RANDOM( 0.8, 1.8 ),
+				ACTION_MOVE_POSTURE_EXT( DT_MIN_SQUAD_RANGE, 0.9, 6.0, 270.0, "new_reinforced_wedge", PACE_VERYFAST, PACE_VERYFAST, POSTURE_CROUCH, POSTURE_CROUCH, 0.6, true, false, true ),
+			}
+		},
+	},
+	PHASE_GOTO( "AGAIN", "RIGHT DASHES" ),
+}

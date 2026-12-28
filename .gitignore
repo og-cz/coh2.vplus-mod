@@ -1,10 +1,23 @@
-# large binaries: kept in the folder, not in git (regenerate with build.bat)
+# large binaries and files of the game or of other mods: kept in the folder, not in git
 original_backup/
 extracted_assets/
 output/
 modified/
+modified_infantry/
+vanilla/
+art_sources/
+tools/ss_angriff_ig/
+tools/merge_allies/
+tools/ironside/men/
+tools/ironside/ai/
+*.scar
+*.abp
+*.sga
 __pycache__/
 *.pyc
-tools/ss_angriff_ig/
-vanilla/
-modified_infantry/
+reports/.schema_cache.pkl
+tools/uniform_icons/
+docs/IMPLEMENTATION_REPORT_1.3.47_1.3.48.md
+docs/REPAIR_REPORT_1.3.52.md
+docs/TECH1_ROSTERS_1.3.51.md
+docs/changes_1.3.47_1.3.48.csv

@@ -1,3 +1,49 @@
+## 1.8.37 (29 Dec 2026, test build)
+Look and movement only. No damage, accuracy, range, health or suppression value changed.
+- **Bullet trace:** every rifle, SMG, pistol and sniper with a flying bullet now shows its trace at the speed of the Kar98k's trace (120). Before, 85 guns drew it 2 to 7 times too fast to be seen. Rifle, SMG and sniper traces 10% wider. Machine guns at 77% of the game's width (were 70%), the Soviet quad .50 at 42% (40% thinner than before).
+- **Hit effects at exact sizes** through own copies of the game's effect files: flak and autocannons 0.35 on ground and metal, machine guns 0.55, 37-45 mm guns about half, 50 and 57 mm 0.6, 75-76 mm -25%, 85 mm and up -10%, 75-76 mm high explosive -15%, bounces -20% on all guns.
+- **Deaths:** every man killed by a bullet played the few falls of a sniper's victim. Now he falls the way he is hit (eight directions, standing and running) and some go down as a ragdoll. Same kills, same chances. A small blood puff marks the bullet that takes him down.
+- **Volksgrenadiers:** stop, go down and aim in about 0.4 s (was 0.5 to 0.7), own staggered formation, quicker start and brake, shorter waits between dashes.
+- **OKW guns in medium gray** (were Kübelwagen gray).
+
+## 1.8.33 to 1.8.36 (28 Dec, test builds)
+- Small trace on every infantry gun, thinner machine gun trace in the game's own look, smaller hit effects.
+- Volksgrenadiers fight in dashes, run in a skirmish line, leaders faster and the last man slower; normal strides instead of long slow ones.
+- Hold Fire on crewed guns: the short firing arc stayed on the gun after its crew died. Fixed with a mark that goes with the crew.
+- Dropped rifles hung in the air. Fixed.
+
+## 1.8.20 to 1.8.32 (28 Dec, test builds)
+- Every man has his own run, pace, start and stop. Calm look and fight look are separate, every army holds its guns its own way; officers, elites and special guns have their own movements.
+- Soldiers see all round from the height of the base game. They only saw the front half before and did not shoot at targets behind a small rise.
+- 11 infantry units for every army. Firing arcs shown on vehicles whose gun cannot turn all the way.
+- One gun per man at the start in most squads, a second one by upgrade.
+
+## 1.8.4 to 1.8.10 (27 and 28 Dec, test builds)
+- **Vehicle paint:** every German vehicle and gun exists twice, gray for OKW and dunkelgelb for Ostheer. Six OKW grays, five Ostheer yellows, camouflage on four Ostheer tanks, five conditions of wear. New markings for both armies. Leaves on anti-tank guns.
+- Special engineers build all guns, bunkers and pits, with a second page. Supply trucks unload on a point.
+- Officers can buy a second Luger, an MP 40 or a StG 44.
+
+## 1.8.0 to 1.8.3 (27 Dec, test builds)
+- New and better guns with models from Ironside (Edel vers) by Italicstorm: mortars, machine guns, anti-tank guns, howitzers, rifles and more. The full list is in `reports/ironside_assets.csv`.
+- New tanks: SU-100, SU-152 and Black Prince.
+- Camouflage button on every movable team weapon (greenery around the gun, no see-through look).
+
+## 1.7.0 to 1.7.9 (26 and 27 Dec, test builds)
+- Second gun in the left hand for officers and some upgrades. Both old and new unit names show the V+ uniforms.
+- Fixed vehicle markings per army. Nobody is drawn see-through any more.
+
+## 1.6.1 to 1.6.9 (25 and 26 Dec, test builds)
+- **New uniforms** for all Ostheer and OKW infantry, gun crews and light vehicle crews, black panzer uniform for tank crews. Real hair, helmets, caps, bags, long coats and rolled sleeves; the men of a squad differ.
+- New squads for OKW and Ostheer, officer orders that help infantry nearby for two minutes.
+- Field uniforms for the US, British and Soviet officers, a buildable 17-pounder pit for the US.
+- Prone for every armed infantry squad. Rifle squads choose one of MP 40, StG 44 or scoped G43.
+- Regular engineers build the base, special engineers build guns, bunkers and emplacements.
+
+## 1.5.2 to 1.6.0 (23 and 24 Dec, test builds)
+- Tanks that stopped fighting: jammed turrets and broken optics recover after 15 seconds, high explosive can be fired at vehicles.
+- Black uniform for all German tank crews.
+- Kübelwagen with the VW Typ 82 body.
+
 ## 1.5.1
 Built on 1.4.9. (1.5.0 was only a test build; it is included here.)
 - **Four tech phases, the same for all five factions.** HQ: starting units and trucks. Tech 1: infantry. Tech 2: MGs, mortars, AT guns, support guns and launchers. Tech 3: light vehicles and light tanks. Tech 4: medium and heavy tanks and self-propelled guns.

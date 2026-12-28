@@ -171,6 +171,7 @@ for p, a in OF.items():
             unexpected['<removed key> ' + k] += 1; continue
         if a[k] == b[k]: continue
         if DOC151(rel, a, k) or OK151(rel, k): continue   # 1.5.1 no doctrines, phases, engineers, howitzer aiming
+        if rel.endswith('michael_wittmann_mp.rgd') and k == '/entity_blueprint_ext/animator': continue   # 1.5.2 Tiger Ace commander in the black tank uniform
         if k.startswith('/cost_ext/time_cost/cost/') and rel.endswith(('howitzer_105mm_le_fh18_mp.rgd', 'm1937_152mm_ml_20_artillery_mp.rgd', 'm1931_203mm_b-4_howitzer_artillery_mp.rgd')): continue   # 1.5.1 howitzer price
         if '/vehicles/' in rel and rel.startswith('sbps/') and k == '/squad_requirement_ext/requirement_table/required_player_upgrade/upgrade_name' and 'doctrine_' in str(a[k]): continue   # 1.4.8 doctrine lock was the first entry
         if (k in ('/weapon_bag/tracking/normal/speed_vertical', '/weapon_bag/tracking/normal/speed_horizontal', '/weapon_bag/tracking/fire_cone_angle') and 'artillery' in rel) or k == '/ability_bag/action_list/start_target_actions/artillery_attack/num_salvo' or (k == '/moving_ext/rotation_rate' and 'field_artillery' in rel) or (rel.startswith('ebps/') and '/soldiers/' in rel and k.startswith('/health_ext/death_actions/')) or (k.startswith('/weapon_bag/anim_table/track_') and 'artillery' in rel) or (rel.startswith('sbps/') and k.startswith('/squad_engineer_ext/construction_groups/') and k.endswith('/ebp')) or ('heavy_armor_support_mp' in rel and k.startswith(('/repair_station_ext/', '/upgrade_ext/standard_upgrades/'))): continue   # 1.4.2
@@ -203,6 +204,7 @@ for p, a in OF.items():
 ok(not unexpected, 'no field outside the allowed list differs from Kriegspiel ' + (str(unexpected.most_common(40)) if unexpected else ''))
 
 MODELS = set(open(os.path.join(ROOT, 'tools', 'game_models.txt')).read().split())   # every army model in the game's own archives
+MODELS.add('armies/c4a1f7de92b84f0d8e6b35a07c1d2f94/soldiers/ss_officer/ss_officer')   # own uniforms, in the V+ asset pack
 miss = collections.Counter(v for f in NF.values() for k, v in f.items() if k.endswith(('/animator_bp', '/entity_blueprint_ext/animator')) and isinstance(v, str) and re.sub(r'\\', '/', v).lower().strip('/').startswith('armies/') and re.sub(r'\\', '/', v).lower().strip('/') not in MODELS and 'ammocrane_sturmtiger' not in v)
 ok(not miss, 'every soldier and vehicle model exists in the game ' + str(dict(miss)))
 W = {p: f for p, f in NF.items() if '/attrib/weapon/' in p and p in OF}

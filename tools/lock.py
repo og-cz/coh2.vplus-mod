@@ -16,6 +16,7 @@ def core(f, name):
     """flattened file without ids and, for the cannons, without the parts that may change. Target-table entries are compared by unit type, not by position."""
     f = {k: v for k, v in f.items() if '0x3251a3ee' not in k and k != '/pbgid'}
     f = {k: v for k, v in f.items() if k not in ('/health_ext/delete_when_dead', '/health_ext/death_seconds')}   # bodies and blood on the ground (1.5.2)
+    if name == 'michael_wittmann_mp': f.pop('/entity_blueprint_ext/animator', None)   # black tank uniform (1.5.2), look only
     f = {k: v for k, v in f.items() if not (k.startswith('/squad_ability_ext/abilities/ability') and 'hold_fire' in str(v))}   # the Hold Fire button (1.5.2) is not a combat value
     if name not in GUNS and not HE(name): return f
     if name in AUTO: f.pop('/weapon_bag/fx_munition_name', None)   # hit effect only
@@ -69,7 +70,7 @@ def check(root=None, files=None):
     ref = json.load(open(os.path.join(HERE, 'damage_lock.json'))); now, h = of_flat(files) if files else (scan(root), hp(root))
     van = os.path.join(os.path.dirname(HERE), 'vanilla', 'attribdata', 'attrib')
     same = lambda r: r.startswith(('sbps/', 'ebps/')) and os.path.exists(os.path.join(van, r)) and digest(dict(flat.flat_idx(rgd.load(os.path.join(van, r))[1])), '') == now[r]   # base-game squad that only got a button
-    bad = [r for r, v in ref['files'].items() if now.get(r) != v] + [r for r in now if not same(r) and r not in ref['files'] and os.path.basename(r)[:-4] not in BASE and not r.endswith('/vplus151_flak_fire_dotdamage_mp.rgd')]
+    bad = [r for r, v in ref['files'].items() if now.get(r) != v] + [r for r in now if not same(r) and r not in ref['files'] and os.path.basename(r)[:-4] not in BASE and not r.endswith('/vplus151_flak_fire_dotdamage_mp.rgd') and '/vplus153_' not in r]
     rear = {k + '.rgd': x for k, x in _ns['REAR_152'].items()}   # weak rear of the super heavy tanks
     return len(now), bad, [r for r, v in ref['health'].items() if h.get(r) != (v[:2] + [rear[os.path.basename(r)]] if os.path.basename(r) in rear else v)]
 if __name__ == '__main__':
