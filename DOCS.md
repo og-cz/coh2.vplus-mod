@@ -1,6 +1,6 @@
 # COH2 V+ Mod: complete documentation
 
-State of this file: **test build 1.8.43, 29 December 2026**. The released version is 1.5.1. Things marked *test build* are not released yet.
+State of this file: **test build 1.8.44, 29 December 2026**. The released version is 1.5.1. Things marked *test build* are not released yet.
 
 1. [Overview](#1-overview)
 2. [Vehicle paint](#2-vehicle-paint)
@@ -26,7 +26,7 @@ V+ is a realism overhaul for all five armies. It is a **tuning pack** (the rules
 |---|---|---|
 | Released mod | `VanillaPlus.sga` | 1.5.1 |
 | Infantry build, no tank changes | `VanillaPlus_Infantry.sga` | 1.5.1 |
-| Test build | `VPlus_Test.sga` | 1.8.43 |
+| Test build | `VPlus_Test.sga` | 1.8.44 |
 | German uniforms | `VPlus_Uniforms.sga` | with the test build |
 | Paint, movements, effects, Allied officers, guns | `VPlus_Allies.sga` | with the test build |
 | New Tanks | `VPlus_Test_NewTanks.sga` + `VPlus_NewTanks.sga` | own test build |
@@ -266,15 +266,13 @@ Examples for one average hit: Pak 40 does 112 to a half-track, 77 to a medium ta
 
 | Weapon | Width |
 |---|---|
-| Rifles, snipers | 0.136 (+10% in 1.8.39; the game's German rifle has 0.15) |
-| Pistols | 0.124 |
-| SMGs, StG 44 | the trace of the machine guns (since 1.8.40) |
+| Rifles, SMGs, StG 44, pistols | **no trace since 1.8.44** |
 | Anti-tank rifles | 0.179 (+25%) |
 | All machine guns | the game's own, full width again (since 1.8.40) |
 | Soviet quad .50 | the game's own again |
 | Autocannons, flak | no added trace, the firing smoke is enough |
 
-**A burst has a trace for its whole length since 1.8.43.** The muzzle action of an SMG or StG 44 plays once a burst, not once a bullet, so it now starts ten traces, one every 0.1 s. They are drawn on a timer, so on a very short burst a trace can show after the last bullet. The bullets and their damage are not touched. The StG 44 aims its trace at `mp40_target`, the name the original mod gave it.
+**Hand guns have no trace since 1.8.44.** The trace of rifles, SMGs, the StG 44 and pistols was tried in many ways (1.8.24 to 1.8.43) and taken out again: `fx_tracer_name` of 211 weapons is empty and the gun models no longer start a trace. The bullets and their damage are not touched. Machine guns and anti-tank rifles keep theirs. The notes below stay for whoever tries again.
 
 **Two ways to draw a trace.** Guns with a real flying bullet: the game draws nothing, so V+ adds the trace to the gun's muzzle effect. It aims at the name in the weapon's `fx_action_target_name`; if gun model and weapon use different names, there is no trace (that was the StG 44 bug). Guns without a flying bullet: the game draws its own trace when the weapon names it in `fx_tracer_name` (a gun with a flying bullet needs a name there too, any name: without it the game never sets the point the trace flies to. Until 1.8.40 only the Volksgrenadiers' Kar98k had one, so only its trace showed; now all 79 have it. The name was also missing on the Luftwaffe officer's Luger and 142 other weapons). The asset pack replaces the game's trace files with thin ones.
 
@@ -304,9 +302,9 @@ Sizes are set in `art/impact37.py`, trace widths in `art/trace37.py`, names in `
 - **Every man is different:** own pace, own start, own way of stopping. Men no longer run on the same foot.
 - **Calm and fight are two looks.** Calm men slow down and stand. Fighting men brake hard, crouch or kneel.
 - **Every army holds its guns its own way.** Officers, elites, flamethrowers, rocket launchers, machine gunners and snipers have their own movements.
-- **All infantry moves like the Volksgrenadiers (since 1.8.43).** 609 soldiers of all five armies have their pace, start and brake, 242 squads have their places, 224 squads their way to fight. The pace went from about 0.75 to 1.13-1.40, about 65% faster, also in retreat. Front men run about 5 m ahead, the last man 4 m behind. They stop and aim in about 0.4 s and move in short dashes during a fight.
-- **Crews and drivers** have the same movement and pace (1.25). Their squads keep the plan for their gun. Snipers keep their own plan too.
-- **Officers** use `v_bkf`: the legs, start and brake of the men, but upright at the ready.
+- **All infantry moves like the Volksgrenadiers (since 1.8.43, complete since 1.8.44).** 609 soldiers have their pace, start and brake, 242 squads their places with one man ahead, 224 squads their way to fight. The pace went from about 0.75 to 1.13-1.40, also in retreat. Squads of one kind of man (British, Soviet, US) all run at 1.40. In 1.8.43 the man ahead was missing (`squad_distribution_table`), so the other squads looked slower. They stop and aim in about 0.4 s and move in short dashes during a fight.
+- **Crews and drivers** have the same movement and pace (1.40). Their squads keep the plan for their gun. Snipers keep their own plan too.
+- **Officers** use `v_bkf`: the start and brake of the men, upright at every speed also in a fight, gun low. With an SMG they point forward now and then while standing.
 - Set in `all_volks_1843` of `tools/build_vplus.py`.
 - **Tried and taken out:** taking turns (1.8.38) made men wait, sprint and catch up (1.8.39) could not make men overtake. The game keeps a squad in fixed places around its leader, so a faster man only reaches his own place sooner. Since 1.8.40 the running of 1.8.37 is back. The functions `run_1838` and `run_1839` stay in `tools/build_vplus.py` history only; they are not called.
 
@@ -387,7 +385,8 @@ The art scripts were written step by step in a Linux work folder and still name 
 | 29 Dec | 1.8.37 | Deaths by direction, blood puff, exact hit sizes, medium gray guns |
 | 29 Dec | 1.8.38 | Squads take turns running, traces on all hand guns, small flak hits, condition 5 on vehicles and 4 on guns |
 | 29 Dec | 1.8.39 | Sprint and catch up without waiting, falls that play again, small flak hits on armour, condition 4 on everything |
-| 29 Dec | **1.8.43** | All infantry, crews and drivers move like the Volksgrenadiers, officers blend in, original Allied uniforms, traces for a whole SMG burst |
+| 29 Dec | **1.8.44** | No trace on hand guns, one man ahead and full pace for every squad, officers upright at every speed |
+| 29 Dec | 1.8.43 | All infantry, crews and drivers move like the Volksgrenadiers, officers blend in, original Allied uniforms, traces for a whole SMG burst |
 | 29 Dec | 1.8.42 | Flak position: only the gun is painted (`art/flak42.py`, runs after `army184.py`) |
 | 29 Dec | 1.8.41 | SMGs and StG 44 name their real trace action (one trace per bullet, not per burst) |
 | 29 Dec | 1.8.40 | Trace on every hand gun, original machine gun look, 1.8.37 running back, captain fixed, condition 3 on everything |
@@ -404,6 +403,7 @@ On the PC in `Documents\My Games\Company of Heroes 2\_vplus_saves\`. Each folder
 
 | Folder | Go back to |
 |---|---|
+| `1.8.43 (29 Dec, before no trace and full pace)` | the build before 1.8.44 |
 | `1.8.42 (29 Dec, before all infantry like Volksgrenadiers)` | the build before 1.8.43 |
 | `1.8.41 (29 Dec, before flak sandbags)` | the asset pack before 1.8.42 |
 | `1.8.40 (29 Dec, before trace per bullet)` | the build before 1.8.41 |
@@ -453,7 +453,7 @@ Older versions up to 1.4.7 are in `original_backup\` in this project's folder.
 
 ## 13. Open work
 
-- Test 1.8.43 in the game: trace of StG 44 and MP 40 over a whole burst, movement of all infantry and crews, balance of the faster infantry, Allied uniforms, US captain without blue cube, machine gun hits, falls without freezing, condition 3.
+- Test 1.8.44 in the game: no trace on hand guns, officers upright in a fight, pace and movement of all infantry and crews, balance of the faster infantry, Allied uniforms, US captain without blue cube, machine gun hits, falls without freezing, condition 3.
 - Flak hits on vehicles are still big. The game does not load changed hit effect files from a mod, so only another effect name in the weapon file (`fx_munition_name`) can change them.
 - Then the running order for all other infantry. Crews whose gun fires a real bullet still have no trace.
 - US, British and Soviet uniforms.

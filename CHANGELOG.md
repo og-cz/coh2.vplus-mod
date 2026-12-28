@@ -1,3 +1,10 @@
+## 1.8.44 (29 Dec 2026, test build)
+No damage, accuracy, range, health or suppression value changed. Machine guns untouched. Not tested in the game yet.
+- **No bullet trace on rifles, SMGs, the StG 44 and pistols** any more. Machine guns and anti-tank rifles keep theirs.
+- **Every infantry squad has one man ahead,** as the Volksgrenadiers have. This was missing in 1.8.43 and made the other squads look slow.
+- **Full pace for US, British and Soviet squads and all crews:** 1.40, the speed of the fastest Volksgrenadier.
+- **Officers** run upright and calm with the gun low at every speed, also in a fight, and stop standing. The British general too.
+
 ## 1.8.43 (29 Dec 2026, test build)
 No damage, accuracy, range, health or suppression value changed. Machine guns untouched. Not tested in the game yet.
 - **All infantry moves like the Volksgrenadiers:** 609 soldiers of all five armies, with crews and drivers. Same running, start, brake and pace. This makes them about 65% faster than before, also in retreat.

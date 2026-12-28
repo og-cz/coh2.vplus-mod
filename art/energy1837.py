@@ -35,6 +35,10 @@ for n,(a,u) in {'v_bk1':(.36,.24),'v_bk2':(.40,.26),'v_rifle_k1':(.38,.24),'v_ri
     assert c,n; print(n,len(c),c[:14])
 # 1.8.43: officers run with the legs, starts and stops of their men (v_bk1), but stay upright at a jog in a fight
 for k in [k for k in F if k.startswith(O+'v_bk1/v_bk1.')]: F[k.replace('v_bk1','v_bkf')]=F[k]
-k=O+'v_bkf/v_bkf.rgo'; b=F[k]; L=ck.parse(b); t,_=T.nodes_of(L); e=next(e for q,e in nodes(t) if q.replace('<rootnode>|','')=='base|common|medium|ready|tense'); T.setmo(e,'Matrix\\Base\\Ready\\Stand_Medium'); F[k]=b[:36]+ck.ser(L); print('officer legs',T.motion(e)[5][:40])
+k=O+'v_bkf/v_bkf.rgo'; b=F[k]; L=ck.parse(b); t,_=T.nodes_of(L); n_=0
+for q,e in nodes(t):   # 1.8.44: upright at every speed, in a fight too
+    m=re.fullmatch(r'base\|common\|(slow|medium|fast)\|(ready\|tense|aim\|crouch)',q.replace('<rootnode>|',''))
+    if m: T.setmo(e,'Matrix\\Base\\'+('Aim' if m[2]=='aim|crouch' and m[1]!='fast' else 'Ready')+'\\Stand_'+m[1].capitalize()); n_+=1
+F[k]=b[:36]+ck.ser(L); assert n_==6; print('officer legs',n_)
 F.update(I.F); d=open(I.R+'flesh/flesh_bullet_hit_mist_00.bfx','rb').read(); F['art/fx/fx_hit/flesh/flesh_bullet_hit_combo_spray_00.bfx']=I.scale(d,.8)[0]
 pickle.dump(F,open('/tmp/energy1837.pkl','wb')); print(len(F))

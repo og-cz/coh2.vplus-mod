@@ -11,7 +11,7 @@ A large-scale realism overhaul for Company of Heroes 2: real bullets, cover that
 | | Version | Where |
 |---|---|---|
 | **Released** | 1.5.1 | [Releases](https://github.com/og-cz/coh2.vplus-mod/releases/latest) |
-| **In development** | 1.8.43 test build | this repo. It becomes 1.5.2 when testing is done |
+| **In development** | 1.8.44 test build | this repo. It becomes 1.5.2 when testing is done |
 
 Skirmish and custom games, all 5 factions, singleplayer and multiplayer (tuning pack).
 
@@ -73,7 +73,7 @@ These things are in the test build and still being tested.
 | **Every man moves on his own** | Own pace, own start and stop, a calm and a fighting look, own way of holding the gun for every army. |
 | **Men who run ahead** | In every infantry squad of all five armies some men run ahead and others follow a little behind, with quick starts and stops. |
 | **Real falls** | Men fall in many different ways, to the front, back or side, with a small blood puff. |
-| **Clean gunfire look** | Thin traces on rifles and pistols, machine gun traces on machine guns, SMGs and the StG 44, smaller hit effects for shells. |
+| **Clean gunfire look** | No bullet traces on rifles, SMGs and pistols, original traces on machine guns, smaller hit effects for shells. |
 | **Prone and camouflage** | Prone for all armed infantry, camouflage for all movable team weapons. |
 | **Special engineers** | A second engineer squad builds all guns, bunkers and pits. |
 
@@ -100,7 +100,7 @@ Every infantry squad of all five armies moves and fights the way the Volksgrenad
 - Front men run ahead, the others follow a little behind, and every man has his own pace.
 - They start quickly, brake hard, and crouch or kneel to aim in about 0.4 seconds.
 - In a fight they move in short dashes from cover to cover.
-- Officers run with their squad at the same pace, but stand upright when the others crouch.
+- Officers run upright and calm with the gun low, at the pace of their squad, and stop standing.
 
 ---
 

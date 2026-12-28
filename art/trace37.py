@@ -82,7 +82,9 @@ for q in sorted(use):
         if re.search('mp44|stg|mkb42',n) and 'vg15' not in n: T_='mp40_target'   # 1.8.43: the original weapon files name the MP 40's target for the StG 44 too
         if not B or not T_ or B in('marker',''): skip[q]=('markers',B,T_); continue
         eff=W+('vplus_thin_atr_1' if re.search('pzb|ptr|boys',n) else 'vplus_thin_smg_1' if re.search('pistol|luger',n) else 'vplus_mg_'+NAT(q) if re.search('smg|mp40|stg|grease',n) else 'vplus_thin_tracer_1')
-        x=fx(b'fx_orphan',eff,orientation='toward_other',length='distance',self_marker=B,other=T_); X9=[fx(b'fx_orphan',eff,round(.1*i_,2),orientation='toward_other',length='distance',self_marker=B,other=T_) for i_ in range(10 if 'vplus_mg_' in eff else 1)]; names={a for a,_ in fire}; names={sorted(names)[0]} if len(names)>1 and not n.startswith(('lmg','old')) else names; c=[0]
+        x=fx(b'fx_orphan',eff,orientation='toward_other',length='distance',self_marker=B,other=T_)
+        X9=[x] if re.search('pzb|ptr|boys',n) else []   # 1.8.44: no trace on hand guns; anti-tank rifles and machine guns keep theirs
+        names={a for a,_ in fire}; names={sorted(names)[0]} if len(names)>1 and not n.startswith(('lmg','old')) else names; c=[0]
         def fn(ty,nm_,b):
             if ty==b'DATAACTN' and nm_ in names: c[0]+=1; return struct.pack('<I',struct.unpack_from('<I',b)[0]+len(X9))+b[4:]+b''.join(X9)
             if ty==b'DATAACTN' and re.search('pistol|luger',n):   # pistols without a flying bullet: the rifle's thin trace, not the one of the SMGs
@@ -94,6 +96,11 @@ for q in sorted(use):
     F[O+'%s/%s.rgo'%(new,new)]=e; F[O+'%s/%s.rgm'%(new,new)]=open(p+'.rgm','rb').read(); X_=extra(p,q,O+'%s/%s'%(new,new)); size+=len(e)+os.path.getsize(p+'.rgm'); M[q]=new; print(n,how,X_)
 for x in glob.glob('/tmp/kf/ArtGermanEF/art/armies/german/weapons/rifle_kar98/rifle_kar98.*'):
     if not x.endswith('.rgt'): F[O+'p_kar98_v/p_kar98_v.'+x.split('.')[-1]]=open(x,'rb').read()   # the rifle falls when its owner dies
+k=O+'p_kar98_v/p_kar98_v.rgo'; d=F[k]; n_=[0]
+def fk(ty,nm_,b):   # 1.8.44: the Volksgrenadiers' rifle too
+    if ty==b'DATAACTN' and b'vplus_thin' in b: i=b.rfind(S(b'fx_orphan')); assert b'vplus_thin' in b[i:] and b'vplus_thin' not in b[:i]; n_[0]+=1; return struct.pack('<I',struct.unpack_from('<I',b)[0]-1)+b[4:i]
+    return b
+F[k]=d[:36]+edit(d,36,len(d),fk); assert n_==[1]; print('Kar98k trace off',n_)
 k=O+'v_mg/v_mg.rgo'; d=F[k]; a_=S(b'fx_weapons\\tracer_beams\\mg_tracer\\mg_tracer_beam_german'); n_=[0]
 def fm(ty,nm_,b):
     if ty==b'DATAACTN' and a_ in b: n_[0]+=1; return b.replace(a_,S(b'fx_weapons\\tracer_beams\\mg_tracer\\vplus70_mg_tracer_beam_german'))
