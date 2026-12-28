@@ -24305,9 +24305,7 @@ attrib/attrib/weapon/west_german/ballistic_weapon/tank_gun/panther_kwk42_75mm_mp
 attrib/attrib/weapon/west_german/ballistic_weapon/tank_gun/panzer_iv_kwk40_75mm_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",shell_medium,shell_75mm
 attrib/attrib/weapon/west_german/ballistic_weapon/tank_gun/sdkfz_234_puma_kwk39_5cm_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",shell_medium,shell_75mm
 attrib/attrib/weapon/west_german/ballistic_weapon/tank_gun/wg_panther_75mm_commander_mp.rgd,"weapon_bag/fx_munition_name (hit effect size, look only)",shell_medium,shell_75mm
-attrib/attrib/critical/soldier_killed.rgd,make_dead/death_reaction (how he falls),sniped_death,normal
 attrib/attrib/critical/soldier_killed.rgd,actions/animator_set_action (small blood puff),,single_player\blood_squirt_rapid
-attrib/attrib/critical/soldier_sniped.rgd,make_dead/death_reaction (how he falls),sniped_death,normal
 attrib/attrib/critical/soldier_sniped.rgd,actions/animator_set_action (small blood puff),,single_player\blood_squirt_rapid
 attrib/attrib/critical/make_casualty.rgd,actions/animator_set_action (small blood puff),,single_player\blood_squirt_rapid
 attrib/attrib/squad_formations/vplus_volks_dash.rgd,new formation for the Volksgrenadiers,squad_formations/guard_skirmish_line,squad_formations/vplus_volks_dash
@@ -24511,20 +24509,76 @@ attrib/attrib/weapon/west_german/small_arms/single_fire/rifle/volksgrenadier_kar
 attrib/attrib/weapon/west_german/small_arms/single_fire/rifle/vplus183_k98t_elite_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,kar98_tracer
 attrib/attrib/weapon/west_german/small_arms/single_fire/rifle/waffen_wlite_kar_98k_rifle_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,kar98_tracer
 attrib/attrib/weapon/west_german/small_arms/single_fire/rifle/weapon_crew_kar_98k_rifle_mp.rgd,"weapon_bag/fx_tracer_name (gun without flying bullet shows its trace, look only)",,kar98_tracer
-attrib/attrib/move_type/vplus_volks_run.rgd,move_type_bag/pace_to_leapfrog,medium,veryfast
-attrib/attrib/move_type/vplus_volks_run.rgd,move_type_bag/chance_to_leapfrog,1.0,1.0
-attrib/attrib/move_type/vplus_volks_run.rgd,move_type_bag/max_elements_leapfrogging_simultaneously,1.0,1.0
-attrib/attrib/move_type/vplus_volks_run.rgd,move_type_bag/secs_to_delay_leapfrog_start_min,0.25,0.2
-attrib/attrib/move_type/vplus_volks_run.rgd,move_type_bag/secs_to_delay_leapfrog_start_max,0.5,0.5
-attrib/attrib/move_type/vplus_volks_run.rgd,move_type_bag/secs_between_leapfrogs_min,0.5,0.3
-attrib/attrib/move_type/vplus_volks_run.rgd,move_type_bag/secs_between_leapfrogs_max,1.0,0.8
-attrib/attrib/move_type/vplus_volks_run.rgd,move_type_bag/min_threshold_to_leapfrog_distance,3.5,2.5
-attrib/attrib/move_type/vplus_volks_run.rgd,move_type_bag/no_leapfrog_within_radius_of_target,8.0,6.0
+attrib/attrib/move_type/vplus_volks_run.rgd,move_type_bag/chance_to_leapfrog,1.0,0.0
 attrib/attrib/move_type/vplus_volks_run.rgd,move_type_bag/secs_to_hold_on_cover_spot_min,2.0,0.0
 attrib/attrib/move_type/vplus_volks_run.rgd,move_type_bag/secs_to_hold_on_cover_spot_max,4.0,0.0
+attrib/attrib/move_type/vplus_volks_run.rgd,move_type_bag/secs_to_hold_at_move_start_min,0.125,0.0
+attrib/attrib/move_type/vplus_volks_run.rgd,move_type_bag/secs_to_hold_at_move_start_max,0.75,0.3
 attrib/attrib/move_type/vplus_volks_run.rgd,move_type_bag/speed_cap_to_catchup,4.900000095367432,6.0
 attrib/attrib/sbps/races/west_german/soldiers/volksgrenadier_squad/vplus141_volksgrenadier_squad_mp.rgd,squad_action_apply_ext/actions/override_move_type_action,,vplus_volks_run
 attrib/attrib/sbps/races/west_german/soldiers/volksgrenadier_squad/volksgrenadier_squad_mp.rgd,squad_action_apply_ext/actions/override_move_type_action,,vplus_volks_run
+attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus161_79g_volksgrenadier_mp.rgd,moving_ext/acceleration (Volksgrenadiers 1.8.39),3.200000047683716,3.4
+attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus161_79g_volksgrenadier_mp.rgd,moving_ext/deceleration (Volksgrenadiers 1.8.39),5.0,3.6
+attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus161_79g_volksgrenadier_mp.rgd,action_apply_ext/while moving: sprint after 0.0 s for 2.6 s,,1.28
+attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus161_79g_volksgrenadier_mp.rgd,action_apply_ext/while moving: sprint after 9.0 s for 2.6 s,,1.28
+attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus161_79g_volksgrenadier_mp.rgd,action_apply_ext/while moving: sprint after 18.0 s for 2.6 s,,1.28
+attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus161_79g_volksgrenadier_mp.rgd,action_apply_ext/while moving: sprint after 27.0 s for 2.6 s,,1.28
+attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus161_79g_volksgrenadier_mp.rgd,action_apply_ext/while moving: sprint after 36.0 s for 2.6 s,,1.28
+attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus161_108al5_volksgrenadier_mp_1.rgd,moving_ext/acceleration (Volksgrenadiers 1.8.39),3.200000047683716,2.7
+attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus161_108al5_volksgrenadier_mp_1.rgd,moving_ext/deceleration (Volksgrenadiers 1.8.39),5.0,3.6
+attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus161_108al5_volksgrenadier_mp_1.rgd,action_apply_ext/while moving: sprint after 2.2 s for 2.6 s,,1.32
+attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus161_108al5_volksgrenadier_mp_1.rgd,action_apply_ext/while moving: sprint after 6.4 s for 2.6 s,,1.4
+attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus161_108al5_volksgrenadier_mp_1.rgd,action_apply_ext/while moving: sprint after 11.2 s for 2.6 s,,1.32
+attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus161_108al5_volksgrenadier_mp_1.rgd,action_apply_ext/while moving: sprint after 15.4 s for 2.6 s,,1.4
+attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus161_108al5_volksgrenadier_mp_1.rgd,action_apply_ext/while moving: sprint after 20.2 s for 2.6 s,,1.32
+attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus161_108al5_volksgrenadier_mp_1.rgd,action_apply_ext/while moving: sprint after 24.4 s for 2.6 s,,1.4
+attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus161_108al5_volksgrenadier_mp_1.rgd,action_apply_ext/while moving: sprint after 29.2 s for 2.6 s,,1.32
+attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus161_108al5_volksgrenadier_mp_1.rgd,action_apply_ext/while moving: sprint after 33.4 s for 2.6 s,,1.4
+attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus161_108al5_volksgrenadier_mp_1.rgd,action_apply_ext/while moving: sprint after 38.2 s for 2.6 s,,1.32
+attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus161_108al5_volksgrenadier_mp_1.rgd,action_apply_ext/while moving: sprint after 42.4 s for 2.6 s,,1.4
+attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus183_m95_109bl6_volksgrenadier_mp_2.rgd,moving_ext/acceleration (Volksgrenadiers 1.8.39),3.200000047683716,2.3
+attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus183_m95_109bl6_volksgrenadier_mp_2.rgd,moving_ext/deceleration (Volksgrenadiers 1.8.39),5.0,3.6
+attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus183_m95_109bl6_volksgrenadier_mp_2.rgd,action_apply_ext/while moving: sprint after 3.0 s for 3.2 s,,1.42
+attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus183_m95_109bl6_volksgrenadier_mp_2.rgd,action_apply_ext/while moving: sprint after 7.2 s for 1.8 s,,1.35
+attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus183_m95_109bl6_volksgrenadier_mp_2.rgd,action_apply_ext/while moving: sprint after 12.0 s for 3.2 s,,1.42
+attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus183_m95_109bl6_volksgrenadier_mp_2.rgd,action_apply_ext/while moving: sprint after 16.2 s for 1.8 s,,1.35
+attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus183_m95_109bl6_volksgrenadier_mp_2.rgd,action_apply_ext/while moving: sprint after 21.0 s for 3.2 s,,1.42
+attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus183_m95_109bl6_volksgrenadier_mp_2.rgd,action_apply_ext/while moving: sprint after 25.2 s for 1.8 s,,1.35
+attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus183_m95_109bl6_volksgrenadier_mp_2.rgd,action_apply_ext/while moving: sprint after 30.0 s for 3.2 s,,1.42
+attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus183_m95_109bl6_volksgrenadier_mp_2.rgd,action_apply_ext/while moving: sprint after 34.2 s for 1.8 s,,1.35
+attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus183_m95_109bl6_volksgrenadier_mp_2.rgd,action_apply_ext/while moving: sprint after 39.0 s for 3.2 s,,1.42
+attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus183_m95_109bl6_volksgrenadier_mp_2.rgd,action_apply_ext/while moving: sprint after 43.2 s for 1.8 s,,1.35
+attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus161_110dl2_volksgrenadier_mp_3.rgd,moving_ext/acceleration (Volksgrenadiers 1.8.39),3.200000047683716,3.0
+attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus161_110dl2_volksgrenadier_mp_3.rgd,moving_ext/deceleration (Volksgrenadiers 1.8.39),5.0,3.6
+attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus161_110dl2_volksgrenadier_mp_3.rgd,action_apply_ext/while moving: sprint after 3.4 s for 3.0 s,,1.3
+attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus161_110dl2_volksgrenadier_mp_3.rgd,action_apply_ext/while moving: sprint after 12.4 s for 3.0 s,,1.3
+attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus161_110dl2_volksgrenadier_mp_3.rgd,action_apply_ext/while moving: sprint after 21.4 s for 3.0 s,,1.3
+attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus161_110dl2_volksgrenadier_mp_3.rgd,action_apply_ext/while moving: sprint after 30.4 s for 3.0 s,,1.3
+attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus161_110dl2_volksgrenadier_mp_3.rgd,action_apply_ext/while moving: sprint after 39.4 s for 3.0 s,,1.3
+attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus161_109bl6_volksgrenadier_mp_2.rgd,moving_ext/acceleration (Volksgrenadiers 1.8.39),3.200000047683716,2.3
+attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus161_109bl6_volksgrenadier_mp_2.rgd,moving_ext/deceleration (Volksgrenadiers 1.8.39),5.0,3.6
+attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus161_109bl6_volksgrenadier_mp_2.rgd,action_apply_ext/while moving: sprint after 3.0 s for 3.2 s,,1.42
+attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus161_109bl6_volksgrenadier_mp_2.rgd,action_apply_ext/while moving: sprint after 7.2 s for 1.8 s,,1.35
+attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus161_109bl6_volksgrenadier_mp_2.rgd,action_apply_ext/while moving: sprint after 12.0 s for 3.2 s,,1.42
+attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus161_109bl6_volksgrenadier_mp_2.rgd,action_apply_ext/while moving: sprint after 16.2 s for 1.8 s,,1.35
+attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus161_109bl6_volksgrenadier_mp_2.rgd,action_apply_ext/while moving: sprint after 21.0 s for 3.2 s,,1.42
+attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus161_109bl6_volksgrenadier_mp_2.rgd,action_apply_ext/while moving: sprint after 25.2 s for 1.8 s,,1.35
+attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus161_109bl6_volksgrenadier_mp_2.rgd,action_apply_ext/while moving: sprint after 30.0 s for 3.2 s,,1.42
+attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus161_109bl6_volksgrenadier_mp_2.rgd,action_apply_ext/while moving: sprint after 34.2 s for 1.8 s,,1.35
+attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus161_109bl6_volksgrenadier_mp_2.rgd,action_apply_ext/while moving: sprint after 39.0 s for 3.2 s,,1.42
+attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus161_109bl6_volksgrenadier_mp_2.rgd,action_apply_ext/while moving: sprint after 43.2 s for 1.8 s,,1.35
+attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus161_69a_volksgrenadier_mp_4.rgd,moving_ext/acceleration (Volksgrenadiers 1.8.39),3.200000047683716,2.5
+attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus161_69a_volksgrenadier_mp_4.rgd,moving_ext/deceleration (Volksgrenadiers 1.8.39),5.0,3.6
+attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus161_69a_volksgrenadier_mp_4.rgd,action_apply_ext/while moving: sprint after 2.6 s for 2.8 s,,1.34
+attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus161_69a_volksgrenadier_mp_4.rgd,action_apply_ext/while moving: sprint after 7.0 s for 1.8 s,,1.25
+attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus161_69a_volksgrenadier_mp_4.rgd,action_apply_ext/while moving: sprint after 11.6 s for 2.8 s,,1.34
+attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus161_69a_volksgrenadier_mp_4.rgd,action_apply_ext/while moving: sprint after 16.0 s for 1.8 s,,1.25
+attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus161_69a_volksgrenadier_mp_4.rgd,action_apply_ext/while moving: sprint after 20.6 s for 2.8 s,,1.34
+attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus161_69a_volksgrenadier_mp_4.rgd,action_apply_ext/while moving: sprint after 25.0 s for 1.8 s,,1.25
+attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus161_69a_volksgrenadier_mp_4.rgd,action_apply_ext/while moving: sprint after 29.6 s for 2.8 s,,1.34
+attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus161_69a_volksgrenadier_mp_4.rgd,action_apply_ext/while moving: sprint after 34.0 s for 1.8 s,,1.25
+attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus161_69a_volksgrenadier_mp_4.rgd,action_apply_ext/while moving: sprint after 38.6 s for 2.8 s,,1.34
+attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/vplus161_69a_volksgrenadier_mp_4.rgd,action_apply_ext/while moving: sprint after 43.0 s for 1.8 s,,1.25
 attrib/attrib/sbps/races/aef/team_weapons/m2_107mm_mortar_squad_mp.rgd,squad_ability_ext/abilities (Hold Fire that ends with the crew),british_mortar_hold_fire_mp,3f698c4a5048428d9fdb675aa488f596:british_mortar_hold_fire_gun_vplus1835
 attrib/attrib/sbps/races/aef/team_weapons/m5_76mm_at_gun_squad_mp.rgd,squad_ability_ext/abilities (Hold Fire that ends with the crew),british_mortar_hold_fire_mp,3f698c4a5048428d9fdb675aa488f596:british_mortar_hold_fire_gun_vplus1835
 attrib/attrib/sbps/races/aef/team_weapons/bofors/aef_bofors_autocannon_squad_mp.rgd,squad_ability_ext/abilities (Hold Fire that ends with the crew),british_mortar_hold_fire_mp,3f698c4a5048428d9fdb675aa488f596:british_mortar_hold_fire_gun_vplus1835

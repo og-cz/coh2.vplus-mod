@@ -1,9 +1,9 @@
 """1.8.35: the small trace on every infantry gun (own copy of each gun model, trace added to its muzzle action); carried MGs keep the
 game's own trace action with a thinned effect; MG trace effects of the base game at 77 % width, the quad at 42 %."""
-import sys,glob,os,re,json,pickle,struct; sys.path.insert(0,'/work/asset'); from trace31 import *
+import sys,glob,os,re,json,pickle,struct; sys.path.insert(0,'/home/claude/asset'); from trace31 import *
 AG='7e3d90b4c15a4f86a2d85b0f9c61e7d3'; O='art/armies/%s/soldiers/'%AG; TB='art/fx/fx_weapons/tracer_beams/'; W='fx_weapons\\tracer_beams\\rifle_tracer\\'
 F=pickle.load(open('/tmp/energy1835t0.pkl','rb')); D=TB+'rifle_tracer/'
-F[D+'vplus_thin_tracer_1.bfx']=beam(.124,length=8); F[D+'vplus_thin_smg_1.bfx']=beam(.089,length=6); F[D+'vplus_thin_atr_1.bfx']=beam(.179,length=10)   # 1.8.38: rifles +25 %, SMGs and pistols +15 %
+F[D+'vplus_thin_tracer_1.bfx']=beam(.136,length=8); F[D+'vplus_thin_smg_1.bfx']=beam(.124,length=8); F[D+'vplus_thin_atr_1.bfx']=beam(.179,length=10)   # 1.8.39: rifles another 10 %, SMGs and pistols as the rifle of 1.8.38
 def widths(d,k):
     """scale the width keys of a beam effect; returns data, list of (old,new)"""
     b=bytearray(d); L=[]
@@ -21,7 +21,7 @@ print('MG traces',mg)
 for p in sorted(glob.glob('/tmp/gn/fxt/Data/art/fx/fx_weapons/tracer_beams/*/*.bfx')):   # 1.8.38: the game's own traces of hand guns in the same thin widths, for guns that have no flying bullet
     n=os.path.basename(p)[:-4]; g=os.path.basename(os.path.dirname(p))
     if g in('rifle_tracer','smg_tracer') and 'silencer' not in n: F[TB+g+'/'+n+'.bfx']=F[D+('vplus_thin_atr_1' if 'antitank' in n else 'vplus_thin_smg_1' if g=='smg_tracer' else 'vplus_thin_tracer_1')+'.bfx']; print('thin',g,n)
-IR='/work/iron/mdl/data/art/armies/'; 
+IR='/home/claude/iron/mdl/data/art/armies/'; 
 def src(q):
     for r in sorted(glob.glob('/tmp/gn/gn/*/art/armies/'))+['/tmp/an/q/art/armies/','/tmp/up184/data/art/armies/',IR]:
         if os.path.exists(r+q+'.rgo') and os.path.exists(r+q+'.rgm'): return r+q
@@ -93,4 +93,4 @@ def fm(ty,nm_,b):
     if ty==b'DATAACTN' and a_ in b: n_[0]+=1; return b.replace(a_,S(b'fx_weapons\\tracer_beams\\mg_tracer\\vplus70_mg_tracer_beam_german'))
     return b
 F[k]=d[:36]+edit(d,36,len(d),fm); print('carried MG 42 trace',n_)
-print('guns',len(M),'MB',size/1e6); print('skipped',skip); json.dump(M,open('/work/coh2.vplus-mod/tools/trace_guns.json','w'),indent=0); pickle.dump(F,open('/tmp/energy1837t.pkl','wb'))
+print('guns',len(M),'MB',size/1e6); print('skipped',skip); json.dump(M,open('/home/claude/coh2-vanillaPLUS/tools/trace_guns.json','w'),indent=0); pickle.dump(F,open('/tmp/energy1837t.pkl','wb'))

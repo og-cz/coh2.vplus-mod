@@ -1,5 +1,5 @@
 """1.8.5: the paint he chose on 28 Dec, for every sheet of a vehicle or gun. Colours, conditions and who gets what"""
-import sys,os,re,cv2,numpy as np; sys.path[:0]=['/work/asset','/work']
+import sys,os,re,cv2,numpy as np; sys.path[:0]=['/home/claude/asset','/home/claude']
 import paint185 as P,paint186 as Q
 for k_,h_ in{'wgrey':'4D5154','medium':'5E6769','cool':'4E5A6C','faded':'838986','cool15':'7B8A9A','coold':'465161'}.items(): P.V[k_]=(P.hx(h_,.70),)+P.V[k_ if k_ in P.V else 'cool'][1:]   # 1.8.6 (was 565A5D, 60676A, 505A62, 7D8280)
 P.V['steel']=((23.,23.5,25.),)+tuple(P.V['kub'][1:])   # 1.8.8 OKW guns: all black metal like the MP 40
@@ -15,8 +15,8 @@ T={'panzer_iv_sdkfz_ausf_i':('medium','dg',0,'fresh','worn'),'panther_ausf_g':('
 # 1.8.9: his set of 28 Dec 09:24; levels of wear 1 fresh, 2 used, 3 worn, 4 w4, 5 w5
 _C={'medium':'panzer_iv_sdkfz_ausf_i jagdtiger halftrack halftrack_sdkfz_251 halftrack_sdkfz_251_flak halftrack_sdkfz_251_infrared sdkfz_250 panzerwerfer pak40 pak43 lefh18 grw34 pak36 m120 grw36 leig18 rak43 flak38 pak38 sfh18 88','faded':'panther_ausf_g stug_iii hetzer brummbar ostwind_flak_panzer sturmtiger elefant king_tiger_sdkfz_182','cool15':'puma_sdkfz_234 sdkfz_222 panzer_ii_luchs_sdkfz_123','coold':'jagdpanzer_iv_sdkfz_162','wgrey':'tiger mg08','kub':'opel_blitz sws_halftrack kubelwagen goliath'}
 _G='pak40 pak43 lefh18 grw34 pak36 m120 grw36 leig18 rak43 flak38 pak38 sfh18 88 mg08 kubelwagen'.split(); _4='tiger elefant stug_iii'.split(); _V=[n for n in T if n not in _G]
-_W={'w5':' '.join(_V)+' kubelwagen','w4':' '.join(n for n in _G if n!='kubelwagen')}   # 1.8.38: every vehicle 5, every gun 4 (before: vehicles 3, three heavy ones 4, guns 2)
-_O={**{n:'w5' for n in _V},**{n:'w4' for n in _G}}; _O['kubelwagen']='w5'   # both armies the same
+_W={'w4':' '.join(T)}   # 1.8.39: every vehicle and every gun 4 (1.8.38: vehicles 5, too dirty)
+_O={n:'w4' for n in T}   # both armies the same
 for _k,_v in _C.items():
     for _n in _v.split(): T[_n]=(_k,)+T[_n][1:]
 for _k,_v in _W.items():
@@ -27,7 +27,7 @@ SOV={'sov45':('olive4','fresh'),'zis3':('bo','used'),'ml20':('faded4','used'),'b
 OSTBLACK=False
 SEED={'king_tiger_sdkfz_182':52,'panther_ausf_g':10,'hetzer':15,'jagdpanzer_iv_sdkfz_162':16,'jagdtiger':17}
 NI={}
-for r in('/work/iron/mdl','/tmp/nrm'):
+for r in('/home/claude/iron/mdl','/tmp/nrm'):
     for d,_,X in os.walk(r):
         if 'skins' not in d:
             for x in X:

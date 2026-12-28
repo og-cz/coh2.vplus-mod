@@ -1,3 +1,13 @@
+## 1.8.39 (29 Dec 2026, test build)
+Look and movement only. No damage, accuracy, range, health or suppression value changed. Not tested in the game yet.
+- **Volksgrenadiers sprint and catch up:** one man runs ahead, the others run 30-40% faster to reach him, then the next one takes the front. Nobody waits or kneels on the way. The same in a fight and on a quiet march. Replaces the taking turns of 1.8.38.
+- **Start and stop:** the men start one after the other, brake softer and take their full time to crouch or kneel.
+- **Deaths:** men no longer use the falls by bullet direction, which left them frozen. Standing men get one of eight falls, running men one of three. Bodies stay.
+- **Flak and autocannon hits on armour** use a small shell hit instead of the big burst with fireball and ring.
+- **Bullet trace:** SMGs, pistols and the StG 44 have the trace the rifles had, rifles 10% wider.
+- **Machine gun hits** 10% smaller. The trace stays.
+- **Wear:** every Ostheer and OKW vehicle and gun is in condition 4.
+
 ## 1.8.38 (29 Dec 2026, test build)
 Look and movement only. No damage, accuracy, range, health or suppression value changed.
 - **Volksgrenadiers take turns running:** one man sprints ahead, the others catch up, then the next one goes. The speed values of the men are unchanged.

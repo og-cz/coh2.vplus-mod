@@ -1,6 +1,6 @@
 """1.8.37, on top of 1.8.35: (1) a killed man falls the way the bullet pushes him (the game's own eight directions, also when he stands), (2) Volksgrenadiers stop, go down and aim in about .35-.4 s (was .5-.73),
 (3) sizes of the hit effects, (4) a small blood puff under the name that the game's own blood action uses (that file is empty in the game)."""
-import sys,pickle,re,struct; sys.path[:0]=['/work/asset','/work']
+import sys,pickle,re,struct; sys.path[:0]=['/home/claude/asset','/home/claude']
 import trees169 as T,impact37 as I; ck=T.ck; nm=T.nm
 F=pickle.load(open('/tmp/energy1837t.pkl','rb')); O='art/armies/7e3d90b4c15a4f86a2d85b0f9c61e7d3/soldiers/'
 def nodes(X,p=''):
@@ -10,11 +10,13 @@ low=[]
 for k in sorted(F):
     m=re.fullmatch(re.escape(O)+r'(v_b\w+)/\1\.rgo',k)
     if not m or m[1]=='v_baz': continue
-    b=F[k]; L=ck.parse(b); t,_=T.nodes_of(L); n=0
-    for q,e in nodes(t):
-        if q.replace('<rootnode>|','')=='death|dead|custom|low':
-            c=next(x for x in e[5] if x[1]==b'CNBP'); w=b'death_intensity'+struct.pack('<f',30.); assert c[5].count(w)==1; c[5]=c[5].replace(w,b'death_intensity'+struct.pack('<f',-1.)); n+=1
-    assert n==1,(k,n); e=b[:36]+ck.ser(L); assert len(e)==len(b); F[k]=e; low.append(m[1])
+    b=F[k]; L=ck.parse(b); t,_=T.nodes_of(L); N={q.replace('<rootnode>|',''):e for q,e in nodes(t)}; P='death|dead|custom'
+    lo,sn,cu=N[P+'|low'],N[P+'|sniper_death'],N[P]; c=next(x for x in lo[5] if x[1]==b'CNBP'); S=lambda x:struct.pack('<I',len(x))+x
+    old=struct.pack('<I',3)+b'\0'+S(b'death_intensity')+struct.pack('<fI',30.,2); assert c[5].count(old)==1,(k,c[5]); c[5]=c[5].replace(old,struct.pack('<I',2)+b'\0'+S(b'reaction')+S(b'sniped_death'))   # 1.8.39: a man who stands is killed with one of the 8 ordinary falls
+    X=cu[5]; i=next(j for j,x in enumerate(X) if x is sn); X.remove(lo); X.insert(i,lo)
+    for w in('|stopped','|motion'):
+        f=next(x for x in N[P+'|sniper_death'+w][5] if x[1]==b'INFO'); assert f[5][:4]==struct.pack('<I',1); f[5]=struct.pack('<I',2)+f[5][4:]     # any of the falls, not always the first
+    e=b[:36]+ck.ser(L); F[k]=e; low.append(m[1]); assert ck.ser(ck.parse(e))==e[36:]
 print('falls by direction:',low)
 Q=re.compile(r'(trans_)?jog_(2|to|left45_to|left90_to|right45_to|right90_to)_(crouch|kneel)$'); U=re.compile(r'kneel_(to|2)_jog$')
 for n,(a,u) in {'v_bk1':(.36,.24),'v_bk2':(.40,.26),'v_rifle_k1':(.38,.24),'v_rifle_k2':(.40,.26)}.items():
@@ -25,7 +27,7 @@ for n,(a,u) in {'v_bk1':(.36,.24),'v_bk2':(.40,.26),'v_rifle_k1':(.38,.24),'v_ri
             global s
             for e in X:
                 if e[1]==b'ANIM' and e[5] and isinstance(e[5],list) and e[5][0][1]==b'CMPS':
-                    w=nm(e).lower().split('\\')[-1]; z=a if Q.search(w) else u if U.search(w) else None
+                    w=nm(e).lower().split('\\')[-1]; z=u if U.search(w) else None   # 1.8.39: run to crouch and kneel have their full length again (momentum)
                     if z and 'prone' not in nm(e).lower():
                         i=next(y for y in e[5][0][5] if y[1]==b'INFO'); o=struct.unpack_from('<f',i[5])[0]; assert .2<o<1.5,(w,o); i[5]=struct.pack('<f',min(z,o))+i[5][4:]; c.append((w,round(o,2),z))
                 elif e[0]==b'FOLD' and isinstance(e[5],list): go(e[5])
