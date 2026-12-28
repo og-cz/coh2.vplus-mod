@@ -1,6 +1,6 @@
 # COH2 V+ Mod: complete documentation
 
-State of this file: **test build 1.8.41, 29 December 2026**. The released version is 1.5.1. Things marked *test build* are not released yet.
+State of this file: **test build 1.8.42, 29 December 2026**. The released version is 1.5.1. Things marked *test build* are not released yet.
 
 1. [Overview](#1-overview)
 2. [Vehicle paint](#2-vehicle-paint)
@@ -26,7 +26,7 @@ V+ is a realism overhaul for all five armies. It is a **tuning pack** (the rules
 |---|---|---|
 | Released mod | `VanillaPlus.sga` | 1.5.1 |
 | Infantry build, no tank changes | `VanillaPlus_Infantry.sga` | 1.5.1 |
-| Test build | `VPlus_Test.sga` | 1.8.41 |
+| Test build | `VPlus_Test.sga` | 1.8.41 (asset pack 1.8.42) |
 | German uniforms | `VPlus_Uniforms.sga` | with the test build |
 | Paint, movements, effects, Allied officers, guns | `VPlus_Allies.sga` | with the test build |
 | New Tanks | `VPlus_Test_NewTanks.sga` + `VPlus_NewTanks.sga` | own test build |
@@ -380,7 +380,8 @@ The art scripts were written step by step in a Linux work folder and still name 
 | 29 Dec | 1.8.37 | Deaths by direction, blood puff, exact hit sizes, medium gray guns |
 | 29 Dec | 1.8.38 | Squads take turns running, traces on all hand guns, small flak hits, condition 5 on vehicles and 4 on guns |
 | 29 Dec | 1.8.39 | Sprint and catch up without waiting, falls that play again, small flak hits on armour, condition 4 on everything |
-| 29 Dec | **1.8.41** | SMGs and StG 44 name their real trace action (one trace per bullet, not per burst) |
+| 29 Dec | **1.8.42** | Flak position: only the gun is painted (`art/flak42.py`, runs after `army184.py`) |
+| 29 Dec | 1.8.41 | SMGs and StG 44 name their real trace action (one trace per bullet, not per burst) |
 | 29 Dec | 1.8.40 | Trace on every hand gun, original machine gun look, 1.8.37 running back, captain fixed, condition 3 on everything |
 
 Tried and dropped: ragdoll deaths, deaths by bullet direction, taking turns with waiting, timed sprints, Radio Man upgrade, hull down and lockdown on combat vehicles, separate uniform squads for each look, black guns for OKW, long sprint strides, double MP 40 and double StG 44.
@@ -395,6 +396,7 @@ On the PC in `Documents\My Games\Company of Heroes 2\_vplus_saves\`. Each folder
 
 | Folder | Go back to |
 |---|---|
+| `1.8.41 (29 Dec, before flak sandbags)` | the asset pack before 1.8.42 |
 | `1.8.40 (29 Dec, before trace per bullet)` | the build before 1.8.41 |
 | `1.8.39 (29 Dec, before trace fix and condition 3)` | the build before 1.8.40 |
 | `1.8.38 (29 Dec, before sprint and catch-up)` | the build before 1.8.39 |
@@ -444,7 +446,6 @@ Older versions up to 1.4.7 are in `original_backup\` in this project's folder.
 
 - Test 1.8.40 in the game: trace of StG 44, MP 40 and Luger, US captain without blue cube, machine gun hits, falls without freezing, condition 3.
 - Flak hits on vehicles are still big. The game does not load changed hit effect files from a mod, so only another effect name in the weapon file (`fx_munition_name`) can change them.
-- The sandbags and crates of the flak position are painted like the gun; left as it is for now.
 - Then the running order for all other infantry. Crews whose gun fires a real bullet still have no trace.
 - US, British and Soviet uniforms.
 - Release as 1.5.2: Workshop asset packs first, Ironside as a required item with credit.

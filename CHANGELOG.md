@@ -1,3 +1,7 @@
+## 1.8.42 (29 Dec 2026, test build)
+Look only.
+- **Flak position, OKW and Ostheer:** only the gun is painted. Sandbags, crates, boxes and cans have their original colours again. The mounting has the colour of the gun.
+
 ## 1.8.41 (29 Dec 2026, test build)
 Look only. Not tested in the game yet.
 - **SMGs and the StG 44:** 30 weapons name the real trace action of their gun again, as the original mod did, so the trace should show for every bullet of a burst, not once a burst. Damage, accuracy and range stay.
