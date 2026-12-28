@@ -40,5 +40,16 @@ for q,e in nodes(t):   # 1.8.44: upright at every speed, in a fight too
     m=re.fullmatch(r'base\|common\|(slow|medium|fast)\|(ready\|tense|aim\|crouch)',q.replace('<rootnode>|',''))
     if m: T.setmo(e,'Matrix\\Base\\'+('Aim' if m[2]=='aim|crouch' and m[1]!='fast' else 'Ready')+'\\Stand_'+m[1].capitalize()); n_+=1
 F[k]=b[:36]+ck.ser(L); assert n_==6; print('officer legs',n_)
+# 1.8.45: officers hold their gun upright and calm at every speed (one gun, two guns, rifle, pistol); their legs are v_bkf
+def upright(a,d):
+    for k in [k for k in F if k.startswith(O+a+'/'+a+'.')]: F[k.replace(a,d)]=F[k]
+    k=O+d+'/'+d+'.rgo'; b=F[k]; L=ck.parse(b); t,_=T.nodes_of(L); H=[(q.replace('<rootnode>|',''),T.motion(e)) for q,e in nodes(t)]; H=[(q,m) for q,m in H if m and len(m[5])>4]; w=lambda m:b'stand' in m[5].lower(); c={}
+    for sp in('slow','medium','fast'):
+        good=[bytes(m[5]) for q,m in H if '|%s|ready|calm'%sp in q and w(m) and not re.search(r'to_?hub|_to_|_2_',m[5].decode('latin1'))]
+        bad=[m for q,m in H if ('|%s|ready|calm'%sp in q or '|%s|ready|tense'%sp in q or sp=='fast' and '|fast|aim' in q and 'pistol' in a) and not w(m)]
+        for i_,m in enumerate(bad if good else []): m[5]=good[i_%len(good)]
+        c[sp]=(len(good),len(bad))
+    F[k]=b[:36]+ck.ser(L); assert ck.ser(ck.parse(F[k]))==F[k][36:]; print('officer arms',a,'->',d,c)
+for a_,d_ in(('v_smg_f','v_smg_f'),('v_smg_d1','v_smg_df'),('v_rifle_k1','v_rifle_f'),('v_pistol_o','v_pistol_o'),('v_pistol_k','v_pistol_f')): upright(a_,d_)
 F.update(I.F); d=open(I.R+'flesh/flesh_bullet_hit_mist_00.bfx','rb').read(); F['art/fx/fx_hit/flesh/flesh_bullet_hit_combo_spray_00.bfx']=I.scale(d,.8)[0]
 pickle.dump(F,open('/tmp/energy1837.pkl','wb')); print(len(F))

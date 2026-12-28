@@ -3739,22 +3739,22 @@ def two_guns_173():
     n = []
     for q, kind, men in RO.BUY:
         _, st = _sq_tab(q); ul = [str(child(e[2], 'type')[2]).split(':')[-1] for e in _type_list(st) for _ in range(int(child(e[2], 'num')[2]))]; key = q.replace('vplus141_', '').replace('vplus161_', '').replace('_squad', '').replace('_mp', '')
-        names = {k: 'vplus173_%s_%s' % (key, k) for k in TXT[kind] if q not in RO.ONLY40 or k == 'mp40'}; ents = [ent(ul[i]) for i in men]; assert len({id(x) for x in ents}) == len(men)
+        names = {k: 'vplus173_%s_%s' % (key, k) for k in TXT[kind] if (q not in RO.ONLY40 or k == 'mp40') and (q not in RO.NOSTG or k != 'stg')}; ents = [ent(ul[i]) for i in men]; assert len({id(x) for x in ents}) == len(men)
         full = {str(child(gun(t)[2], 'weapon')[2]) for t in ents}; assert len(full) == 1, full; own = full.pop(); w = own.split(':')[-1]; assert {'mp40': 'mp40', 'cmd': 'mp40', 'stg': 'stg44', 'luger': 'luger'}[kind] in w, (q, w)
-        hp = {place(t, free_hand()) for t in ents}; assert hp == {2.0}, (q, hp)
+        hp = {place(t, free_hand()) for t in ents}; assert len(hp) == 1, (q, hp); HP = hp.pop()   # 1.8.45: officers with a flare pistol have it on the second place
         sx = child(st, 'squad_action_apply_ext')
         if not sx: sx = copy.deepcopy(child(van('sbps', 'stormtrooper_squad_mp'), 'squad_action_apply_ext')); [x[2].__setitem__(slice(None), []) for x in sx[2] if x[1] in (100, 101)]; st.append(sx)
         men_ = next(e for e in sx[2] if e[0] == 0xc4ddb307)[2]
         def swap(up, right, left):
             """way of the game itself (Stormtroopers' MP 40, Penals' SVT, Tommies' Bren): squad has the upgrade and the soldier's second place is still free -> he takes both guns"""
-            r = copy.deepcopy(storm); node(r[2], 'requirement_table', 'required_squad_upgrade', 'upgrade_name')[2] = G + up; q_ = next(e for e in child(r[2], 'requirement_table')[2] if e[0] == 0x6fa6e22b)[2]; child(q_, 'weapon')[2] = free_hand(); child(q_, 'hardpoint_name')[2] = 'hardpoint_02'
+            r = copy.deepcopy(storm); node(r[2], 'requirement_table', 'required_squad_upgrade', 'upgrade_name')[2] = G + up; q_ = next(e for e in child(r[2], 'requirement_table')[2] if e[0] == 0x6fa6e22b)[2]; child(q_, 'weapon')[2] = free_hand(); child(q_, 'hardpoint_name')[2] = 'hardpoint_%02d' % HP
             T = child(r[2], 'action_table')[2]; i = next(i for i, e in enumerate(T) if rgd.name(e[0]) == 'change_weapon'); d = copy.deepcopy(T[i])
-            for e, p, w_ in ((T[i], 1.0, right), (d, 2.0, left)): child(e[2], 'hardpoint')[2] = p; child(e[2], 'weapon')[2] = w_
+            for e, p, w_ in ((T[i], 1.0, right), (d, HP, left)): child(e[2], 'hardpoint')[2] = p; child(e[2], 'weapon')[2] = w_
             T.insert(i + 1, d); _renum([r]); men_.append(r)
         for k in names:
             if kind == 'luger': right = rluger() if k == 'two' else ref('assault_grenadier_mp40') if k == 'mp40' else ref(S44); left = luger()
             else: right = own; left = luger() if k == 'luger' else left44(w) if kind == 'stg' else left40(w)
-            for t in ents: also(t, 1, left); may_shoot(t, left); also(t, 0, right); may_shoot(t, right)
+            for t in ents: also(t, int(HP) - 1, left); may_shoot(t, left); also(t, 0, right); may_shoot(t, right)
             swap(names[k], right, left)
         if kind != 'luger':   # until then the gun is carried in both hands
             one = carried(w)
@@ -4197,13 +4197,104 @@ def no_trace_1844():
         d, t = rgd.load(f); c = node(t, 'weapon_bag', 'fx_tracer_name')
         if c and c[2]: log['ai'].append([rel, 'weapon_bag/fx_tracer_name (no trace on hand guns, look only)', c[2], '']); c[2] = ''; _keep35(rel, d, t); n += 1
     s = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'uk_general.abp'), encoding='latin1', newline='').read(); A = '"..\\\\..\\\\..\\\\%s\\\\soldiers\\\\%s\\\\%s"'; k = 0
-    for a, m in (('common.{2}base.{2}basemotion.{2}basemotion', 'v_bkf'), ('c4a1\w+.{2}soldiers.{2}v_riflen_a.{2}v_riflen_a', 'v_rifle_k1'), ('c4a1\w+.{2}soldiers.{2}v_smg_a.{2}v_smg_a', 'v_smg_f')):
+    for a, m in (('common.{2}base.{2}basemotion.{2}basemotion', 'v_bkf'), ('c4a1\w+.{2}soldiers.{2}v_riflen_a.{2}v_riflen_a', 'v_rifle_f'), ('c4a1\w+.{2}soldiers.{2}v_smg_a.{2}v_smg_a', 'v_smg_f')):
         s, z = re.subn('"[^"\n]*' + a + '"', lambda _: A % (ART_GUID, m, m), s); k += z
     assert k == 3, k; open(os.path.join(MOD, 'data', 'art', 'armies', 'soviet', 'soldiers', 'at_gun', 'vplus1844_uk_general.abp'), 'w', encoding='latin1', newline='').write(s); g = 0
     for rel, f in _both('ebps').items():
         if not rel.endswith('/adrian_de_wiart_mp.rgd') or os.path.getsize(f) < 72: continue
         d, t = rgd.load(f); e = node(t, 'entity_blueprint_ext', 'animator'); log['ai'].append([rel, 'entity_blueprint_ext/animator (moves like the officers)', e[2], 'vplus1844_uk_general']); e[2] = 'armies\\soviet\\soldiers\\at_gun\\vplus1844_uk_general'; _keep35(rel, d, t); g += 1
     print('no trace 1.8.44: hand guns', n, 'general', g); assert n > 100 and g == 1
+def fixes_1845():
+    """1.8.45, after his test of 1.8.44. (1) One pace for all infantry: no hidden sprint, the same slowdown by ground as the Volksgrenadiers, commissar and field officer included. (2) A man who carries a machine gun, flamethrower or rocket launcher runs 20 % slower,
+    so he comes a little late. (3) The computer player never retreats or falls back. (4) The hit of machine guns that infantry carries looks like the one of a rifle (.6), look only. (5) The game's own flamethrowers instead of the imported ones. (6) The squads of the cheat menu have the officers' upgrades too."""
+    K = {'speed': 0, 'ground': 0, 'heavy': 0, 'ai': 0, 'hit': 0, 'flame': 0, 'base': []}; eb = _both('ebps'); sb = _both('sbps'); up = {os.path.basename(r)[:-4]: f for r, f in _both('upgrade').items()}; si = {os.path.basename(r)[:-4]: f for r, f in _both('slot_item').items()}
+    sh = lambda v: str(v).split(':')[-1]; big = lambda f: os.path.getsize(f) >= 72; CREW = r'(?<!vehicle_)crew|(?<!vplus1820_)gunner'
+    for rel, f in _both('abilities').items():
+        if not rel.endswith('/soldier_auto_sprint_combat_mp.rgd'): continue
+        d, t = rgd.load(f)
+        for e in [x for x in _all45(t) if rgd.name(x[0]) == 'speed_maximum_modifier']: v = child(e[2], 'value'); assert v[2] == 1.5; log['ai'].append([rel, 'speed_maximum_modifier/value (no hidden sprint)', v[2], 1.0]); v[2] = 1.0; K['speed'] += 1
+        _keep35(rel, d, t)
+    vf = next(f for r, f in eb.items() if r.endswith('/vplus161_79g_volksgrenadier_mp.rgd')); VT = rgd.load(vf)[1]; vc = {e[0]: child(e[2], 'speed_multiplier')[2] for e in child(VT, 'cover_ext')[2] if e[1] in (100, 101) and child(e[2], 'speed_multiplier')}; assert len(vc) == 18, len(vc)
+    HEAVY = {}
+    for n, f in si.items():
+        if not big(f): continue
+        w = node(rgd.load(f)[1], 'slot_item_bag', 'weapon', 'weapon')
+        if w and w[2] and re.search(r'lmg|_mg\d|lewis|bren|vickers|_bar_|dp-28|johnson|charlton|maxtok|rpd|flame|fmw|lifebuoy|flammen|schreck|bazooka|recoilless|piat|solothurn|fliegerfaust|boys|ptrs|zb30|mg42|mg34', w[2]) and not re.search('turret|pintle|universal|hetzer|ato-41|_vb_', w[2]): HEAVY[n] = w[2]
+    UW = {}
+    for n, f in up.items():
+        if big(f):
+            L = {sh(x[2]) for x in _all45(rgd.load(f)[1]) if rgd.name(x[0]) == 'slot_item' and x[2]} & set(HEAVY)
+            if L: UW[n] = {HEAVY[x] for x in L}
+    MAN = {}
+    for rel, f in sb.items():
+        if not big(f) or '/races/' not in rel: continue
+        t = rgd.load(f)[1]; u = child(t, 'squad_upgrade_ext'); ws = set().union(*[UW.get(sh(x[2]), set()) for x in (_all45(u[2]) if u else []) if x[1] == 3 and x[2]] or [set()]) ; it = child(t, 'squad_item_slot_ext'); ws |= {HEAVY[sh(x[2])] for x in (_all45(it[2]) if it else []) if x[1] == 3 and sh(x[2]) in HEAVY}
+        ul = node(t, 'squad_loadout_ext', 'unit_list')
+        for e in (ul[2] if ul and isinstance(ul[2], list) else []):
+            y = child(e[2], 'type') if isinstance(e[2], list) else None
+            if y and y[2] and ws: MAN.setdefault(sh(y[2]), set()).update(ws)
+    REQ = next(copy.deepcopy(x) for r, f in eb.items() if big(f) and r.endswith('/vplus1820_c_tommy_officer_guard_mp.rgd') for x in _all45(rgd.load(f)[1]) if x[0] == 0x6fa6e22b)
+    RA = next(copy.deepcopy(x) for x in node(VT, 'action_apply_ext', 'actions')[2] if rgd.name(x[0]) == 'requirement_action'); SPM = next(copy.deepcopy(x) for x in _all45(VT) if rgd.name(x[0]) == 'speed_maximum_modifier'); ANY = next(copy.deepcopy(x) for x in _all45(next(rgd.load(f)[1] for r, f in _both('abilities').items() if r.endswith('/soldier_auto_sprint_combat_mp.rgd'))) if rgd.name(x[0]) == 'required_any_in_list')
+    for rel, f in sorted(eb.items()):
+        if '/soldiers/' not in rel or not big(f): continue
+        d, t = rgd.load(f); b = os.path.basename(rel)[:-4]; tp = node(t, 'moving_ext', 'turn_plan'); s = node(t, 'moving_ext', 'speed_max')
+        if not tp or tp[2] != 'human' or not s or s[1] != 0 or re.search(CREW + '|civilian|surrender|casualty|heavy_weapon', b): continue
+        ch = 0
+        if b in ('commissar_mp', 'field_officer_mp', 'vplus141_hp80_m11_ania_sniper', 'vplus141_hp80_m11_isakovich_recon') or 1.0 <= s[2] < 1.1:
+            for key, v in (('speed_max', r4(.75 * 1.45 * 1.15 * 1.12)), ('acceleration', 3.2), ('deceleration', 5.0)): e = node(t, 'moving_ext', key); log['ai'].append([rel, 'moving_ext/%s (one pace for all)' % key, e[2], v]); e[2] = v
+            K['speed'] += 1; ch = 1
+        if s[2] > 1.6: continue      # men of the campaign
+        co = child(t, 'cover_ext'); k = 0
+        for e in co[2] if co else []:
+            m = child(e[2], 'speed_multiplier') if e[1] in (100, 101) else None
+            if m and e[0] in vc and m[1] == 0 and abs(m[2] - vc[e[0]]) > 1e-4: m[2] = vc[e[0]]; k = 1
+        if k: log['ai'].append([rel, 'cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers)', '', 'as vplus161_79g']); K['ground'] += 1; ch = 1
+        ws = sorted(MAN.get(b, ())); own = [x[2] for x in _all45(child(t, 'combat_ext')[2]) if rgd.name(x[0]) == 'weapon' and x[1] == 3 and x[2]] if child(t, 'combat_ext') else []
+        if own and re.search('lmg|vickers|flame', sh(own[0])) : ws = sorted(set(ws) | {own[0]})
+        ac = node(t, 'action_apply_ext', 'actions')
+        if ws and ac and isinstance(ac[2], list):
+            a = copy.deepcopy(RA); at = child(a[2], 'action_table'); at[2][:] = [x for x in at[2] if x[1] not in (100, 101) or rgd.name(x[0]) == 'apply_modifiers_action']; ml = node(at[2], 'apply_modifiers_action', 'modifiers')[2]; ml[:] = [x for x in ml if x[1] not in (100, 101)]; q = copy.deepcopy(SPM); child(q[2], 'value')[2] = .8; ml.append(q)
+            rt = child(a[2], 'requirement_table')[2]; rt[:] = [x for x in rt if x[1] not in (100, 101)]; A_ = copy.deepcopy(ANY); L = child(A_[2], 'requirements')[2]; L[:] = [x for x in L if x[1] not in (100, 101)]
+            for w in ws: x = copy.deepcopy(REQ); child(x[2], 'weapon')[2] = w; child(x[2], 'hardpoint_name')[2] = ''; L.append(x)
+            rt.append(A_); _renum([a]); ac[2].append(a); log['ai'].append([rel, 'action_apply_ext (20 % slower with a heavy weapon)', '', ' '.join(sh(w) for w in ws)]); K['heavy'] += 1; ch = 1
+        if ch: _keep35(rel, d, t)
+    for rel, f in _both('ai_settings').items():
+        if not big(f): continue
+        d, t = rgd.load(f); fb = node(t, 'ai_settings_bag', 'fallback'); c = 0
+        for e in fb[2] if fb else []:
+            if rgd.name(e[0]) in ('retreat_health_ratio', 'retreat_combat_rating_ratio', 'retreat_capacity_ratio', 'fallback_combat_rating_ratio', 'fallback_capacity_ratio', 'fallback_squad_health_ratio', 'fallback_vehicle_health_ratio') and e[2]: log['ai'].append([rel, 'fallback/' + rgd.name(e[0]) + ' (the computer never retreats)', e[2], 0.0]); e[2] = 0.0; c = 1
+        if c: _keep35(rel, d, t); K['ai'] += 1
+    CAR = {sh(w) for w in HEAVY.values()}
+    for rel, f in eb.items():
+        if '/soldiers/' in rel and big(f): x = child(rgd.load(f)[1], 'combat_ext'); CAR |= {sh(y[2]) for y in (_all45(x[2]) if x else []) if rgd.name(y[0]) == 'weapon' and y[1] == 3 and y[2]}
+    for rel, f in _both('weapon').items():
+        b = os.path.basename(rel)[:-4]
+        if '/small_arms/' not in rel or '/light_machine_gun/' not in rel or not big(f) or re.search('hull|coaxial|coaxil|turret|pintle|halftrack|sdkfz|vehicle|kubel|scout_car|puma|luchs|jagdtiger|hetzer|sturmtiger|shkas', b): continue
+        if b not in CAR and not re.search('lmg|light_machine|bren|vickers|lewis|^vplus18', b): print('   not a carried gun', b); continue
+        d, t = rgd.load(f); m = node(t, 'weapon_bag', 'fx_munition_name')
+        if m[2] in ('hmg', 'hmg_large'): log['ai'].append([rel, 'weapon_bag/fx_munition_name (hit looks like a rifle hit, look only)', m[2], 'bullet']); m[2] = 'bullet'; _keep35(rel, d, t); K['hit'] += 1
+    wp = {os.path.basename(r)[:-4]: (r, f) for r, f in _both('weapon').items()}; US = {os.path.basename(r)[:-4]: (r, f) for r, f in _both('upgrade').items()}
+    for new, old in (('vplus182_flammenwerfer_41_mp', 'pioneer_flamethrower_mp'), ('vplus183_fmw46_mp', 'pioneer_flamethrower_mp'), ('vplus182_lifebuoy_mp', 'assault_engineer_flamethrower')):
+        r, f = wp[new]; d, t = rgd.load(f); node(t, 'weapon_bag', 'anim_table')[2][:] = copy.deepcopy(node(rgd.load(wp[old][1])[1], 'weapon_bag', 'anim_table')[2]); _keep35(r, d, t); log['ai'].append([r, "weapon_bag/anim_table (the game's own flamethrower)", '', old])
+        r, f = US[new]; d, t = rgd.load(f); o = rgd.load(US[old][1])[1]
+        for key in ('screen_name', 'help_text', 'extra_text', 'screen_name_short', 'icon_name'):
+            e, g = node(t, 'upgrade_bag', 'ui_info', key), node(o, 'upgrade_bag', 'ui_info', key)
+            if e and g: e[1], e[2] = g[1], g[2]
+        _keep35(r, d, t); K['flame'] += 1
+    for b in ('officer_squad_mp', 'assault_officer_squad_luftwaffe_variant_mp'):
+        r0, f0 = next((r, f) for r, f in sb.items() if r.endswith('/' + b + '.rgd')); t1 = rgd.load(next(f for r, f in sb.items() if r.endswith('/vplus141_' + b + '.rgd')))[1]; d, t = rgd.load(f0); first = lambda x: sh(child(next(e for e in node(x, 'squad_loadout_ext', 'unit_list')[2] if isinstance(e[2], list))[2], 'type')[2]); assert first(t) == first(t1), b
+        for x in ('squad_upgrade_ext', 'squad_action_apply_ext', 'squad_item_slot_ext'):
+            n = copy.deepcopy(child(t1, x)); o = child(t, x)
+            if not n: continue
+            _renum([n]); 
+            if o: o[2] = n[2]
+            else: t.append(n)
+        _keep35(r0, d, t); log['ai'].append([r0, 'squad_upgrade_ext (same upgrades as the squad in the building)', '', 'vplus141_' + b]); K['base'].append(b)
+    print('1.8.45:', K); print('   heavy', sorted(sh(x) for x in HEAVY.values())); assert all(K.values())
+def _all45(t):
+    for e in t:
+        yield e
+        if e[1] in (100, 101) and isinstance(e[2], list): yield from _all45(e[2])
 def hold_fire_1835():
     """Hold Fire of crewed guns changed the gun itself, and that stayed on the gun when its crew died: the next crew had a very short firing arc. Now the button only puts a mark on gun and crew;
     gun and crew change themselves while they carry the mark (the way the game's own camouflage button works), and the mark is taken off when the crew is gone."""
@@ -4296,10 +4387,12 @@ def energy_1824():
         if b.endswith('base/basemotion/basemotion'): return g('v_bkf' if ro == 'f' else 'v_b%s%s' % (a if a in 'wk' else '', v))
         if b.endswith('german/weapons/rifle_kar98/rifle_kar98'): return g('p_kar98_v')
         if b in GUN35: return g(GUN35[b])   # the same rifle, with the thin trace
-        if re.search(r'/soldiers/v_smg_d/', '/' + b): return g('v_smg_d' + v)
-        if re.search(r'/soldiers/v_riflen?_[a-z]+/', '/' + b) or b in ('common/weapons/rifle/rifle', 'weapons/rifle/rifle'): return g('v_rifle_' + a + v)
-        if re.search(r'/soldiers/v_smg_[a-z]+/', '/' + b) or b in ('common/weapons/sub_machine_guns/sub_machine_guns', 'weapons/sub_machine_guns/sub_machine_guns'): return g('v_smg_f' if ro == 'f' else 'v_smg_' + ('e' if ro == 'e' else 'w' if a == 'k' else a) + v)
-        for z, n in (('weapons/flamethrowers/flamethrowers', 'v_flame'), ('weapons/bazooka/bazooka', 'v_baz'), ('german/weapons/mg42_light/mg42_light', 'v_mg')):
+        if re.search(r'/soldiers/v_smg_d/', '/' + b): return g('v_smg_df' if ro == 'f' else 'v_smg_d' + v)
+        if re.search(r'/soldiers/v_riflen?_[a-z]+/', '/' + b) or b in ('common/weapons/rifle/rifle', 'weapons/rifle/rifle'): return g('v_rifle_f' if ro == 'f' else 'v_rifle_' + a + v)
+        if re.search(r'/soldiers/v_smg_[a-z]+/', '/' + b) or b in ('common/weapons/sub_machine_guns/sub_machine_guns', 'weapons/sub_machine_guns/sub_machine_guns'): return g('v_smg_f' if ro == 'f' else 'v_smg_' + ('w' if a == 'k' else a) + v)   # 1.8.45: Ritterkreuztraeger and the guards too
+        if ro == 'f' and re.search(r'(^|/)weapons/pistol/pistol$', b): return g('v_pistol_f')
+        if b.endswith('/flame_fmw/flame_fmw') and 'soldiers' not in b: return 'german/weapons/flamethrower/flamethrower'   # 1.8.45: the game's own flamethrower again
+        for z, n in (('weapons/bazooka/bazooka', 'v_baz'),):   # 1.8.45: flamethrower and light machine gun are carried as in the game itself
             if b in (z, 'common/' + z): return g(n)
         m = re.fullmatch(r'(?:common/)?(vplus18\d\d_\w+tree_\w+|vplus18\d_\w+tree|newmotiontree|completemotiontree)\.abp', b)
         if m: tree(m.group(1), x); return 'common/vplus1824_%s_%s.abp' % (m.group(1).replace('vplus1820_', '').replace('vplus183_', 'i3').replace('vplus182_', 'i2'), x)
@@ -4316,7 +4409,7 @@ def energy_1824():
             q = line(m.group(1), x)
             if q: L[i] = l.replace(m.group(1), '..\\\\' + q.replace('/', '\\\\')); hit += 1
         assert hit >= 3, (n, hit); open(os.path.join(com, o), 'wb').write('\n'.join(L).encode('latin1'))
-    rels = {os.path.relpath(f, r).replace('\\', '/') for r in (MOD, SRC) for f in glob.glob(os.path.join(r, 'attrib', 'attrib', 'ebps', 'races', '*', 'soldiers', '**', '*.rgd'), recursive=True)}; new = {}; n = [0, 0, 0]; skip = {}; cnt = {}; roles = {}
+    rels = {os.path.relpath(f, r).replace('\\', '/') for r in (MOD, SRC) for f in glob.glob(os.path.join(r, 'attrib', 'attrib', 'ebps', 'races', '*', 'soldiers', '**', '*.rgd'), recursive=True) + glob.glob(os.path.join(r, 'attrib', 'attrib', 'ebps', 'races', '*', 'campaign', 'soldiers', 'vplus141_*.rgd'))}; new = {}; n = [0, 0, 0]; skip = {}; cnt = {}; roles = {}
     for rel in sorted(rels):
         f = os.path.join(MOD, rel); f = f if os.path.exists(f) else os.path.join(SRC, rel); d, t = rgd.load(f); an = node(t, 'entity_blueprint_ext', 'animator'); mv = node(t, 'moving_ext', 'turn_plan'); b = os.path.basename(rel)[:-4]
         if not an or not an[2] or 'armies' not in str(an[2]) or not mv or mv[2] != 'human': continue
@@ -4336,6 +4429,7 @@ def energy_1824():
             else: P.insert(1, d2); print('  two-gun movements added on top of a tree:', b, P[:4])
             twos.append(b)
         if two and 'p_luger_l/' not in J: P.append(UNIFORM_GUID + '/soldiers/p_luger_l/p_luger_l')
+        if 'vplus173_right_luger' in repr(t) and 'p_luger_r/' not in J: P.append(UNIFORM_GUID + '/soldiers/p_luger_r/p_luger_r')   # 1.8.45
         if not two and re.search(r'/v_smg_d/', J): P = ['common/weapons/sub_machine_guns/sub_machine_guns' if re.search(r'/v_smg_d/', p) else p for p in P if not re.search(r'/p_(mp40|stg)_f/', p)]; ones.append(b)
         w = way(rel, b, x); cnt[w[0] + w[2:]] = cnt.get(w[0] + w[2:], 0) + 1; roles.setdefault(w[2:], []).append(b); q = [(line(p, w) or p) for p in P]
         if q == P: skip.setdefault('nothing to change', []).append(b); continue
@@ -7969,7 +8063,7 @@ def main():
         open(out, 'wb').write(rgd.save(tpl, _order(tab))); n_add += 1
     if not NO_RADIO or NEW_TEXT: locale()
     icons_150()
-    if UNIFORMS: models_169(); [f() for f in IRON_LATER]; energy_1824(); eyes_1829(); volks_behaviour_1833(); look_1835(); look_1837(); men_1837(); look_1838(); look_1840(); all_volks_1843(); no_trace_1844(); hold_fire_1835()
+    if UNIFORMS: models_169(); [f() for f in IRON_LATER]; energy_1824(); eyes_1829(); volks_behaviour_1833(); look_1835(); look_1837(); men_1837(); look_1838(); look_1840(); all_volks_1843(); no_trace_1844(); fixes_1845(); hold_fire_1835()
     json.dump(sorted(set(added) | {r for r in changed if not os.path.exists(os.path.join(ATTR, r)) and os.path.exists(os.path.join(MOD, 'attrib', 'attrib', r))}), open(os.path.join(REP, 'added_files.json'), 'w'), indent=1)   # new files + vanilla weapons the pack never had
     hdr = {'gunfire': ['file', 'class', 'fx_tracer_name', 'old_projectile', 'new_projectile', 'old_tracer_speed', 'new_tracer_speed', 'old_munition', 'new_munition'],
            'gunfire_new_blueprints': ['file', 'source', 'change'],

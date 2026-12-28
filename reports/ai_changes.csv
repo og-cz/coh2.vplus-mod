@@ -27235,6 +27235,472 @@ attrib/attrib/weapon/west_german/small_arms/single_fire/rifle/vplus183_k98t_elit
 attrib/attrib/weapon/west_german/small_arms/single_fire/rifle/waffen_wlite_kar_98k_rifle_mp.rgd,"weapon_bag/fx_tracer_name (no trace on hand guns, look only)",kar98_tracer,
 attrib/attrib/weapon/west_german/small_arms/single_fire/rifle/weapon_crew_kar_98k_rifle_mp.rgd,"weapon_bag/fx_tracer_name (no trace on hand guns, look only)",kar98_tracer,
 attrib/attrib/ebps/races/british/soldiers/hero/adrian_de_wiart_mp.rgd,entity_blueprint_ext/animator (moves like the officers),armies\7e3d90b4c15a4f86a2d85b0f9c61e7d3\soldiers\v_uk_general\v_uk_general,vplus1844_uk_general
+attrib/attrib/abilities/soviet/always_on_ability/soldier_auto_sprint_combat_mp.rgd,speed_maximum_modifier/value (no hidden sprint),1.5,1.0
+attrib/attrib/ebps/races/aef/soldiers/assault_engineer/assault_engineer_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,assault_engineer_flamethrower
+attrib/attrib/ebps/races/aef/soldiers/assault_engineer/assault_engineer_vehicle_crew_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/aef/soldiers/assault_engineer/vplus1820_sgt_assault_engineer_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,assault_engineer_flamethrower
+attrib/attrib/ebps/races/aef/soldiers/assault_engineer/vplus1821_n_assault_engineer_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,assault_engineer_flamethrower
+attrib/attrib/ebps/races/aef/soldiers/assault_engineer/vplus1821_s_look_assault_engineer_assault_engineer_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,assault_engineer_flamethrower
+attrib/attrib/ebps/races/aef/soldiers/assault_engineer/vplus183_look_assault_engineer_assault_engineer_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,assault_engineer_flamethrower
+attrib/attrib/ebps/races/aef/soldiers/captain/captain_unlock_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/aef/soldiers/cavalry/cavalry_carbine_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,boys_at_rifle_mp m9_bazooka_mp rifleman_m2stinger_lmg_mp riflemen_bar_30_06_light_machine_gun_mp
+attrib/attrib/ebps/races/aef/soldiers/lieutenant/lieutenant_unlock_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/aef/soldiers/major/major_unlock_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/aef/soldiers/paratrooper/paratrooper_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,boys_at_rifle_mp m18_recoilless_rifle_heat_mp m9_bazooka_mp rifleman_m2stinger_lmg_mp paratrooper_m1919a6_lmg_moving_mp
+attrib/attrib/ebps/races/aef/soldiers/paratrooper/vplus1820_sgt82_paratrooper_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,paratrooper_m1919a6_lmg_moving_mp
+attrib/attrib/ebps/races/aef/soldiers/paratrooper/vplus1820_sgt_paratrooper_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,paratrooper_m1919a6_lmg_moving_mp
+attrib/attrib/ebps/races/aef/soldiers/paratrooper/vplus1821_k_look_paratrooper_support_paratrooper_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,paratrooper_m1919a6_lmg_moving_mp
+attrib/attrib/ebps/races/aef/soldiers/paratrooper/vplus1821_k_m2carbine_paratrooper_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,paratrooper_m1919a6_lmg_moving_mp
+attrib/attrib/ebps/races/aef/soldiers/paratrooper/vplus1821_m_look_paratrooper_support_paratrooper_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,paratrooper_m1919a6_lmg_moving_mp
+attrib/attrib/ebps/races/aef/soldiers/paratrooper/vplus1821_m_paratrooper_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,paratrooper_m1919a6_lmg_moving_mp
+attrib/attrib/ebps/races/aef/soldiers/paratrooper/vplus1821_n_paratrooper_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,paratrooper_m1919a6_lmg_moving_mp
+attrib/attrib/ebps/races/aef/soldiers/paratrooper/vplus183_look_paratrooper_paratrooper_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,paratrooper_m1919a6_lmg_moving_mp
+attrib/attrib/ebps/races/aef/soldiers/paratrooper/vplus183_look_paratrooper_support_paratrooper_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,paratrooper_m1919a6_lmg_moving_mp
+attrib/attrib/ebps/races/aef/soldiers/paratrooper/vplus183_m2carbine_paratrooper_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,paratrooper_m1919a6_lmg_moving_mp
+attrib/attrib/ebps/races/aef/soldiers/pathfinder/pathfinder_recon_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,m9_bazooka_mp
+attrib/attrib/ebps/races/aef/soldiers/ranger/ranger_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,vplus182_johnson_mp assault_engineer_flamethrower
+attrib/attrib/ebps/races/aef/soldiers/ranger/ranger_shotgun_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,assault_engineer_flamethrower
+attrib/attrib/ebps/races/aef/soldiers/ranger/vplus1820_sgt_ranger_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,vplus182_johnson_mp
+attrib/attrib/ebps/races/aef/soldiers/ranger/vplus1821_m_m1928_ranger_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,vplus182_johnson_mp
+attrib/attrib/ebps/races/aef/soldiers/ranger/vplus1821_n_ranger_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,vplus182_johnson_mp
+attrib/attrib/ebps/races/aef/soldiers/ranger/vplus183_m1928_ranger_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,vplus182_johnson_mp
+attrib/attrib/ebps/races/aef/soldiers/rear_echelon_troop/rear_echelon_radioman_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/aef/soldiers/rear_echelon_troop/rear_echelon_reserve_troop_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/aef/soldiers/rear_echelon_troop/rear_echelon_troop_capt_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/aef/soldiers/rear_echelon_troop/vplus141_hp80_rear_echelon_radioman_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/aef/soldiers/rear_echelon_troop/vplus141_hp80_rear_echelon_troop_capt_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/aef/soldiers/rear_echelon_troop/vplus1820_c_rear_echelon_radioman_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/aef/soldiers/rear_echelon_troop/vplus183_look_captain_rear_echelon_troop_capt_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/aef/soldiers/rifleman_soldier/rifleman_carbine_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,boys_at_rifle_mp m9_bazooka_mp paratrooper_m1919a6_lmg_moving_mp riflemen_bar_30_06_light_machine_gun_mp
+attrib/attrib/ebps/races/aef/soldiers/rifleman_soldier/rifleman_soldier_captain_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/aef/soldiers/rifleman_soldier/rifleman_soldier_lieutenant_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/aef/soldiers/rifleman_soldier/vplus141_hp80_rifleman_soldier_captain_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/aef/soldiers/rifleman_soldier/vplus141_hp80_rifleman_soldier_lieutenant_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/aef/soldiers/rifleman_soldier/vplus1820_c_rifleman_soldier_lieutenant_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/aef/soldiers/rifleman_soldier/vplus1820_vet_rifleman_soldier_lieutenant_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/aef/soldiers/rifleman_soldier/vplus1821_m_hp80_rifleman_soldier_lieutenant_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/aef/soldiers/rifleman_soldier/vplus183_m1903_hp80_rifleman_soldier_captain_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/aef/soldiers/vehicle_crew_troop/vehicle_crew_bazooka_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/aef/soldiers/vehicle_crew_troop/vehicle_crew_troop_repair_station_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/aef/soldiers/vehicle_crew_troop/vplus141_hp80_vehicle_crew_bazooka_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/aef/soldiers/vehicle_crew_troop/vplus1821_n_look_m20_assault_engy_antitank_vehicle_crew_bazooka_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/aef/soldiers/vehicle_crew_troop/vplus1821_t_hp80_vehicle_crew_bazooka_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/aef/soldiers/vehicle_crew_troop/vplus183_look_m20_assault_engy_antitank_vehicle_crew_bazooka_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/british/soldiers/brit_medic/brit_medic_extra_entity_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/british/soldiers/brit_medic/field_hospital_medic_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/british/soldiers/commando/commando_air_landing_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/british/soldiers/commando/commando_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,commando_vickers_k_light_machine_gun_mp vplus183_bren_mp assault_engineer_flamethrower
+attrib/attrib/ebps/races/british/soldiers/commando/commando_piat_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/british/soldiers/commando/vplus1820_sgt_commando_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,vplus183_bren_mp
+attrib/attrib/ebps/races/british/soldiers/commando/vplus1821_m_look_commando_commando_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,vplus183_bren_mp
+attrib/attrib/ebps/races/british/soldiers/commando/vplus1821_n_commando_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,vplus183_bren_mp
+attrib/attrib/ebps/races/british/soldiers/commando/vplus183_look_commando_commando_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,vplus183_bren_mp
+attrib/attrib/ebps/races/british/soldiers/dragoon/dragoon_enfield_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,boys_at_rifle_mp commando_vickers_k_light_machine_gun_mp m9_bazooka_mp piat_launcher_mp tommy_bren_light_machine_gun_mp
+attrib/attrib/ebps/races/british/soldiers/medic/brit_medic_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/british/soldiers/paratrooper/paratrooper_enfield_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,boys_at_rifle_mp m9_bazooka_mp piat_launcher_mp tommy_lewis_light_machine_gun_mp tommy_bren_light_machine_gun_mp
+attrib/attrib/ebps/races/british/soldiers/sapper/sapper_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,vplus182_lifebuoy_mp
+attrib/attrib/ebps/races/british/soldiers/sapper/sapper_recovery_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/british/soldiers/sapper/sapper_recovery_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,assault_engineer_flamethrower
+attrib/attrib/ebps/races/british/soldiers/sapper/vplus1821_m_sapper_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,vplus182_lifebuoy_mp
+attrib/attrib/ebps/races/british/soldiers/sapper/vplus183_look_sapper_demolition_sapper_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,vplus182_lifebuoy_mp
+attrib/attrib/ebps/races/british/soldiers/tommy/tommy_assault_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/british/soldiers/tommy/tommy_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,boys_at_rifle_mp m9_bazooka_mp piat_launcher_mp tommy_lewis_light_machine_gun_mp vplus183_charlton_mp tommy_bren_light_machine_gun_mp
+attrib/attrib/ebps/races/british/soldiers/tommy/tommy_officer_guard_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/british/soldiers/tommy/tommy_raid_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/british/soldiers/tommy/tommy_recon_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,boys_at_rifle_mp m9_bazooka_mp piat_launcher_mp
+attrib/attrib/ebps/races/british/soldiers/tommy/tommy_sten_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,assault_engineer_flamethrower
+attrib/attrib/ebps/races/british/soldiers/tommy/vplus141_hp80_tommy_assault_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/british/soldiers/tommy/vplus141_hp80_tommy_assault_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,vplus183_lewis_mp
+attrib/attrib/ebps/races/british/soldiers/tommy/vplus141_hp80_tommy_officer_guard_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/british/soldiers/tommy/vplus141_hp80_tommy_raid_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/british/soldiers/tommy/vplus1820_c_tommy_assault_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/british/soldiers/tommy/vplus1820_c_tommy_assault_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,vplus183_lewis_mp
+attrib/attrib/ebps/races/british/soldiers/tommy/vplus1820_c_tommy_officer_guard_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/british/soldiers/tommy/vplus1820_gunner_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,vplus1820_vickers_k_mp
+attrib/attrib/ebps/races/british/soldiers/tommy/vplus1821_m_look_tommy_raid_tommy_raid_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/british/soldiers/tommy/vplus1821_m_sten5_hp80_tommy_assault_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/british/soldiers/tommy/vplus1821_m_sten5_hp80_tommy_assault_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,vplus183_lewis_mp
+attrib/attrib/ebps/races/british/soldiers/tommy/vplus1821_n_hp80_tommy_assault_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/british/soldiers/tommy/vplus1821_n_hp80_tommy_assault_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,vplus183_lewis_mp
+attrib/attrib/ebps/races/british/soldiers/tommy/vplus1821_n_hp80_tommy_raid_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/british/soldiers/tommy/vplus1821_n_tommy_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,vplus183_charlton_mp
+attrib/attrib/ebps/races/british/soldiers/tommy/vplus1821_s_hp80_tommy_officer_guard_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/british/soldiers/tommy/vplus1821_s_hp80_tommy_raid_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/british/soldiers/tommy/vplus183_look_tommy_raid_tommy_raid_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/british/soldiers/tommy/vplus183_look_tommy_tommy_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,vplus183_charlton_mp
+attrib/attrib/ebps/races/british/soldiers/tommy/vplus183_ross_tommy_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,vplus183_charlton_mp
+attrib/attrib/ebps/races/british/soldiers/tommy/vplus183_sten5_hp80_tommy_assault_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/british/soldiers/tommy/vplus183_sten5_hp80_tommy_assault_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,vplus183_lewis_mp
+attrib/attrib/ebps/races/british/soldiers/vehicle_crew_troop/avre_vehicle_crew_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/german/soldiers/grenadiers/assault_grenadiers_leader_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/german/soldiers/grenadiers/grenadiers.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/german/soldiers/grenadiers/grenadiers_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,20mm_fliegerfaust_aaw_mp 20mm_solothurn_s18_atr_mp panzerschreck_atw_mp obersoldaten_mg34_lmg_generic_mp
+attrib/attrib/ebps/races/german/soldiers/grenadiers/grenadiers_sp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/german/soldiers/grenadiers/grenadiers_veteran_leader_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/german/soldiers/grenadiers/vplus161_111el4_assault_grenadiers_mp_1.rgd,action_apply_ext (20 % slower with a heavy weapon),,pioneer_flamethrower_mp
+attrib/attrib/ebps/races/german/soldiers/grenadiers/vplus161_112bl2_grenadiers_mp_3.rgd,action_apply_ext (20 % slower with a heavy weapon),,grenadier_mg42lmg_mp
+attrib/attrib/ebps/races/german/soldiers/grenadiers/vplus161_177g_grenadiers_mp_2.rgd,action_apply_ext (20 % slower with a heavy weapon),,grenadier_mg42lmg_mp
+attrib/attrib/ebps/races/german/soldiers/grenadiers/vplus161_57h_grenadiers_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,grenadier_mg42lmg_mp
+attrib/attrib/ebps/races/german/soldiers/grenadiers/vplus161_58g_assault_grenadiers_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,pioneer_flamethrower_mp
+attrib/attrib/ebps/races/german/soldiers/grenadiers/vplus161_63al1_grenadiers_mp_1.rgd,action_apply_ext (20 % slower with a heavy weapon),,grenadier_mg42lmg_mp
+attrib/attrib/ebps/races/german/soldiers/grenadiers/vplus161_63el1_assault_grenadiers_mp_2.rgd,action_apply_ext (20 % slower with a heavy weapon),,pioneer_flamethrower_mp
+attrib/attrib/ebps/races/german/soldiers/grenadiers/vplus161_64b_grenadiers_veteran_leader_mp_4.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/german/soldiers/grenadiers/vplus183_k98t_177g_grenadiers_mp_2.rgd,action_apply_ext (20 % slower with a heavy weapon),,grenadier_mg42lmg_mp
+attrib/attrib/ebps/races/german/soldiers/medic/german_medic.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/german/soldiers/officer/assault_officer.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/german/soldiers/officer/assault_officer_grenadiers_bodyguard_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/german/soldiers/officer/assault_officer_luftwaffe_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/german/soldiers/officer/assault_officer_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/german/soldiers/officer/jaeger_officer_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/german/soldiers/officer/officer.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/german/soldiers/officer/officer_tow_occupation.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/german/soldiers/officer/vplus141_hp80_assault_officer_grenadiers_bodyguard_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/german/soldiers/officer/vplus141_hp80_assault_officer_luftwaffe_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/german/soldiers/officer/vplus141_hp80_assault_officer_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/german/soldiers/officer/vplus141_hp80_jaeger_officer_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/german/soldiers/officer/vplus161_100_assault_officer_mps.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/german/soldiers/officer/vplus161_101_assault_officer_grenadiers_bodyguard_mp_3.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/german/soldiers/officer/vplus161_111el1_assault_officer_grenadiers_bodyguard_mp_2.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/german/soldiers/officer/vplus161_112bl3_assault_officer_grenadiers_bodyguard_mp_4.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/german/soldiers/officer/vplus161_112d_assault_officer_grenadiers_bodyguard_mp_3.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/german/soldiers/officer/vplus161_114gl2_jaeger_officer_mp_3.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/german/soldiers/officer/vplus161_145_assault_officer_grenadiers_bodyguard_mp_1.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/german/soldiers/officer/vplus161_146_assault_officer_grenadiers_bodyguard_mp_2.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/german/soldiers/officer/vplus161_147_assault_officer_grenadiers_bodyguard_mp_3.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/german/soldiers/officer/vplus161_148_assault_officer_mps.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/german/soldiers/officer/vplus161_153c_assault_officer_grenadiers_bodyguard_mps.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/german/soldiers/officer/vplus161_158_assault_officer_grenadiers_bodyguard_mp_1.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/german/soldiers/officer/vplus161_159_assault_officer_grenadiers_bodyguard_mp_2.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/german/soldiers/officer/vplus161_160_assault_officer_grenadiers_bodyguard_mp_3.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/german/soldiers/officer/vplus161_160_assault_officer_grenadiers_bodyguard_mp_4.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/german/soldiers/officer/vplus161_48_assault_officer_grenadiers_bodyguard_mp_1.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/german/soldiers/officer/vplus161_49c_assault_officer_grenadiers_bodyguard_mp_2.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/german/soldiers/officer/vplus161_50_assault_officer_mps.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/german/soldiers/officer/vplus161_51_assault_officer_luftwaffe_mps.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/german/soldiers/officer/vplus161_51_assault_officer_luftwaffe_mps.rgd,action_apply_ext (20 % slower with a heavy weapon),,vplus183_mg15_mp
+attrib/attrib/ebps/races/german/soldiers/officer/vplus161_60c_jaeger_officer_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/german/soldiers/officer/vplus161_63el2_assault_officer_grenadiers_bodyguard_mp_1.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/german/soldiers/officer/vplus161_67al1_jaeger_officer_mp_1.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/german/soldiers/officer/vplus161_68bl3_jaeger_officer_mp_2.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/german/soldiers/officer/vplus161_68d_jaeger_officer_mp_4.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/german/soldiers/officer/vplus183_g3340_67al1_jaeger_officer_mp_1.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/german/soldiers/officer/vplus183_g3340_68bl3_jaeger_officer_mp_2.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/german/soldiers/officer/vplus183_zk383_147_assault_officer_grenadiers_bodyguard_mp_3.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/german/soldiers/ostruppen_soldier/ostruppen_soldier.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/german/soldiers/ostruppen_soldier/ostruppen_soldier_2_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,20mm_fliegerfaust_aaw_mp 20mm_solothurn_s18_atr_mp panzerschreck_atw_mp obersoldaten_mg34_lmg_generic_mp
+attrib/attrib/ebps/races/german/soldiers/ostruppen_soldier/ostruppen_soldier_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,20mm_fliegerfaust_aaw_mp 20mm_solothurn_s18_atr_mp panzerschreck_atw_mp obersoldaten_mg34_lmg_generic_mp
+attrib/attrib/ebps/races/german/soldiers/ostruppen_soldier/vplus161_111a_ostruppen_soldier_mp_2.rgd,action_apply_ext (20 % slower with a heavy weapon),,vplus183_zb30_mp
+attrib/attrib/ebps/races/german/soldiers/ostruppen_soldier/vplus161_111al1_ostruppen_soldier_mp_4.rgd,action_apply_ext (20 % slower with a heavy weapon),,vplus183_zb30_mp
+attrib/attrib/ebps/races/german/soldiers/ostruppen_soldier/vplus161_112gl2_ostruppen_soldier_mp_5.rgd,action_apply_ext (20 % slower with a heavy weapon),,vplus183_zb30_mp
+attrib/attrib/ebps/races/german/soldiers/ostruppen_soldier/vplus161_112gl3_ostruppen_soldier_mp_5.rgd,action_apply_ext (20 % slower with a heavy weapon),,vplus183_mg30_mp
+attrib/attrib/ebps/races/german/soldiers/ostruppen_soldier/vplus161_57_ostruppen_soldier_mp_3.rgd,action_apply_ext (20 % slower with a heavy weapon),,vplus183_zb30_mp
+attrib/attrib/ebps/races/german/soldiers/ostruppen_soldier/vplus161_57_ostruppen_soldier_mp_4.rgd,action_apply_ext (20 % slower with a heavy weapon),,vplus183_mg30_mp
+attrib/attrib/ebps/races/german/soldiers/ostruppen_soldier/vplus161_57h_ostruppen_soldier_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,vplus183_mg30_mp vplus183_zb30_mp
+attrib/attrib/ebps/races/german/soldiers/ostruppen_soldier/vplus161_65al2_ostruppen_soldier_mp_1.rgd,action_apply_ext (20 % slower with a heavy weapon),,vplus183_mg30_mp
+attrib/attrib/ebps/races/german/soldiers/ostruppen_soldier/vplus161_65bl1_ostruppen_soldier_mp_2.rgd,action_apply_ext (20 % slower with a heavy weapon),,vplus183_mg30_mp
+attrib/attrib/ebps/races/german/soldiers/ostruppen_soldier/vplus161_65bl3_ostruppen_soldier_mp_1.rgd,action_apply_ext (20 % slower with a heavy weapon),,vplus183_zb30_mp
+attrib/attrib/ebps/races/german/soldiers/ostruppen_soldier/vplus183_carcano_66a_ostruppen_soldier_mp_3.rgd,action_apply_ext (20 % slower with a heavy weapon),,vplus183_mg30_mp
+attrib/attrib/ebps/races/german/soldiers/panzer_grenadiers/panzer_grenadiers.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/german/soldiers/panzer_grenadiers/urban_assault_panzer_grenadiers_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/german/soldiers/panzer_grenadiers/vplus141_hp80_urban_assault_panzer_grenadiers_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/german/soldiers/panzer_grenadiers/vplus161_102_urban_assault_panzer_grenadiers_mp_4s.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/german/soldiers/panzer_grenadiers/vplus161_114el1_urban_assault_panzer_grenadiers_mp_3.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/german/soldiers/panzer_grenadiers/vplus161_67a_urban_assault_panzer_grenadiers_mp_2.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/german/soldiers/panzer_grenadiers/vplus161_67dl2_urban_assault_panzer_grenadiers_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/german/soldiers/panzer_grenadiers/vplus161_68el3_urban_assault_panzer_grenadiers_mp_1.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/german/soldiers/pioneer/hack_invisi_pioneer_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/german/soldiers/pioneer/pioneer.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/german/soldiers/pioneer/pioneer_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,vplus182_flammenwerfer_41_mp
+attrib/attrib/ebps/races/german/soldiers/pioneer/repair_pioneer.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/german/soldiers/pioneer/repair_pioneer_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/german/soldiers/pioneer/vplus149_okw_pioneer_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,vplus182_flammenwerfer_41_mp
+attrib/attrib/ebps/races/german/soldiers/pioneer/vplus1821_m_okw_pioneer_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,vplus182_flammenwerfer_41_mp
+attrib/attrib/ebps/races/german/soldiers/pioneer/vplus1821_m_pioneer_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,vplus182_flammenwerfer_41_mp
+attrib/attrib/ebps/races/german/soldiers/pioneer/vplus183_mp3008_okw_pioneer_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,vplus182_flammenwerfer_41_mp
+attrib/attrib/ebps/races/german/soldiers/pioneer/vplus183_mp3008_pioneer_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,vplus182_flammenwerfer_41_mp
+attrib/attrib/ebps/races/german/soldiers/sniper/paradrop_sniper_soldier_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/german/soldiers/sniper/sniper_soldier.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/german/soldiers/stormtroopers/vplus161_113fl3_stormtroopers_mp_1.rgd,action_apply_ext (20 % slower with a heavy weapon),,pioneer_flamethrower_mp
+attrib/attrib/ebps/races/german/soldiers/stormtroopers/vplus161_114fl1_stormtroopers_mp_2.rgd,action_apply_ext (20 % slower with a heavy weapon),,pioneer_flamethrower_mp
+attrib/attrib/ebps/races/german/soldiers/stormtroopers/vplus161_60f_stormtroopers_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,pioneer_flamethrower_mp
+attrib/attrib/ebps/races/proxy/soldiers/proxy_medic/proxy_medic_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/proxy/soldiers/proxy_rifleman_soldier_a/proxy_rifleman_soldier_a.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/proxy/soldiers/proxy_rifleman_soldier_b/proxy_rifleman_soldier_b.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/proxy/soldiers/proxy_rifleman_soldier_c/proxy_rifleman_soldier_c.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/proxy/soldiers/proxy_sniper/proxy_sniper_recon_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/soviet/campaign/soldiers/vplus141_hp80_m11_ania_sniper.rgd,moving_ext/speed_max (one pace for all),3.0,1.4007
+attrib/attrib/ebps/races/soviet/campaign/soldiers/vplus141_hp80_m11_ania_sniper.rgd,moving_ext/acceleration (one pace for all),-1.0,3.2
+attrib/attrib/ebps/races/soviet/campaign/soldiers/vplus141_hp80_m11_ania_sniper.rgd,moving_ext/deceleration (one pace for all),-1.0,5.0
+attrib/attrib/ebps/races/soviet/campaign/soldiers/vplus141_hp80_m11_ania_sniper.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/soviet/campaign/soldiers/vplus141_hp80_m11_isakovich_recon.rgd,moving_ext/speed_max (one pace for all),3.0,1.4007
+attrib/attrib/ebps/races/soviet/campaign/soldiers/vplus141_hp80_m11_isakovich_recon.rgd,moving_ext/acceleration (one pace for all),-1.0,3.2
+attrib/attrib/ebps/races/soviet/campaign/soldiers/vplus141_hp80_m11_isakovich_recon.rgd,moving_ext/deceleration (one pace for all),-1.0,5.0
+attrib/attrib/ebps/races/soviet/campaign/soldiers/vplus141_hp80_m11_isakovich_recon.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/soviet/soldiers/combat_engineer/combat_engineer.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/soviet/soldiers/combat_engineer/repair_engineer.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/soviet/soldiers/combat_engineer/repair_engineer_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/soviet/soldiers/commander_troops/guard_troops.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/soviet/soldiers/commander_troops/guard_troops_airbourne_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/soviet/soldiers/commander_troops/guard_troops_assault_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/soviet/soldiers/commander_troops/guard_troops_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,vplus182_rpd_mp guard_troop_dp-28_light_machine_gun_mp
+attrib/attrib/ebps/races/soviet/soldiers/commander_troops/penal_battalion_troops.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/soviet/soldiers/commander_troops/shock_troops.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/soviet/soldiers/commander_troops/shock_troops_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,flamethrower_roks3_mp pioneer_flamethrower_mp
+attrib/attrib/ebps/races/soviet/soldiers/commander_troops/vplus141_hp80_guard_troops_airbourne_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/soviet/soldiers/commander_troops/vplus141_hp80_guard_troops_assault_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/soviet/soldiers/commander_troops/vplus1820_c_guard_troops_airbourne_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/soviet/soldiers/commander_troops/vplus1820_ldr_guard_troops_assault_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/soviet/soldiers/commander_troops/vplus1820_ldr_guard_troops_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,vplus182_rpd_mp guard_troop_dp-28_light_machine_gun_mp
+attrib/attrib/ebps/races/soviet/soldiers/commander_troops/vplus1821_k_look_guards_airbourne_guard_troops_airbourne_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/soviet/soldiers/commander_troops/vplus1821_k_look_guards_troops_guard_troops_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,vplus182_rpd_mp guard_troop_dp-28_light_machine_gun_mp
+attrib/attrib/ebps/races/soviet/soldiers/commander_troops/vplus1821_k_sks45_hp80_guard_troops_assault_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/soviet/soldiers/commander_troops/vplus1821_m_hp80_guard_troops_airbourne_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/soviet/soldiers/commander_troops/vplus1821_m_hp80_guard_troops_assault_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/soviet/soldiers/commander_troops/vplus1821_m_look_guards_troops_guard_troops_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,vplus182_rpd_mp guard_troop_dp-28_light_machine_gun_mp
+attrib/attrib/ebps/races/soviet/soldiers/commander_troops/vplus1821_n_guard_troops_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,vplus182_rpd_mp guard_troop_dp-28_light_machine_gun_mp
+attrib/attrib/ebps/races/soviet/soldiers/commander_troops/vplus183_avs36_hp80_guard_troops_airbourne_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/soviet/soldiers/commander_troops/vplus183_look_guards_airbourne_guard_troops_airbourne_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/soviet/soldiers/commander_troops/vplus183_look_guards_troops_assault_guard_troops_assault_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/soviet/soldiers/commander_troops/vplus183_look_guards_troops_guard_troops_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,vplus182_rpd_mp guard_troop_dp-28_light_machine_gun_mp
+attrib/attrib/ebps/races/soviet/soldiers/commander_troops/vplus183_pps43_shock_troops_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,pioneer_flamethrower_mp
+attrib/attrib/ebps/races/soviet/soldiers/commander_troops/vplus183_sks45_hp80_guard_troops_assault_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/soviet/soldiers/commissar/commander/commissar_guard_troops_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/soviet/soldiers/commissar/commander/commissar_medic_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/soviet/soldiers/commissar/commander/commissar_officer_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/soviet/soldiers/commissar/commander/vplus141_hp80_commissar_guard_troops_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/soviet/soldiers/commissar/commander/vplus141_hp80_commissar_medic_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/soviet/soldiers/commissar/commander/vplus141_hp80_commissar_officer_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/soviet/soldiers/commissar/commander/vplus1820_ldr_commissar_guard_troops_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/soviet/soldiers/commissar/commander/vplus183_fedorov_hp80_commissar_guard_troops_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/soviet/soldiers/commissar/commissar.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/soviet/soldiers/commissar/commissar_mp.rgd,moving_ext/speed_max (one pace for all),2.0,1.4007
+attrib/attrib/ebps/races/soviet/soldiers/commissar/commissar_mp.rgd,moving_ext/acceleration (one pace for all),1.5,3.2
+attrib/attrib/ebps/races/soviet/soldiers/commissar/commissar_mp.rgd,moving_ext/deceleration (one pace for all),1.899999976158142,5.0
+attrib/attrib/ebps/races/soviet/soldiers/commissar/commissar_of_death_227_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/soviet/soldiers/conscript_soldier/base_conscript_soldier.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/soviet/soldiers/conscript_soldier/conscript_lmg_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,guard_troop_dp-28_light_machine_gun_mp
+attrib/attrib/ebps/races/soviet/soldiers/conscript_soldier/conscript_ppsh_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,flamethrower_roks3_mp
+attrib/attrib/ebps/races/soviet/soldiers/conscript_soldier/conscript_soldier.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/soviet/soldiers/conscript_soldier/conscript_soldier_2_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,conscipt_ptrs_41_mp
+attrib/attrib/ebps/races/soviet/soldiers/conscript_soldier/conscript_soldier_conscript_bodyguard_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/soviet/soldiers/conscript_soldier/conscript_soldier_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,conscipt_ptrs_41_mp guard_troop_dp-28_light_machine_gun_mp
+attrib/attrib/ebps/races/soviet/soldiers/conscript_soldier/conscript_soldier_seargent_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/soviet/soldiers/conscript_soldier/vplus1820_c_conscript_soldier_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,conscipt_ptrs_41_mp
+attrib/attrib/ebps/races/soviet/soldiers/conscript_soldier/vplus1821_m_look_conscript_conscript_soldier_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,conscipt_ptrs_41_mp
+attrib/attrib/ebps/races/soviet/soldiers/conscript_soldier/vplus1821_n_conscript_soldier_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,conscipt_ptrs_41_mp
+attrib/attrib/ebps/races/soviet/soldiers/conscript_soldier/vplus1821_s_look_conscript_conscript_soldier_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,conscipt_ptrs_41_mp
+attrib/attrib/ebps/races/soviet/soldiers/conscript_soldier/vplus183_look_conscript_conscript_soldier_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,conscipt_ptrs_41_mp
+attrib/attrib/ebps/races/soviet/soldiers/guards/guard_mosin_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,conscipt_ptrs_41_mp guard_troop_dp-28_light_machine_gun_mp
+attrib/attrib/ebps/races/soviet/soldiers/guards/guard_svt_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,guard_troop_dp-28_light_machine_gun_mp
+attrib/attrib/ebps/races/soviet/soldiers/medic/medic.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/soviet/soldiers/medic/medic_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/soviet/soldiers/paratroopers/paratrooper_mosin_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,conscipt_ptrs_41_mp guard_troop_dp-28_light_machine_gun_mp
+attrib/attrib/ebps/races/soviet/soldiers/paratroopers/paratrooper_svt_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,guard_troop_dp-28_light_machine_gun_mp
+attrib/attrib/ebps/races/soviet/soldiers/partisan_commander_troops/partisan_troops_antitank.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/soviet/soldiers/partisan_commander_troops/partisan_troops_lmg.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/soviet/soldiers/partisan_commander_troops/partisan_troops_rifle.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/soviet/soldiers/partisan_commander_troops/partisan_troops_smg.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/soviet/soldiers/partisan_commander_troops/partisan_troops_squad_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/soviet/soldiers/partisan_commander_troops/vplus141_hp80_partisan_troops_antitank.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/soviet/soldiers/partisan_commander_troops/vplus141_hp80_partisan_troops_lmg.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/soviet/soldiers/partisan_commander_troops/vplus141_hp80_partisan_troops_rifle.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/soviet/soldiers/partisan_commander_troops/vplus141_hp80_partisan_troops_rifle.rgd,action_apply_ext (20 % slower with a heavy weapon),,vplus183_maxtok_mp
+attrib/attrib/ebps/races/soviet/soldiers/partisan_commander_troops/vplus1821_k_hp80_partisan_troops_antitank.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/soviet/soldiers/partisan_commander_troops/vplus1821_k_hp80_partisan_troops_lmg.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/soviet/soldiers/partisan_commander_troops/vplus1821_k_hp80_partisan_troops_rifle.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/soviet/soldiers/partisan_commander_troops/vplus1821_k_hp80_partisan_troops_rifle.rgd,action_apply_ext (20 % slower with a heavy weapon),,vplus183_maxtok_mp
+attrib/attrib/ebps/races/soviet/soldiers/partisan_commander_troops/vplus1821_n_hp80_partisan_troops_antitank.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/soviet/soldiers/partisan_commander_troops/vplus1821_n_hp80_partisan_troops_lmg.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/soviet/soldiers/partisan_commander_troops/vplus1821_n_hp80_partisan_troops_rifle.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/soviet/soldiers/partisan_commander_troops/vplus1821_n_hp80_partisan_troops_rifle.rgd,action_apply_ext (20 % slower with a heavy weapon),,vplus183_maxtok_mp
+attrib/attrib/ebps/races/soviet/soldiers/partisan_commander_troops/vplus1821_t_hp80_partisan_troops_antitank.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/soviet/soldiers/partisan_commander_troops/vplus1821_t_hp80_partisan_troops_lmg.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/soviet/soldiers/partisan_commander_troops/vplus1821_t_hp80_partisan_troops_rifle.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/soviet/soldiers/partisan_commander_troops/vplus1821_t_hp80_partisan_troops_rifle.rgd,action_apply_ext (20 % slower with a heavy weapon),,vplus183_maxtok_mp
+attrib/attrib/ebps/races/soviet/soldiers/partisan_troops/partisan_sniper.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/soviet/soldiers/partisan_troops/partisan_troop_kar98k.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/soviet/soldiers/partisan_troops/partisan_troop_kar98k_2.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/soviet/soldiers/partisan_troops/partisan_troop_kar98k_2_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/soviet/soldiers/partisan_troops/partisan_troop_kar98k_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,guard_troop_dp-28_light_machine_gun_mp
+attrib/attrib/ebps/races/soviet/soldiers/partisan_troops/partisan_troop_kar98k_tow_bd.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/soviet/soldiers/partisan_troops/partisan_troop_kar98k_tow_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/soviet/soldiers/partisan_troops/partisan_troop_lee_enfield_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,guard_troop_dp-28_light_machine_gun_mp
+attrib/attrib/ebps/races/soviet/soldiers/partisan_troops/partisan_troop_mp40_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,guard_troop_dp-28_light_machine_gun_mp
+attrib/attrib/ebps/races/soviet/soldiers/partisan_troops/partisan_troop_nagant.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/soviet/soldiers/partisan_troops/partisan_troop_nagant_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,guard_troop_dp-28_light_machine_gun_mp
+attrib/attrib/ebps/races/soviet/soldiers/partisan_troops/partisan_troop_nagant_tow_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/soviet/soldiers/partisan_troops/partisan_troop_ppsh_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,guard_troop_dp-28_light_machine_gun_mp
+attrib/attrib/ebps/races/soviet/soldiers/partisan_troops/partisan_troop_sten_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,guard_troop_dp-28_light_machine_gun_mp
+attrib/attrib/ebps/races/soviet/soldiers/partisan_troops/partisan_troop_thompson_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,guard_troop_dp-28_light_machine_gun_mp
+attrib/attrib/ebps/races/soviet/soldiers/refugee/refugee_female.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/soviet/soldiers/refugee/refugee_male.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/soviet/soldiers/sniper/sniper.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/soviet/soldiers/sniper/sniper_recon.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/soviet/soldiers/sniper/sniper_recon_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/soviet/soldiers/soviet_officer/soviet_officer.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/west_german/soldiers/assault_pioneer/assault_pioneer_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,pioneer_flamethrower_mp
+attrib/attrib/ebps/races/west_german/soldiers/assault_pioneer/vplus1821_k_assault_pioneer_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,pioneer_flamethrower_mp
+attrib/attrib/ebps/races/west_german/soldiers/assault_pioneer/vplus1821_m_assault_pioneer_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,pioneer_flamethrower_mp
+attrib/attrib/ebps/races/west_german/soldiers/fallschirmjager/fallschirmjager_bodyguard_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/west_german/soldiers/fallschirmjager/vplus141_hp80_fallschirmjager_bodyguard_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/west_german/soldiers/fallschirmjager/vplus161_103h_fallschirmjager_mp_3.rgd,action_apply_ext (20 % slower with a heavy weapon),,vplus183_fmw46_mp
+attrib/attrib/ebps/races/west_german/soldiers/fallschirmjager/vplus161_112el1_fallschirmjager_bodyguard_mp_3.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/west_german/soldiers/fallschirmjager/vplus161_112el1_fallschirmjager_bodyguard_mp_3.rgd,action_apply_ext (20 % slower with a heavy weapon),,vplus183_mg15_mp
+attrib/attrib/ebps/races/west_german/soldiers/fallschirmjager/vplus161_121al7_fallschirmjager_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,vplus183_fmw46_mp
+attrib/attrib/ebps/races/west_german/soldiers/fallschirmjager/vplus161_121gl5_fallschirmjager_mp_2.rgd,action_apply_ext (20 % slower with a heavy weapon),,vplus183_fmw46_mp
+attrib/attrib/ebps/races/west_german/soldiers/fallschirmjager/vplus161_58c_fallschirmjager_bodyguard_mp_1.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/west_german/soldiers/fallschirmjager/vplus161_64el2_fallschirmjager_bodyguard_mp_2.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/west_german/soldiers/fallschirmjager/vplus161_64el2_fallschirmjager_bodyguard_mp_2.rgd,action_apply_ext (20 % slower with a heavy weapon),,vplus183_mg15_mp
+attrib/attrib/ebps/races/west_german/soldiers/fallschirmjager/vplus161_66a_fallschirmjager_bodyguard_mp_4.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/west_german/soldiers/fallschirmjager/vplus161_66a_fallschirmjager_bodyguard_mp_4.rgd,action_apply_ext (20 % slower with a heavy weapon),,vplus183_mg15_mp
+attrib/attrib/ebps/races/west_german/soldiers/fallschirmjager/vplus161_76bl7_fallschirmjager_mp_1.rgd,action_apply_ext (20 % slower with a heavy weapon),,vplus183_fmw46_mp
+attrib/attrib/ebps/races/west_german/soldiers/fallschirmjager/vplus183_mab38_58c_fallschirmjager_bodyguard_mp_1.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/west_german/soldiers/fallschirmjager/vplus183_mab38_58c_fallschirmjager_bodyguard_mp_1.rgd,action_apply_ext (20 % slower with a heavy weapon),,vplus183_mg15_mp
+attrib/attrib/ebps/races/west_german/soldiers/field_officer/field_officer_mp.rgd,moving_ext/speed_max (one pace for all),2.0,1.4007
+attrib/attrib/ebps/races/west_german/soldiers/field_officer/field_officer_mp.rgd,moving_ext/acceleration (one pace for all),1.5,3.2
+attrib/attrib/ebps/races/west_german/soldiers/field_officer/field_officer_mp.rgd,moving_ext/deceleration (one pace for all),1.899999976158142,5.0
+attrib/attrib/ebps/races/west_german/soldiers/field_officer/terror_officer_guard_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/west_german/soldiers/field_officer/terror_officer_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/west_german/soldiers/field_officer/vplus141_hp80_terror_officer_guard_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/west_german/soldiers/field_officer/vplus141_hp80_terror_officer_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/west_german/soldiers/field_officer/vplus161_158_terror_officer_guard_mp_1.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/west_german/soldiers/field_officer/vplus161_159_terror_officer_guard_mp_2.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/west_german/soldiers/field_officer/vplus161_160_terror_officer_guard_mp_3.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/west_german/soldiers/field_officer/vplus161_97_terror_officer_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/west_german/soldiers/field_officer/vplus161_97_terror_officer_mps.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/west_german/soldiers/jaeger_light_infantry/vplus161_120bl7_jaeger_light_infantry_recon.rgd,action_apply_ext (20 % slower with a heavy weapon),,panzerschreck_atw_mp
+attrib/attrib/ebps/races/west_german/soldiers/jaeger_light_infantry/vplus161_70al6_jaeger_light_infantry_recon_1.rgd,action_apply_ext (20 % slower with a heavy weapon),,panzerschreck_atw_mp
+attrib/attrib/ebps/races/west_german/soldiers/medic/west_german_medic_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/west_german/soldiers/obersoldaten/obersoldaten_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/west_german/soldiers/obersoldaten/vplus141_hp80_obersoldaten_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/west_german/soldiers/obersoldaten/vplus161_116al6_obersoldaten_mp_1.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/west_german/soldiers/obersoldaten/vplus161_116al6_obersoldaten_mp_1.rgd,action_apply_ext (20 % slower with a heavy weapon),,obersoldaten_mg34_lmg_generic_mp
+attrib/attrib/ebps/races/west_german/soldiers/obersoldaten/vplus161_117b_obersoldaten_mp_2.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/west_german/soldiers/obersoldaten/vplus161_117b_obersoldaten_mp_2.rgd,action_apply_ext (20 % slower with a heavy weapon),,obersoldaten_mg34_lmg_generic_mp
+attrib/attrib/ebps/races/west_german/soldiers/obersoldaten/vplus161_42c_obersoldaten_mp_3s.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/west_german/soldiers/obersoldaten/vplus161_42c_obersoldaten_mp_3s.rgd,action_apply_ext (20 % slower with a heavy weapon),,obersoldaten_mg34_lmg_generic_mp
+attrib/attrib/ebps/races/west_german/soldiers/obersoldaten/vplus161_62h_obersoldaten_mp.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/west_german/soldiers/obersoldaten/vplus161_62h_obersoldaten_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,obersoldaten_mg34_lmg_generic_mp
+attrib/attrib/ebps/races/west_german/soldiers/obersoldaten/vplus183_k98t_elite_117b_obersoldaten_mp_2.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/west_german/soldiers/obersoldaten/vplus183_k98t_elite_117b_obersoldaten_mp_2.rgd,action_apply_ext (20 % slower with a heavy weapon),,obersoldaten_mg34_lmg_generic_mp
+attrib/attrib/ebps/races/west_german/soldiers/panzerfusilier/panzerfusilier_kar98k_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,20mm_fliegerfaust_aaw_mp 20mm_solothurn_s18_atr_mp panzerschreck_atw_mp grenadier_mg42lmg_mp
+attrib/attrib/ebps/races/west_german/soldiers/panzerfusilier/panzerfusilier_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,20mm_fliegerfaust_aaw_mp 20mm_solothurn_s18_atr_mp panzerschreck_atw_mp grenadier_mg42lmg_mp
+attrib/attrib/ebps/races/west_german/soldiers/ss_panzergrenadier/ss_panzergrenadier_kar98k_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,20mm_fliegerfaust_aaw_mp 20mm_solothurn_s18_atr_mp panzerschreck_atw_mp grenadier_mg42lmg_mp
+attrib/attrib/ebps/races/west_german/soldiers/ss_panzergrenadier/ss_panzergrenadier_mp40_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,pioneer_flamethrower_mp
+attrib/attrib/ebps/races/west_german/soldiers/ss_stormtrooper/ss_stormtrooper_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,pioneer_flamethrower_mp
+attrib/attrib/ebps/races/west_german/soldiers/stormtroopers/urban_assault_light_infantry.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/west_german/soldiers/stormtroopers/vplus161_102_urban_assault_light_infantry_1s.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/west_german/soldiers/stormtroopers/vplus161_113el1_urban_assault_light_infantry_2.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/west_german/soldiers/stormtroopers/vplus161_67al3_urban_assault_light_infantry.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/west_german/soldiers/stormtroopers/vplus161_68bl3_urban_assault_light_infantry_3.rgd,cover_ext/*/speed_multiplier (same ground as the Volksgrenadiers),,as vplus161_79g
+attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/volksgrenadier_g43_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,20mm_fliegerfaust_aaw_mp 20mm_solothurn_s18_atr_mp panzerschreck_atw_mp grenadier_mg42lmg_mp
+attrib/attrib/ebps/races/west_german/soldiers/volksgrenadier/volksgrenadier_mp.rgd,action_apply_ext (20 % slower with a heavy weapon),,20mm_fliegerfaust_aaw_mp 20mm_solothurn_s18_atr_mp panzerschreck_atw_mp grenadier_mg42lmg_mp
+attrib/attrib/ai_settings/total_domination_skirmish_hard.rgd,fallback/retreat_health_ratio (the computer never retreats),0.10000000149011612,0.0
+attrib/attrib/ai_settings/total_domination_skirmish_hard.rgd,fallback/retreat_combat_rating_ratio (the computer never retreats),0.10000000149011612,0.0
+attrib/attrib/ai_settings/total_domination_skirmish_hard.rgd,fallback/retreat_capacity_ratio (the computer never retreats),0.10000000149011612,0.0
+attrib/attrib/ai_settings/total_domination_skirmish_hard.rgd,fallback/fallback_combat_rating_ratio (the computer never retreats),0.25,0.0
+attrib/attrib/ai_settings/total_domination_skirmish_hard.rgd,fallback/fallback_capacity_ratio (the computer never retreats),0.25,0.0
+attrib/attrib/ai_settings/total_domination_skirmish_hard.rgd,fallback/fallback_squad_health_ratio (the computer never retreats),0.25,0.0
+attrib/attrib/ai_settings/total_domination_skirmish_hard.rgd,fallback/fallback_vehicle_health_ratio (the computer never retreats),0.25,0.0
+attrib/attrib/ai_settings/default_skirmish_standard.rgd,fallback/retreat_health_ratio (the computer never retreats),0.10000000149011612,0.0
+attrib/attrib/ai_settings/default_skirmish_standard.rgd,fallback/retreat_combat_rating_ratio (the computer never retreats),0.10000000149011612,0.0
+attrib/attrib/ai_settings/default_skirmish_standard.rgd,fallback/retreat_capacity_ratio (the computer never retreats),0.10000000149011612,0.0
+attrib/attrib/ai_settings/default_skirmish_standard.rgd,fallback/fallback_combat_rating_ratio (the computer never retreats),0.25,0.0
+attrib/attrib/ai_settings/default_skirmish_standard.rgd,fallback/fallback_capacity_ratio (the computer never retreats),0.25,0.0
+attrib/attrib/ai_settings/default_skirmish_standard.rgd,fallback/fallback_squad_health_ratio (the computer never retreats),0.25,0.0
+attrib/attrib/ai_settings/default_skirmish_standard.rgd,fallback/fallback_vehicle_health_ratio (the computer never retreats),0.25,0.0
+attrib/attrib/ai_settings/default_skirmish_hardest.rgd,fallback/retreat_health_ratio (the computer never retreats),0.10000000149011612,0.0
+attrib/attrib/ai_settings/default_skirmish_hardest.rgd,fallback/retreat_combat_rating_ratio (the computer never retreats),0.10000000149011612,0.0
+attrib/attrib/ai_settings/default_skirmish_hardest.rgd,fallback/retreat_capacity_ratio (the computer never retreats),0.10000000149011612,0.0
+attrib/attrib/ai_settings/default_skirmish_hardest.rgd,fallback/fallback_combat_rating_ratio (the computer never retreats),0.25,0.0
+attrib/attrib/ai_settings/default_skirmish_hardest.rgd,fallback/fallback_capacity_ratio (the computer never retreats),0.25,0.0
+attrib/attrib/ai_settings/default_skirmish_hardest.rgd,fallback/fallback_squad_health_ratio (the computer never retreats),0.25,0.0
+attrib/attrib/ai_settings/default_skirmish_hardest.rgd,fallback/fallback_vehicle_health_ratio (the computer never retreats),0.25,0.0
+attrib/attrib/ai_settings/total_domination_skirmish_hardest.rgd,fallback/retreat_health_ratio (the computer never retreats),0.10000000149011612,0.0
+attrib/attrib/ai_settings/total_domination_skirmish_hardest.rgd,fallback/retreat_combat_rating_ratio (the computer never retreats),0.10000000149011612,0.0
+attrib/attrib/ai_settings/total_domination_skirmish_hardest.rgd,fallback/retreat_capacity_ratio (the computer never retreats),0.10000000149011612,0.0
+attrib/attrib/ai_settings/total_domination_skirmish_hardest.rgd,fallback/fallback_combat_rating_ratio (the computer never retreats),0.25,0.0
+attrib/attrib/ai_settings/total_domination_skirmish_hardest.rgd,fallback/fallback_capacity_ratio (the computer never retreats),0.25,0.0
+attrib/attrib/ai_settings/total_domination_skirmish_hardest.rgd,fallback/fallback_squad_health_ratio (the computer never retreats),0.25,0.0
+attrib/attrib/ai_settings/total_domination_skirmish_hardest.rgd,fallback/fallback_vehicle_health_ratio (the computer never retreats),0.25,0.0
+attrib/attrib/ai_settings/total_domination_skirmish_standard.rgd,fallback/retreat_health_ratio (the computer never retreats),0.10000000149011612,0.0
+attrib/attrib/ai_settings/total_domination_skirmish_standard.rgd,fallback/retreat_combat_rating_ratio (the computer never retreats),0.10000000149011612,0.0
+attrib/attrib/ai_settings/total_domination_skirmish_standard.rgd,fallback/retreat_capacity_ratio (the computer never retreats),0.10000000149011612,0.0
+attrib/attrib/ai_settings/total_domination_skirmish_standard.rgd,fallback/fallback_combat_rating_ratio (the computer never retreats),0.25,0.0
+attrib/attrib/ai_settings/total_domination_skirmish_standard.rgd,fallback/fallback_capacity_ratio (the computer never retreats),0.25,0.0
+attrib/attrib/ai_settings/total_domination_skirmish_standard.rgd,fallback/fallback_squad_health_ratio (the computer never retreats),0.25,0.0
+attrib/attrib/ai_settings/total_domination_skirmish_standard.rgd,fallback/fallback_vehicle_health_ratio (the computer never retreats),0.25,0.0
+attrib/attrib/ai_settings/default_skirmish_easy.rgd,fallback/retreat_health_ratio (the computer never retreats),0.10000000149011612,0.0
+attrib/attrib/ai_settings/default_skirmish_easy.rgd,fallback/retreat_combat_rating_ratio (the computer never retreats),0.10000000149011612,0.0
+attrib/attrib/ai_settings/default_skirmish_easy.rgd,fallback/retreat_capacity_ratio (the computer never retreats),0.10000000149011612,0.0
+attrib/attrib/ai_settings/default_skirmish_easy.rgd,fallback/fallback_combat_rating_ratio (the computer never retreats),0.25,0.0
+attrib/attrib/ai_settings/default_skirmish_easy.rgd,fallback/fallback_capacity_ratio (the computer never retreats),0.25,0.0
+attrib/attrib/ai_settings/default_skirmish_easy.rgd,fallback/fallback_squad_health_ratio (the computer never retreats),0.25,0.0
+attrib/attrib/ai_settings/default_skirmish_easy.rgd,fallback/fallback_vehicle_health_ratio (the computer never retreats),0.25,0.0
+attrib/attrib/ai_settings/total_domination_skirmish_easy.rgd,fallback/retreat_health_ratio (the computer never retreats),0.10000000149011612,0.0
+attrib/attrib/ai_settings/total_domination_skirmish_easy.rgd,fallback/retreat_combat_rating_ratio (the computer never retreats),0.10000000149011612,0.0
+attrib/attrib/ai_settings/total_domination_skirmish_easy.rgd,fallback/retreat_capacity_ratio (the computer never retreats),0.10000000149011612,0.0
+attrib/attrib/ai_settings/total_domination_skirmish_easy.rgd,fallback/fallback_combat_rating_ratio (the computer never retreats),0.25,0.0
+attrib/attrib/ai_settings/total_domination_skirmish_easy.rgd,fallback/fallback_capacity_ratio (the computer never retreats),0.25,0.0
+attrib/attrib/ai_settings/total_domination_skirmish_easy.rgd,fallback/fallback_squad_health_ratio (the computer never retreats),0.25,0.0
+attrib/attrib/ai_settings/total_domination_skirmish_easy.rgd,fallback/fallback_vehicle_health_ratio (the computer never retreats),0.25,0.0
+attrib/attrib/ai_settings/default_skirmish_hard.rgd,fallback/retreat_health_ratio (the computer never retreats),0.10000000149011612,0.0
+attrib/attrib/ai_settings/default_skirmish_hard.rgd,fallback/retreat_combat_rating_ratio (the computer never retreats),0.10000000149011612,0.0
+attrib/attrib/ai_settings/default_skirmish_hard.rgd,fallback/retreat_capacity_ratio (the computer never retreats),0.10000000149011612,0.0
+attrib/attrib/ai_settings/default_skirmish_hard.rgd,fallback/fallback_combat_rating_ratio (the computer never retreats),0.25,0.0
+attrib/attrib/ai_settings/default_skirmish_hard.rgd,fallback/fallback_capacity_ratio (the computer never retreats),0.25,0.0
+attrib/attrib/ai_settings/default_skirmish_hard.rgd,fallback/fallback_squad_health_ratio (the computer never retreats),0.25,0.0
+attrib/attrib/ai_settings/default_skirmish_hard.rgd,fallback/fallback_vehicle_health_ratio (the computer never retreats),0.25,0.0
+attrib/attrib/ai_settings/default_skirmish_passive.rgd,fallback/retreat_health_ratio (the computer never retreats),0.10000000149011612,0.0
+attrib/attrib/ai_settings/default_skirmish_passive.rgd,fallback/retreat_combat_rating_ratio (the computer never retreats),0.10000000149011612,0.0
+attrib/attrib/ai_settings/default_skirmish_passive.rgd,fallback/retreat_capacity_ratio (the computer never retreats),0.10000000149011612,0.0
+attrib/attrib/ai_settings/default_skirmish_passive.rgd,fallback/fallback_combat_rating_ratio (the computer never retreats),0.25,0.0
+attrib/attrib/ai_settings/default_skirmish_passive.rgd,fallback/fallback_capacity_ratio (the computer never retreats),0.25,0.0
+attrib/attrib/ai_settings/default_skirmish_passive.rgd,fallback/fallback_squad_health_ratio (the computer never retreats),0.25,0.0
+attrib/attrib/ai_settings/default_skirmish_passive.rgd,fallback/fallback_vehicle_health_ratio (the computer never retreats),0.25,0.0
+attrib/attrib/weapon/axis/small_arms/machine_gun/light_machine_gun/grenadier_mg42lmg_mp.rgd,"weapon_bag/fx_munition_name (hit looks like a rifle hit, look only)",hmg,bullet
+attrib/attrib/weapon/aef/small_arms/machine_gun/light_machine_gun/riflemen_30cal_lmg_mp.rgd,"weapon_bag/fx_munition_name (hit looks like a rifle hit, look only)",hmg,bullet
+attrib/attrib/weapon/aef/small_arms/machine_gun/light_machine_gun/paratrooper_m1919a6_lmg_moving_mp.rgd,"weapon_bag/fx_munition_name (hit looks like a rifle hit, look only)",hmg,bullet
+attrib/attrib/weapon/aef/small_arms/machine_gun/light_machine_gun/riflemen_bar_30_06_light_machine_gun_mp.rgd,"weapon_bag/fx_munition_name (hit looks like a rifle hit, look only)",hmg,bullet
+attrib/attrib/weapon/aef/small_arms/machine_gun/light_machine_gun/rifleman_m2stinger_lmg_mp.rgd,"weapon_bag/fx_munition_name (hit looks like a rifle hit, look only)",hmg,bullet
+attrib/attrib/weapon/west_german/small_arms/machine_gun/light_machine_gun/fallschirmjager_gewehr_42_mp.rgd,"weapon_bag/fx_munition_name (hit looks like a rifle hit, look only)",hmg,bullet
+attrib/attrib/weapon/west_german/small_arms/machine_gun/light_machine_gun/obersoldaten_mg34_lmg_generic_mp.rgd,"weapon_bag/fx_munition_name (hit looks like a rifle hit, look only)",hmg,bullet
+attrib/attrib/weapon/soviet/small_arms/machine_gun/light_machine_gun/guard_troop_dp-28_light_machine_gun_mp.rgd,"weapon_bag/fx_munition_name (hit looks like a rifle hit, look only)",hmg,bullet
+attrib/attrib/weapon/british/small_arms/machine_gun/light_machine_gun/tommy_lewis_light_machine_gun_mp.rgd,"weapon_bag/fx_munition_name (hit looks like a rifle hit, look only)",hmg,bullet
+attrib/attrib/weapon/british/small_arms/machine_gun/light_machine_gun/tommy_bren_light_machine_gun_mp.rgd,"weapon_bag/fx_munition_name (hit looks like a rifle hit, look only)",hmg,bullet
+attrib/attrib/weapon/british/small_arms/machine_gun/light_machine_gun/commando_vickers_k_light_machine_gun_mp.rgd,"weapon_bag/fx_munition_name (hit looks like a rifle hit, look only)",hmg,bullet
+attrib/attrib/weapon/axis/small_arms/machine_gun/light_machine_gun/grenadier_mg42lmg_moving_mp.rgd,"weapon_bag/fx_munition_name (hit looks like a rifle hit, look only)",hmg,bullet
+attrib/attrib/weapon/axis/small_arms/machine_gun/light_machine_gun/vplus183_mg30_mp.rgd,"weapon_bag/fx_munition_name (hit looks like a rifle hit, look only)",hmg,bullet
+attrib/attrib/weapon/axis/small_arms/machine_gun/light_machine_gun/vplus183_zb30_mp.rgd,"weapon_bag/fx_munition_name (hit looks like a rifle hit, look only)",hmg,bullet
+attrib/attrib/weapon/axis/small_arms/machine_gun/light_machine_gun/vplus183_mg15_mp.rgd,"weapon_bag/fx_munition_name (hit looks like a rifle hit, look only)",hmg,bullet
+attrib/attrib/weapon/axis/small_arms/machine_gun/light_machine_gun/grenadier_mg42lmg_moving_no_prone_mp.rgd,"weapon_bag/fx_munition_name (hit looks like a rifle hit, look only)",hmg,bullet
+attrib/attrib/weapon/axis/small_arms/machine_gun/light_machine_gun/vplus1820_vickers_k_mp.rgd,"weapon_bag/fx_munition_name (hit looks like a rifle hit, look only)",hmg,bullet
+attrib/attrib/weapon/axis/small_arms/machine_gun/light_machine_gun/grenadier_mg42lmg.rgd,"weapon_bag/fx_munition_name (hit looks like a rifle hit, look only)",hmg,bullet
+attrib/attrib/weapon/aef/small_arms/machine_gun/light_machine_gun/vplus182_johnson_mp.rgd,"weapon_bag/fx_munition_name (hit looks like a rifle hit, look only)",hmg,bullet
+attrib/attrib/weapon/aef/small_arms/machine_gun/light_machine_gun/paratrooper_m1919a6_lmg_moving_no_prone_mp.rgd,"weapon_bag/fx_munition_name (hit looks like a rifle hit, look only)",hmg,bullet
+attrib/attrib/weapon/aef/small_arms/machine_gun/light_machine_gun/vplus183_charlton_mp.rgd,"weapon_bag/fx_munition_name (hit looks like a rifle hit, look only)",hmg,bullet
+attrib/attrib/weapon/west_german/small_arms/machine_gun/light_machine_gun/obersoldaten_mg34_lmg_moving_mp.rgd,"weapon_bag/fx_munition_name (hit looks like a rifle hit, look only)",hmg,bullet
+attrib/attrib/weapon/west_german/small_arms/machine_gun/light_machine_gun/obersoldaten_mg34_lmg_moving_no_prone_mp.rgd,"weapon_bag/fx_munition_name (hit looks like a rifle hit, look only)",hmg,bullet
+attrib/attrib/weapon/west_german/small_arms/machine_gun/light_machine_gun/lmg_setup_mg42_wg_mp.rgd,"weapon_bag/fx_munition_name (hit looks like a rifle hit, look only)",hmg,bullet
+attrib/attrib/weapon/soviet/small_arms/machine_gun/light_machine_gun/guard_troop_dp-28_light_machine_gun_moving_no_prone_mp.rgd,"weapon_bag/fx_munition_name (hit looks like a rifle hit, look only)",hmg,bullet
+attrib/attrib/weapon/soviet/small_arms/machine_gun/light_machine_gun/partisan_mg42lmg_mp.rgd,"weapon_bag/fx_munition_name (hit looks like a rifle hit, look only)",hmg,bullet
+attrib/attrib/weapon/soviet/small_arms/machine_gun/light_machine_gun/guard_troop_dp-28_light_machine_gun_moving_mp.rgd,"weapon_bag/fx_munition_name (hit looks like a rifle hit, look only)",hmg,bullet
+attrib/attrib/weapon/soviet/small_arms/machine_gun/light_machine_gun/partisan_dp-28_light_machine_gun_mp.rgd,"weapon_bag/fx_munition_name (hit looks like a rifle hit, look only)",hmg,bullet
+attrib/attrib/weapon/soviet/small_arms/machine_gun/light_machine_gun/guard_troop_dp-28_light_machine_gun.rgd,"weapon_bag/fx_munition_name (hit looks like a rifle hit, look only)",hmg,bullet
+attrib/attrib/weapon/soviet/small_arms/machine_gun/light_machine_gun/vplus183_maxtok_mp.rgd,"weapon_bag/fx_munition_name (hit looks like a rifle hit, look only)",hmg,bullet
+attrib/attrib/weapon/soviet/small_arms/machine_gun/light_machine_gun/vplus182_rpd_mp.rgd,"weapon_bag/fx_munition_name (hit looks like a rifle hit, look only)",hmg,bullet
+attrib/attrib/weapon/british/small_arms/machine_gun/light_machine_gun/vplus183_vb_mp.rgd,"weapon_bag/fx_munition_name (hit looks like a rifle hit, look only)",hmg,bullet
+attrib/attrib/weapon/british/small_arms/machine_gun/light_machine_gun/sapper_bren_light_machine_gun_mp.rgd,"weapon_bag/fx_munition_name (hit looks like a rifle hit, look only)",hmg,bullet
+attrib/attrib/weapon/british/small_arms/machine_gun/light_machine_gun/vplus183_lewis_mp.rgd,"weapon_bag/fx_munition_name (hit looks like a rifle hit, look only)",hmg,bullet
+attrib/attrib/weapon/british/small_arms/machine_gun/light_machine_gun/infantry_vickers_k_machine_gun_mp.rgd,"weapon_bag/fx_munition_name (hit looks like a rifle hit, look only)",hmg,bullet
+attrib/attrib/weapon/british/small_arms/machine_gun/light_machine_gun/sapper_vickers_k_machine_gun_mp.rgd,"weapon_bag/fx_munition_name (hit looks like a rifle hit, look only)",hmg,bullet
+attrib/attrib/weapon/british/small_arms/machine_gun/light_machine_gun/vplus183_bren_mp.rgd,"weapon_bag/fx_munition_name (hit looks like a rifle hit, look only)",hmg,bullet
+attrib/attrib/weapon/british/small_arms/machine_gun/light_machine_gun/commando_bren_lmg_moving_mp.rgd,"weapon_bag/fx_munition_name (hit looks like a rifle hit, look only)",hmg,bullet
+attrib/attrib/weapon/axis/flame_throwers/vplus182_flammenwerfer_41_mp.rgd,weapon_bag/anim_table (the game's own flamethrower),,pioneer_flamethrower_mp
+attrib/attrib/weapon/axis/flame_throwers/vplus183_fmw46_mp.rgd,weapon_bag/anim_table (the game's own flamethrower),,pioneer_flamethrower_mp
+attrib/attrib/weapon/aef/flame_throwers/vplus182_lifebuoy_mp.rgd,weapon_bag/anim_table (the game's own flamethrower),,assault_engineer_flamethrower
+attrib/attrib/sbps/races/german/soldiers/officer_squad/officer_squad_mp.rgd,squad_upgrade_ext (same upgrades as the squad in the building),,vplus141_officer_squad_mp
+attrib/attrib/sbps/races/german/soldiers/officer_squad/assault_officer_squad_luftwaffe_variant_mp.rgd,squad_upgrade_ext (same upgrades as the squad in the building),,vplus141_assault_officer_squad_luftwaffe_variant_mp
 attrib/attrib/sbps/races/aef/team_weapons/m2_107mm_mortar_squad_mp.rgd,squad_ability_ext/abilities (Hold Fire that ends with the crew),british_mortar_hold_fire_mp,3f698c4a5048428d9fdb675aa488f596:british_mortar_hold_fire_gun_vplus1835
 attrib/attrib/sbps/races/aef/team_weapons/m5_76mm_at_gun_squad_mp.rgd,squad_ability_ext/abilities (Hold Fire that ends with the crew),british_mortar_hold_fire_mp,3f698c4a5048428d9fdb675aa488f596:british_mortar_hold_fire_gun_vplus1835
 attrib/attrib/sbps/races/aef/team_weapons/bofors/aef_bofors_autocannon_squad_mp.rgd,squad_ability_ext/abilities (Hold Fire that ends with the crew),british_mortar_hold_fire_mp,3f698c4a5048428d9fdb675aa488f596:british_mortar_hold_fire_gun_vplus1835

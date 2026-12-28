@@ -80,4 +80,6 @@ DUAL=set(DUAL0)|{str(_looks[q][i]) for q,_,m in BUY for i in m}
 SINGLE={'99c','166c','48c'}   # officers on their own: upright, one hand on the binoculars while they stand, walk and run (dual.officer)
 ALWAYS=set(DUAL0)   # two guns from the start and never anything else
 # 1.8.27: no MP 40 or StG 44 in both hands any more; who carries a Luger can put an MP 40 next to it
-BUY=[x for x in BUY if x[1]=='luger']+[('field_officer_squad_mp','luger',(0,)),('vplus161_okw_field_officer_squad_mp','luger',(0,))]; SWAP=(); ONLY40={'field_officer_squad_mp','vplus161_okw_field_officer_squad_mp'}
+BUY=[x for x in BUY if x[1]=='luger']+[('field_officer_squad_mp','luger',(0,)),('vplus161_okw_field_officer_squad_mp','luger',(0,))]; SWAP=(); ONLY40=set()
+# 1.8.45: every officer with a single Luger can buy a second Luger or an MP 40 next to it (the terror and the assault officer have MP 40 and Luger from the start)
+NEW45=['vplus161_guard_command_squad_mp','vplus161_wehrmacht_command_squad_mp','vplus141_assault_officer_squad_luftwaffe_variant_mp']; BUY=BUY+[(q,'luger',(0,)) for q in NEW45]; NOSTG=set(NEW45)|{'field_officer_squad_mp','vplus161_okw_field_officer_squad_mp'}

@@ -1,3 +1,14 @@
+## 1.8.45 (29 Dec 2026, test build)
+No damage, accuracy, range, health or suppression value changed. Not tested in the game yet.
+- **One pace for all infantry:** a hidden sprint (+50%) that 197 squads had is gone, and every soldier is slowed by ground, water and mud like the Volksgrenadiers. The commissar and the artillery field officer are no longer faster.
+- **Men with a heavy weapon** (light machine gun, flamethrower, rocket launcher, anti-tank rifle) run 20% slower than their squad.
+- **Light machine guns and flamethrowers** are carried as in the game itself again. The Flammenwerfer 41 and 46 and the Lifebuoy have the game's own flamethrower model again.
+- **Officers** hold their gun upright and calm at every speed: with one gun, two guns, a rifle or a pistol. The Ritterkreuztraeger and the guards of the Guard Command run like the Volksgrenadiers.
+- **Officer upgrades:** second Luger or MP 40 with Luger for the Guard Command, Wehrmacht Command, Luftwaffe field officer and both artillery field officers. Squads placed with a cheat menu have them too.
+- **The computer player** no longer retreats or falls back.
+- **Hits of carried machine guns** look about 60% as big. Tripod, tank and vehicle machine guns are unchanged.
+- **Vehicle markings:** softer, warmer white that lets the paint through (75% OKW, 84% Ostheer). Black stays solid.
+
 ## 1.8.44 (29 Dec 2026, test build)
 No damage, accuracy, range, health or suppression value changed. Machine guns untouched. Not tested in the game yet.
 - **No bullet trace on rifles, SMGs, the StG 44 and pistols** any more. Machine guns and anti-tank rifles keep theirs.

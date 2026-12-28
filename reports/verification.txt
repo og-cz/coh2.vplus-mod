@@ -1,7 +1,7 @@
 PASS SGA v7 header
 PASS archive identity = Vanilla+ GUID 000a73d70e7a4afb86e5c04167fcd04e
 PASS CRC32 / SHA-1 / size of all 5135 stored files (0 bad)
-FAIL file tree = original 4360 + 1615 new files, nothing lost
+FAIL file tree = original 4360 + 1624 new files, nothing lost
 PASS Kriegspiel GUID fully replaced (no collision with the Workshop Kriegspiel)
 PASS all 5058 RGD files parse with valid chunk CRC (0 bad)
 PASS all 1695 mod references resolve to a file in the pack (unresolved: [])

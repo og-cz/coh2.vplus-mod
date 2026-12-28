@@ -11,7 +11,7 @@ A large-scale realism overhaul for Company of Heroes 2: real bullets, cover that
 | | Version | Where |
 |---|---|---|
 | **Released** | 1.5.1 | [Releases](https://github.com/og-cz/coh2.vplus-mod/releases/latest) |
-| **In development** | 1.8.44 test build | this repo. It becomes 1.5.2 when testing is done |
+| **In development** | 1.8.45 test build | this repo. It becomes 1.5.2 when testing is done |
 
 Skirmish and custom games, all 5 factions, singleplayer and multiplayer (tuning pack).
 
@@ -95,7 +95,7 @@ Volksgrenadiers on the move
 
 ## How the squads run
 
-Every infantry squad of all five armies moves and fights the way the Volksgrenadiers do since 1.8.43. Gun crews and drivers have the same running, start and brake.
+Every infantry squad of all five armies moves and fights the way the Volksgrenadiers do since 1.8.43. Crews and drivers have the same running, start and brake. A man with a machine gun, flamethrower or rocket launcher is 20% slower and comes a little late.
 
 - Front men run ahead, the others follow a little behind, and every man has his own pace.
 - They start quickly, brake hard, and crouch or kneel to aim in about 0.4 seconds.

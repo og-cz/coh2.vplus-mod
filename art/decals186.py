@@ -1,7 +1,7 @@
 """1.8.6: his decals of 28 Dec for OKW (black lettering, white lettering on the dark vehicles) and the white open cross of the Ostheer"""
-import sys; sys.path[:0]=['/work/asset','/work']
+import sys; sys.path[:0]=['/home/claude/asset','/home/claude']
 import cv2,numpy as np,marksheet as MS,signs186 as SG
-U='/work/asset/decal_src/'; K=2; W=MS.W; BL=MS.BLK
+U='/home/claude/asset/decal_src/'; K=2; W=MS.W; BL=MS.BLK
 def up(m,w,h,f=8):
     """black shape of his picture -> clean mask that fits w x h (sheet pixels)"""
     ys,xs=np.where(m>.5); m=m[ys.min():ys.max()+1,xs.min():xs.max()+1]; s=min(w/m.shape[1],h/m.shape[0])*K; b=cv2.resize(m,None,fx=f,fy=f,interpolation=cv2.INTER_CUBIC); b=cv2.GaussianBlur(b,(0,0),f*.45); b=np.clip((b-.5)*4+.5,0,1); return cv2.resize(b,(round(m.shape[1]*s),round(m.shape[0]*s)),interpolation=cv2.INTER_AREA)
@@ -48,7 +48,7 @@ def sheet(k):
     if k=='ost':
         MS.orig(S,'german',MS.W)
         for x,y,R in((bx,by,236),(sx,sy,116)): S.poly(MS.edges(x,y,R,R*.185,R*.125),MS.W)
-        clear(S,254,0,511,128); e_=cv2.imread('/work/asset/decal_src/heer_eagle.png')[...,:3].astype(np.float32).max(2)/255; e_=np.clip((e_-.40)/.35,0,1); n,l,st,_=cv2.connectedComponentsWithStats((e_>.5).astype(np.uint8))
+        clear(S,254,0,511,128); e_=cv2.imread('/home/claude/asset/decal_src/heer_eagle.png')[...,:3].astype(np.float32).max(2)/255; e_=np.clip((e_-.40)/.35,0,1); n,l,st,_=cv2.connectedComponentsWithStats((e_>.5).astype(np.uint8))
         for j in range(1,n):
             x0,y0,w0,h0=st[j,:4]
             if x0==0 or y0==0 or x0+w0>=e_.shape[1] or y0+h0>=e_.shape[0]: e_[l==j]=0      # the white round the shield
@@ -66,9 +66,14 @@ def make(k):
     S=sheet(k); o=MS.Sheet; MS.Sheet=lambda:S; c,a=MS.make('none'); MS.Sheet=o
     if k=='okw':   # 1.8.8: number plates and Deutschland without chips, so they stay clean from far away
         y0,y1,x0,x1=1024-500,1024,512,1024; m=cv2.resize(S.a,(1024,1024),interpolation=cv2.INTER_AREA)[y0:y1,x0:x1]; m=np.clip(cv2.GaussianBlur(m,(0,0),.6)*1.25,0,1); a[y0:y1,x0:x1]=(m*255).astype(np.uint8); c[y0:y1,x0:x1]=np.uint8(W)
-    return c,a
+    return soft(c,a,*((.75,) if k=='okw' else (.84,(190,203,210))))
+def soft(c,a,op=.75,col=(182,195,202)):
+    """1.8.45: the white is a softer, warmer white at 75 %, a little uneven like old paint; black stays solid"""
+    f=c.astype(np.float32); lum=f.max(2); w=np.clip((lum-40)/110,0,1)[...,None]; r=np.random.default_rng(45); n=cv2.GaussianBlur(r.normal(0,1,(1024,1024)).astype(np.float32),(0,0),9); n/=n.std(); m=cv2.GaussianBlur(r.normal(0,1,(1024,1024)).astype(np.float32),(0,0),1.6); m/=m.std()
+    k=np.clip(op+.05*n+.03*m,op-.15,op+.09)[...,None]; o=f*(1-w)+np.array(col,np.float32)*w; al=a.astype(np.float32)[...,None]*(1-w+w*k)
+    return o.clip(0,255).astype(np.uint8),al[...,0].clip(0,255).astype(np.uint8)
 if __name__=='__main__':
     T_=[]
     for k,n,bg in(('okw','OKW',(0x5E,0x67,0x69)),('ost','Ostheer',(152,138,99))):
         c,a=make(k); a=a[...,None]/255.; g=(c*a+np.array(bg[::-1])*(1-a)).astype(np.uint8)[::-1][:,236:]; h_=np.full((70,g.shape[1],3),30,np.uint8); cv2.putText(h_,n,(16,46),0,.95,(120,214,255),2,cv2.LINE_AA); T_.append(np.pad(np.vstack([h_,g]),((0,0),(0,14),(0,0)),constant_values=30))
-    cv2.imwrite('/work/out/uniform/New decals.png',np.hstack(T_))
+    cv2.imwrite('/mnt/user-data/outputs/uniform/New decals.png',np.hstack(T_))
