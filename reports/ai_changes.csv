@@ -24430,6 +24430,36 @@ attrib/attrib/weapon/soviet/small_arms/single_fire/rifle/svt_rifle_elite_mp.rgd,
 attrib/attrib/weapon/soviet/small_arms/single_fire/rifle/svt_rifle_regular_mp.rgd,"weapon_bag/fx_tracer_name (its trace shows, look only)",,vplus_tracer
 attrib/attrib/weapon/soviet/small_arms/single_fire/rifle/svt_rifle_veteran_mp.rgd,"weapon_bag/fx_tracer_name (its trace shows, look only)",,vplus_tracer
 attrib/attrib/weapon/soviet/small_arms/single_fire/rifle/vplus1820_mosin_pu_mp.rgd,"weapon_bag/fx_tracer_name (its trace shows, look only)",,vplus_tracer
+attrib/attrib/weapon/aef/small_arms/machine_gun/sub_machine_gun/m1_thompson_smg_crew_mp.rgd,"weapon_bag/fx_tracer_name (trace on every bullet of a burst, look only)",vplus_tracer,smg_thompson_tracer
+attrib/attrib/weapon/aef/small_arms/machine_gun/sub_machine_gun/m1_thompson_smg_elite_mp.rgd,"weapon_bag/fx_tracer_name (trace on every bullet of a burst, look only)",vplus_tracer,smg_thompson_tracer
+attrib/attrib/weapon/aef/small_arms/machine_gun/sub_machine_gun/m1_thompson_smg_regular_mp.rgd,"weapon_bag/fx_tracer_name (trace on every bullet of a burst, look only)",vplus_tracer,smg_thompson_tracer
+attrib/attrib/weapon/aef/small_arms/machine_gun/sub_machine_gun/m1_thompson_smg_veteran_mp.rgd,"weapon_bag/fx_tracer_name (trace on every bullet of a burst, look only)",vplus_tracer,smg_thompson_tracer
+attrib/attrib/weapon/aef/small_arms/machine_gun/sub_machine_gun/m3_grease_gun_crew_mp.rgd,"weapon_bag/fx_tracer_name (trace on every bullet of a burst, look only)",vplus_tracer,smg_m3_greasegun_tracer
+attrib/attrib/weapon/aef/small_arms/machine_gun/sub_machine_gun/vplus183_m1928_mp.rgd,"weapon_bag/fx_tracer_name (trace on every bullet of a burst, look only)",vplus_tracer,smg_thompson_tracer
+attrib/attrib/weapon/axis/small_arms/machine_gun/sub_machine_gun/mp40_smg_civilian_mp.rgd,"weapon_bag/fx_tracer_name (trace on every bullet of a burst, look only)",vplus_tracer,mp40_tracer
+attrib/attrib/weapon/axis/small_arms/machine_gun/sub_machine_gun/mp40_smg_crew_mp.rgd,"weapon_bag/fx_tracer_name (trace on every bullet of a burst, look only)",vplus_tracer,mp40_tracer
+attrib/attrib/weapon/axis/small_arms/machine_gun/sub_machine_gun/mp40_smg_elite_mp.rgd,"weapon_bag/fx_tracer_name (trace on every bullet of a burst, look only)",vplus_tracer,mp40_tracer
+attrib/attrib/weapon/axis/small_arms/machine_gun/sub_machine_gun/mp40_smg_regular_mp.rgd,"weapon_bag/fx_tracer_name (trace on every bullet of a burst, look only)",vplus_tracer,mp40_tracer
+attrib/attrib/weapon/axis/small_arms/machine_gun/sub_machine_gun/mp40_smg_veteran_mp.rgd,"weapon_bag/fx_tracer_name (trace on every bullet of a burst, look only)",vplus_tracer,mp40_tracer
+attrib/attrib/weapon/axis/small_arms/machine_gun/sub_machine_gun/stg44_civilian_carbine_mp.rgd,"weapon_bag/fx_tracer_name (trace on every bullet of a burst, look only)",vplus_tracer,mp44_default_tracer
+attrib/attrib/weapon/axis/small_arms/machine_gun/sub_machine_gun/stg44_elite_carbine_mp.rgd,"weapon_bag/fx_tracer_name (trace on every bullet of a burst, look only)",vplus_tracer,mp44_default_tracer
+attrib/attrib/weapon/axis/small_arms/machine_gun/sub_machine_gun/stg44_regular_carbine_mp.rgd,"weapon_bag/fx_tracer_name (trace on every bullet of a burst, look only)",vplus_tracer,mp44_default_tracer
+attrib/attrib/weapon/axis/small_arms/machine_gun/sub_machine_gun/stg44_veteran_carbine_mp.rgd,"weapon_bag/fx_tracer_name (trace on every bullet of a burst, look only)",vplus_tracer,mp44_default_tracer
+attrib/attrib/weapon/axis/small_arms/machine_gun/sub_machine_gun/vplus182_mkb42_mp.rgd,"weapon_bag/fx_tracer_name (trace on every bullet of a burst, look only)",vplus_tracer,mp44_default_tracer
+attrib/attrib/weapon/axis/small_arms/machine_gun/sub_machine_gun/vplus183_mp3008_mp.rgd,"weapon_bag/fx_tracer_name (trace on every bullet of a burst, look only)",vplus_tracer,mp40_tracer
+attrib/attrib/weapon/axis/small_arms/machine_gun/sub_machine_gun/vplus183_mp38_mp.rgd,"weapon_bag/fx_tracer_name (trace on every bullet of a burst, look only)",vplus_tracer,mp40_tracer
+attrib/attrib/weapon/british/small_arms/machine_gun/sub_machine_gun/sten_smg_crew_mp.rgd,"weapon_bag/fx_tracer_name (trace on every bullet of a burst, look only)",vplus_tracer,fx_sten_tracer
+attrib/attrib/weapon/british/small_arms/machine_gun/sub_machine_gun/sten_smg_elite_mp.rgd,"weapon_bag/fx_tracer_name (trace on every bullet of a burst, look only)",vplus_tracer,fx_sten_tracer
+attrib/attrib/weapon/british/small_arms/machine_gun/sub_machine_gun/sten_smg_regular_mp.rgd,"weapon_bag/fx_tracer_name (trace on every bullet of a burst, look only)",vplus_tracer,fx_sten_tracer
+attrib/attrib/weapon/british/small_arms/machine_gun/sub_machine_gun/sten_smg_veteran_mp.rgd,"weapon_bag/fx_tracer_name (trace on every bullet of a burst, look only)",vplus_tracer,fx_sten_tracer
+attrib/attrib/weapon/british/small_arms/machine_gun/sub_machine_gun/vplus183_ud42_mp.rgd,"weapon_bag/fx_tracer_name (trace on every bullet of a burst, look only)",vplus_tracer,smg_ppsh41_tracer
+attrib/attrib/weapon/soviet/small_arms/machine_gun/sub_machine_gun/ppsh_smg_civilian_mp.rgd,"weapon_bag/fx_tracer_name (trace on every bullet of a burst, look only)",vplus_tracer,smg_ppsh41_tracer
+attrib/attrib/weapon/soviet/small_arms/machine_gun/sub_machine_gun/ppsh_smg_crew_mp.rgd,"weapon_bag/fx_tracer_name (trace on every bullet of a burst, look only)",vplus_tracer,smg_ppsh41_tracer
+attrib/attrib/weapon/soviet/small_arms/machine_gun/sub_machine_gun/ppsh_smg_elite_mp.rgd,"weapon_bag/fx_tracer_name (trace on every bullet of a burst, look only)",vplus_tracer,smg_ppsh41_tracer
+attrib/attrib/weapon/soviet/small_arms/machine_gun/sub_machine_gun/ppsh_smg_regular_mp.rgd,"weapon_bag/fx_tracer_name (trace on every bullet of a burst, look only)",vplus_tracer,smg_ppsh41_tracer
+attrib/attrib/weapon/soviet/small_arms/machine_gun/sub_machine_gun/ppsh_smg_veteran_mp.rgd,"weapon_bag/fx_tracer_name (trace on every bullet of a burst, look only)",vplus_tracer,smg_ppsh41_tracer
+attrib/attrib/weapon/soviet/small_arms/machine_gun/sub_machine_gun/vplus183_ppd40_mp.rgd,"weapon_bag/fx_tracer_name (trace on every bullet of a burst, look only)",vplus_tracer,smg_ppsh41_tracer
+attrib/attrib/weapon/soviet/small_arms/machine_gun/sub_machine_gun/vplus183_pps43_mp.rgd,"weapon_bag/fx_tracer_name (trace on every bullet of a burst, look only)",vplus_tracer,smg_ppsh41_tracer
 attrib/attrib/sbps/races/aef/team_weapons/m2_107mm_mortar_squad_mp.rgd,squad_ability_ext/abilities (Hold Fire that ends with the crew),british_mortar_hold_fire_mp,3f698c4a5048428d9fdb675aa488f596:british_mortar_hold_fire_gun_vplus1835
 attrib/attrib/sbps/races/aef/team_weapons/m5_76mm_at_gun_squad_mp.rgd,squad_ability_ext/abilities (Hold Fire that ends with the crew),british_mortar_hold_fire_mp,3f698c4a5048428d9fdb675aa488f596:british_mortar_hold_fire_gun_vplus1835
 attrib/attrib/sbps/races/aef/team_weapons/bofors/aef_bofors_autocannon_squad_mp.rgd,squad_ability_ext/abilities (Hold Fire that ends with the crew),british_mortar_hold_fire_mp,3f698c4a5048428d9fdb675aa488f596:british_mortar_hold_fire_gun_vplus1835

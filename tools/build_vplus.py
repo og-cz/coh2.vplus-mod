@@ -4116,6 +4116,17 @@ def look_1840():
         if b'v_us_captain' not in b: continue
         L = [x for x in b.split(b'\r\n') if not re.search(rb'v_us_captain|p_us_cap_field|p_us_shades', x)]; i = next(i for i, x in enumerate(L) if b'mine' in x); L[i + 1:i + 1] = [CAPTAIN]; open(f, 'wb').write(b'\r\n'.join(L)); k += 1
     print('look 1.8.40: traces named', n, 'captain lists', k); assert n > 60 and k
+def look_1841():
+    """1.8.41: SMGs and the StG 44 name the real trace action of their gun model, as in the original mod (there every gun with a flying bullet had one). The game plays that action for every bullet of a burst;
+    the trace in the muzzle action (1.8.35) plays only once a burst. Names come from the models themselves: reports/trace_actions.json, target -> action."""
+    T = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'trace_actions.json'))); n = {}; left = []
+    for rel, f in sorted(_both('weapon').items()):
+        if os.path.getsize(f) < 72 or '/small_arms/' not in rel or '/sub_machine_gun/' not in rel: continue
+        d, t = rgd.load(f); c = node(t, 'weapon_bag', 'fx_tracer_name'); g = node(t, 'weapon_bag', 'fx_action_target_name')
+        if not c or c[2] != 'vplus_tracer': continue
+        if g[2] not in T: left.append((os.path.basename(rel)[:-4], g[2])); continue
+        c[2] = T[g[2]]; log['ai'].append([rel, 'weapon_bag/fx_tracer_name (trace on every bullet of a burst, look only)', 'vplus_tracer', c[2]]); _keep35(rel, d, t); n[c[2]] = n.get(c[2], 0) + 1
+    print('look 1.8.41: traces per bullet', n, 'left', left); assert n.get('mp44_default_tracer') and n.get('mp40_tracer')
 def hold_fire_1835():
     """Hold Fire of crewed guns changed the gun itself, and that stayed on the gun when its crew died: the next crew had a very short firing arc. Now the button only puts a mark on gun and crew;
     gun and crew change themselves while they carry the mark (the way the game's own camouflage button works), and the mark is taken off when the crew is gone."""
@@ -7880,7 +7891,7 @@ def main():
         open(out, 'wb').write(rgd.save(tpl, _order(tab))); n_add += 1
     if not NO_RADIO or NEW_TEXT: locale()
     icons_150()
-    if UNIFORMS: models_169(); [f() for f in IRON_LATER]; energy_1824(); eyes_1829(); volks_behaviour_1833(); look_1835(); look_1837(); men_1837(); look_1838(); look_1840(); hold_fire_1835()
+    if UNIFORMS: models_169(); [f() for f in IRON_LATER]; energy_1824(); eyes_1829(); volks_behaviour_1833(); look_1835(); look_1837(); men_1837(); look_1838(); look_1840(); look_1841(); hold_fire_1835()
     json.dump(sorted(set(added) | {r for r in changed if not os.path.exists(os.path.join(ATTR, r)) and os.path.exists(os.path.join(MOD, 'attrib', 'attrib', r))}), open(os.path.join(REP, 'added_files.json'), 'w'), indent=1)   # new files + vanilla weapons the pack never had
     hdr = {'gunfire': ['file', 'class', 'fx_tracer_name', 'old_projectile', 'new_projectile', 'old_tracer_speed', 'new_tracer_speed', 'old_munition', 'new_munition'],
            'gunfire_new_blueprints': ['file', 'source', 'change'],
